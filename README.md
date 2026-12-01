@@ -41,7 +41,7 @@
 
 在「组件」或「界面设计」中选择「网页」「桌面端」或「移动端 / iOS」，可以从完整案例开始，直接打开某一屏，再查看案例中的组件或可搭配的组件。平台表示界面的目标使用场景。桌面端收录面向宽屏的界面，移动端收录手机界面和可用于触屏的组件。实际代码栈通过「筛选 → 实现技术」选择，当前支持 React 和 HTML / CSS / JavaScript。链接中的 `platform=web`、`platform=desktop` 或 `platform=mobile` 保存所选场景。
 
-[移动端案例 Pure AI Native](https://xiiiing.github.io/ui-design-atlas/#designs?lang=zh-CN&platform=mobile) 来自 ScreenBench 的 MIT 开源示例，包含工作空间、Agent 对话、变更审核和订阅四屏。预览保留原示例的中文内容与浅色外观，使用 HTML / CSS / JavaScript 模拟 iPhone 布局。源码 ZIP 含全部屏幕、共用 `tokens.css` 与许可，可离线打开。对话、审核和订阅是本地演示。
+[移动端案例 Pure AI Native](https://xiiiing.github.io/ui-design-atlas/#designs?lang=zh-CN&platform=mobile) 来自 ScreenBench 的 MIT 开源示例，包含工作空间、Agent 对话、变更审核和订阅四屏。左右滑动、鼠标拖动或用箭头切换手机预览，点击任一屏即可体验。预览保留原示例的中文和浅色外观，使用 HTML / CSS / JavaScript 模拟 iPhone 布局。源码 ZIP 含全部屏幕、共用 `tokens.css` 与许可，可离线打开。对话、审核和订阅是本地演示。
 
 「更多资料」收纳设计指导、使用指南、资源导航、来源与许可。组件自己的复用提示词在资源详情中。原有资源链接、收藏和搜索入口继续有效。
 

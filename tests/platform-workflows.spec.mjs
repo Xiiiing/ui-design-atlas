@@ -30,18 +30,48 @@ test("Platform examples connect screens and components, and combine with technol
   await expect(taskScreen).toBeFocused();
 
   await choose("mobile");
-  await expect(workflow.locator(".workflow-screens a")).toHaveCount(4);
-  await expect(workflow.locator(".workflow-components a")).toHaveCount(3);
+  const rail = workflow.locator(".phone-rail");
+  await expect(rail.getByRole("link")).toHaveCount(4);
+  await expect(rail.getByRole("link").first()).toHaveAccessibleName(
+    "Workspaces",
+  );
+  await expect(
+    workflow.locator(
+      ".workflow-header p, .phone-rail li span, .workflow-components",
+    ),
+  ).toHaveCount(0);
+  await expect(rail.locator("img").first()).toHaveCSS("object-fit", "contain");
   await testInfo.attach("mobile-workflow-desktop", {
     body: await page.screenshot({ animations: "disabled" }),
     contentType: "image/png",
   });
-  await workflow.getByRole("link", { name: /thinking orb/i }).click();
+  const previous = workflow.getByRole("button", { name: "Previous screen" });
+  const next = workflow.getByRole("button", { name: "Next screen" });
+  await expect(previous).toBeDisabled();
+  await next.press("Enter");
+  await expect
+    .poll(() => rail.evaluate((el) => el.scrollLeft))
+    .toBeGreaterThan(0);
+  await previous.press("Enter");
+  await expect.poll(() => rail.evaluate((el) => el.scrollLeft)).toBe(0);
+
+  const box = await rail.boundingBox();
+  await page.mouse.move(box.x + box.width * 0.7, box.y + 100);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.4, box.y + 100, { steps: 10 });
+  await page.mouse.up();
+  await expect
+    .poll(() => rail.evaluate((el) => el.scrollLeft))
+    .toBeGreaterThan(0);
+  await expect(page).toHaveURL(/#library.*platform=mobile/);
+
+  const component = page.locator(
+    '.asset-caption [data-open="component:libraries-thinking-orb"]',
+  );
+  await component.click();
   await expect(page).toHaveURL(/#component\/libraries-thinking-orb/);
   await page.locator(".viewer-leading [data-close-viewer]").click();
-  await expect(
-    workflow.getByRole("link", { name: /thinking orb/i }),
-  ).toBeFocused();
+  await expect(component).toBeFocused();
   await page.locator('[data-primary-view="designs"]').click();
   await expect(page).toHaveURL(/#designs.*platform=mobile/);
   await expect(page.locator("#results .asset-card")).toHaveCount(5);
@@ -84,7 +114,7 @@ test("The ScreenBench mobile case stays in its viewer while navigating, sharing 
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto("#designs?lang=zh-CN&platform=mobile");
     const workflow = page.locator('[data-workflow="screenbench-pureai"]');
-    const overview = workflow.getByRole("link", { name: "体验完整案例" });
+    const overview = workflow.getByRole("link", { name: "工作空间" });
     await expect(overview).toBeVisible();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
@@ -150,6 +180,44 @@ test("The ScreenBench mobile case stays in its viewer while navigating, sharing 
     await page.locator(".viewer-leading [data-close-viewer]").tap();
     await expect(page).toHaveURL(/#designs.*platform=mobile/);
     await expect(overview).toBeFocused();
+
+    const rail = workflow.locator(".phone-rail");
+    const box = await rail.boundingBox();
+    const screen = await overview.boundingBox();
+    expect(screen.width).toBeGreaterThan(190);
+    expect(screen.x + screen.width).toBeLessThan(box.x + box.width);
+    const client = await context.newCDPSession(page);
+    const x = Math.round(box.x + box.width - 28);
+    const y = Math.round(box.y + 105);
+    await client.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [{ x, y }],
+    });
+    for (let step = 1; step <= 12; step++) {
+      await client.send("Input.dispatchTouchEvent", {
+        type: "touchMove",
+        touchPoints: [{ x: x - step * 20, y }],
+      });
+    }
+    await client.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+    await expect
+      .poll(() => rail.evaluate((el) => el.scrollLeft))
+      .toBeGreaterThan(100);
+    await expect(page).toHaveURL(/#designs.*platform=mobile/);
+    const conversation = workflow.getByRole("link", { name: "Agent 对话" });
+    await conversation.scrollIntoViewIfNeeded();
+    const scroll = await rail.evaluate((el) => el.scrollLeft);
+    await conversation.tap();
+    await expect(page).toHaveURL(/page=chat/);
+    await page.reload();
+    await page.locator(".viewer-leading [data-close-viewer]").tap();
+    await expect(conversation).toBeFocused();
+    await expect
+      .poll(() => rail.evaluate((el) => el.scrollLeft))
+      .toBeCloseTo(scroll, 0);
     expect(outside).toEqual([]);
     expect(errors).toEqual([]);
   } finally {

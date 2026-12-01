@@ -105,11 +105,6 @@
   border: 1px solid var(--line);
   border-radius: 8px;
 }
-[data-workflow="screenbench-pureai"] .workflow-screens img {
-  aspect-ratio: 390 / 660;
-  object-fit: cover;
-  object-position: top;
-}
 .workflow-screens span {
   display: flex;
   justify-content: space-between;
@@ -146,6 +141,86 @@
   width: 14px;
   height: 14px;
 }
+.workflow-phones {
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.workflow-phones .workflow-header {
+  align-items: center;
+  flex-wrap: nowrap;
+}
+.workflow-phones h2 {
+  margin: 0;
+  font-size: clamp(20px, 2vw, 26px);
+}
+.phone-controls {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+.phone-controls button {
+  width: 44px;
+  height: 44px;
+}
+.phone-controls button[aria-disabled="true"] {
+  opacity: 0.38;
+  cursor: default;
+}
+.workflow-screens.phone-rail {
+  --rail-inset: clamp(14px, 2.5vw, 28px);
+  display: flex;
+  gap: clamp(16px, 2.5vw, 28px);
+  min-width: 0;
+  padding: var(--rail-inset);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--rail-inset);
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.phone-rail li {
+  flex: 0 0 clamp(195px, 70%, 282px);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.phone-rail a {
+  display: block;
+  padding: 5px;
+  border: 1px solid #666871;
+  border-radius: 28px;
+  background: #202126;
+  box-shadow: 0 7px 14px #14141a26;
+  cursor: grab;
+}
+.phone-rail a:focus-visible {
+  outline-offset: 4px;
+}
+.phone-rail img {
+  aspect-ratio: auto 390 / 844;
+  border: 0;
+  border-radius: 22px;
+  user-select: none;
+}
+.phone-rail.is-dragging {
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+.phone-rail.is-dragging a {
+  cursor: grabbing;
+}
+@media (prefers-reduced-motion: reduce) {
+  .workflow-screens.phone-rail {
+    scroll-behavior: auto;
+  }
+}
 @media (max-width: 600px) {
   .platform-choices {
     gap: 3px 11px;
@@ -153,7 +228,7 @@
   .platform-choices button {
     font-size: 12px;
   }
-  .scenario-workflow:not([data-workflow="screenbench-pureai"]) .workflow-screens {
+  .scenario-workflow:not(.workflow-phones) .workflow-screens {
     grid-auto-flow: row;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

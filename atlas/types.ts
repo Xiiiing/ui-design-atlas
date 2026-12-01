@@ -90,6 +90,7 @@ export interface BrowseState {
   focus?: string;
   focusSelector?: string;
   workflowFocus?: string;
+  workflowScroll?: number;
   items?: string[];
 }
 export interface AppState {

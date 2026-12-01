@@ -1,5 +1,5 @@
 // @ts-check
-import { all } from "./dom.js";
+import { all, maybe } from "./dom.js";
 import { key } from "./resource-views.js";
 import { findResource } from "../catalog.js";
 import { designScope } from "./library-classification.js";
@@ -68,6 +68,7 @@ export function createLazyViewer(dependencies) {
         limit: appState.limit,
         focus: key(r),
         workflowFocus: workflow?.focus,
+        workflowScroll: workflow?.focus ? maybe(".phone-rail")?.scrollLeft : undefined,
         focusSelector: document.activeElement?.closest(".asset-actions")
           ? ".card-menu-trigger"
           : document.activeElement?.closest(".asset-caption")

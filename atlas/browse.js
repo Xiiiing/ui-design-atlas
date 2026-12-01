@@ -51,8 +51,8 @@ export function createBrowse({
   };
 
   const order = ["component", "block", "page", "case"];
-  /** @type {typeof import("./workflow-views.js").workflowView|undefined} */
-  let workflowView;
+  /** @type {typeof import("./workflow-views.js").mountWorkflow|undefined} */
+  let mountWorkflow;
   const classificationLabels = { category: categories, visual: visualStyles };
   /** @type {Record<string,[string,string]>} */
   const classificationNames = {
@@ -467,15 +467,15 @@ export function createBrowse({
     if (!scene) return;
 
     const render = () => {
-      if (!target.isConnected || target.dataset.platform !== scene || !workflowView) return;
+      if (!target.isConnected || target.dataset.platform !== scene || !mountWorkflow) return;
       const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-      target.innerHTML = workflowView({ appState, t, href, l }, scene, theme);
+      mountWorkflow(target, { appState, t, href, l }, scene, theme);
     };
-    if (workflowView) render();
+    if (mountWorkflow) render();
     else
       void import("./workflow-views.js")
         .then((module) => {
-          workflowView = module.workflowView;
+          mountWorkflow = module.mountWorkflow;
           render();
         })
         .catch(() => {
