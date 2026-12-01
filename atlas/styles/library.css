@@ -1,7 +1,17 @@
-/* The three content destinations share a short heading and one local selector. */
+/* The main collections share the same title and filter rhythm. */
 #main.atlas-gallery:has(#filters),
 #main.atlas-prompts:has(#content-filters) {
-  padding-top: 16px;
+  padding-top: clamp(24px, 3.3vw, 46px);
+}
+.gallery-heading {
+  margin: 0 0 clamp(12px, 2vw, 28px);
+}
+.gallery-heading h1 {
+  margin: 0;
+  font-size: clamp(30px, 3.5vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 .gallery-topline,
 .gallery-toolbar {
@@ -34,12 +44,6 @@
   padding-bottom: 8px;
   border-bottom: 1px solid var(--line);
 }
-.gallery-topline h1 {
-  margin: 0;
-  font: inherit;
-  font-size: 20px;
-  font-weight: 600;
-}
 .gallery-topline .market-search {
   width: min(100%, 320px);
   margin: 0;
@@ -50,7 +54,7 @@
   height: 42px;
 }
 .gallery-toolbar {
-  margin-bottom: 14px;
+  margin-bottom: clamp(14px, 2.2vw, 28px);
 }
 .platform-choices {
   display: flex;
@@ -211,7 +215,7 @@
 }
 @media (max-width: 520px) {
   #main.atlas-gallery:has(#filters) {
-    padding-top: 12px;
+    padding-top: 20px;
   }
   .gallery-topline {
     flex-wrap: wrap;

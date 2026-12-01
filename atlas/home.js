@@ -97,6 +97,14 @@ export function mountHome(
         ),
       )
     : 0;
+  const componentCover =
+    findResource("magicui-bento-grid", "block")?.cover || "";
+  const designCover =
+    findResource("bloom-home", "page")?.cover || getCase("bloom")?.cover || "";
+  const directoryImage = (/** @type {string} */ cover) =>
+    cover
+      ? `<img src="${esc(coverURL(cover, shellTheme()))}" data-cover="${esc(cover)}" width="176" height="110" loading="lazy" alt="">`
+      : "";
 
   main.innerHTML = `<section class="exhibit${items ? " exhibit-designs" : ""}" data-exhibit-resources="${systems.map(({ resource }) => key(resource)).join(" ")}"${items ? ` aria-label="${t("界面展台", "Interface exhibition")}"` : ' aria-labelledby="exhibit-heading"'}>
     ${
@@ -104,8 +112,8 @@ export function mountHome(
         ? ""
         : `
     <header class="exhibit-heading">
-      <h1 id="exhibit-heading">${t("完整界面案例", "Interface systems")}</h1>
-      <p>${t("从一屏开始，浏览整套界面。", "Start with a screen. Explore the whole system.")}</p>
+      <h1 id="exhibit-heading"><span>${t("界面设计", "UI Design")}</span>${t("", " ")}<span>${t("图鉴", "Atlas")}</span></h1>
+      <p>${t("浏览完整界面，试用可复用的组件。", "Explore complete interfaces and try the components behind them.")}</p>
     </header>`
     }
     <div class="exhibit-gallery">
@@ -147,8 +155,8 @@ export function mountHome(
     items
       ? ""
       : `<nav class="home-directory" aria-label="${t("浏览资源", "Browse resources")}">
-    <a href="${href("library")}"><div><strong>${t("组件库", "Component library")}</strong><span>${t("按用途找组件，直接试用。", "Find components by purpose and try them in place.")}</span></div>${icon("arrow-up-right")}</a>
-    <a href="${href("designs")}"><div><strong>${t("界面设计", "Interface design")}</strong><span>${t("按平台查找完整案例与单页参考。", "Browse systems and individual screens by platform.")}</span></div>${icon("arrow-up-right")}</a>
+    <a href="${href("library")}"><div><strong>${t("组件库", "Component library")}</strong><span>${t("按用途查找，直接在卡片里试用。", "Find components by purpose and try them in place.")}</span></div>${directoryImage(componentCover)}${icon("arrow-up-right")}</a>
+    <a href="${href("designs")}"><div><strong>${t("界面设计", "Interface design")}</strong><span>${t("浏览多屏案例和单页参考。", "Browse systems and individual screens.")}</span></div>${directoryImage(designCover)}${icon("arrow-up-right")}</a>
   </nav>`
   }`;
 

@@ -6,7 +6,7 @@ const frameTheme = (frame) => frame.locator("html");
 test("Navigation stays readable and pinned without moving content", async ({
   page,
 }) => {
-  for (const width of [2560, 1440, 768, 375]) {
+  for (const width of [2560, 1440, 768, 375, 320]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("#library?lang=en");
     // Each viewport starts a fresh session; returning to a visited section
@@ -32,6 +32,9 @@ test("Navigation stays readable and pinned without moving content", async ({
       expect(box.width).toBeGreaterThanOrEqual(44);
       expect(box.x).toBeGreaterThanOrEqual(0);
       expect(box.x + box.width).toBeLessThan(width);
+      const label = await link.locator(".nav-label").boundingBox();
+      expect(label.x).toBeGreaterThanOrEqual(box.x);
+      expect(label.x + label.width).toBeLessThanOrEqual(box.x + box.width + 1);
     }
     await page.evaluate(() => scrollTo(0, 1200));
     await expect.poll(async () => (await header.boundingBox()).y).toBe(0);

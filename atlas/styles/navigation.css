@@ -103,6 +103,17 @@
     gap: 16px;
   }
 }
+@media (max-width: 900px) {
+  #topbar .market-header {
+    gap: 16px;
+  }
+  .market-navigation {
+    gap: 12px;
+  }
+  .market-header .nav-label {
+    font-size: 13px;
+  }
+}
 #topbar [data-shell-mounted="navigation"] {
   display: inline-block;
 }
@@ -137,6 +148,15 @@
     justify-content: center;
     min-height: 44px;
     padding-inline: 2px;
+  }
+  .market-header .market-navigation .nav-label {
+    max-width: 100%;
+    font-size: clamp(11px, 3.5vw, 14px);
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
   }
   .market-header-actions {
     gap: 0;
