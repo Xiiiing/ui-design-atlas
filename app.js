@@ -385,11 +385,12 @@ const {
   render,
 });
 
-const { listing, filtered, updateResults, restoreFilters } =
+const { listing, filtered, updateResults, restoreFilters, pickExample } =
   createBrowse({
     appState,
     t,
     card,
+    saveButton,
     href,
     l,
     observeCards,
@@ -493,6 +494,11 @@ document.addEventListener("click", async (e) => {
   if (handleNavigationClick(e)) return;
   const b = e.target.closest("button");
   if (!b) return;
+  if (b.hasAttribute("data-component-pick")) {
+    listInput.flush();
+    pickExample(b);
+    return;
+  }
   if (b.hasAttribute("data-retry-guidance-module")) return renderGuidance();
   if (b.hasAttribute("data-retry-info")) return location.reload();
   if (b.hasAttribute("data-retry-saved")) return render();

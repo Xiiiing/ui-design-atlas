@@ -55,7 +55,9 @@ test("Primary navigation keeps current scroll and restores each section and hist
   expect(await page.evaluate(() => scrollY)).toBe(start);
   await activatePrimary(page, "designs");
   await expect(page).toHaveURL(/#designs/);
-  await expect(page.locator(".comparison-designs .asset-card").first()).toBeVisible();
+  await expect(
+    page.locator(".comparison-designs .asset-card").first(),
+  ).toBeVisible();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await page.evaluate(() => scrollTo(0, 420));
   await activatePrimary(page, "library");
@@ -66,11 +68,10 @@ test("Primary navigation keeps current scroll and restores each section and hist
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(420);
   await page.goForward();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(start);
-  await page.locator(".asset-caption [data-open]").first().click();
+  const preview = page.getByRole("link", { name: "Open full preview" });
+  await preview.click();
   await page.goBack();
-  await expect(
-    page.locator(".asset-caption [data-open]").first(),
-  ).toBeFocused();
+  await expect(preview).toBeFocused();
   await activatePrimary(page, "designs");
   await activatePrimary(page, "library");
   await expect(page.locator("[data-primary-view=library]")).toBeFocused();

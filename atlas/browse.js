@@ -30,11 +30,12 @@ import {
 } from "./library-classification.js";
 import { parse } from "./navigation.js";
 
-/** @param {import("./types").BaseDependencies & {card:import("./types").Card;observeCards:()=>void;extraSaved:(values:Record<string,string>,domain:string)=>{count:number;html:string;counts:Record<string,number>}}} dependencies */
+/** @param {import("./types").BaseDependencies & {card:import("./types").Card;saveButton:(resource:import("./types").Resource)=>string;observeCards:()=>void;extraSaved:(values:Record<string,string>,domain:string)=>{count:number;html:string;counts:Record<string,number>}}} dependencies */
 export function createBrowse({
   appState,
   t,
   card,
+  saveButton,
   href,
   l,
   observeCards,
@@ -53,6 +54,8 @@ export function createBrowse({
   const order = ["component", "block", "page", "case"];
   /** @type {typeof import("./workflow-views.js").mountWorkflow|undefined} */
   let mountWorkflow;
+  /** @type {typeof import("./component-workbench.js")|undefined} */
+  let workbench;
   const classificationLabels = { category: categories, visual: visualStyles };
   /** @type {Record<string,[string,string]>} */
   const classificationNames = {
@@ -100,8 +103,16 @@ export function createBrowse({
   }
   /** @param {import("./types").Resource[]} items @param {string} layout */
   function resultGroups(items, layout) {
-    if (layout === "library" || layout === "designs")
-      return resultGroup(items, layout, layout === "library" ? t("组件列表", "Components") : t("界面设计列表", "Interface designs"));
+    if (layout === "designs")
+      return [
+        ["case", t("完整案例", "Complete systems")],
+        ["page", t("单页参考", "Page references")],
+      ].map(([scope, title]) => {
+        const group = items.filter((item) => designScope(item) === scope);
+        return group.length ? resultGroup(group, "designs " + scope, title) : "";
+      }).join("");
+    if (layout === "library")
+      return resultGroup(items, layout, t("组件列表", "Components"));
     if (layout === "mixed")
       return resultGroup(items, layout, t("全部资源", "All resources"));
     if (layout === "styles")
@@ -212,7 +223,8 @@ export function createBrowse({
   }
 
   function listing() {
-    return `${isGallery(appState.route.view) ? "" : browseIntro()}${savedDomains()}<section class="market-collection" id="collection">${browseFilters()}${isGallery(appState.route.view) ? '<div id="scenario-workflow"></div>' : ""}<div id="results" class="browse-results" aria-live="polite"></div></section>`;
+    const results = '<div id="results" class="browse-results" aria-live="polite"></div>';
+    return `${isGallery(appState.route.view) ? "" : browseIntro()}${savedDomains()}<section class="market-collection" id="collection">${browseFilters()}${appState.route.view === "designs" ? '<div id="scenario-workflow"></div>' : ""}${appState.route.view === "library" ? `<div class="component-layout"><section id="component-workbench" hidden></section>${results}</div>` : results}</section>`;
   }
 
   function browseFilters() {
@@ -243,6 +255,7 @@ export function createBrowse({
     return `<form id="filters" class="market-filters${contentOnly ? " content-only-filters" : ""}" data-expanded="${expanded}">${appState.route.view === "favorites" ? `<input type="hidden" name="domain" value="${savedDomain()}">` : ""}
   ${gallery ? `<h1 class="sr-only">${appState.route.view === "designs" ? t("界面设计", "Interface design") : t("组件", "Components")}</h1><div class="gallery-topline">${platformChoices()}<div class="gallery-search-tools">${search}${filter}</div></div><div class="gallery-toolbar">${galleryChoices()}</div>` : `<div class="catalog-toolbar">${legacyTypes()}${search}${filter}</div>`}
   ${!gallery && appState.route.params.has("platform") ? `<input type="hidden" name="platform" value="${esc(appState.route.params.get("platform") || "")}">` : ""}
+  ${appState.route.view === "library" ? `<input type="hidden" name="demo" value="${esc(appState.route.params.get("demo") || "")}">` : ""}
   ${collection ? `<input type="hidden" name="collection" value="${collection.id}">` : ""}
   <input type="hidden" name="compare" value="${appState.route.params.get("compare") === "cards" ? "cards" : ""}">
   <div class="classification-tools"${gallery ? ' data-gallery-refinements' : ""}>${Object.entries(classificationNames)
@@ -335,7 +348,7 @@ export function createBrowse({
       )
       .filter(
         ([name, v]) =>
-          !["domain", "compare", "purpose", "scope"].includes(name) &&
+          !["domain", "compare", "purpose", "scope", "demo"].includes(name) &&
           !(name === "platform" && isGallery(appState.route.view)) &&
           v && v !== "all",
       );
@@ -536,11 +549,7 @@ export function createBrowse({
       ? []
       : filtered().filter((resource) => !featured.has(resource.id));
     let ordered = items;
-    if (layout === "designs" && !values.q?.trim() && !selections(values.scope).length) {
-      // Make the full-system collection visible alongside pages on the first row.
-      const firstCase = items.findIndex((item) => designScope(item) === "case");
-      if (firstCase > 1) ordered = [items[0], items[firstCase], ...items.slice(1, firstCase), ...items.slice(firstCase + 1)];
-    } else if (layout === "mixed") {
+    if (layout === "mixed") {
       const groups = order.map((type) =>
         items.filter((item) => item.type === type),
       );
@@ -549,6 +558,11 @@ export function createBrowse({
         (_, index) =>
           groups.flatMap((group) => (group[index] ? [group[index]] : [])),
       ).flat();
+    } else if (layout === "designs" && !values.q?.trim()) {
+      ordered = [
+        ...items.filter((item) => designScope(item) === "case"),
+        ...items.filter((item) => designScope(item) !== "case"),
+      ];
     } else if (comparing && !values.q?.trim()) {
       ordered = items.sort(
         (a, b) =>
@@ -564,14 +578,73 @@ export function createBrowse({
       element("span", link).textContent = String(
         extra.counts[link.dataset.savedDomain || "all"] || 0,
       );
+    const panel = maybe("#component-workbench");
+    const results = element("#results");
+    const more = items.length > appState.limit
+      ? `<button class="button load-more" data-more>${t("再看一些", "Explore more")} ${icon("arrow-down")}</button>` : "";
+    if (panel && layout === "library" && items.length && workbench) {
+      const selected = workbench.chooseExample(items, values.demo, Boolean(values.q?.trim()));
+      panel.hidden = false;
+      const deps = { appState, saveButton, l, t, href };
+      workbench.showExample(panel, deps, selected, Object.hasOwn(platforms, platform) ? platform : "");
+      const listed = visible.includes(selected) ? visible : [...visible, selected];
+      const grouped = !values.q?.trim() && !selections(values.purpose).length;
+      const signature = JSON.stringify([listed.map((item) => item.id), grouped]);
+      if (results.dataset.directory !== signature) {
+        results.innerHTML = workbench.componentDirectory(deps, listed, selected, grouped) + more;
+        results.dataset.directory = signature;
+      } else workbench.markExample(results, selected.id);
+      updateFilterChips();
+      updateFacetCounts();
+      return;
+    }
+    if (panel) {
+      panel.hidden = true;
+      panel.replaceChildren();
+      delete panel.dataset.example;
+      delete panel.dataset.resource;
+      delete results.dataset.directory;
+    }
+    if (panel && layout === "library" && !workbench && !panel.dataset.loading) {
+      panel.dataset.loading = "true";
+      void import("./component-workbench.js").then((module) => {
+        workbench = module;
+        if (panel.isConnected) updateResults();
+      }).catch(() => {
+        panel.dataset.loading = "failed";
+        if (panel.isConnected) updateResults();
+      });
+    }
+    if (panel && layout === "library" && !workbench && panel.dataset.loading === "true" && items.length) {
+      results.innerHTML = `<p role="status">${t("正在加载组件目录…", "Loading component index…")}</p>`;
+      updateFilterChips();
+      updateFacetCounts();
+      return;
+    }
     reconcileResults(
-      element("#results"),
+      results,
       workflow && !items.length ? "" :
-        `${resultsSummary(visible.length + extra.count, items.length + extra.count)}${items.length + extra.count ? `${resultGroups(visible, layout)}${extra.html}${items.length > appState.limit ? `<button class="button load-more" data-more>${t("再看一些", "Explore more")} ${icon("arrow-down")}</button>` : ""}` : `<div class="market-empty">${icon("search")}<h2 tabindex="-1">${t("调整搜索或筛选", "Adjust search or filters")}</h2><button class="button" data-reset-filters>${t("清空筛选", "Clear filters")}</button></div>`}`,
+        `${resultsSummary(visible.length + extra.count, items.length + extra.count)}${items.length + extra.count ? `${resultGroups(visible, layout)}${extra.html}${more}` : `<div class="market-empty">${icon("search")}<h2 tabindex="-1">${t("调整搜索或筛选", "Adjust search or filters")}</h2><button class="button" data-reset-filters>${t("清空筛选", "Clear filters")}</button></div>`}`,
     );
     updateFilterChips();
     updateFacetCounts();
     observeCards();
+  }
+
+  /** @param {HTMLElement} button */
+  function pickExample(button) {
+    const choice = button.dataset.componentPick;
+    if (!choice || !maybe(`[data-component-pick="${CSS.escape(choice)}"]`)) return false;
+    const parameter = element("#filters input[name=demo]");
+    if (!(parameter instanceof HTMLInputElement)) return false;
+    parameter.value = choice;
+    updateResults(true);
+    if (matchMedia("(max-width: 767px)").matches) {
+      const heading = maybe("#component-workbench h2");
+      heading?.focus({ preventScroll: true });
+      heading?.scrollIntoView({ block: "start" });
+    }
+    return true;
   }
 
   function restoreFilters() {
@@ -582,5 +655,5 @@ export function createBrowse({
         el.value = appState.route.params.get(el.name) || "all";
     updateResults();
   }
-  return { listing, filtered, updateResults, restoreFilters };
+  return { listing, filtered, updateResults, restoreFilters, pickExample };
 }

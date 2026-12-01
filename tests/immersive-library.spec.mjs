@@ -28,12 +28,18 @@ test("The public catalogue has one primary home per resource", async ({
   await expect(
     page.locator("#results .asset-type, #results .asset-libraries"),
   ).toHaveCount(0);
-  await expect(page.locator("#results .asset-caption a")).toHaveCSS(
-    "font-size",
-    "16px",
-  );
+  await expect(page.locator("#component-workbench h2")).toHaveText("流光边框");
 
   await page.locator("[data-primary-view=designs]").click();
+  await expect(page.locator("#results .resource-group > h2")).toHaveText([
+    "完整案例",
+    "单页参考",
+  ]);
+  const taskPage = page.locator('.design-steps a[data-case-page="tasks"]');
+  await taskPage.click();
+  await expect(page).toHaveURL(/#case\/shadcn-admin.*page=tasks/);
+  await page.locator(".viewer-leading [data-close-viewer]").click();
+  await expect(taskPage).toBeFocused();
   await page.locator("[data-gallery-choice=case]").click();
   await expect(page.locator("#results .asset-card")).toHaveCount(
     resources.filter((r) => r.type === "case").length,
@@ -86,6 +92,7 @@ test("A mobile gallery retains two rows and the original preview interaction", a
     expect(new Set(rows.map((button) => button.y)).size).toBe(2);
     expect(rows.every((button) => button.height >= 44)).toBe(true);
     const cards = page.locator("#results .asset-card");
+    await expect(cards.nth(1)).toBeVisible();
     expect((await cards.nth(1).boundingBox()).x).toBe(
       (await cards.first().boundingBox()).x,
     );
@@ -96,15 +103,21 @@ test("A mobile gallery retains two rows and the original preview interaction", a
     ).toBe(true);
     await page.locator("[data-gallery-choice=input]").tap();
     await page.locator("[name=q]").fill("validated form");
-    const cover = page.locator(
-      '[data-resource="component:antd-form"] .asset-cover-link',
-    );
-    await cover.tap();
+    const frame = page.frameLocator(".workbench-stage iframe");
+    await frame.getByLabel("Username").fill("In-page example");
+    await page.getByRole("button", { name: "Browse index" }).tap();
+    await expect(page.locator("#directory-title")).toBeFocused();
+    await page.locator("[data-component-pick=antd-form]").tap();
+    await expect(page.locator("#component-workbench h2")).toBeFocused();
+    await expect(frame.getByLabel("Username")).toHaveValue("In-page example");
+
+    const fullPreview = page.getByRole("link", { name: "Open full preview" });
+    await fullPreview.tap();
     await expect(page.locator("#inspector")).toBeHidden();
-    const frame = page.frameLocator("#case-preview");
-    const username = frame.getByLabel("Username");
+    const viewer = page.frameLocator("#case-preview");
+    const username = viewer.getByLabel("Username");
     await username.fill("Atlas preview");
-    const remember = frame.getByRole("checkbox").first();
+    const remember = viewer.getByRole("checkbox").first();
     await remember.tap();
     await expect(remember).not.toBeChecked();
     await page.locator(".experience-actions [data-toggle-details]").tap();
@@ -118,10 +131,40 @@ test("A mobile gallery retains two rows and the original preview interaction", a
       "aria-pressed",
       "true",
     );
-    await expect(cover).toBeFocused();
+    await expect(fullPreview).toBeFocused();
   } finally {
     await context.close();
   }
+});
+
+test("The directory drives one live demo and opens the source for the chosen resource", async ({
+  page,
+}) => {
+  await page.goto("#library?lang=en");
+  await expect(page.locator(".workbench-stage iframe")).toHaveCount(1);
+  await expect(page.locator(".workbench-stage")).toHaveAttribute(
+    "data-state",
+    "ready",
+  );
+  await expect(page.locator("#results .asset-preview")).toHaveCount(0);
+  await page.locator("[name=q]").fill("validated form");
+  const resource = page.locator("[data-component-pick=antd-form]");
+  await resource.press("Enter");
+  await expect(page).toHaveURL(/q=validated.*demo=antd-form/);
+  await expect(resource).toHaveAttribute("aria-current", "true");
+  const username = page
+    .frameLocator(".workbench-stage iframe")
+    .getByLabel("Username");
+  await username.fill("Keep this input");
+  await page.getByRole("button", { name: "More filters" }).click();
+  await expect(username).toHaveValue("Keep this input");
+  const source = page.getByRole("link", { name: "View source" });
+  await source.click();
+  await expect(page).toHaveURL(/#component\/antd-form.*tab=code/);
+  await expect(page.locator("#code-text")).not.toBeEmpty();
+  await page.locator(".viewer-leading [data-close-viewer]").click();
+  await expect(source).toBeFocused();
+  await expect(resource).toHaveAttribute("aria-current", "true");
 });
 
 test("Navigation and two-row purpose choices move the same spring marker", async ({

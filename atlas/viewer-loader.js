@@ -56,7 +56,7 @@ export function createLazyViewer(dependencies) {
     }
   }
 
-  /** @param {string} id @param {string} type @param {{page?:string;focus?:string}} [workflow] */
+  /** @param {string} id @param {string} type @param {{page?:string;focus?:string;tab?:string}} [workflow] */
   function openResource(id, type, replace = false, details = false, workflow) {
     const r = findResource(id, type);
     if (!r) return;
@@ -69,11 +69,7 @@ export function createLazyViewer(dependencies) {
         focus: key(r),
         workflowFocus: workflow?.focus,
         workflowScroll: workflow?.focus ? maybe(".phone-rail")?.scrollLeft : undefined,
-        focusSelector: document.activeElement?.closest(".asset-actions")
-          ? ".card-menu-trigger"
-          : document.activeElement?.closest(".asset-caption")
-            ? ".asset-caption [data-open]"
-            : "[data-open]",
+        focusSelector: entrySelector(workflow?.tab, workflow?.page),
         items: workflow?.focus
           ? [...new Set([...all("[data-workflow-link]")].map((el) => el.dataset.open || ""))]
           : [...all(".asset-card")].map((el) => el.dataset.resource || ""),
@@ -92,11 +88,22 @@ export function createLazyViewer(dependencies) {
     const url = href(r.type, r.id, {
       ...(details ? { panel: "details" } : {}),
       ...(workflow?.page ? { page: workflow.page } : {}),
+      ...(workflow?.tab === "code" ? { tab: "code" } : {}),
     });
     history[replace ? "replaceState" : "pushState"](state, "", url);
     appState.route = parse();
     render();
     scrollBrowseTo(0);
+  }
+
+  /** @param {string} [tab] @param {string} [page] */
+  function entrySelector(tab, page) {
+    if (tab === "code") return "[data-viewer-tab]";
+    if (page) return `[data-case-page="${CSS.escape(page)}"]`;
+    const entry = document.activeElement;
+    if (entry?.closest(".asset-actions")) return ".card-menu-trigger";
+    if (entry?.closest(".asset-caption")) return ".asset-caption [data-open]";
+    return "[data-open]";
   }
 
   function closeViewer() {

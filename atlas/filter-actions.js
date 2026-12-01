@@ -96,7 +96,7 @@ export function createFilterActions({ appState, updateResults, cancelInput }) {
         for (const el of all("select.atlas-select-native", form))
           setFieldValue(el.dataset.shellField || "", "all");
         element("[name=q]", form).value = "";
-        for (const field of all("input:is([name=purpose], [name=scope], [name=platform])", form))
+        for (const field of all("input:is([name=purpose], [name=scope], [name=platform], [name=demo])", form))
           if (field instanceof HTMLInputElement) field.value = "all";
         element("[name=category]", form).value = "all";
         element("[name=visual]", form).value = "all";

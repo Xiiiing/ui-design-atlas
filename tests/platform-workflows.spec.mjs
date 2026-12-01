@@ -10,7 +10,7 @@ import {
 test("Platform examples connect screens and components, and combine with technology", async ({
   page,
 }, testInfo) => {
-  await page.goto("#library?lang=en");
+  await page.goto("#designs?lang=en");
   const choose = (id) => page.locator(`[data-platform-choice="${id}"]`).click();
   const workflow = page.locator(".scenario-workflow");
 
@@ -26,7 +26,7 @@ test("Platform examples connect screens and components, and combine with technol
   await expect(page).toHaveURL(/#case\/shadcn-admin.*page=tasks/);
   await expect(page.locator("#case-preview")).toHaveAttribute("title", "Tasks");
   await page.locator(".viewer-leading [data-close-viewer]").click();
-  await expect(page).toHaveURL(/#library.*platform=desktop/);
+  await expect(page).toHaveURL(/#designs.*platform=desktop/);
   await expect(taskScreen).toBeFocused();
 
   await choose("mobile");
@@ -63,10 +63,13 @@ test("Platform examples connect screens and components, and combine with technol
   await expect
     .poll(() => rail.evaluate((el) => el.scrollLeft))
     .toBeGreaterThan(0);
-  await expect(page).toHaveURL(/#library.*platform=mobile/);
+  await expect(page).toHaveURL(/#designs.*platform=mobile/);
 
+  await page.locator('[data-primary-view="library"]').click();
+  await expect(page).toHaveURL(/#library.*platform=mobile/);
+  await page.locator("[data-component-pick=libraries-thinking-orb]").click();
   const component = page.locator(
-    '.asset-caption [data-open="component:libraries-thinking-orb"]',
+    '.workbench-actions [data-open="component:libraries-thinking-orb"]:not([data-viewer-tab])',
   );
   await component.click();
   await expect(page).toHaveURL(/#component\/libraries-thinking-orb/);

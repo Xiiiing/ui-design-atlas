@@ -23,18 +23,27 @@ test("Phone gallery keeps two purpose rows, early covers and easy access to syst
       ({ left, right, height }) => left >= 0 && right <= 390 && height >= 44,
     ),
   ).toBe(true);
+  await expect(page.locator(".workbench-header h2")).toBeVisible();
   expect(
-    (await page.locator(".asset-preview").first().boundingBox()).y,
-  ).toBeLessThan(320);
+    (await page.locator(".workbench-header h2").boundingBox()).y,
+  ).toBeLessThan(340);
   await page.locator("[data-primary-view=designs]").click();
   await page.locator("[data-gallery-choice=page]").click();
   await expect(page).toHaveURL(/#designs.*scope=page/);
-  await expect(page.locator('[data-resource="block:shadcn-login-01"]')).toBeVisible();
-  await expect(page.locator('.asset-card[data-resource^="case:"]')).toHaveCount(0);
+  await expect(
+    page.locator('[data-resource="block:shadcn-login-01"]'),
+  ).toBeVisible();
+  await expect(page.locator('.asset-card[data-resource^="case:"]')).toHaveCount(
+    0,
+  );
   await page.locator("[data-gallery-choice=case]").click();
   await expect(page).toHaveURL(/#designs.*scope=case/);
-  await expect(page.locator('[data-resource="case:shadcn-admin"]')).toBeVisible();
-  await expect(page.locator('.asset-card:not([data-resource^="case:"])')).toHaveCount(0);
+  await expect(
+    page.locator('[data-resource="case:shadcn-admin"]'),
+  ).toBeVisible();
+  await expect(
+    page.locator('.asset-card:not([data-resource^="case:"])'),
+  ).toHaveCount(0);
 });
 
 test("Card comparison opens four distinct styles, respects filters and restores from its URL", async ({
