@@ -141,5 +141,19 @@
       "en": "Independent Atlas implementation based on guanmo_ai's UI Moments episode 04 video. The download contains Atlas code and its license."
     },
     "commit": "6e12ef93f59000b12de1642848e73e7b1a4754e7"
+  },
+  "screenbench": {
+    "id": "screenbench",
+    "name": "ScreenBench",
+    "author": "ScreenBench",
+    "repo": "https://github.com/xintu1314/screenbench",
+    "docs": "https://screenbench.dev/",
+    "commit": "22bcf57fcc43bc865a85eb3030908bd4bafd328a",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/screenbench-LICENSE",
+    "notice": {
+      "zh-CN": "保留开源示例的浅色与中文内容。本站增加多屏导航和本地操作反馈。",
+      "en": "The open-source showcase keeps its light palette and Chinese sample content. Atlas adds screen navigation and local feedback."
+    }
   }
 }

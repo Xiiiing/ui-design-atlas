@@ -1,6 +1,7 @@
 // @ts-check
 import { element, maybe, all } from "./dom.js";
 import { browseScroll, scrollBrowseTo } from "../shell/controls.tsx";
+import { isGallery, platforms } from "./library-classification.js";
 
 /** @type {readonly import('./types').View[]} */
 const views = [
@@ -118,7 +119,15 @@ export function createNavigation({ appState, href, render }) {
     )
       return;
     rememberSection();
-    const previous = sectionMemory.get(target);
+    let previous = sectionMemory.get(target);
+    const platform = appState.route.params.get("platform") || "";
+    const sharePlatform = isGallery(target) &&
+      isGallery(appState.route.view) && Object.hasOwn(platforms, platform);
+    if (
+      sharePlatform &&
+      (!previous || parseHash(previous.hash).params.get("platform") !== platform)
+    )
+      previous = { hash: href(target, "", { platform }), scroll: 0, limit: 24 };
     // Main navigation restores the section, not a previous detail-entry focus.
     const browse = {
       hash: previous?.hash || href(target),

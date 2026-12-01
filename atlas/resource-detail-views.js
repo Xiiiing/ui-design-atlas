@@ -5,10 +5,10 @@ import { guidanceForResource } from "../guidance-catalog.js";
 import {
   getCase,
   libraries,
-  resourceSource,
   resources,
   findResource,
 } from "../catalog.js";
+import sourceProjects from "../content/sources.json" with { type: "json" };
 import { key } from "./resource-views.js";
 
 /** @param {import("./types").BaseDependencies} dependencies */
@@ -40,7 +40,7 @@ export function createResourceDetails({ appState, t, href, l }) {
 
   /** @param {import("./types").Resource} r */
   function provenance(r) {
-    const s = resourceSource(r);
+    const s = /** @type {Record<string, import("./types").Source>} */ (sourceProjects)[r.sourceId];
     return `<details class="detail-section provenance"><summary>${t("来源与组件库", "Source & libraries")}</summary><div class="provenance-content">${r.libraryIds
       .map((id) => {
         const lib = libraries[id];

@@ -56,8 +56,8 @@ export function createLazyViewer(dependencies) {
     }
   }
 
-  /** @param {string} id @param {string} type */
-  function openResource(id, type, replace = false, details = false) {
+  /** @param {string} id @param {string} type @param {{page?:string;focus?:string}} [workflow] */
+  function openResource(id, type, replace = false, details = false, workflow) {
     const r = findResource(id, type);
     if (!r) return;
     if (!appState.selected) {
@@ -67,12 +67,15 @@ export function createLazyViewer(dependencies) {
         scroll: browseScroll(),
         limit: appState.limit,
         focus: key(r),
+        workflowFocus: workflow?.focus,
         focusSelector: document.activeElement?.closest(".asset-actions")
           ? ".card-menu-trigger"
           : document.activeElement?.closest(".asset-caption")
             ? ".asset-caption [data-open]"
             : "[data-open]",
-        items: [...all(".asset-card")].map((el) => el.dataset.resource || ""),
+        items: workflow?.focus
+          ? [...new Set([...all("[data-workflow-link]")].map((el) => el.dataset.open || ""))]
+          : [...all(".asset-card")].map((el) => el.dataset.resource || ""),
       };
       history.replaceState(
         { ...history.state, browse: appState.originBrowse },
@@ -87,6 +90,7 @@ export function createLazyViewer(dependencies) {
     };
     const url = href(r.type, r.id, {
       ...(details ? { panel: "details" } : {}),
+      ...(workflow?.page ? { page: workflow.page } : {}),
     });
     history[replace ? "replaceState" : "pushState"](state, "", url);
     appState.route = parse();
@@ -99,7 +103,10 @@ export function createLazyViewer(dependencies) {
       history.go(-history.state.resourceDepth);
       return;
     }
-    location.hash = href(appState.selected && designScope(appState.selected) ? "designs" : "library").slice(1);
+    const resource = appState.selected;
+    const platform = resource?.platformIds?.length === 1 ? resource.platformIds[0] : "";
+    const gallery = resource && designScope(resource) ? "designs" : "library";
+    location.hash = href(gallery, "", platform ? { platform } : {}).slice(1);
   }
 
   return {

@@ -261,7 +261,11 @@ function render() {
   if (b)
     requestAnimationFrame(() => {
       scrollBrowseTo(b.scroll);
-      if (b.focus)
+      if (b.workflowFocus)
+        maybe(`[data-workflow-link="${CSS.escape(b.workflowFocus)}"]`)?.focus({
+          preventScroll: true,
+        });
+      else if (b.focus)
         maybe(
           `[data-resource="${b.focus}"] ${b.focusSelector || "[data-open]"}`,
         )?.focus({ preventScroll: true });
@@ -729,7 +733,7 @@ window.addEventListener("message", (e) => {
   const c = getCase(appState.selected.caseId);
   previewLoadState("ready");
   const p = c?.pages.find((p) =>
-    c.source === "open-source" ? p.path === e.data.path : p.key === e.data.page,
+    e.data.page ? p.key === e.data.page : p.path && p.path === e.data.path,
   );
   if (p && p.id !== appState.selected.id) {
     appState.selected = findResource(p.id, "page") || null;

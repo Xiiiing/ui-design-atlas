@@ -1,11 +1,11 @@
 // @ts-check
-import { componentPurpose, componentPurposes, designScope, designScopes } from "./atlas/library-classification.js";
+import { componentPurpose, componentPurposes, designScope, designScopes, platforms, resourcePlatforms } from "./atlas/library-classification.js";
 import { categories, interactions, visualStyles } from "./resource-tags.js";
 import { resolveCasePages } from "./catalog-pages.js";
 import records from "./content/resources.json" with { type: "json" };
-import sourceRecords from "./content/sources.json" with { type: "json" };
+import sourceRecords from "./content/sources.json?registry" with { type: "json" };
 import libraryRecords from "./content/libraries.json" with { type: "json" };
-import discoveryContent from "./content/discovery.json" with { type: "json" };
+import discoveryContent from "./content/discovery.json?registry" with { type: "json" };
 import { createSearchIndex, rankSearch } from "./search.js";
 
 // The same validated catalog feeds Node delivery and browser summaries. Build
@@ -91,6 +91,7 @@ export const resourceSearchFields = (r) => ({
   context: [r.categories, r.interactions, r.style, resourceSource(r)?.name],
   labels: [
     designScopes[designScope(r)] || componentPurposes[componentPurpose(r)],
+    resourcePlatforms(r).map((id) => platforms[id]),
     r.categories.map((id) => categories[id]),
     r.interactions.map((id) => interactions[id]),
     r.styleIds.map((id) => visualStyles[id]),

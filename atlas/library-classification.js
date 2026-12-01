@@ -15,6 +15,21 @@ export const designScopes = {
   case: ["完整案例", "Systems"],
 };
 
+/** @type {Record<string, [string, string]>} */
+export const platforms = {
+  web: ["网页", "Web"],
+  desktop: ["桌面端", "Desktop"],
+  mobile: ["移动端 / iOS", "Mobile / iOS"],
+};
+
+/** @param {import("./types").Resource} resource */
+export function resourcePlatforms(resource) {
+  return resource.platformIds ||
+    (resource.caseId === "shadcn-admin" || resource.id === "shadcn-admin"
+      ? ["web", "desktop"]
+      : ["web"]);
+}
+
 const fullPageBlocks = new Set([
   "shadcn-login-01",
   "shadcn-signup-01",

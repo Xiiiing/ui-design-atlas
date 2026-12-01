@@ -26,6 +26,7 @@ export interface Resource {
   interactions: Interaction[];
   styleIds: VisualStyle[];
   technologyIds: Technology[];
+  platformIds?: ("web" | "desktop" | "mobile")[];
   provenance: keyof typeof import("../content/taxonomy.json").provenance;
   aliases?: string[];
   scene?: Localized;
@@ -47,6 +48,7 @@ export interface Resource {
     height: number;
     url?: string;
     mode?: "inline" | "canvas";
+    fixedAppearance?: boolean;
   };
   files?: string[];
   codeFormat?: "static";
@@ -87,6 +89,7 @@ export interface BrowseState {
   limit: number;
   focus?: string;
   focusSelector?: string;
+  workflowFocus?: string;
   items?: string[];
 }
 export interface AppState {

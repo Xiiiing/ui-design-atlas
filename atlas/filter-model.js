@@ -1,5 +1,5 @@
 // @ts-check
-import { componentPurpose, designScope } from "./library-classification.js";
+import { componentPurpose, designScope, resourcePlatforms } from "./library-classification.js";
 import { searchResources, collectionResources } from "../catalog.js";
 /** @typedef {import('./types').Resource} Resource */
 /** @typedef {{view:string;params:URLSearchParams}} Route */
@@ -10,6 +10,7 @@ export const selections = (value) =>
 export const facetValues = {
   purpose: (r) => [componentPurpose(r)],
   scope: (r) => [designScope(r)],
+  platform: resourcePlatforms,
   category: (r) => r.categories,
   library: (r) => r.libraryIds,
   interaction: (r) => r.interactions,
@@ -44,6 +45,7 @@ export const cardStyleExamples = [
 export const canCompareCards = (route, values) =>
   ["explore", "components", "library"].includes(route.view) &&
   values.category === "cards" &&
+  !selections(values.platform).some((value) => value !== "web") &&
   (!selections(values.purpose).length || values.purpose === "content");
 /** Explicit inputs: computing counts or detail neighbors never mutates navigation. @param {Resource[]} resources @param {Route} route @param {ReadonlySet<string>} favorites @param {Record<string,string>} [values] @param {string} [omit] */
 export function filterResources(

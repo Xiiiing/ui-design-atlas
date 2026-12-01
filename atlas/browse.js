@@ -21,7 +21,13 @@ import {
   canCompareCards,
   cardStyleExamples,
 } from "./filter-model.js";
-import { componentPurposes, designScopes, designScope, isGallery } from "./library-classification.js";
+import {
+  componentPurposes,
+  designScopes,
+  designScope,
+  isGallery,
+  platforms,
+} from "./library-classification.js";
 import { parse } from "./navigation.js";
 
 /** @param {import("./types").BaseDependencies & {card:import("./types").Card;observeCards:()=>void;extraSaved:(values:Record<string,string>,domain:string)=>{count:number;html:string;counts:Record<string,number>}}} dependencies */
@@ -45,6 +51,8 @@ export function createBrowse({
   };
 
   const order = ["component", "block", "page", "case"];
+  /** @type {typeof import("./workflow-views.js").workflowView|undefined} */
+  let workflowView;
   const classificationLabels = { category: categories, visual: visualStyles };
   /** @type {Record<string,[string,string]>} */
   const classificationNames = {
@@ -135,6 +143,17 @@ export function createBrowse({
     const entries = { all: ["全部", "All"], ...(designs ? designScopes : componentPurposes) };
     return `<input type="hidden" name="${facet}" value="${esc(active)}"><div class="gallery-choice-strip" data-shell-group data-shell-key="gallery-${facet}" role="group" aria-label="${designs ? t("界面范围", "Design scope") : t("组件用途", "Component purpose")}">${Object.entries(entries).map(([id, label]) => `<button type="button" data-gallery-choice="${id}" data-gallery-facet="${facet}" aria-pressed="${active === id}">${t(label[0], label[1])}</button>`).join("")}</div>`;
   }
+  function platformChoices() {
+    const requested = appState.route.params.get("platform") || "";
+    const active = Object.hasOwn(platforms, requested) ? requested : "all";
+    const buttons = Object.entries({
+      all: ["全部场景", "All platforms"],
+      ...platforms,
+    }).map(([id, [zh, en]]) =>
+      `<button type="button" data-platform-choice="${id}" aria-pressed="${active === id}">${t(zh, en)}</button>`,
+    );
+    return `<input type="hidden" name="platform" value="${active}"><div class="platform-choices" role="group" aria-label="${t("使用场景", "Target platform")}">${buttons.join("")}</div>`;
+  }
   function savedDomain() {
     const value = appState.route.params.get("domain");
     return value === "guidance" || value === "tool" || value === "ui"
@@ -151,6 +170,7 @@ export function createBrowse({
             "source",
             "style",
             "audience",
+            "platform",
             "collection",
           ].some((key) => {
             const value = appState.route.params.get(key);
@@ -192,7 +212,7 @@ export function createBrowse({
   }
 
   function listing() {
-    return `${isGallery(appState.route.view) ? "" : browseIntro()}${savedDomains()}<section class="market-collection" id="collection">${browseFilters()}<div id="results" class="browse-results" aria-live="polite"></div></section>`;
+    return `${isGallery(appState.route.view) ? "" : browseIntro()}${savedDomains()}<section class="market-collection" id="collection">${browseFilters()}${isGallery(appState.route.view) ? '<div id="scenario-workflow"></div>' : ""}<div id="results" class="browse-results" aria-live="polite"></div></section>`;
   }
 
   function browseFilters() {
@@ -216,7 +236,8 @@ export function createBrowse({
     const filter = `<div class="catalog-facets"><button type="button" class="button advanced-filters-toggle" data-advanced-filters aria-controls="advanced-filters" aria-expanded="${expanded}" aria-label="${t("更多筛选", "More filters")}">${icon("sliders-horizontal")}${t("筛选", "Filters")}</button></div>`;
     const legacyTypes = () => `<nav class="market-tabs" data-shell-group data-shell-key="market-types" aria-label="${t("资源类型", "Resource types")}">${Object.entries(viewModes).map(([v, labels]) => `<a href="${modeURL(v)}" data-market-mode="${v}" class="${activeMode() === v ? "active" : ""}" ${activeMode() === v ? 'aria-current="page"' : ""}>${t(...labels)}<span>${typeCount(typeCounts, v)}</span></a>`).join("")}</nav>`;
     return `<form id="filters" class="market-filters${contentOnly ? " content-only-filters" : ""}" data-expanded="${expanded}">${appState.route.view === "favorites" ? `<input type="hidden" name="domain" value="${savedDomain()}">` : ""}
-  ${gallery ? `<div class="gallery-topline"><h1>${appState.route.view === "designs" ? t("界面设计", "Interface design") : t("组件", "Components")}</h1>${search}</div><div class="gallery-toolbar">${galleryChoices()}${filter}</div>` : `<div class="catalog-toolbar">${legacyTypes()}${search}${filter}</div>`}
+  ${gallery ? `<div class="gallery-topline"><h1>${appState.route.view === "designs" ? t("界面设计", "Interface design") : t("组件", "Components")}</h1>${search}</div>${platformChoices()}<div class="gallery-toolbar">${galleryChoices()}${filter}</div>` : `<div class="catalog-toolbar">${legacyTypes()}${search}${filter}</div>`}
+  ${!gallery && appState.route.params.has("platform") ? `<input type="hidden" name="platform" value="${esc(appState.route.params.get("platform") || "")}">` : ""}
   ${collection ? `<input type="hidden" name="collection" value="${collection.id}">` : ""}
   <input type="hidden" name="compare" value="${appState.route.params.get("compare") === "cards" ? "cards" : ""}">
   <div class="classification-tools"${gallery ? ' data-gallery-refinements' : ""}>${Object.entries(classificationNames)
@@ -291,6 +312,7 @@ export function createBrowse({
       category: t("分类", "Category"),
       purpose: t("用途", "Purpose"),
       scope: t("范围", "Scope"),
+      platform: t("场景", "Platform"),
       library: t("组件库", "Library"),
       interaction: t("交互", "Interaction"),
       visual: t("风格", "Style"),
@@ -308,7 +330,9 @@ export function createBrowse({
       )
       .filter(
         ([name, v]) =>
-          !["domain", "compare", "purpose", "scope"].includes(name) && v && v !== "all",
+          !["domain", "compare", "purpose", "scope"].includes(name) &&
+          !(name === "platform" && isGallery(appState.route.view)) &&
+          v && v !== "all",
       );
     element("#active-filters").innerHTML =
       chips
@@ -320,16 +344,18 @@ export function createBrowse({
               : undefined;
           const label = classificationLabel
             ? t(...classificationLabel)
-            : name === "collection"
-              ? l(discovery.collections.find((c) => c.id === value)?.name)
-              : name === "q"
-                ? value
-                : form
-                    .querySelector(
-                      `input[name="${name}"][value="${CSS.escape(value)}"]`,
-                    )
-                    ?.closest("label")
-                    ?.textContent?.replace(/\s*\d+\s*$/, "") || value;
+            : name === "platform" && Object.hasOwn(platforms, value)
+              ? t(...platforms[value])
+              : name === "collection"
+                ? l(discovery.collections.find((c) => c.id === value)?.name)
+                : name === "q"
+                  ? value
+                  : form
+                      .querySelector(
+                        `input[name="${name}"][value="${CSS.escape(value)}"]`,
+                      )
+                      ?.closest("label")
+                      ?.textContent?.replace(/\s*\d+\s*$/, "") || value;
           return `<button type="button" class="filter-chip" data-remove-filter="${name}" data-filter-value="${esc(value)}" aria-label="${t("清除", "Remove")} ${esc(labels[name])}: ${esc(label)}"><span>${esc(label)}</span>${icon("x")}</button>`;
         })
         .join("") +
@@ -351,10 +377,19 @@ export function createBrowse({
   }
   function updateFacetCounts() {
     const values = currentValues();
-    for (const button of all("[data-gallery-choice]")) {
-      const facet = button.dataset.galleryFacet || "";
-      const active = (values[facet] || "all") === button.dataset.galleryChoice;
+    for (const button of all("[data-gallery-choice], [data-platform-choice]")) {
+      const facet = button.dataset.galleryFacet || "platform";
+      const choice = button.dataset.galleryChoice || button.dataset.platformChoice;
+      const active = (values[facet] || "all") === choice;
       button.setAttribute("aria-pressed", String(active));
+    }
+    if (isGallery(appState.route.view)) {
+      const platform = values.platform || "";
+      /** @type {Record<string, string>} */
+      const params = Object.hasOwn(platforms, platform) ? { platform } : {};
+      for (const link of all(".market-navigation [data-primary-view]"))
+        if (isGallery(link.dataset.primaryView || ""))
+          link.setAttribute("href", href(link.dataset.primaryView, "", params));
     }
     const modes = all("[data-market-mode]");
     const typeCounts = modes.length ? countsFor("type") : new Map();
@@ -423,6 +458,33 @@ export function createBrowse({
     return params;
   }
 
+  /** @param {string} scene */
+  function updateWorkflow(scene) {
+    const target = maybe("#scenario-workflow");
+    if (!target || target.dataset.platform === scene) return;
+    target.dataset.platform = scene;
+    target.innerHTML = "";
+    if (!scene) return;
+
+    const render = () => {
+      if (!target.isConnected || target.dataset.platform !== scene || !workflowView) return;
+      const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      target.innerHTML = workflowView({ appState, t, href, l }, scene, theme);
+    };
+    if (workflowView) render();
+    else
+      void import("./workflow-views.js")
+        .then((module) => {
+          workflowView = module.workflowView;
+          render();
+        })
+        .catch(() => {
+          if (!target.isConnected || target.dataset.platform !== scene) return;
+          delete target.dataset.platform;
+          target.innerHTML = `<p role="alert">${t("案例加载失败。再次选择场景可重试。", "The example could not load. Select the platform again to retry.")}</p>`;
+        });
+  }
+
   function updateResults(updateURL = false) {
     if (!maybe("#results")) return;
     const values = currentValues();
@@ -446,6 +508,9 @@ export function createBrowse({
     );
     const domain = appState.route.view === "favorites" ? savedDomain() : "ui";
     const items = domain === "tool" || domain === "guidance" ? [] : filtered();
+    const platform = values.platform || "all";
+    const onlyPlatform = Object.keys(filterParameters()).every((name) => name === "platform");
+    updateWorkflow(onlyPlatform && Object.hasOwn(platforms, platform) ? platform : "");
     const layout = comparing
       ? "styles"
       : isGallery(appState.route.view)

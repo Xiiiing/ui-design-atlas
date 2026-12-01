@@ -190,6 +190,7 @@ export function createViewer({
     document.body.classList.add("is-experience");
     element("#footer").hidden = true;
     replaceShellHTML(main, viewer(r));
+    syncPreviewAppearance();
     inspector();
     void loadViewerDetails(appState.selected || r);
     scalePreview();
@@ -293,15 +294,16 @@ export function createViewer({
     if (layout.style.getPropertyValue("--preview-tools-height") !== toolsHeight)
       layout.style.setProperty("--preview-tools-height", toolsHeight);
     const automatic = !appState.width && (innerWidth < 1024 || appState.fit);
-    const desired = appState.width || appState.selected.preview.width;
+    const { width, height } = appState.selected.preview;
+    const desired = appState.width || width;
+    const portrait = appState.selected.type === "page" && width <= 430 && height > width;
+    const fittedWidth = `min(100%, ${desired}px)`;
     // Browser zoom produces fractional content boxes. Percentage constraints
     // fit those boxes exactly; writing rounded clientWidth/clientHeight back
     // can alternately add/remove classic scrollbars on every observer callback.
-    canvas.style.width = automatic
+    canvas.style.width = automatic && !portrait
       ? "100%"
-      : appState.fit
-        ? `min(100%, ${desired}px)`
-        : desired + "px";
+      : automatic || appState.fit ? fittedWidth : desired + "px";
     canvas.style.height =
       automatic || appState.width
         ? "100%"
@@ -346,6 +348,7 @@ export function createViewer({
       appState.detailResource = appState.selected;
     element(".viewer-title h1").textContent = l(appState.detailResource.name);
     element("#case-preview").title = l(appState.selected.name);
+    syncPreviewAppearance();
     document.title = l(appState.detailResource.name) + " · UI Design Atlas";
     const select = maybe("#preview-page");
     if (select) setFieldValue("preview-page", appState.selected.id);
@@ -382,6 +385,13 @@ export function createViewer({
       ),
     );
     scalePreview();
+  }
+
+  function syncPreviewAppearance() {
+    const button = element("[data-preview-theme]");
+    const fixed = Boolean(appState.selected?.preview.fixedAppearance);
+    button.toggleAttribute("disabled", fixed);
+    button.title = fixed ? t("演示使用固定外观", "This demo uses a fixed appearance") : "";
   }
 
   function sendPreviewTheme() {

@@ -3,6 +3,7 @@ import path from "node:path";
 import { resolveCasePages } from "../catalog-pages.js";
 import { readGuidance } from "./guidance-data.mjs";
 import taxonomy from "../content/taxonomy.json" with { type: "json" };
+import { platforms } from "../atlas/library-classification.js";
 const detailFields = new Set([
   "prompt",
   "stylePrompt",
@@ -84,6 +85,7 @@ export function validateCatalog(
     if (r.type === "page" && r.caseId && !r.key) fail(r, "page key");
     if (!sources[r.sourceId]) fail(r, "source");
     for (const [field, allowed] of [
+      ["platformIds", platforms],
       ["categories", vocabulary.categories],
       ["interactions", vocabulary.interactions],
       ["styleIds", vocabulary.styles],
@@ -91,6 +93,7 @@ export function validateCatalog(
       ["libraryIds", libraries],
     ]) {
       const values = r[field];
+      if (field === "platformIds" && values === undefined) continue;
       if (
         !Array.isArray(values) ||
         (field !== "interactions" && !values.length) ||
@@ -159,6 +162,19 @@ export async function writeDetails(root, out) {
       JSON.stringify(r),
     );
 }
+async function browserRegistry(root, name) {
+  const records = JSON.parse(await readFile(path.join(root, "content", name), "utf8"));
+  if (name === "discovery.json") {
+    const { collections, previewThemes } = records;
+    return {
+      collections: collections.map(({ description, ...collection }) => collection),
+      previewThemes,
+    };
+  }
+  return Object.fromEntries(
+    Object.entries(records).map(([key, { id, name, license }]) => [key, { id, name, license }]),
+  );
+}
 export function catalogBrowserPlugin(root) {
   return {
     name: "atlas-catalog-summary",
@@ -172,6 +188,9 @@ export function catalogBrowserPlugin(root) {
     },
     async load(id) {
       if (new URLSearchParams(id.split("?")[1] || "").has("registry")) {
+        const name = path.basename(id.split("?")[0]);
+        if (name === "sources.json" || name === "discovery.json")
+          return "export default " + JSON.stringify(await browserRegistry(root, name));
         const data = await readGuidance(root);
         if (id.split("?")[0] === path.join(root, "content/guidance.json"))
           return (
@@ -196,6 +215,14 @@ export function catalogEsbuildPlugin(root) {
   return {
     name: "atlas-catalog-summary",
     setup(build) {
+      build.onResolve({ filter: /content\/(sources|discovery)\.json\?registry$/ }, (args) => ({
+        path: path.basename(args.path.split("?")[0]),
+        namespace: "catalog-registry",
+      }));
+      build.onLoad({ filter: /.*/, namespace: "catalog-registry" }, async (args) => ({
+        contents: JSON.stringify(await browserRegistry(root, args.path)),
+        loader: "json",
+      }));
       build.onResolve(
         { filter: /content\/(?:guidance|tools)\.json\?registry$/ },
         (args) => ({
@@ -220,7 +247,12 @@ export function catalogEsbuildPlugin(root) {
       build.onLoad(
         { filter: /[/\\]content[/\\]resources\.json$/ },
         async () => {
-          const rows = (await readCatalog(root)).map(summaryOf);
+          const rows = (await readCatalog(root)).map((resource) => {
+            const row = summaryOf(resource);
+            if (row.cover === `./assets/previews/${row.type}-${row.id}.png`)
+              delete row.cover;
+            return row;
+          });
           // Keep repeated fields together for compression. Sparse slots
           // preserve absent properties without changing the runtime records.
           const fields = [...new Set(rows.flatMap(Object.keys))].sort();
@@ -234,6 +266,8 @@ export function catalogEsbuildPlugin(root) {
               const rows = Array.from({ length: ${rows.length} }, () => ({}));
               for (const [key, column] of Object.entries(columns))
                 column.forEach((value, index) => { rows[index][key] = value; });
+              for (const row of rows)
+                row.cover ??= "./assets/previews/" + row.type + "-" + row.id + ".png";
               export default rows;
             `,
             loader: "js",
