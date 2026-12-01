@@ -15,10 +15,12 @@ test("The public catalogue has one primary home per resource", async ({
   }
   await page.goto("./");
   await expect(page.locator(".market-navigation a")).toHaveText([
-    "组件",
+    "首页",
+    "组件库",
     "界面设计",
     "提示词",
   ]);
+  await page.locator("[data-primary-view=library]").click();
   await page.locator("[name=q]").fill("流光边框");
   await page.locator("[data-gallery-choice=effects]").click();
   await expect(page.locator("#results .asset-card")).toHaveAttribute(

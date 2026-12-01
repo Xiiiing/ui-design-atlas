@@ -61,18 +61,21 @@ export function createLazyViewer(dependencies) {
     const r = findResource(id, type);
     if (!r) return;
     if (!appState.selected) {
+      const exhibition = maybe("[data-exhibit-cases]")?.dataset.exhibitCases;
       appState.theme = shellTheme();
       appState.originBrowse = {
-        hash: location.hash || href(),
+        hash: location.hash || href(appState.route.view),
         scroll: browseScroll(),
         limit: appState.limit,
         focus: key(r),
         workflowFocus: workflow?.focus,
         workflowScroll: workflow?.focus ? maybe(".phone-rail")?.scrollLeft : undefined,
         focusSelector: entrySelector(workflow?.tab, workflow?.page),
-        items: workflow?.focus
-          ? [...new Set([...all("[data-workflow-link]")].map((el) => el.dataset.open || ""))]
-          : [...all(".asset-card")].map((el) => el.dataset.resource || ""),
+        items: exhibition
+          ? exhibition.split(" ")
+          : workflow?.focus
+            ? [...new Set([...all("[data-workflow-link]")].map((el) => el.dataset.open || ""))]
+            : [...all(".asset-card")].map((el) => el.dataset.resource || ""),
       };
       history.replaceState(
         { ...history.state, browse: appState.originBrowse },

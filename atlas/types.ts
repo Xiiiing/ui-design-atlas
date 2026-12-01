@@ -62,6 +62,7 @@ export interface Resource {
 }
 export type View =
   | ResourceType
+  | "home"
   | "discover"
   | "library"
   | "designs"

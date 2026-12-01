@@ -186,7 +186,7 @@ test("Guidance, directory and composer fit four widths in both languages and the
           ),
         ).toBe(true);
         const nav = page.locator(".market-navigation");
-        await expect(nav.getByRole("link")).toHaveCount(3);
+        await expect(nav.getByRole("link")).toHaveCount(4);
         await expect(nav).toBeVisible();
         await expect(page.locator(".more-nav-trigger")).toBeVisible();
         await page.screenshot({

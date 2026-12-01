@@ -1,0 +1,128 @@
+import { expect, test } from "@playwright/test";
+
+test("Drag across systems, inspect a screen and return from the interactive case", async ({
+  page,
+}, info) => {
+  await page.goto("./");
+  const exhibit = page.locator(".exhibit");
+  const stage = exhibit.locator("[data-exhibit-stage]");
+  const active = exhibit.locator("[data-active] .exhibit-device");
+  const opener = exhibit.locator("[data-exhibit-open]");
+  await expect(exhibit).toHaveAttribute("data-mode", "lineup");
+  await expect(active).toHaveAccessibleName("查看 Pure AI Native");
+  const box = await stage.boundingBox();
+  const x = box.x + box.width * 0.55;
+  const y = box.y + box.height * 0.4;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - box.width * 0.2, y, { steps: 10 });
+  await expect(stage).toHaveClass(/is-dragging/);
+  await page.mouse.up();
+  await expect(active).toHaveAccessibleName("查看 Bloom");
+  await expect(exhibit).toHaveAttribute("data-mode", "lineup");
+  await expect(page).toHaveURL(/system=bloom/);
+
+  await active.focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(active).toBeFocused();
+  await expect(active).toHaveAccessibleName("查看 Pure AI Native");
+  await page.keyboard.press("Enter");
+  await expect(exhibit).toHaveAttribute("data-mode", "inspect");
+  await expect(exhibit.locator("[data-exhibit-back]")).toBeFocused();
+  await exhibit.getByRole("button", { name: "变更审核", exact: true }).click();
+  await expect(active.locator("img")).toHaveAttribute("src", /pureai-review/);
+  await expect(opener).toHaveAttribute(
+    "href",
+    /#case\/screenbench-pureai\?.*page=review/,
+  );
+  await page.reload();
+  await expect(exhibit.locator("[data-exhibit-screen-name]")).toHaveText(
+    "变更审核",
+  );
+  await info.attach("desktop-inspection", {
+    body: await page.screenshot({ animations: "disabled" }),
+    contentType: "image/png",
+  });
+  await opener.click();
+  await expect(page.locator("#case-preview")).toHaveAttribute(
+    "src",
+    /pureai\/review\/index.html/,
+  );
+  await expect(
+    page.frameLocator("#case-preview").getByText("PR #142 审核"),
+  ).toBeVisible();
+  await page.locator('.viewer-resource-nav [data-neighbor="1"]').click();
+  await expect(page).toHaveURL(/#case\/bloom/);
+  await expect(page.locator("#case-preview")).toHaveAttribute(
+    "src",
+    /style=bloom/,
+  );
+  await page.locator(".viewer-leading [data-close-viewer]").click();
+  await expect(exhibit.locator("[data-exhibit-screen-name]")).toHaveText(
+    "变更审核",
+  );
+  await expect(opener).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(exhibit).toHaveAttribute("data-mode", "lineup");
+  await expect(active).toBeFocused();
+});
+
+test("Touch swipe moves the devices in place and the lineup fits a narrow phone", async ({
+  browser,
+  baseURL,
+}, info) => {
+  const context = await browser.newContext({
+    baseURL,
+    viewport: { width: 320, height: 640 },
+    isMobile: true,
+    hasTouch: true,
+    colorScheme: "dark",
+    reducedMotion: "reduce",
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto("#home?lang=en");
+    const exhibit = page.locator(".exhibit");
+    const stage = exhibit.locator("[data-exhibit-stage]");
+    const active = exhibit.locator("[data-active] .exhibit-device");
+    await expect(active).toHaveAccessibleName("Inspect Pure AI Native");
+    const bounds = await stage.boundingBox();
+    const phone = await active.boundingBox();
+    expect(phone.y).toBeGreaterThan(bounds.y);
+    expect(phone.y + phone.height).toBeLessThan(bounds.y + bounds.height);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
+    await info.attach("mobile-lineup", {
+      body: await page.screenshot({ animations: "disabled" }),
+      contentType: "image/png",
+    });
+
+    const client = await context.newCDPSession(page);
+    const x = bounds.x + bounds.width * 0.75;
+    const y = bounds.y + bounds.height * 0.5;
+    await client.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [{ x, y }],
+    });
+    for (const distance of [25, 55, 85, 115])
+      await client.send("Input.dispatchTouchEvent", {
+        type: "touchMove",
+        touchPoints: [{ x: x - distance, y }],
+      });
+    await expect(stage).toHaveClass(/is-dragging/);
+    expect((await active.boundingBox()).x).toBeLessThan(phone.x - 30);
+    await client.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+    await expect(active).toHaveAccessibleName("Inspect Bloom");
+    await expect(exhibit).toHaveAttribute("data-mode", "lineup");
+    await expect(exhibit.locator("[data-exhibit-open]")).toHaveAttribute(
+      "href",
+      /#case\/bloom\?.*page=home/,
+    );
+  } finally {
+    await context.close();
+  }
+});

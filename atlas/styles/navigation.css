@@ -28,6 +28,10 @@
   font-size: 14px;
   white-space: nowrap;
 }
+.market-navigation a {
+  justify-content: center;
+  min-width: 44px;
+}
 .market-header .market-navigation a > svg {
   display: none;
 }
@@ -126,7 +130,7 @@
   }
   #topbar .market-navigation {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
   }
   .market-navigation a {

@@ -44,7 +44,7 @@ test("Navigation stays readable and pinned without moving content", async ({
     ).toHaveAttribute("aria-selected", "true");
     await page.keyboard.press("Escape");
     await expect(page.locator("#site-locale")).toBeFocused();
-    await page.locator(".market-navigation a").first().focus();
+    await page.locator(".market-navigation [data-primary-view=library]").focus();
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/#library/);
     await expect(topbar).toHaveClass("is-compact");

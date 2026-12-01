@@ -2,12 +2,12 @@ import { openClassification } from "./navigation.mjs";
 import { test, expect } from "@playwright/test";
 
 for (const lang of ["en", "zh-CN"]) {
-  test(`Library home replaces discovery and preserves legacy filters (${lang})`, async ({
+  test(`Legacy discovery links redirect to browsing and preserve filters (${lang})`, async ({
     page,
   }) => {
     await page.goto(`#discover?lang=${lang}`);
     await expect(page).toHaveURL(/#explore/);
-    await expect(page.locator(".market-navigation a")).toHaveCount(3);
+    await expect(page.locator(".market-navigation a")).toHaveCount(4);
     await expect(page.locator('[data-primary-view="discover"]')).toHaveCount(0);
     await expect(page.locator("#filters")).toBeVisible();
     await expect(page.locator(".browse-intro p, .browse-intro .guidance-eyebrow")).toHaveCount(0);

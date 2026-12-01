@@ -5,6 +5,7 @@ import { isGallery, platforms } from "./library-classification.js";
 
 /** @type {readonly import('./types').View[]} */
 const views = [
+  "home",
   "discover",
   "library",
   "designs",
@@ -36,7 +37,7 @@ export function parseHash(hash) {
   const [path, query = ""] = hash.replace(/^#/, "").split("?");
   const [candidate, id] = path.split("/");
   return {
-    view: isView(candidate) ? candidate : "library",
+    view: isView(candidate) ? candidate : candidate ? "library" : "home",
     id,
     params: new URLSearchParams(query),
   };
@@ -64,6 +65,7 @@ export function createNavigation({ appState, href, render }) {
       appState.route.id ||
       appState.selected ||
       ![
+        "home",
         "library",
         "designs",
         "prompts",
@@ -77,7 +79,7 @@ export function createNavigation({ appState, href, render }) {
       return;
     const browse = {
       ...history.state?.browse,
-      hash: location.hash || href(),
+      hash: location.hash || href(appState.route.view),
       scroll: browseScroll(),
       limit: appState.limit,
     };

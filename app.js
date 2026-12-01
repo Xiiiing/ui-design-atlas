@@ -70,6 +70,46 @@ let guidanceSerial = 0;
 let savedContent;
 /** @type {Promise<void>|undefined} */
 let savedLoad;
+function renderHome() {
+  const serial = guidanceSerial;
+  appState.originBrowse = null;
+  document.title = "UI Design Atlas";
+  replaceShellHTML(main, "");
+  void import("./atlas/home.js")
+    .then(({ mountHome }) => {
+      if (serial !== guidanceSerial) return;
+      mountHome(main, {
+        href,
+        l,
+        t,
+        shellTheme,
+        params: appState.route.params,
+        updateLocation(params) {
+          history.replaceState(
+            history.state,
+            "",
+            href("home", "", Object.fromEntries(params)),
+          );
+          appState.route = parse();
+          appState.renderedNavigation =
+            location.href + JSON.stringify(history.state);
+        },
+      });
+      const browse = history.state?.browse;
+      if (browse) {
+        scrollBrowseTo(browse.scroll);
+        if (browse.workflowFocus === "home-case")
+          maybe("[data-exhibit-open]")?.focus({ preventScroll: true });
+      }
+    })
+    .catch(() => {
+      if (serial === guidanceSerial)
+        replaceShellHTML(
+          main,
+          `<p role="alert">${t("案例展台加载失败。", "The exhibition could not be loaded.")} <a href="${href("library")}">${t("浏览组件库", "Browse components")}</a></p>`,
+        );
+    });
+}
 function renderGuidance() {
   const serial = ++guidanceSerial;
   replaceShellHTML(main, `<p role="status">${t("正在加载…", "Loading…")}</p>`);
@@ -167,6 +207,7 @@ function render() {
     appState.theme = routeTheme;
   header();
   main.classList.toggle("atlas-gallery", isGallery(appState.route.view));
+  main.classList.toggle("atlas-home", appState.route.view === "home");
   main.classList.toggle("atlas-prompts", appState.route.view === "prompts");
   main.classList.toggle("library-page", !types[appState.route.view]);
   element("#topbar").hidden = false;
@@ -177,6 +218,7 @@ function render() {
     "is-experience",
     "is-gallery-experience",
   );
+  if (appState.route.view === "home") return renderHome();
   if (types[appState.route.view]) {
     const r = findResource(appState.route.id || "", appState.route.view);
     if (r) {

@@ -1,8 +1,10 @@
 import { test, expect } from "@playwright/test";
 import { collectionResources, resources } from "../catalog.js";
 
-test("The root opens components with collections still available in filters", async ({ page }) => {
+test("The home exhibition links to components and their existing collections", async ({ page }) => {
   await page.goto("./");
+  await expect(page.locator(".exhibit")).toHaveAttribute("data-mode", "lineup");
+  await page.locator('.home-directory a[href^="#library"]').click();
   await expect(page.locator("#filters")).toBeVisible();
   await expect(page.locator("#results .asset-card")).toHaveCount(15);
   await expect(page.locator("[data-primary-view=designs]")).toBeVisible();
