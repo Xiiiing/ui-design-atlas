@@ -97,27 +97,16 @@ export function mountHome(
         ),
       )
     : 0;
-  const componentCover =
-    findResource("magicui-bento-grid", "block")?.cover || "";
-  const designCover =
-    findResource("bloom-home", "page")?.cover || getCase("bloom")?.cover || "";
-  const directoryImage = (/** @type {string} */ cover) =>
-    cover
-      ? `<img src="${esc(coverURL(cover, shellTheme()))}" data-cover="${esc(cover)}" width="176" height="110" loading="lazy" alt="">`
-      : "";
-
   main.innerHTML = `<section class="exhibit${items ? " exhibit-designs" : ""}" data-exhibit-resources="${systems.map(({ resource }) => key(resource)).join(" ")}"${items ? ` aria-label="${t("界面展台", "Interface exhibition")}"` : ' aria-labelledby="exhibit-heading"'}>
     ${
       items
         ? ""
         : `
-    <header class="exhibit-heading">
-      <h1 id="exhibit-heading"><span>${t("界面设计", "UI Design")}</span>${t("", " ")}<span>${t("图鉴", "Atlas")}</span></h1>
-      <p>${t("浏览完整界面，试用可复用的组件。", "Explore complete interfaces and try the components behind them.")}</p>
-    </header>`
+      <h1 id="exhibit-heading" class="exhibit-heading">${t("界面设计图鉴", "UI Design Atlas")}</h1>`
     }
     <div class="exhibit-gallery">
       <div class="exhibit-stage" data-exhibit-stage>
+        ${items ? "" : '<img class="exhibit-atmosphere" alt="" aria-hidden="true" draggable="false">'}
         <ul class="exhibit-lineup" aria-label="${items ? t("界面预览", "Interface previews") : t("精选案例", "Featured systems")}">
           ${systems
             .map((system, index) => {
@@ -150,18 +139,11 @@ export function mountHome(
         <a class="exhibit-open" data-exhibit-open data-workflow-link="${items ? "design-exhibit" : "home-case"}"><span></span> ${icon("arrow-up-right")}</a>
       </div>
     </div>
-  </section>
-  ${
-    items
-      ? ""
-      : `<nav class="home-directory" aria-label="${t("浏览资源", "Browse resources")}">
-    <a href="${href("library")}"><div><strong>${t("组件库", "Component library")}</strong><span>${t("按用途查找，直接在卡片里试用。", "Find components by purpose and try them in place.")}</span></div>${directoryImage(componentCover)}${icon("arrow-up-right")}</a>
-    <a href="${href("designs")}"><div><strong>${t("界面设计", "Interface design")}</strong><span>${t("浏览多屏案例和单页参考。", "Browse systems and individual screens.")}</span></div>${directoryImage(designCover)}${icon("arrow-up-right")}</a>
-  </nav>`
-  }`;
+  </section>`;
 
   const root = element(".exhibit", main);
   const stage = element("[data-exhibit-stage]", root);
+  const atmosphere = stage.querySelector("img.exhibit-atmosphere");
   const slides = [...all("[data-exhibit-slide]", stage)];
   /** @type {number[]} */
   const slidePositions = [];
@@ -181,8 +163,9 @@ export function mountHome(
         ) -
         systems.length / 2;
       const distance = Math.abs(delta);
-      const offset =
-        Math.sign(delta) * (distance - Math.max(0, distance - 1) * 0.23);
+      const offset = items
+        ? Math.sign(delta) * (distance - Math.max(0, distance - 1) * 0.23)
+        : delta;
       slide.toggleAttribute(
         "data-wrap",
         Math.abs(delta - (slidePositions[index] ?? delta)) > systems.length / 2,
@@ -206,6 +189,13 @@ export function mountHome(
   function sync(focus) {
     const { resource, color, pages } = systems[active];
     const page = pages[screen];
+    if (
+      atmosphere instanceof HTMLImageElement &&
+      atmosphere.dataset.cover !== page.cover
+    ) {
+      atmosphere.dataset.cover = page.cover;
+      atmosphere.src = coverURL(page.cover, shellTheme());
+    }
     const choices = inspected
       ? pages.map((entry) => l(entry.name))
       : systems.map(title);
@@ -242,7 +232,7 @@ export function mountHome(
               )
               .join("");
     }
-    options.hidden = choices.length === 1;
+    options.hidden = choices.length === 1 || (!items && !inspected);
     const indexSelect = options.querySelector("select");
     if (indexSelect) indexSelect.value = String(selection);
     for (const button of all("button[data-exhibit-option]", options))
@@ -422,7 +412,11 @@ export function mountHome(
       stage.classList.add("is-dragging");
     }
     if (inspected) stage.style.setProperty("--inspect-drag", `${x * 0.18}px`);
-    else positionSlides(x / Math.max(145, stage.clientWidth * 0.2));
+    else
+      positionSlides(
+        x /
+          (items ? Math.max(145, stage.clientWidth * 0.2) : stage.clientWidth),
+      );
   });
   /** @param {PointerEvent} event */
   function endDrag(event) {
@@ -434,12 +428,13 @@ export function mountHome(
     stage.classList.remove("is-dragging");
     stage.style.removeProperty("--inspect-drag");
     if (moved) {
-      const count = inspected
-        ? 1
-        : Math.max(
-            1,
-            Math.round(Math.abs(x) / Math.max(145, stage.clientWidth * 0.2)),
-          );
+      const count =
+        inspected || !items
+          ? 1
+          : Math.max(
+              1,
+              Math.round(Math.abs(x) / Math.max(145, stage.clientWidth * 0.2)),
+            );
       step(x < 0 ? count : -count);
     } else positionSlides();
   }

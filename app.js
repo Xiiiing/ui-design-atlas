@@ -211,7 +211,7 @@ function render() {
   main.classList.toggle("atlas-prompts", appState.route.view === "prompts");
   main.classList.toggle("library-page", !types[appState.route.view]);
   element("#topbar").hidden = false;
-  element("#footer").hidden = false;
+  element("#footer").hidden = appState.route.view === "home";
   fullscreen.reset();
   document.body.classList.remove(
     "is-viewer",

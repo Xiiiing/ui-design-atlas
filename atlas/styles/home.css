@@ -1,54 +1,3 @@
-#main.atlas-home {
-  max-width: 1328px;
-  padding: clamp(24px, 5vw, 68px) clamp(20px, 4vw, 56px) 58px;
-}
-
-.atlas-home .exhibit {
-  display: grid;
-  grid-template-columns: minmax(0, 0.36fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(20px, 4.4vw, 64px);
-}
-
-.exhibit-heading {
-  position: relative;
-  padding-block: 20px;
-}
-
-.exhibit-heading::before {
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 36px;
-  height: 3px;
-  background: var(--exhibit-accent);
-  content: "";
-}
-
-.exhibit-heading h1 {
-  margin: 0;
-  font-size: clamp(36px, 4.35vw, 68px);
-  line-height: 1.08;
-  letter-spacing: -0.05em;
-  text-wrap: balance;
-}
-
-.exhibit-heading h1 span {
-  display: block;
-}
-
-:lang(zh-CN) .exhibit-heading h1 {
-  letter-spacing: -0.045em;
-}
-
-.exhibit-heading p {
-  max-width: 32ch;
-  margin: 15px 0 0;
-  color: var(--muted-text);
-  font-size: clamp(15px, 1.28vw, 18px);
-  line-height: 1.65;
-  text-wrap: pretty;
-}
-
 .exhibit-gallery {
   min-width: 0;
   container-type: inline-size;
@@ -389,71 +338,6 @@
   outline-color: var(--exhibit-accent);
 }
 
-.home-directory {
-  display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: clamp(16px, 2.6vw, 36px);
-  margin-top: clamp(36px, 6vw, 76px);
-}
-
-.home-directory a {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(86px, 32%) auto;
-  align-items: center;
-  gap: clamp(8px, 1.6vw, 20px);
-  padding: clamp(14px, 2vw, 26px);
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--surface), #dfe8fc 28%);
-}
-
-.home-directory a + a {
-  background: color-mix(in srgb, var(--surface), #dfede2 30%);
-}
-
-[data-theme="dark"] .home-directory a {
-  background: color-mix(in srgb, var(--surface), #464d7e 22%);
-}
-
-[data-theme="dark"] .home-directory a + a {
-  background: color-mix(in srgb, var(--surface), #3d5b59 23%);
-}
-
-.home-directory a:hover strong {
-  text-decoration: underline;
-}
-
-.home-directory strong,
-.home-directory span {
-  display: block;
-}
-
-.home-directory strong {
-  font-size: clamp(21px, 2.15vw, 32px);
-  letter-spacing: -0.04em;
-  line-height: 1.2;
-}
-
-.home-directory span {
-  margin-top: 6px;
-  color: var(--muted-text);
-  font-size: 14px;
-}
-
-.home-directory img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 8 / 5;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  object-fit: cover;
-  object-position: top;
-}
-
-.home-directory svg {
-  width: 17px;
-  height: 17px;
-}
-
 @media (min-width: 901px) {
   .exhibit-controls {
     grid-template-columns: max-content minmax(0, 1fr) max-content;
@@ -470,24 +354,6 @@
 }
 
 @media (max-width: 900px) {
-  .atlas-home .exhibit {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 15px;
-  }
-
-  .exhibit-heading {
-    padding-block: 14px 0;
-  }
-
-  .exhibit-heading h1 span {
-    display: inline;
-  }
-
-  .exhibit-heading p {
-    max-width: 52ch;
-    margin-top: 8px;
-  }
-
   .exhibit-controls {
     grid-template-columns: minmax(0, 1fr) max-content;
   }
@@ -505,14 +371,6 @@
 }
 
 @media (max-width: 620px) {
-  .exhibit-heading {
-    display: block;
-  }
-
-  .exhibit-heading p {
-    margin: 6px 0 0;
-  }
-
   .exhibit-stage {
     --slide-space: clamp(142px, 43vw, 240px);
     --stage-height: clamp(292px, 43svh, 395px);
@@ -600,11 +458,6 @@
     width: 44px;
     flex: none;
   }
-
-  .home-directory {
-    grid-template-columns: 1fr;
-    row-gap: 14px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -624,6 +477,235 @@
   }
 
   .exhibit-controls .exhibit-options {
+    grid-row: 3;
+  }
+}
+
+html:has(#main.atlas-home) {
+  scrollbar-gutter: auto;
+}
+
+#main.atlas-home {
+  --home-nav-height: 60px;
+  --home-inset: clamp(16px, 4.3vw, 66px);
+  max-width: none;
+  padding: 0;
+  min-height: 0;
+}
+
+.atlas-home .exhibit {
+  --home-image-top: clamp(58px, 10svh, 88px);
+  position: relative;
+  color: var(--exhibit-ink);
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    var(--exhibit-paper) 20%,
+    color-mix(in srgb, var(--exhibit-tint) 65%, var(--exhibit-paper)) 100%
+  );
+}
+
+[data-theme="dark"] .atlas-home .exhibit {
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    color-mix(in srgb, var(--exhibit-tint) 16%, var(--exhibit-paper)),
+    var(--exhibit-paper) 78%
+  );
+}
+
+.atlas-home .exhibit-heading {
+  position: absolute;
+  z-index: 120;
+  inset-block-start: clamp(14px, 3svh, 36px);
+  inset-inline-start: var(--home-inset);
+  margin: 0;
+  font-size: clamp(21px, 2vw, 32px);
+  line-height: 1.12;
+  font-weight: 650;
+  letter-spacing: -0.038em;
+  pointer-events: none;
+}
+
+.atlas-home .exhibit-gallery {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--home-nav-height));
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.atlas-home .exhibit-stage {
+  flex: 1 0 auto;
+  height: auto;
+  min-height: 320px;
+  background: transparent;
+}
+
+.atlas-home .exhibit-stage::before {
+  content: none;
+}
+
+.exhibit-atmosphere {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.38;
+  filter: blur(34px) saturate(1.3);
+  transform: scale(1.12);
+  mask-image: radial-gradient(ellipse, #000 5%, transparent 76%);
+  pointer-events: none;
+}
+
+.atlas-home .exhibit-slide {
+  inset: 0;
+  width: auto;
+  opacity: 1;
+  transform: translate3d(calc(var(--slide-offset) * 100%), 0, 0);
+}
+
+.atlas-home .exhibit[data-mode="inspect"] {
+  --home-image-top: clamp(105px, 16svh, 152px);
+}
+
+.atlas-home .exhibit[data-mode="inspect"] .exhibit-slide[data-active] {
+  inset: 0;
+  transform: translateX(var(--inspect-drag, 0px));
+}
+
+.atlas-home .exhibit-device {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  filter: none;
+  cursor: inherit;
+}
+
+.atlas-home .exhibit[data-mode="inspect"] .exhibit-device {
+  width: 100%;
+  transform: none;
+}
+
+.atlas-home .exhibit-device::before {
+  content: none;
+}
+
+.atlas-home .exhibit-device:focus-visible {
+  outline-offset: -3px;
+}
+
+.atlas-home .exhibit-device .exhibit-device-frame {
+  position: absolute;
+  inset: var(--home-image-top) var(--home-inset) 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.atlas-home .exhibit-device img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  min-height: 0;
+  object-fit: contain;
+  aspect-ratio: auto;
+}
+
+.atlas-home .exhibit-inspection {
+  position: absolute;
+  top: clamp(46px, 8svh, 77px);
+  inset-inline: var(--home-inset);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 16px;
+  max-width: none;
+  pointer-events: none;
+}
+
+.atlas-home .exhibit-inspection button {
+  pointer-events: auto;
+}
+
+.atlas-home .exhibit-inspection h2 {
+  margin: 0;
+  font-size: clamp(17px, 2.3vw, 28px);
+  line-height: 1.1;
+}
+
+.atlas-home .exhibit-inspection p {
+  font-size: 14px;
+}
+
+.atlas-home .exhibit-controls {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 12px;
+  padding: 8px var(--home-inset) clamp(12px, 2.3svh, 28px);
+  border: 0;
+}
+
+.atlas-home .exhibit-selector {
+  justify-content: start;
+  gap: clamp(4px, 1vw, 16px);
+}
+
+.atlas-home .exhibit-current {
+  min-width: 0;
+  text-align: start;
+  font-size: clamp(15px, 2.4vw, 35px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.atlas-home .exhibit-selector button {
+  flex: none;
+  width: 44px;
+  min-height: 44px;
+  border-color: transparent;
+}
+
+.atlas-home .exhibit-options {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  justify-content: start;
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.atlas-home .exhibit-options button {
+  flex: none;
+}
+
+@media (max-width: 767px) {
+  #main.atlas-home {
+    --home-nav-height: 104px;
+  }
+
+  .atlas-home .exhibit[data-mode="inspect"] {
+    --home-image-top: 120px;
+  }
+}
+
+@media (max-width: 360px) {
+  .atlas-home .exhibit-controls {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .atlas-home .exhibit-selector {
+    justify-content: space-between;
+  }
+
+  .atlas-home .exhibit-options {
     grid-row: 3;
   }
 }

@@ -10,7 +10,14 @@ test("Drag across systems, inspect a screen and return from the interactive case
   const opener = exhibit.locator("[data-exhibit-open]");
   await expect(exhibit).toHaveAttribute("data-mode", "lineup");
   await expect(active).toHaveAccessibleName("查看 Pure AI Native");
+  await expect(exhibit.locator(".exhibit-gallery")).toHaveCSS(
+    "border-radius",
+    "0px",
+  );
+  await expect(active).toHaveCSS("border-radius", "0px");
   const box = await stage.boundingBox();
+  expect(box.x).toBe(0);
+  expect(box.width).toBe(await page.evaluate(() => innerWidth));
   const x = box.x + box.width * 0.55;
   const y = box.y + box.height * 0.4;
   await page.mouse.move(x, y);
@@ -87,7 +94,7 @@ test("Touch swipe moves the devices in place and the lineup fits a narrow phone"
     const active = exhibit.locator("[data-active] .exhibit-device");
     await expect(active).toHaveAccessibleName("Inspect Pure AI Native");
     const bounds = await stage.boundingBox();
-    const phone = await active.boundingBox();
+    const phone = await active.locator("img").boundingBox();
     expect(phone.y).toBeGreaterThan(bounds.y);
     expect(phone.y + phone.height).toBeLessThan(bounds.y + bounds.height);
     expect(
@@ -111,7 +118,9 @@ test("Touch swipe moves the devices in place and the lineup fits a narrow phone"
         touchPoints: [{ x: x - distance, y }],
       });
     await expect(stage).toHaveClass(/is-dragging/);
-    expect((await active.boundingBox()).x).toBeLessThan(phone.x - 30);
+    expect((await active.locator("img").boundingBox()).x).toBeLessThan(
+      phone.x - 30,
+    );
     await client.send("Input.dispatchTouchEvent", {
       type: "touchEnd",
       touchPoints: [],
