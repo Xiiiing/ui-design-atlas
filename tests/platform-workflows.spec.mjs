@@ -7,78 +7,42 @@ import {
   expectViewerContained,
 } from "./viewer-assertions.mjs";
 
-test("Platform examples connect screens and components, and combine with technology", async ({
+test("The design exhibition updates with platform, scope and technology", async ({
   page,
-}, testInfo) => {
+}) => {
   await page.goto("#designs?lang=en");
   const choose = (id) => page.locator(`[data-platform-choice="${id}"]`).click();
-  const workflow = page.locator(".scenario-workflow");
+  const exhibit = page.locator(".exhibit-designs");
+  const open = exhibit.locator("[data-exhibit-open]");
 
   await choose("web");
-  await expect(workflow).toHaveAttribute("data-workflow", "bloom");
-  await expect(workflow.locator(".workflow-screens a")).toHaveCount(3);
+  await expect(exhibit.locator("[data-exhibit-title]")).toHaveText("Bloom");
+  await expect(exhibit.locator("[data-exhibit-option]")).toHaveCount(3);
   await choose("desktop");
-  await expect(workflow).toHaveAttribute("data-workflow", "shadcn-admin");
-  await expect(workflow.locator(".workflow-components a")).toHaveCount(3);
-  const taskScreen = workflow.getByRole("link", { name: "Tasks", exact: true });
-  await expect(taskScreen).toHaveAttribute("href", /page=tasks/);
-  await taskScreen.click();
+  await expect(exhibit.locator("[data-exhibit-title]")).toHaveText(
+    "Shadcn Admin",
+  );
+  await exhibit.getByRole("button", { name: "Tasks", exact: true }).click();
+  await expect(open).toHaveAttribute("href", /page=tasks/);
+  await open.click();
   await expect(page).toHaveURL(/#case\/shadcn-admin.*page=tasks/);
   await expect(page.locator("#case-preview")).toHaveAttribute("title", "Tasks");
   await page.locator(".viewer-leading [data-close-viewer]").click();
   await expect(page).toHaveURL(/#designs.*platform=desktop/);
-  await expect(taskScreen).toBeFocused();
+  await expect(open).toBeFocused();
 
   await choose("mobile");
-  const rail = workflow.locator(".phone-rail");
-  await expect(rail.getByRole("link")).toHaveCount(4);
-  await expect(rail.getByRole("link").first()).toHaveAccessibleName(
-    "Workspaces",
+  await expect(exhibit.locator("[data-exhibit-title]")).toHaveText(
+    "Pure AI Native",
   );
-  await expect(
-    workflow.locator(
-      ".workflow-header p, .phone-rail li span, .workflow-components",
-    ),
-  ).toHaveCount(0);
-  await expect(rail.locator("img").first()).toHaveCSS("object-fit", "contain");
-  await testInfo.attach("mobile-workflow-desktop", {
-    body: await page.screenshot({ animations: "disabled" }),
-    contentType: "image/png",
-  });
-  const previous = workflow.getByRole("button", { name: "Previous screen" });
-  const next = workflow.getByRole("button", { name: "Next screen" });
-  await expect(previous).toBeDisabled();
-  await next.press("Enter");
-  await expect
-    .poll(() => rail.evaluate((el) => el.scrollLeft))
-    .toBeGreaterThan(0);
-  await previous.press("Enter");
-  await expect.poll(() => rail.evaluate((el) => el.scrollLeft)).toBe(0);
-
-  const box = await rail.boundingBox();
-  await page.mouse.move(box.x + box.width * 0.7, box.y + 100);
-  await page.mouse.down();
-  await page.mouse.move(box.x + box.width * 0.4, box.y + 100, { steps: 10 });
-  await page.mouse.up();
-  await expect
-    .poll(() => rail.evaluate((el) => el.scrollLeft))
-    .toBeGreaterThan(0);
-  await expect(page).toHaveURL(/#designs.*platform=mobile/);
-
+  await expect(exhibit.locator("[data-exhibit-option]")).toHaveCount(4);
+  await exhibit.getByRole("button", { name: "Next screen" }).press("Enter");
+  await expect(open).toHaveAttribute("href", /page=chat/);
   await page.locator('[data-primary-view="library"]').click();
   await expect(page).toHaveURL(/#library.*platform=mobile/);
-  await page.locator("[data-component-pick=libraries-thinking-orb]").click();
-  const component = page.locator(
-    '.component-trial-actions [data-open="component:libraries-thinking-orb"]:not([data-viewer-tab])',
-  );
-  await component.click();
-  await expect(page).toHaveURL(/#component\/libraries-thinking-orb/);
-  await page.locator(".viewer-leading [data-close-viewer]").click();
-  await expect(component).toBeFocused();
   await page.locator('[data-primary-view="designs"]').click();
-  await expect(page).toHaveURL(/#designs.*platform=mobile/);
-  await expect(workflow.locator(".phone-rail a")).toHaveCount(4);
-  await expect(page.locator("#results")).toBeEmpty();
+  await expect(page).toHaveURL(/#designs.*platform=mobile.*screen=chat/);
+  await expect(open).toHaveAttribute("href", /page=chat/);
 
   await page.getByRole("button", { name: "More filters" }).click();
   await expect(
@@ -86,8 +50,14 @@ test("Platform examples connect screens and components, and combine with technol
   ).toBeDisabled();
   await page.locator('input[name="technology"][value="native"]').check();
   await expect(page).toHaveURL(/technology=native/);
-  await expect(page.locator("#results .asset-card")).toHaveCount(5);
-  await expect(workflow).toHaveCount(0);
+  await expect(exhibit.locator("[data-design-resource]")).toHaveCount(5);
+  await expect(open).toHaveAttribute("href", /page=chat/);
+  await page.locator("[data-gallery-choice=page]").click();
+  await expect(exhibit.locator('[data-design-resource^="case:"]')).toHaveCount(
+    0,
+  );
+  await expect(exhibit.locator("[data-design-resource]")).toHaveCount(4);
+  await expect(open).toHaveAttribute("href", /#page\/screenbench-pureai/);
   await page.reload();
   await expect(page.locator('[data-platform-choice="mobile"]')).toHaveAttribute(
     "aria-pressed",
@@ -117,8 +87,8 @@ test("The ScreenBench mobile case stays in its viewer while navigating, sharing 
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto("#designs?lang=zh-CN&platform=mobile");
-    const workflow = page.locator('[data-workflow="screenbench-pureai"]');
-    const overview = workflow.getByRole("link", { name: "工作空间" });
+    const workflow = page.locator(".exhibit-designs");
+    const overview = workflow.locator("[data-exhibit-open]");
     await expect(overview).toBeVisible();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
@@ -185,10 +155,12 @@ test("The ScreenBench mobile case stays in its viewer while navigating, sharing 
     await expect(page).toHaveURL(/#designs.*platform=mobile/);
     await expect(overview).toBeFocused();
 
-    const rail = workflow.locator(".phone-rail");
-    const box = await rail.boundingBox();
-    const screen = await overview.boundingBox();
-    expect(screen.width).toBeGreaterThan(190);
+    const stage = workflow.locator("[data-exhibit-stage]");
+    const box = await stage.boundingBox();
+    const screen = await stage
+      .locator("[data-active] .exhibit-device")
+      .boundingBox();
+    expect(screen.width).toBeGreaterThan(110);
     expect(screen.x + screen.width).toBeLessThan(box.x + box.width);
     const client = await context.newCDPSession(page);
     const x = Math.round(box.x + box.width - 28);
@@ -207,21 +179,16 @@ test("The ScreenBench mobile case stays in its viewer while navigating, sharing 
       type: "touchEnd",
       touchPoints: [],
     });
-    await expect
-      .poll(() => rail.evaluate((el) => el.scrollLeft))
-      .toBeGreaterThan(100);
-    await expect(page).toHaveURL(/#designs.*platform=mobile/);
-    const conversation = workflow.getByRole("link", { name: "Agent 对话" });
-    await conversation.scrollIntoViewIfNeeded();
-    const scroll = await rail.evaluate((el) => el.scrollLeft);
-    await conversation.tap();
-    await expect(page).toHaveURL(/page=chat/);
+    await expect(page).toHaveURL(/#designs.*platform=mobile.*screen=chat/);
+    await expect(overview).toHaveAttribute("href", /page=chat/);
+    await overview.press("Enter");
+    await expect(page).toHaveURL(/#case\/screenbench-pureai.*page=chat/);
     await page.reload();
     await page.locator(".viewer-leading [data-close-viewer]").tap();
-    await expect(conversation).toBeFocused();
-    await expect
-      .poll(() => rail.evaluate((el) => el.scrollLeft))
-      .toBeCloseTo(scroll, 0);
+    await expect(overview).toBeFocused();
+    await expect(workflow.locator("[data-exhibit-screen-name]")).toHaveText(
+      "Agent 对话",
+    );
     expect(outside).toEqual([]);
     expect(errors).toEqual([]);
   } finally {

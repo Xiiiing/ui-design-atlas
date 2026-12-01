@@ -206,7 +206,6 @@ function mountTrial(panel, { appState, l, href, t, saveButton }, resource) {
   );
   const waitsForDemo = new URL(url, location.href).searchParams.has("item");
   panel.innerHTML = `<div class="component-trial-tools">
-    <p>${esc(l(resource.description))}</p>
     <div class="component-trial-actions">
       <a class="button" data-open="${key(resource)}" href="${href(resource.type, resource.id)}">${t("打开大画布", "Open full preview")}${icon("arrow-up-right")}</a>
       <a class="button" data-open="${key(resource)}" data-viewer-tab="code" href="${href(resource.type, resource.id, { tab: "code" })}">${t("查看源码", "View source")}</a>

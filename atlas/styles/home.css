@@ -267,6 +267,25 @@
   flex-wrap: wrap;
 }
 
+.exhibit-options select {
+  max-inline-size: 100%;
+  min-height: 44px;
+  padding: 5px 9px;
+  border: 1px solid #ffffff26;
+  border-radius: 7px;
+  background: #202330;
+  color: #ecebf2;
+  color-scheme: dark;
+}
+
+.exhibit-designs .exhibit-current {
+  min-width: 0;
+  max-inline-size: 10em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .exhibit-current {
   min-width: 96px;
   margin: 0;
@@ -470,6 +489,10 @@
 
   .exhibit[data-mode="lineup"] .exhibit-options {
     display: none;
+  }
+
+  .exhibit-designs[data-mode="lineup"] .exhibit-options:has(select) {
+    display: flex;
   }
 
   .exhibit-selector {

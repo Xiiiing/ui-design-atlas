@@ -61,7 +61,7 @@ export function createLazyViewer(dependencies) {
     const r = findResource(id, type);
     if (!r) return;
     if (!appState.selected) {
-      const exhibition = maybe("[data-exhibit-cases]")?.dataset.exhibitCases;
+      const exhibition = maybe("[data-exhibit-resources]")?.dataset.exhibitResources;
       appState.theme = shellTheme();
       appState.originBrowse = {
         hash: location.hash || href(appState.route.view),
@@ -69,7 +69,6 @@ export function createLazyViewer(dependencies) {
         limit: appState.limit,
         focus: key(r),
         workflowFocus: workflow?.focus,
-        workflowScroll: workflow?.focus ? maybe(".phone-rail")?.scrollLeft : undefined,
         focusSelector: entrySelector(workflow?.tab, workflow?.page),
         items: exhibition
           ? exhibition.split(" ")

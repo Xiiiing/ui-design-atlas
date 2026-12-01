@@ -33,23 +33,26 @@ test("The public catalogue has one primary home per resource", async ({
   await expect(page.locator(".component-name")).toHaveText("流光边框");
 
   await page.locator("[data-primary-view=designs]").click();
-  await expect(page.locator("#results .resource-group > h2")).toHaveText([
-    "完整案例",
-    "单页参考",
-  ]);
-  const taskPage = page.locator('.design-steps a[data-case-page="tasks"]');
+  const exhibit = page.locator(".exhibit-designs");
+  await expect(exhibit.locator("[data-exhibit-stage]")).toBeVisible();
+  const selector = exhibit.locator("[data-exhibit-index]");
+  await selector.selectOption({ label: "Shadcn Admin" });
+  await exhibit.locator("[data-active] button").click();
+  await exhibit.getByRole("button", { name: "任务管理", exact: true }).click();
+  const taskPage = exhibit.locator("[data-exhibit-open]");
+  await expect(taskPage).toHaveAttribute("href", /page=tasks/);
   await taskPage.click();
   await expect(page).toHaveURL(/#case\/shadcn-admin.*page=tasks/);
   await page.locator(".viewer-leading [data-close-viewer]").click();
   await expect(taskPage).toBeFocused();
   await page.locator("[data-gallery-choice=case]").click();
-  await expect(page.locator("#results .asset-card")).toHaveCount(
+  await expect(exhibit.locator("[data-design-resource]")).toHaveCount(
     resources.filter((r) => r.type === "case").length,
   );
   await page.locator("[data-gallery-choice=page]").click();
   await page.locator("[name=q]").fill("dashboard 01");
   await expect(
-    page.locator('[data-resource="block:shadcn-dashboard-01"]'),
+    exhibit.locator('[data-design-resource="block:shadcn-dashboard-01"]'),
   ).toBeVisible();
 
   await page.locator("[data-primary-view=prompts]").click();
@@ -96,7 +99,7 @@ test("A mobile gallery retains two rows and the original preview interaction", a
     const firstGroup = page.locator(".component-group").first();
     const previews = firstGroup.locator(".component-cover");
     await expect(previews).toHaveCount(3);
-    await expect(previews.nth(2)).toBeInViewport();
+    await expect(previews.first()).toBeInViewport();
     const [first, second] = await Promise.all([
       previews.first().boundingBox(),
       previews.nth(1).boundingBox(),
@@ -144,7 +147,7 @@ test("A mobile gallery retains two rows and the original preview interaction", a
   }
 });
 
-test("Category rows try several examples in place and restore the source entry", async ({
+test("Category cards try several examples in place and restore the source entry", async ({
   page,
 }) => {
   await page.goto("#library?lang=en");
@@ -194,7 +197,7 @@ test("Category rows try several examples in place and restore the source entry",
   expect(Math.abs((await slide.boundingBox()).y - top)).toBeLessThan(2);
   await expect(username).toHaveValue("Keep this input");
   await expect(bars).toHaveAttribute("aria-pressed", "true");
-  await form.click();
+  await form.locator("[data-try-close]").click();
   await expect(form).toHaveAttribute("aria-expanded", "false");
   await expect(slide).toHaveAttribute("aria-expanded", "true");
 

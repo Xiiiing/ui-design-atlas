@@ -160,7 +160,6 @@ export function createResourceViews({
   function card(r) {
     const framing = resourcePresentation(r);
     const gallery = isGallery(appState.route.view);
-    const design = appState.route.view === "designs";
     const inline = !gallery && framing.mode === "inline";
     const scope = designScope(r);
     const name =
@@ -175,7 +174,6 @@ export function createResourceViews({
   <div class="asset-preview"><picture>${source}<img data-cover="${esc(r.cover)}" src="${esc(cover)}" alt="${esc(name)}" loading="lazy" decoding="async" width="${framing.width}" height="${framing.height}"></picture>${inline ? `<div class="asset-live" data-live="${key(r)}"></div><button class="asset-cover-link" type="button" data-start-preview><span><span data-preview-label>${t("启动预览", "Start preview")}</span><span class="sr-only"> ${esc(name)}</span></span></button><span class="sr-only" role="status" data-preview-status></span>` : `<a class="asset-cover-link" data-open="${key(r)}" href="${href(r.type, r.id)}" aria-label="${t("打开体验", "Open experience")} ${esc(name)}"><span>${icon("arrow-up-right")}${t("打开体验", "Open experience")}</span></a>`}</div>
   ${gallery ? "" : `<span class="asset-type">${labelType(r)}</span>`}<span class="asset-style">${t(...visualStyles[r.styleIds[0]])}</span>
   <div class="asset-caption"><a data-open="${key(r)}" ${gallery ? "" : "data-details"} href="${href(r.type, r.id, gallery ? {} : { panel: "details" })}">${esc(name)}</a>${gallery ? "" : `<span class="asset-libraries">${r.libraryIds.map((id) => `<span class="library-badge" title="${esc(libraries[id].name)}">${esc(libraries[id].name)}</span>`).join("")}</span>`}</div>
-  ${design && scope === "case" ? `<div class="design-summary"><p>${esc(l(r.description))}</p><div class="design-steps">${r.pages?.slice(0, 3).map((page) => `<a data-open="${key(r)}" data-case-page="${page.key}" href="${href(r.type, r.id, { page: page.key })}">${esc(l(page.name))}</a>`).join("")}</div></div>` : ""}
   ${gallery ? "" : `<p class="asset-description" id="description-${r.id}" title="${esc(l(r.description))}">${esc(l(r.description))}</p>`}<div class="asset-footer">${gallery ? "" : tagLinks(r)}
   <div class="asset-actions">${saveButton(r)}<span data-shell-card-menu></span><span hidden data-card-actions><button class="icon-button" data-card-prompt="${key(r)}" aria-label="${t("复制提示词", "Copy prompt")}" title="${t("复制提示词", "Copy prompt")}">${icon("copy")}</button><a class="icon-button" data-open="${key(r)}" data-details href="${href(r.type, r.id, { panel: "details" })}" aria-label="${t("查看详情", "Details")}" title="${t("查看详情", "Details")}">${icon("panel-right")}</a></span></div></div></article>`;
   }

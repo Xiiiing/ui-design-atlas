@@ -5,24 +5,38 @@ import { all, element } from "./dom.js";
 import { escapeHTML as esc } from "./html.js";
 import { coverURL, key } from "./resource-views.js";
 
-const systems = [
+const featuredSystems = [
   ["shadcn-admin", "blue"],
   ["orbit", "lilac"],
   ["screenbench-pureai", "violet"],
   ["bloom", "green"],
   ["forma", "amber"],
   ["folio", "rose"],
-].flatMap(([id, color]) => {
-  const resource = getCase(id);
-  if (!resource) return [];
-  const pages = resource.pages.flatMap(({ id, key }) => {
+];
+
+/** @param {import("./types").Resource} resource @param {string} color */
+function exhibitItem(resource, color) {
+  const pages = (resource.pages || []).flatMap(({ id, key }) => {
     const page = findResource(id, "page");
     return page
       ? [{ key, name: page.name, cover: page.cover, preview: page.preview }]
       : [];
   });
-  return pages.length ? [{ resource, color, pages }] : [];
-});
+  return {
+    resource,
+    color,
+    pages: pages.length
+      ? pages
+      : [
+          {
+            key: resource.key || resource.id,
+            name: resource.name,
+            cover: resource.cover,
+            preview: resource.preview,
+          },
+        ],
+  };
+}
 const defaultSystem = "screenbench-pureai";
 
 /** @param {number} index @param {number} count */
@@ -34,20 +48,47 @@ const wrap = (index, count) => ((index % count) + count) % count;
  *   shellTheme:()=>import("./types").Theme;
  *   params:URLSearchParams;
  *   updateLocation:(params:URLSearchParams)=>void;
+ *   items?:import("./types").Resource[];
  * }} options
  */
 export function mountHome(
   main,
-  { t, l, href, shellTheme, params, updateLocation },
+  { t, l, href, shellTheme, params, updateLocation, items },
 ) {
+  const systems = items
+    ? items.map((resource) =>
+        exhibitItem(
+          resource,
+          featuredSystems.find(([id]) => id === resource.id)?.[1] || "blue",
+        ),
+      )
+    : featuredSystems.flatMap(([id, color]) => {
+        const resource = getCase(id);
+        return resource ? [exhibitItem(resource, color)] : [];
+      });
   /** @param {typeof systems[number]} system */
-  const title = (system) => l(system.resource.name).split(" · ")[0];
+  const title = (system) =>
+    system.resource.type === "case"
+      ? l(system.resource.name).split(" · ")[0]
+      : l(system.resource.name);
   /** @param {string|null} id */
   const systemIndex = (id) =>
     systems.findIndex(({ resource }) => resource.id === id);
-  let active = systemIndex(params.get("system"));
-  if (active < 0) active = Math.max(0, systemIndex(defaultSystem));
-  let inspected = params.get("inspect") === "1";
+  const requested = systemIndex(params.get("system"));
+  const platform = items && params.get("platform");
+  const preferred =
+    platform === "web"
+      ? "bloom"
+      : platform === "desktop"
+        ? "shadcn-admin"
+        : defaultSystem;
+  let active = requested;
+  if (active < 0) active = Math.max(0, systemIndex(preferred));
+  let inspected =
+    requested >= 0
+      ? params.get("inspect") === "1"
+      : items?.length === 1 ||
+        Boolean(platform && systems[active].resource.type === "case");
   let screen = inspected
     ? Math.max(
         0,
@@ -57,23 +98,28 @@ export function mountHome(
       )
     : 0;
 
-  main.innerHTML = `<section class="exhibit" data-exhibit-cases="${systems.map(({ resource }) => key(resource)).join(" ")}" aria-labelledby="exhibit-heading">
+  main.innerHTML = `<section class="exhibit${items ? " exhibit-designs" : ""}" data-exhibit-resources="${systems.map(({ resource }) => key(resource)).join(" ")}"${items ? ` aria-label="${t("界面展台", "Interface exhibition")}"` : ' aria-labelledby="exhibit-heading"'}>
+    ${
+      items
+        ? ""
+        : `
     <header class="exhibit-heading">
       <h1 id="exhibit-heading">${t("完整界面案例", "Interface systems")}</h1>
       <p>${t("从一屏开始，浏览整套界面。", "Start with a screen. Explore the whole system.")}</p>
-    </header>
+    </header>`
+    }
     <div class="exhibit-gallery">
       <div class="exhibit-stage" data-exhibit-stage>
-        <ul class="exhibit-lineup" aria-label="${t("精选案例", "Featured systems")}">
+        <ul class="exhibit-lineup" aria-label="${items ? t("界面预览", "Interface previews") : t("精选案例", "Featured systems")}">
           ${systems
             .map((system, index) => {
               const { pages } = system;
               const page = pages[0];
               const portrait = page.preview.height > page.preview.width;
-              return `<li class="exhibit-slide" data-exhibit-slide="${index}" inert>
+              return `<li class="exhibit-slide" data-exhibit-slide="${index}" data-design-resource="${key(system.resource)}" inert>
               <button class="exhibit-device" type="button" data-exhibit-pick="${index}" data-form="${portrait ? "phone" : "window"}" aria-label="${esc(t("查看 ", "Inspect ") + title(system))}" draggable="false">
                 <span class="exhibit-device-frame">
-                  <img data-cover="${esc(page.cover)}" src="${esc(coverURL(page.cover, shellTheme()))}" width="${page.preview.width}" height="${page.preview.height}" fetchpriority="${index === active ? "high" : "auto"}" alt="" draggable="false">
+                  <img data-cover="${esc(page.cover)}" src="${esc(coverURL(page.cover, shellTheme()))}" width="${page.preview.width}" height="${page.preview.height}" ${index === active ? 'fetchpriority="high"' : items ? 'loading="lazy"' : ""} alt="" draggable="false">
                 </span>
               </button>
             </li>`;
@@ -81,7 +127,7 @@ export function mountHome(
             .join("")}
         </ul>
         <div class="exhibit-inspection" hidden>
-          <button type="button" class="exhibit-back" data-exhibit-back>${icon("chevron-left")} ${t("全部案例", "All systems")}</button>
+          <button type="button" class="exhibit-back" data-exhibit-back>${icon("chevron-left")} ${items ? t("返回浏览", "Back to browse") : t("全部案例", "All systems")}</button>
           <h2 data-exhibit-title></h2>
           <p data-exhibit-screen-name aria-live="polite"></p>
         </div>
@@ -93,14 +139,18 @@ export function mountHome(
           <button type="button" data-exhibit-step="1" aria-controls="exhibit-options">${icon("chevron-right")}</button>
         </div>
         <div id="exhibit-options" class="exhibit-options" role="group"></div>
-        <a class="exhibit-open" data-exhibit-open data-workflow-link="home-case">${t("打开案例", "Open case")} ${icon("arrow-up-right")}</a>
+        <a class="exhibit-open" data-exhibit-open data-workflow-link="${items ? "design-exhibit" : "home-case"}"><span></span> ${icon("arrow-up-right")}</a>
       </div>
     </div>
   </section>
-  <nav class="home-directory" aria-label="${t("浏览资源", "Browse resources")}">
+  ${
+    items
+      ? ""
+      : `<nav class="home-directory" aria-label="${t("浏览资源", "Browse resources")}">
     <a href="${href("library")}"><div><strong>${t("组件库", "Component library")}</strong><span>${t("按用途找组件，直接试用。", "Find components by purpose and try them in place.")}</span></div>${icon("arrow-up-right")}</a>
     <a href="${href("designs")}"><div><strong>${t("界面设计", "Interface design")}</strong><span>${t("按平台查找完整案例与单页参考。", "Browse systems and individual screens by platform.")}</span></div>${icon("arrow-up-right")}</a>
-  </nav>`;
+  </nav>`
+  }`;
 
   const root = element(".exhibit", main);
   const stage = element("[data-exhibit-stage]", root);
@@ -158,9 +208,8 @@ export function mountHome(
     element("[data-exhibit-title]", inspection).textContent = title(
       systems[active],
     );
-    element("[data-exhibit-screen-name]", inspection).textContent = l(
-      page.name,
-    );
+    element("[data-exhibit-screen-name]", inspection).textContent =
+      resource.type === "case" ? l(page.name) : "";
     current.textContent = inspected
       ? `${selection + 1} / ${choices.length}`
       : title(systems[active]);
@@ -168,24 +217,34 @@ export function mountHome(
       "aria-label",
       inspected
         ? t("案例页面", "Case screens")
-        : t("选择案例", "Select system"),
+        : items
+          ? t("选择界面", "Select interface")
+          : t("选择案例", "Select system"),
     );
     const choiceGroup = inspected ? resource.id : "lineup";
     if (options.dataset.group !== choiceGroup) {
       options.dataset.group = choiceGroup;
-      options.innerHTML = choices
-        .map(
-          (label, index) =>
-            `<button type="button" data-exhibit-option="${index}">${esc(label)}</button>`,
-        )
-        .join("");
+      options.innerHTML =
+        choices.length > 6
+          ? `<select data-exhibit-index aria-label="${t("选择界面", "Select interface")}">${choices.map((label, index) => `<option value="${index}">${esc(label)}</option>`).join("")}</select>`
+          : choices
+              .map(
+                (label, index) =>
+                  `<button type="button" data-exhibit-option="${index}">${esc(label)}</button>`,
+              )
+              .join("");
     }
+    options.hidden = choices.length === 1;
+    const indexSelect = options.querySelector("select");
+    if (indexSelect) indexSelect.value = String(selection);
     for (const button of all("button[data-exhibit-option]", options))
       button.setAttribute(
         "aria-pressed",
         String(Number(button.dataset.exhibitOption) === selection),
       );
-    for (const arrow of all("button[data-exhibit-step]", root))
+    for (const arrow of root.querySelectorAll("button[data-exhibit-step]")) {
+      if (!(arrow instanceof HTMLButtonElement)) continue;
+      arrow.disabled = choices.length === 1;
       arrow.setAttribute(
         "aria-label",
         arrow.dataset.exhibitStep === "-1"
@@ -196,6 +255,7 @@ export function mountHome(
             ? t("下一屏", "Next screen")
             : t("下一个案例", "Next system"),
       );
+    }
     for (const [index, slide] of slides.entries()) {
       slide.toggleAttribute("data-active", index === active);
       slide.inert =
@@ -216,12 +276,21 @@ export function mountHome(
         image.src = coverURL(cover, shellTheme());
       }
     }
-    open.setAttribute("href", href("case", resource.id, { page: page.key }));
+    const isCase = resource.type === "case";
+    const label = isCase
+      ? t("打开案例", "Open case")
+      : t("打开体验", "Open experience");
+    element("span", open).textContent = label;
+    open.setAttribute(
+      "href",
+      href(resource.type, resource.id, isCase ? { page: page.key } : {}),
+    );
     open.dataset.open = key(resource);
-    open.dataset.casePage = page.key;
+    if (isCase) open.dataset.casePage = page.key;
+    else delete open.dataset.casePage;
     open.setAttribute(
       "aria-label",
-      `${t("打开案例", "Open case")} · ${title(systems[active])} · ${l(page.name)}`,
+      `${label} · ${title(systems[active])}${isCase ? " · " + l(page.name) : ""}`,
     );
     positionSlides();
     if (focus) element(focus, root).focus({ preventScroll: true });
@@ -245,6 +314,8 @@ export function mountHome(
 
   /** @param {number} amount @param {string} [focus] */
   function step(amount, focus) {
+    if ((inspected ? systems[active].pages.length : systems.length) === 1)
+      return;
     if (inspected) screen = wrap(screen + amount, systems[active].pages.length);
     else {
       active = wrap(active + amount, systems.length);
@@ -252,6 +323,17 @@ export function mountHome(
     }
     commit(focus);
   }
+
+  options.addEventListener("change", (event) => {
+    if (!(event.target instanceof HTMLSelectElement)) return;
+    const index = Number(event.target.value);
+    if (inspected) screen = index;
+    else {
+      active = index;
+      screen = 0;
+    }
+    commit();
+  });
 
   root.addEventListener("click", (event) => {
     const button =
@@ -279,6 +361,7 @@ export function mountHome(
   });
 
   root.addEventListener("keydown", (event) => {
+    if (event.target instanceof HTMLSelectElement) return;
     if (event.key === "Escape" && inspected) {
       event.preventDefault();
       back.click();

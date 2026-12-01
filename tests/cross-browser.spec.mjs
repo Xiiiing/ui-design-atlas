@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { openClassification } from "./navigation.mjs";
 
-test("Phone gallery shows multiple samples and opens a trial at its row", async ({
+test("Phone gallery shows component cards and runs a trial within its preview", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -25,9 +25,10 @@ test("Phone gallery shows multiple samples and opens a trial at its row", async 
   ).toBe(true);
   const first = page.locator(".component-row").first();
   await expect(first).toBeInViewport();
-  await expect(page.locator(".component-row").nth(2)).toBeInViewport();
+  await expect(page.locator(".component-row").nth(2)).toBeAttached();
   await expect(page.locator(".component-trial iframe")).toHaveCount(0);
   const top = (await first.boundingBox()).y;
+  const cover = await first.locator(".component-cover").boundingBox();
   await first.click();
   await expect(first).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator(".component-trial-stage")).toHaveAttribute(
@@ -35,22 +36,23 @@ test("Phone gallery shows multiple samples and opens a trial at its row", async 
     "ready",
   );
   expect(Math.abs((await first.boundingBox()).y - top)).toBeLessThan(2);
+  expect(await page.locator(".component-trial-stage").boundingBox()).toEqual(cover);
   await page.locator("[data-primary-view=designs]").click();
   await page.locator("[data-gallery-choice=page]").click();
   await expect(page).toHaveURL(/#designs.*scope=page/);
   await expect(
-    page.locator('[data-resource="block:shadcn-login-01"]'),
-  ).toBeVisible();
-  await expect(page.locator('.asset-card[data-resource^="case:"]')).toHaveCount(
+    page.locator('[data-design-resource="block:shadcn-login-01"]'),
+  ).toBeAttached();
+  await expect(page.locator('[data-design-resource^="case:"]')).toHaveCount(
     0,
   );
   await page.locator("[data-gallery-choice=case]").click();
   await expect(page).toHaveURL(/#designs.*scope=case/);
   await expect(
-    page.locator('[data-resource="case:shadcn-admin"]'),
-  ).toBeVisible();
+    page.locator('[data-design-resource="case:shadcn-admin"]'),
+  ).toBeAttached();
   await expect(
-    page.locator('.asset-card:not([data-resource^="case:"])'),
+    page.locator('[data-design-resource]:not([data-design-resource^="case:"])'),
   ).toHaveCount(0);
 });
 

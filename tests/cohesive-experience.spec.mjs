@@ -45,6 +45,7 @@ test("Original pages and components follow the shell, retain local overrides and
 test("Primary navigation keeps current scroll and restores each section and history", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1440, height: 550 });
   await page.goto("#library?lang=en");
   await page.locator("[data-component-more=input]").click();
   await page.evaluate(() => scrollTo(0, 650));
@@ -55,17 +56,17 @@ test("Primary navigation keeps current scroll and restores each section and hist
   expect(await page.evaluate(() => scrollY)).toBe(start);
   await activatePrimary(page, "designs");
   await expect(page).toHaveURL(/#designs/);
-  await expect(
-    page.locator(".comparison-designs .asset-card").first(),
-  ).toBeVisible();
+  await expect(page.locator(".exhibit-designs [data-active] img")).toBeVisible();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await page.evaluate(() => scrollTo(0, 420));
+  const designsScroll = await page.evaluate(() => scrollY);
+  expect(designsScroll).toBeGreaterThan(0);
   await activatePrimary(page, "library");
   await expect(page.locator(".asset-card")).toHaveCount(count);
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(start);
   await expect(page.locator("#topbar")).toHaveClass("is-compact");
   await page.goBack();
-  await expect.poll(() => page.evaluate(() => scrollY)).toBe(420);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(designsScroll);
   await page.goForward();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(start);
   await page.locator("[data-component-pick=antd-form]").click();
