@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { openClassification } from "./navigation.mjs";
 
-test("Phone gallery keeps two purpose rows, early covers and easy access to systems", async ({
+test("Phone gallery keeps two purpose rows, a visible live stage and easy access to systems", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -23,10 +23,9 @@ test("Phone gallery keeps two purpose rows, early covers and easy access to syst
       ({ left, right, height }) => left >= 0 && right <= 390 && height >= 44,
     ),
   ).toBe(true);
-  await expect(page.locator(".workbench-header h2")).toBeVisible();
-  expect(
-    (await page.locator(".workbench-header h2").boundingBox()).y,
-  ).toBeLessThan(340);
+  const stage = page.locator(".workbench-stage");
+  await expect(stage).toHaveAttribute("data-state", "ready");
+  expect((await stage.boundingBox()).y).toBeLessThan(844 * 0.55);
   await page.locator("[data-primary-view=designs]").click();
   await page.locator("[data-gallery-choice=page]").click();
   await expect(page).toHaveURL(/#designs.*scope=page/);

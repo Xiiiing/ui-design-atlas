@@ -33,7 +33,7 @@
 
 | 入口 | 收录范围 | 浏览方式 |
 | --- | --- | --- |
-| 组件 | 可独立复用的控件和局部模块 | 按用途浏览目录，在同一块演示区动手体验，随后打开专注预览或查看源码。手机可在演示和目录间跳转。 |
+| 组件 | 可独立复用的控件和局部模块 | 首屏直接体验一个组件，下方按用途浏览画面。点选任一示例即可切换演示，再打开大画布或查看源码。 |
 | 界面设计 | 完整的单页布局及多页体验 | 先看完整案例及可直接打开的关键页面，再浏览登录、注册、数据看板等单页参考。 |
 | 提示词 | 可独立复制的文字任务模板 | 生成界面、优化界面、风格复用。 |
 
@@ -45,7 +45,7 @@
 
 「更多资料」收纳设计指导、使用指南、资源导航、来源与许可。组件自己的复用提示词在资源详情中。原有资源链接、收藏和搜索入口继续有效。
 
-图鉴依照项目「视觉与内容质量」清单，把最先要读和操作的内容放在前面。组件页借鉴 shadcn/ui 从演示进入源码的路径、React Aria 对用途的说明和 React Bits 的实时画布。界面设计页按完整系统和单页参考组织内容，完整案例提供关键屏幕入口。来源、标签和提示词适用范围可在详情中查看。[shadcn/ui](https://ui.shadcn.com/docs/components/base/accordion) · [React Aria](https://react-aria.adobe.com/Select) · [React Bits](https://reactbits.dev/components/tilted-card) · [shadcn/ui Blocks](https://ui.shadcn.com/blocks)
+组件页借鉴 Scroll Shaders 用真实演示做首屏、Footer Design 先展示完整样例的方式，以及 Scrolltide 分开编排组件和整页案例的做法。卡片对比和技术筛选仍从筛选进入。完整系统提供关键屏幕入口，资源的来源、标签和提示词可在详情中查看。 [Scroll Shaders](https://scrollshaders.com/) · [Footer Design](https://www.footer.design/) · [Scrolltide](https://www.scrolltide.co/)
 
 ## 专注预览
 

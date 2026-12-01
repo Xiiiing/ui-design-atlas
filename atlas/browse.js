@@ -224,7 +224,7 @@ export function createBrowse({
 
   function listing() {
     const results = '<div id="results" class="browse-results" aria-live="polite"></div>';
-    return `${isGallery(appState.route.view) ? "" : browseIntro()}${savedDomains()}<section class="market-collection" id="collection">${browseFilters()}${appState.route.view === "designs" ? '<div id="scenario-workflow"></div>' : ""}${appState.route.view === "library" ? `<div class="component-layout"><section id="component-workbench" hidden></section>${results}</div>` : results}</section>`;
+    return `${isGallery(appState.route.view) ? "" : browseIntro()}${savedDomains()}<section class="market-collection" id="collection">${browseFilters()}${appState.route.view === "designs" ? '<div id="scenario-workflow"></div>' : ""}${appState.route.view === "library" ? '<section id="component-workbench" aria-labelledby="component-demo-title" hidden></section>' : ""}${results}</section>`;
   }
 
   function browseFilters() {
@@ -569,6 +569,9 @@ export function createBrowse({
           cardStyleExamples.indexOf(a.id) - cardStyleExamples.indexOf(b.id),
       );
     }
+    const searching = Boolean(values.q?.trim());
+    if (layout === "library" && workbench && !searching)
+      ordered = workbench.orderExamples(items);
     const visible = ordered.slice(0, appState.limit);
     const extra =
       appState.route.view === "favorites"
@@ -583,15 +586,17 @@ export function createBrowse({
     const more = items.length > appState.limit
       ? `<button class="button load-more" data-more>${t("再看一些", "Explore more")} ${icon("arrow-down")}</button>` : "";
     if (panel && layout === "library" && items.length && workbench) {
-      const selected = workbench.chooseExample(items, values.demo, Boolean(values.q?.trim()));
+      const selected = workbench.chooseExample(items, values.demo, searching);
       panel.hidden = false;
       const deps = { appState, saveButton, l, t, href };
       workbench.showExample(panel, deps, selected, Object.hasOwn(platforms, platform) ? platform : "");
-      const listed = visible.includes(selected) ? visible : [...visible, selected];
-      const grouped = !values.q?.trim() && !selections(values.purpose).length;
-      const signature = JSON.stringify([listed.map((item) => item.id), grouped]);
+      const grouped = !searching && !selections(values.purpose).length;
+      const overview = grouped && appState.limit === 24 &&
+        Object.keys(filterParameters()).every((name) => name === "platform" || name === "demo");
+      const listed = overview ? ordered : visible.includes(selected) ? visible : [...visible, selected];
+      const signature = JSON.stringify([listed.map((item) => item.id), grouped, searching, overview, platform]);
       if (results.dataset.directory !== signature) {
-        results.innerHTML = workbench.componentDirectory(deps, listed, selected, grouped) + more;
+        reconcileResults(results, workbench.componentGallery(deps, listed, selected, { grouped, searching, overview, platform }) + more);
         results.dataset.directory = signature;
       } else workbench.markExample(results, selected.id);
       updateFilterChips();
@@ -616,7 +621,7 @@ export function createBrowse({
       });
     }
     if (panel && layout === "library" && !workbench && panel.dataset.loading === "true" && items.length) {
-      results.innerHTML = `<p role="status">${t("正在加载组件目录…", "Loading component index…")}</p>`;
+      results.innerHTML = `<p role="status">${t("正在加载组件预览…", "Loading component previews…")}</p>`;
       updateFilterChips();
       updateFacetCounts();
       return;
@@ -639,11 +644,9 @@ export function createBrowse({
     if (!(parameter instanceof HTMLInputElement)) return false;
     parameter.value = choice;
     updateResults(true);
-    if (matchMedia("(max-width: 767px)").matches) {
-      const heading = maybe("#component-workbench h2");
-      heading?.focus({ preventScroll: true });
-      heading?.scrollIntoView({ block: "start" });
-    }
+    const heading = maybe("#component-demo-title");
+    heading?.focus({ preventScroll: true });
+    maybe("#component-workbench")?.scrollIntoView({ block: "start" });
     return true;
   }
 

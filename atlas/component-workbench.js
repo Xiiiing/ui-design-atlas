@@ -1,25 +1,34 @@
 // @ts-check
 import { resourcePreview } from "../catalog.js";
 import { embeddedPreviewURL } from "../presentation.js";
+import { coverSrcset, responsiveCovers } from "../preview-covers.js";
 import { icon } from "../icons.js";
 import { escapeHTML as esc } from "./html.js";
 import {
   componentPurpose,
   componentPurposes,
 } from "./library-classification.js";
-import { key } from "./resource-views.js";
+import { coverURL, key } from "./resource-views.js";
 import { element, maybe, all } from "./dom.js";
 
 /** @typedef {import("./types").Resource} Resource */
 /** @typedef {import("./types").BaseDependencies & {saveButton:(resource:Resource)=>string}} Dependencies */
 
 const examples = [
+  "bencho-context-meter",
+  "shadcn-admin-trend-chart",
+  "beui-expandable-tabs",
   "antd-table",
   "antd-form",
-  "beui-expandable-tabs",
-  "shadcn-admin-task-table",
-  "bencho-context-meter",
   "magicui-border-beam",
+];
+const displayOrder = [
+  ...examples,
+  "bencho-slide-confirm",
+  "orbit-card",
+  "libraries-thinking-orb",
+  "effect-atlas-pixel-wipe-button",
+  "ui-moments-gooey-tab-bar",
 ];
 /** @type {WeakMap<HTMLIFrameElement, {ready:()=>void;failed:()=>void}>} */
 const frames = new WeakMap();
@@ -36,32 +45,67 @@ export function chooseExample(resources, pick, searching) {
   );
 }
 
-/** @param {Dependencies} dependencies @param {Resource[]} items @param {Resource} selected @param {boolean} grouped */
-export function componentDirectory({ l, t }, items, selected, grouped) {
-  /** @type {Map<string, Resource[]>} */
-  const groups = new Map();
-  for (const item of items) {
-    const purpose = grouped ? componentPurpose(item) : "";
-    const group = groups.get(purpose);
-    if (group) group.push(item);
-    else groups.set(purpose, [item]);
-  }
-  return `<div class="component-directory"><h2 id="directory-title" tabindex="-1">${t("组件目录", "Component index")}</h2>
-    ${[...groups]
-      .map(
-        ([
+/** @param {Resource[]} items */
+export function orderExamples(items) {
+  const rank = new Map(displayOrder.map((id, index) => [id, index]));
+  return [...items].sort(
+    (a, b) => (rank.get(a.id) ?? rank.size) - (rank.get(b.id) ?? rank.size),
+  );
+}
+
+/** @param {Resource} resource @param {string} sizes */
+function exampleCover(resource, sizes) {
+  const theme =
+    document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  const url = coverURL(resource.cover, theme);
+  const webp = responsiveCovers.has(resource.cover);
+  return `<picture>${webp ? `<source type="image/webp" srcset="${esc(coverSrcset(url))}" sizes="${sizes}">` : ""}<img data-cover="${esc(resource.cover)}" src="${esc(url)}" alt="" loading="lazy" decoding="async" width="${resource.preview.width}" height="${resource.preview.height}"></picture>`;
+}
+
+/** @param {Dependencies} dependencies @param {Resource[]} items @param {Resource} selected @param {{grouped:boolean;searching:boolean;overview:boolean;platform:string}} options */
+export function componentGallery(
+  { l, t, href },
+  items,
+  selected,
+  { grouped, searching, overview, platform },
+) {
+  const groups = grouped
+    ? Object.entries(componentPurposes).map(([purpose, label]) => ({
+        purpose,
+        title: t(...label),
+        entries: items.filter((item) => componentPurpose(item) === purpose),
+      }))
+    : [{ purpose: "", title: "", entries: items }];
+  const title = searching
+    ? t("搜索结果", "Search results")
+    : t("浏览组件", "Browse components");
+  return `<div class="component-gallery${overview ? " is-overview" : ""}"><h2 id="directory-title" tabindex="-1">${title}</h2>
+    ${groups
+      .filter(({ entries }) => entries.length)
+      .map(({ purpose, title, entries }) => {
+        const showAll = overview && entries.length > 3;
+        const shown = showAll ? entries.slice(0, 3) : entries;
+        if (showAll && entries.includes(selected) && !shown.includes(selected))
+          shown[2] = selected;
+        const purposeURL = href("library", "", {
           purpose,
-          group,
-        ]) => `<section class="resource-group directory-group" data-type="directory-${purpose}">
-      ${purpose ? `<h3>${t(...componentPurposes[purpose])}</h3>` : ""}
-      <ul class="comparison-grid directory-list">${group
+          ...(platform !== "all" ? { platform } : {}),
+        });
+        return `<section class="component-group${title ? "" : " ungrouped"}">
+      ${title ? `<header><h3>${title}</h3>${showAll ? `<a class="text-link" href="${purposeURL}" aria-label="${t("查看全部", "See all ")}${title}">${t("查看全部", "See all")}${icon("arrow-right")}</a>` : ""}</header>` : ""}
+      <ul class="component-previews">${shown
         .map(
-          (item) =>
-            `<li class="asset-card" data-resource="${key(item)}"><button type="button" data-component-pick="${item.id}" aria-controls="component-workbench" aria-current="${item.id === selected.id}"><span>${esc(l(item.name))}</span>${icon("chevron-right")}</button></li>`,
+          (
+            item,
+          ) => `<li class="asset-card" data-resource="${key(item)}" ${item.preview.width >= 900 ? "data-wide" : ""}>
+        <button type="button" data-component-pick="${item.id}" aria-controls="component-workbench" aria-current="${item.id === selected.id}">
+          <span class="component-cover">${exampleCover(item, "(max-width: 680px) 48vw, 420px")}</span>
+          <span class="component-caption">${esc(l(item.name))}${icon("arrow-up-right")}</span>
+        </button></li>`,
         )
         .join("")}</ul>
-    </section>`,
-      )
+    </section>`;
+      })
       .join("")}</div>`;
 }
 
@@ -121,19 +165,24 @@ export function showExample(
     ),
   );
   const waitsForDemo = new URL(url, location.href).searchParams.has("item");
-  panel.innerHTML = `<header class="workbench-header"><div>
-    <h2 tabindex="-1">${name}</h2><p>${esc(l(resource.description))}</p>
-    </div>${saveButton(resource)}</header>
-    <button type="button" class="button workbench-index-link">${t("浏览目录", "Browse index")}${icon("arrow-down")}</button>
+  panel.innerHTML = `<header class="workbench-header">
+    <h2 id="component-demo-title" tabindex="-1">${name}</h2>
+    <p>${esc(l(resource.description))}</p>
+    <button type="button" class="workbench-index-link">${t("浏览组件", "Browse components")}${icon("arrow-down")}</button>
+    </header>
     <div class="workbench-stage" data-state="loading">
+      ${exampleCover(resource, "(max-width: 767px) 95vw, 860px")}
       <div class="workbench-loading"><p role="status">${t("正在加载演示…", "Loading demo…")}</p>
         <button type="button" class="button" hidden>${t("重试", "Retry")}</button>
       </div>
       <iframe title="${name}" data-resource="${resource.id}" allow="clipboard-write"></iframe>
     </div>
     <div class="workbench-actions">
-      <a class="button primary" data-open="${key(resource)}" href="${href(resource.type, resource.id)}">${t("打开大画布", "Open full preview")}${icon("arrow-up-right")}</a>
-      <a class="button" data-open="${key(resource)}" data-viewer-tab="code" href="${href(resource.type, resource.id, { tab: "code" })}">${t("查看源码", "View source")}</a>
+      <div class="workbench-controls">
+        <a class="button primary" data-open="${key(resource)}" href="${href(resource.type, resource.id)}">${t("打开大画布", "Open full preview")}${icon("arrow-up-right")}</a>
+        <a class="button" data-open="${key(resource)}" data-viewer-tab="code" href="${href(resource.type, resource.id, { tab: "code" })}">${t("查看源码", "View source")}</a>
+        ${saveButton(resource)}
+      </div>
       <a class="text-link" data-workbench-context ${platform ? "" : "hidden"} href="${href("designs", "", { platform })}">${t("同场景案例", "Designs for this platform")}</a>
     </div>`;
   element(".workbench-index-link", panel).addEventListener("click", () => {

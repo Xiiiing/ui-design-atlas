@@ -91,21 +91,36 @@ test("A mobile gallery retains two rows and the original preview interaction", a
     );
     expect(new Set(rows.map((button) => button.y)).size).toBe(2);
     expect(rows.every((button) => button.height >= 44)).toBe(true);
-    const cards = page.locator("#results .asset-card");
-    await expect(cards.nth(1)).toBeVisible();
-    expect((await cards.nth(1).boundingBox()).x).toBe(
-      (await cards.first().boundingBox()).x,
-    );
+    const firstGroup = page.locator(".component-group").first();
+    const previews = firstGroup.locator(".component-cover");
+    await expect(previews).toHaveCount(3);
+    const [first, second, third] = await Promise.all([
+      previews.first().boundingBox(),
+      previews.nth(1).boundingBox(),
+      previews.nth(2).boundingBox(),
+    ]);
+    expect(first.width).toBeGreaterThan(second.width);
+    expect(second.y).toBe(third.y);
+    expect(third.x).toBeGreaterThan(second.x);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
+    const frame = page.frameLocator(".workbench-stage iframe");
+    const bars = frame.getByRole("button", { name: "Bar", exact: true });
+    await expect(bars).toBeVisible();
+    expect(
+      await bars.evaluate(
+        (button) => button.getBoundingClientRect().bottom <= innerHeight,
+      ),
+    ).toBe(true);
+    await bars.tap();
+    await expect(bars).toHaveAttribute("aria-pressed", "true");
     await page.locator("[data-gallery-choice=input]").tap();
     await page.locator("[name=q]").fill("validated form");
-    const frame = page.frameLocator(".workbench-stage iframe");
     await frame.getByLabel("Username").fill("In-page example");
-    await page.getByRole("button", { name: "Browse index" }).tap();
+    await page.getByRole("button", { name: "Browse components" }).tap();
     await expect(page.locator("#directory-title")).toBeFocused();
     await page.locator("[data-component-pick=antd-form]").tap();
     await expect(page.locator("#component-workbench h2")).toBeFocused();
@@ -137,7 +152,7 @@ test("A mobile gallery retains two rows and the original preview interaction", a
   }
 });
 
-test("The directory drives one live demo and opens the source for the chosen resource", async ({
+test("A visual catalogue follows the live example and opens the chosen source", async ({
   page,
 }) => {
   await page.goto("#library?lang=en");
@@ -146,12 +161,29 @@ test("The directory drives one live demo and opens the source for the chosen res
     "data-state",
     "ready",
   );
-  await expect(page.locator("#results .asset-preview")).toHaveCount(0);
+  const groups = page.locator(".component-group");
+  await expect(groups.locator("h3")).toHaveText([
+    "Input",
+    "Navigation",
+    "Content",
+    "Feedback",
+    "Effects",
+  ]);
+  const stage = await page.locator(".workbench-stage").boundingBox();
+  const firstPreview = page.locator("#results .component-cover img").first();
+  const cover = await firstPreview.boundingBox();
+  expect(cover.y).toBeGreaterThanOrEqual(stage.y + stage.height);
+  await expect(firstPreview).toHaveAttribute("src", /assets\/previews\//);
+  await page.getByRole("link", { name: "See all Input" }).click();
+  await expect(page).toHaveURL(/#library.*purpose=input/);
+  await expect(groups.locator(".component-cover").nth(3)).toBeVisible();
+  await page.goBack();
   await page.locator("[name=q]").fill("validated form");
   const resource = page.locator("[data-component-pick=antd-form]");
   await resource.press("Enter");
   await expect(page).toHaveURL(/q=validated.*demo=antd-form/);
   await expect(resource).toHaveAttribute("aria-current", "true");
+  await expect(page.locator("#component-demo-title")).toBeFocused();
   const username = page
     .frameLocator(".workbench-stage iframe")
     .getByLabel("Username");
