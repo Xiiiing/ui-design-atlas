@@ -69,7 +69,7 @@ test("Platform examples connect screens and components, and combine with technol
   await expect(page).toHaveURL(/#library.*platform=mobile/);
   await page.locator("[data-component-pick=libraries-thinking-orb]").click();
   const component = page.locator(
-    '.workbench-actions [data-open="component:libraries-thinking-orb"]:not([data-viewer-tab])',
+    '.component-trial-actions [data-open="component:libraries-thinking-orb"]:not([data-viewer-tab])',
   );
   await component.click();
   await expect(page).toHaveURL(/#component\/libraries-thinking-orb/);

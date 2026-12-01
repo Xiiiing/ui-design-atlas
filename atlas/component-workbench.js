@@ -1,7 +1,6 @@
 // @ts-check
 import { resourcePreview } from "../catalog.js";
 import { embeddedPreviewURL } from "../presentation.js";
-import { coverSrcset, responsiveCovers } from "../preview-covers.js";
 import { icon } from "../icons.js";
 import { escapeHTML as esc } from "./html.js";
 import {
@@ -9,104 +8,150 @@ import {
   componentPurposes,
 } from "./library-classification.js";
 import { coverURL, key } from "./resource-views.js";
+import { reconcileResults } from "./results.js";
 import { element, maybe, all } from "./dom.js";
 
 /** @typedef {import("./types").Resource} Resource */
 /** @typedef {import("./types").BaseDependencies & {saveButton:(resource:Resource)=>string}} Dependencies */
 
 const examples = [
-  "bencho-context-meter",
-  "shadcn-admin-trend-chart",
+  "antd-form",
   "beui-expandable-tabs",
   "antd-table",
-  "antd-form",
+  "bencho-context-meter",
   "magicui-border-beam",
-];
-const displayOrder = [
-  ...examples,
   "bencho-slide-confirm",
+  "shadcn-admin-trend-chart",
   "orbit-card",
   "libraries-thinking-orb",
   "effect-atlas-pixel-wipe-button",
   "ui-moments-gooey-tab-bar",
 ];
+const rank = new Map(examples.map((id, index) => [id, index]));
+/** @type {Set<string>} */
+const trials = new Set();
+const expanded = new Set();
 /** @type {WeakMap<HTMLIFrameElement, {ready:()=>void;failed:()=>void}>} */
 const frames = new WeakMap();
 
-/** @param {Resource[]} resources @param {string} pick @param {boolean} searching */
-export function chooseExample(resources, pick, searching) {
-  return (
-    resources.find((resource) => resource.id === pick) ||
-    (!searching &&
-      examples
-        .map((id) => resources.find((resource) => resource.id === id))
-        .find(Boolean)) ||
-    resources[0]
-  );
-}
-
 /** @param {Resource[]} items */
 export function orderExamples(items) {
-  const rank = new Map(displayOrder.map((id, index) => [id, index]));
   return [...items].sort(
     (a, b) => (rank.get(a.id) ?? rank.size) - (rank.get(b.id) ?? rank.size),
   );
 }
 
-/** @param {Resource} resource @param {string} sizes */
-function exampleCover(resource, sizes) {
+/** @param {string} purpose */
+function toggleCategory(purpose) {
+  if (expanded.has(purpose)) expanded.delete(purpose);
+  else expanded.add(purpose);
+}
+
+/** @param {HTMLElement} button @param {(url?:boolean)=>void} update */
+export function activate(button, update) {
+  const category = button.dataset.componentMore;
+  const id = category || button.dataset.componentPick;
+  if (!id) return;
+  const selector = `[data-component-${category ? "more" : "pick"}="${CSS.escape(id)}"]`;
+  const trigger = maybe(selector);
+  if (!trigger) return;
+  if (category) toggleCategory(category);
+  else {
+    const field = element("#filters input[name=demo]");
+    if (!(field instanceof HTMLInputElement)) return;
+    if (!trials.delete(id)) trials.add(id);
+    field.value = [...trials].at(-1) || "";
+  }
+  update(!category);
+  maybe(selector)?.focus({ preventScroll: true });
+}
+
+/** @param {Resource} resource */
+function exampleCover(resource) {
   const theme =
     document.documentElement.dataset.theme === "dark" ? "dark" : "light";
   const url = coverURL(resource.cover, theme);
-  const webp = responsiveCovers.has(resource.cover);
-  return `<picture>${webp ? `<source type="image/webp" srcset="${esc(coverSrcset(url))}" sizes="${sizes}">` : ""}<img data-cover="${esc(resource.cover)}" src="${esc(url)}" alt="" loading="lazy" decoding="async" width="${resource.preview.width}" height="${resource.preview.height}"></picture>`;
+  return `<img data-cover="${esc(resource.cover)}" src="${esc(url)}" alt="" loading="lazy" decoding="async" width="${resource.preview.width}" height="${resource.preview.height}">`;
 }
 
-/** @param {Dependencies} dependencies @param {Resource[]} items @param {Resource} selected @param {{grouped:boolean;searching:boolean;overview:boolean;platform:string}} options */
-export function componentGallery(
-  { l, t, href },
+/** @param {HTMLElement} results @param {Dependencies} dependencies @param {Resource[]} items @param {{purpose:string;searching:boolean;overview:boolean;platform:string;demo:string;more:string}} options */
+export function renderGallery(
+  results,
+  dependencies,
   items,
-  selected,
-  { grouped, searching, overview, platform },
+  { purpose, searching, overview, platform, demo, more },
 ) {
-  const groups = grouped
-    ? Object.entries(componentPurposes).map(([purpose, label]) => ({
-        purpose,
-        title: t(...label),
-        entries: items.filter((item) => componentPurpose(item) === purpose),
-      }))
-    : [{ purpose: "", title: "", entries: items }];
-  const title = searching
-    ? t("搜索结果", "Search results")
-    : t("浏览组件", "Browse components");
-  return `<div class="component-gallery${overview ? " is-overview" : ""}"><h2 id="directory-title" tabindex="-1">${title}</h2>
-    ${groups
-      .filter(({ entries }) => entries.length)
-      .map(({ purpose, title, entries }) => {
-        const showAll = overview && entries.length > 3;
-        const shown = showAll ? entries.slice(0, 3) : entries;
-        if (showAll && entries.includes(selected) && !shown.includes(selected))
-          shown[2] = selected;
-        const purposeURL = href("library", "", {
-          purpose,
-          ...(platform !== "all" ? { platform } : {}),
-        });
-        return `<section class="component-group${title ? "" : " ungrouped"}">
-      ${title ? `<header><h3>${title}</h3>${showAll ? `<a class="text-link" href="${purposeURL}" aria-label="${t("查看全部", "See all ")}${title}">${t("查看全部", "See all")}${icon("arrow-right")}</a>` : ""}</header>` : ""}
-      <ul class="component-previews">${shown
-        .map(
-          (
-            item,
-          ) => `<li class="asset-card" data-resource="${key(item)}" ${item.preview.width >= 900 ? "data-wide" : ""}>
-        <button type="button" data-component-pick="${item.id}" aria-controls="component-workbench" aria-current="${item.id === selected.id}">
-          <span class="component-cover">${exampleCover(item, "(max-width: 680px) 48vw, 420px")}</span>
-          <span class="component-caption">${esc(l(item.name))}${icon("arrow-up-right")}</span>
-        </button></li>`,
-        )
-        .join("")}</ul>
-    </section>`;
-      })
-      .join("")}</div>`;
+  const { l, t } = dependencies;
+  const linked = demo && items.find((item) => item.id === demo);
+  if (linked) trials.add(linked.id);
+  /** @type {[string,string,Resource[]][]} */
+  const groups = searching
+    ? [["search", t("搜索结果", "Search results"), items]]
+    : Object.entries(componentPurposes)
+        .filter(([id]) => !purpose || purpose === id)
+        .map(([id, label]) => [
+          id,
+          t(...label),
+          items.filter((item) => componentPurpose(item) === id),
+        ]);
+
+  /** @type {Map<string, Resource>} */
+  const rendered = new Map();
+  const html = groups
+    .filter(([, , group]) => group.length)
+    .map(([id, title, group]) => {
+      const canExpand = overview && group.length > 3;
+      const isExpanded = expanded.has(id);
+      const shown =
+        canExpand && !isExpanded
+          ? group.filter((item, index) => index < 3 || trials.has(item.id))
+          : group;
+      return `<section class="resource-group component-group" data-type="components-${id}" aria-labelledby="component-group-${id}">
+        <header class="component-group-header"><h2 id="component-group-${id}">${title}</h2>
+          ${
+            canExpand
+              ? `<button class="component-group-more" type="button" data-component-more="${id}" aria-controls="component-rows-${id}" aria-expanded="${isExpanded}">
+            ${isExpanded ? t("收起", "Show fewer") : t("查看全部", "See all")} <span>${group.length}</span>
+          </button>`
+              : ""
+          }</header>
+        <ul id="component-rows-${id}" class="comparison-grid component-rows">${shown
+          .map((item) => {
+            rendered.set(item.id, item);
+            return `<li class="asset-card" data-resource="${key(item)}">
+            <button class="component-row" type="button" data-component-pick="${item.id}" aria-expanded="false" aria-controls="component-try-${item.id}">
+              <span class="component-cover">${exampleCover(item)}</span>
+              <span class="component-name">${esc(l(item.name))}</span>
+              <span class="component-try-label" data-try-open>${t("试用", "Try")}${icon("arrow-down")}</span>
+              <span class="component-try-label" data-try-close>${t("收起", "Close")}${icon("x")}</span>
+            </button>
+            <div class="component-trial" id="component-try-${item.id}" hidden></div>
+          </li>`;
+          })
+          .join("")}</ul>
+      </section>`;
+    })
+    .join("");
+  reconcileResults(results, html + (overview ? "" : more));
+
+  for (const row of all(".component-rows > li", results)) {
+    const trigger = element("[data-component-pick]", row);
+    const resource = rendered.get(trigger.dataset.componentPick || "");
+    if (!resource) continue;
+    const panel = element(".component-trial", row);
+    const open = trials.has(resource.id);
+    trigger.setAttribute("aria-expanded", String(open));
+    panel.hidden = !open;
+    if (open) {
+      if (!panel.firstElementChild) mountTrial(panel, dependencies, resource);
+      const context = element("[data-trial-context]", panel);
+      context.hidden = !platform;
+      context.setAttribute(
+        "href",
+        dependencies.href("designs", "", { platform }),
+      );
+    } else panel.replaceChildren();
+  }
 }
 
 /** @param {HTMLIFrameElement} frame */
@@ -124,38 +169,33 @@ function sendTheme(frame) {
 }
 
 window.addEventListener("atlas:shell-theme", () => {
-  const frame = maybe(".workbench-stage iframe");
-  if (frame instanceof HTMLIFrameElement) sendTheme(frame);
+  for (const frame of document.querySelectorAll(".component-trial iframe"))
+    if (frame instanceof HTMLIFrameElement) sendTheme(frame);
 });
 
 window.addEventListener("message", (event) => {
-  if (event.origin !== location.origin) return;
-  const frame = maybe(".workbench-stage iframe");
   if (
-    !(frame instanceof HTMLIFrameElement) ||
-    frame.contentWindow !== event.source ||
-    frame.dataset.resource !== event.data?.resourceId
+    event.origin !== location.origin ||
+    !["atlas:inline-ready", "atlas:inline-error"].includes(event.data?.type)
   )
     return;
-  if (event.data.type === "atlas:inline-ready") frames.get(frame)?.ready();
-  if (event.data.type === "atlas:inline-error") frames.get(frame)?.failed();
+  const root = maybe(
+    '.component-trial iframe[data-resource="' +
+      CSS.escape(String(event.data.resourceId)) +
+      '"]',
+  );
+  if (
+    !(root instanceof HTMLIFrameElement) ||
+    root.contentWindow !== event.source
+  )
+    return;
+  const frame = frames.get(root);
+  if (event.data.type === "atlas:inline-ready") frame?.ready();
+  else frame?.failed();
 });
 
-/** @param {HTMLElement} panel @param {Dependencies} dependencies @param {Resource} resource @param {string} platform */
-export function showExample(
-  panel,
-  { appState, l, href, t, saveButton },
-  resource,
-  platform,
-) {
-  if (panel.dataset.example === resource.id) {
-    const context = element("a[data-workbench-context]", panel);
-    context.hidden = !platform;
-    context.setAttribute("href", href("designs", "", { platform }));
-    return;
-  }
-  panel.dataset.example = resource.id;
-  panel.dataset.resource = key(resource);
+/** @param {HTMLElement} panel @param {Dependencies} dependencies @param {Resource} resource */
+function mountTrial(panel, { appState, l, href, t, saveButton }, resource) {
   const name = esc(l(resource.name));
   const url = embeddedPreviewURL(
     resourcePreview(
@@ -165,33 +205,21 @@ export function showExample(
     ),
   );
   const waitsForDemo = new URL(url, location.href).searchParams.has("item");
-  panel.innerHTML = `<header class="workbench-header">
-    <h2 id="component-demo-title" tabindex="-1">${name}</h2>
+  panel.innerHTML = `<div class="component-trial-tools">
     <p>${esc(l(resource.description))}</p>
-    <button type="button" class="workbench-index-link">${t("浏览组件", "Browse components")}${icon("arrow-down")}</button>
-    </header>
-    <div class="workbench-stage" data-state="loading">
-      ${exampleCover(resource, "(max-width: 767px) 95vw, 860px")}
-      <div class="workbench-loading"><p role="status">${t("正在加载演示…", "Loading demo…")}</p>
+    <div class="component-trial-actions">
+      <a class="button" data-open="${key(resource)}" href="${href(resource.type, resource.id)}">${t("打开大画布", "Open full preview")}${icon("arrow-up-right")}</a>
+      <a class="button" data-open="${key(resource)}" data-viewer-tab="code" href="${href(resource.type, resource.id, { tab: "code" })}">${t("查看源码", "View source")}</a>
+      ${saveButton(resource)}
+      <a class="text-link" data-trial-context hidden>${t("同场景案例", "Designs for this platform")}</a>
+    </div></div>
+    <div class="component-trial-stage" data-state="loading">
+      <div class="component-trial-status"><p role="status">${t("正在加载演示…", "Loading demo…")}</p>
         <button type="button" class="button" hidden>${t("重试", "Retry")}</button>
       </div>
       <iframe title="${name}" data-resource="${resource.id}" allow="clipboard-write"></iframe>
-    </div>
-    <div class="workbench-actions">
-      <div class="workbench-controls">
-        <a class="button primary" data-open="${key(resource)}" href="${href(resource.type, resource.id)}">${t("打开大画布", "Open full preview")}${icon("arrow-up-right")}</a>
-        <a class="button" data-open="${key(resource)}" data-viewer-tab="code" href="${href(resource.type, resource.id, { tab: "code" })}">${t("查看源码", "View source")}</a>
-        ${saveButton(resource)}
-      </div>
-      <a class="text-link" data-workbench-context ${platform ? "" : "hidden"} href="${href("designs", "", { platform })}">${t("同场景案例", "Designs for this platform")}</a>
     </div>`;
-  element(".workbench-index-link", panel).addEventListener("click", () => {
-    const heading = maybe("#directory-title");
-    heading?.focus({ preventScroll: true });
-    heading?.scrollIntoView({ block: "start" });
-  });
-
-  const stage = element(".workbench-stage", panel);
+  const stage = element(".component-trial-stage", panel);
   const frame = stage.querySelector("iframe");
   if (!frame) return;
   const status = element("[role=status]", stage);
@@ -226,13 +254,4 @@ export function showExample(
   };
   retry.addEventListener("click", start);
   start();
-}
-
-/** @param {HTMLElement} results @param {string} id */
-export function markExample(results, id) {
-  for (const button of all("[data-component-pick]", results))
-    button.setAttribute(
-      "aria-current",
-      String(button.dataset.componentPick === id),
-    );
 }

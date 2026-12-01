@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { openClassification } from "./navigation.mjs";
 
-test("Phone gallery keeps two purpose rows, a visible live stage and easy access to systems", async ({
+test("Phone gallery shows multiple samples and opens a trial at its row", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -23,9 +23,18 @@ test("Phone gallery keeps two purpose rows, a visible live stage and easy access
       ({ left, right, height }) => left >= 0 && right <= 390 && height >= 44,
     ),
   ).toBe(true);
-  const stage = page.locator(".workbench-stage");
-  await expect(stage).toHaveAttribute("data-state", "ready");
-  expect((await stage.boundingBox()).y).toBeLessThan(844 * 0.55);
+  const first = page.locator(".component-row").first();
+  await expect(first).toBeInViewport();
+  await expect(page.locator(".component-row").nth(2)).toBeInViewport();
+  await expect(page.locator(".component-trial iframe")).toHaveCount(0);
+  const top = (await first.boundingBox()).y;
+  await first.click();
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator(".component-trial-stage")).toHaveAttribute(
+    "data-state",
+    "ready",
+  );
+  expect(Math.abs((await first.boundingBox()).y - top)).toBeLessThan(2);
   await page.locator("[data-primary-view=designs]").click();
   await page.locator("[data-gallery-choice=page]").click();
   await expect(page).toHaveURL(/#designs.*scope=page/);

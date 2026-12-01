@@ -494,7 +494,7 @@ document.addEventListener("click", async (e) => {
   if (handleNavigationClick(e)) return;
   const b = e.target.closest("button");
   if (!b) return;
-  if (b.hasAttribute("data-component-pick")) {
+  if (b.matches("[data-component-pick], [data-component-more]")) {
     listInput.flush();
     pickExample(b);
     return;

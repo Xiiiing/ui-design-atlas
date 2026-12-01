@@ -224,7 +224,7 @@ export function createBrowse({
 
   function listing() {
     const results = '<div id="results" class="browse-results" aria-live="polite"></div>';
-    return `${isGallery(appState.route.view) ? "" : browseIntro()}${savedDomains()}<section class="market-collection" id="collection">${browseFilters()}${appState.route.view === "designs" ? '<div id="scenario-workflow"></div>' : ""}${appState.route.view === "library" ? '<section id="component-workbench" aria-labelledby="component-demo-title" hidden></section>' : ""}${results}</section>`;
+    return `${isGallery(appState.route.view) ? "" : browseIntro()}${savedDomains()}<section class="market-collection" id="collection">${browseFilters()}${appState.route.view === "designs" ? '<div id="scenario-workflow"></div>' : ""}${results}</section>`;
   }
 
   function browseFilters() {
@@ -581,46 +581,35 @@ export function createBrowse({
       element("span", link).textContent = String(
         extra.counts[link.dataset.savedDomain || "all"] || 0,
       );
-    const panel = maybe("#component-workbench");
     const results = element("#results");
     const more = items.length > appState.limit
       ? `<button class="button load-more" data-more>${t("再看一些", "Explore more")} ${icon("arrow-down")}</button>` : "";
-    if (panel && layout === "library" && items.length && workbench) {
-      const selected = workbench.chooseExample(items, values.demo, searching);
-      panel.hidden = false;
-      const deps = { appState, saveButton, l, t, href };
-      workbench.showExample(panel, deps, selected, Object.hasOwn(platforms, platform) ? platform : "");
-      const grouped = !searching && !selections(values.purpose).length;
-      const overview = grouped && appState.limit === 24 &&
+    if (layout === "library" && items.length && workbench) {
+      const overview = !searching && !selections(values.purpose).length &&
         Object.keys(filterParameters()).every((name) => name === "platform" || name === "demo");
-      const listed = overview ? ordered : visible.includes(selected) ? visible : [...visible, selected];
-      const signature = JSON.stringify([listed.map((item) => item.id), grouped, searching, overview, platform]);
-      if (results.dataset.directory !== signature) {
-        reconcileResults(results, workbench.componentGallery(deps, listed, selected, { grouped, searching, overview, platform }) + more);
-        results.dataset.directory = signature;
-      } else workbench.markExample(results, selected.id);
+      const linked = ordered.find((item) => item.id === values.demo);
+      const listed = overview ? ordered : linked && !visible.includes(linked) ? [...visible, linked] : visible;
+      workbench.renderGallery(results, { appState, saveButton, l, t, href }, listed, {
+        purpose: values.purpose === "all" ? "" : values.purpose,
+        searching, overview, demo: values.demo,
+        platform: Object.hasOwn(platforms, platform) ? platform : "",
+        more,
+      });
       updateFilterChips();
       updateFacetCounts();
       return;
     }
-    if (panel) {
-      panel.hidden = true;
-      panel.replaceChildren();
-      delete panel.dataset.example;
-      delete panel.dataset.resource;
-      delete results.dataset.directory;
-    }
-    if (panel && layout === "library" && !workbench && !panel.dataset.loading) {
-      panel.dataset.loading = "true";
+    if (layout === "library" && !workbench && !results.dataset.loading) {
+      results.dataset.loading = "true";
       void import("./component-workbench.js").then((module) => {
         workbench = module;
-        if (panel.isConnected) updateResults();
+        if (results.isConnected) updateResults();
       }).catch(() => {
-        panel.dataset.loading = "failed";
-        if (panel.isConnected) updateResults();
+        results.dataset.loading = "failed";
+        if (results.isConnected) updateResults();
       });
     }
-    if (panel && layout === "library" && !workbench && panel.dataset.loading === "true" && items.length) {
+    if (layout === "library" && !workbench && results.dataset.loading === "true" && items.length) {
       results.innerHTML = `<p role="status">${t("正在加载组件预览…", "Loading component previews…")}</p>`;
       updateFilterChips();
       updateFacetCounts();
@@ -636,20 +625,6 @@ export function createBrowse({
     observeCards();
   }
 
-  /** @param {HTMLElement} button */
-  function pickExample(button) {
-    const choice = button.dataset.componentPick;
-    if (!choice || !maybe(`[data-component-pick="${CSS.escape(choice)}"]`)) return false;
-    const parameter = element("#filters input[name=demo]");
-    if (!(parameter instanceof HTMLInputElement)) return false;
-    parameter.value = choice;
-    updateResults(true);
-    const heading = maybe("#component-demo-title");
-    heading?.focus({ preventScroll: true });
-    maybe("#component-workbench")?.scrollIntoView({ block: "start" });
-    return true;
-  }
-
   function restoreFilters() {
     for (const el of all(
       "#filters select, #filters input:is([name=category], [name=visual])",
@@ -658,5 +633,8 @@ export function createBrowse({
         el.value = appState.route.params.get(el.name) || "all";
     updateResults();
   }
-  return { listing, filtered, updateResults, restoreFilters, pickExample };
+  return { listing, filtered, updateResults, restoreFilters,
+    /** @param {HTMLElement} button */
+    pickExample: (button) => workbench?.activate(button, updateResults),
+  };
 }

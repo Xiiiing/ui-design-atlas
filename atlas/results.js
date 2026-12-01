@@ -3,7 +3,7 @@
 /** @param {Element} element */
 function identity(element) {
   if (element.hasAttribute("data-resource"))
-    return `resource:${element.getAttribute("data-resource")}`;
+    return `resource:${element.localName}:${element.getAttribute("data-resource")}`;
   if (element.hasAttribute("data-type"))
     return `group:${element.getAttribute("data-type")}`;
   return element.tagName + ":" + element.className;

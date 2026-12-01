@@ -46,7 +46,7 @@ test("Primary navigation keeps current scroll and restores each section and hist
   page,
 }) => {
   await page.goto("#library?lang=en");
-  await page.locator("[data-more]").click();
+  await page.locator("[data-component-more=input]").click();
   await page.evaluate(() => scrollTo(0, 650));
   await expect(page.locator("#topbar")).toHaveClass("is-compact");
   const start = await page.evaluate(() => scrollY);
@@ -68,6 +68,7 @@ test("Primary navigation keeps current scroll and restores each section and hist
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(420);
   await page.goForward();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(start);
+  await page.locator("[data-component-pick=antd-form]").click();
   const preview = page.getByRole("link", { name: "Open full preview" });
   await preview.click();
   await page.goBack();
