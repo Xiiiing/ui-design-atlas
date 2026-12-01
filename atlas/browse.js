@@ -147,7 +147,7 @@ export function createBrowse({
     const requested = appState.route.params.get("platform") || "";
     const active = Object.hasOwn(platforms, requested) ? requested : "all";
     const buttons = Object.entries({
-      all: ["全部场景", "All platforms"],
+      all: ["全部场景", "All"],
       ...platforms,
     }).map(([id, [zh, en]]) =>
       `<button type="button" data-platform-choice="${id}" aria-pressed="${active === id}">${t(zh, en)}</button>`,
@@ -232,11 +232,16 @@ export function createBrowse({
     const contentOnly = savedContentOnly();
     const gallery = isGallery(appState.route.view);
     const typeCounts = gallery ? new Map() : countsFor("type");
-    const search = `<label class="market-search">${icon("search")}<input name="q" type="search" aria-label="${appState.route.view === "favorites" ? t("搜索收藏", "Search saved") : t("搜索 UI", "Search UI")}" placeholder="${appState.route.view === "designs" ? t("搜索页面、场景或案例", "Find a page, scenario or system") : t("搜索组件、用途或名称", "Find a component or purpose")}" value="${esc(appState.route.params.get("q") || "")}"><button class="icon-button" type="submit" aria-label="${t("搜索", "Search")}">${icon("arrow-right")}</button></label>`;
+    const searchLabel = appState.route.view === "favorites"
+      ? t("搜索收藏", "Search saved")
+      : appState.route.view === "library"
+        ? t("搜索组件", "Search components")
+        : t("搜索界面", "Search interfaces");
+    const search = `<label class="market-search">${icon("search")}<input name="q" type="search" aria-label="${appState.route.view === "favorites" ? searchLabel : t("搜索 UI", "Search UI")}" placeholder="${searchLabel}" value="${esc(appState.route.params.get("q") || "")}"><button class="icon-button" type="submit" aria-label="${t("搜索", "Search")}">${icon("arrow-right")}</button></label>`;
     const filter = `<div class="catalog-facets"><button type="button" class="button advanced-filters-toggle" data-advanced-filters aria-controls="advanced-filters" aria-expanded="${expanded}" aria-label="${t("更多筛选", "More filters")}">${icon("sliders-horizontal")}${t("筛选", "Filters")}</button></div>`;
     const legacyTypes = () => `<nav class="market-tabs" data-shell-group data-shell-key="market-types" aria-label="${t("资源类型", "Resource types")}">${Object.entries(viewModes).map(([v, labels]) => `<a href="${modeURL(v)}" data-market-mode="${v}" class="${activeMode() === v ? "active" : ""}" ${activeMode() === v ? 'aria-current="page"' : ""}>${t(...labels)}<span>${typeCount(typeCounts, v)}</span></a>`).join("")}</nav>`;
     return `<form id="filters" class="market-filters${contentOnly ? " content-only-filters" : ""}" data-expanded="${expanded}">${appState.route.view === "favorites" ? `<input type="hidden" name="domain" value="${savedDomain()}">` : ""}
-  ${gallery ? `<div class="gallery-topline"><h1>${appState.route.view === "designs" ? t("界面设计", "Interface design") : t("组件", "Components")}</h1>${search}</div>${platformChoices()}<div class="gallery-toolbar">${galleryChoices()}${filter}</div>` : `<div class="catalog-toolbar">${legacyTypes()}${search}${filter}</div>`}
+  ${gallery ? `<h1 class="sr-only">${appState.route.view === "designs" ? t("界面设计", "Interface design") : t("组件", "Components")}</h1><div class="gallery-topline">${platformChoices()}<div class="gallery-search-tools">${search}${filter}</div></div><div class="gallery-toolbar">${galleryChoices()}</div>` : `<div class="catalog-toolbar">${legacyTypes()}${search}${filter}</div>`}
   ${!gallery && appState.route.params.has("platform") ? `<input type="hidden" name="platform" value="${esc(appState.route.params.get("platform") || "")}">` : ""}
   ${collection ? `<input type="hidden" name="collection" value="${collection.id}">` : ""}
   <input type="hidden" name="compare" value="${appState.route.params.get("compare") === "cards" ? "cards" : ""}">
@@ -477,6 +482,8 @@ export function createBrowse({
         .then((module) => {
           mountWorkflow = module.mountWorkflow;
           render();
+          if (target.isConnected && target.dataset.platform === scene)
+            updateResults();
         })
         .catch(() => {
           if (!target.isConnected || target.dataset.platform !== scene) return;
@@ -507,7 +514,6 @@ export function createBrowse({
       savedContentOnly(),
     );
     const domain = appState.route.view === "favorites" ? savedDomain() : "ui";
-    const items = domain === "tool" || domain === "guidance" ? [] : filtered();
     const platform = values.platform || "all";
     const onlyPlatform = Object.keys(filterParameters()).every((name) => name === "platform");
     updateWorkflow(onlyPlatform && Object.hasOwn(platforms, platform) ? platform : "");
@@ -521,6 +527,14 @@ export function createBrowse({
             Object.keys(filterParameters()).every((name) => name === "q")
           ? "mixed"
           : "";
+    const workflow = layout === "designs" ? maybe("#scenario-workflow [data-workflow]") : null;
+    const featured = new Set(workflow ? [
+      workflow.dataset.workflow,
+      ...[...all("[data-case-page]", workflow)].map((link) => link.dataset.workflowLink),
+    ] : []);
+    const items = domain === "tool" || domain === "guidance"
+      ? []
+      : filtered().filter((resource) => !featured.has(resource.id));
     let ordered = items;
     if (layout === "designs" && !values.q?.trim() && !selections(values.scope).length) {
       // Make the full-system collection visible alongside pages on the first row.
@@ -552,7 +566,8 @@ export function createBrowse({
       );
     reconcileResults(
       element("#results"),
-      `${resultsSummary(visible.length + extra.count, items.length + extra.count)}${items.length + extra.count ? `${resultGroups(visible, layout)}${extra.html}${items.length > appState.limit ? `<button class="button load-more" data-more>${t("再看一些", "Explore more")} ${icon("arrow-down")}</button>` : ""}` : `<div class="market-empty">${icon("search")}<h2 tabindex="-1">${t("换个关键词试试", "Try another search")}</h2><p>${t("也可以清空筛选，看看其他界面。", "Clear the filters to discover more interfaces.")}</p><button class="button" data-reset-filters>${t("清空筛选", "Clear filters")}</button></div>`}`,
+      workflow && !items.length ? "" :
+        `${resultsSummary(visible.length + extra.count, items.length + extra.count)}${items.length + extra.count ? `${resultGroups(visible, layout)}${extra.html}${items.length > appState.limit ? `<button class="button load-more" data-more>${t("再看一些", "Explore more")} ${icon("arrow-down")}</button>` : ""}` : `<div class="market-empty">${icon("search")}<h2 tabindex="-1">${t("调整搜索或筛选", "Adjust search or filters")}</h2><button class="button" data-reset-filters>${t("清空筛选", "Clear filters")}</button></div>`}`,
     );
     updateFilterChips();
     updateFacetCounts();

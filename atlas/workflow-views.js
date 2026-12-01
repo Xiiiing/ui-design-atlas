@@ -3,7 +3,6 @@ import { findResource, getCase } from "../catalog.js";
 import { icon } from "../icons.js";
 import { coverURL, key } from "./resource-views.js";
 import { escapeHTML as esc } from "./html.js";
-import { platforms } from "./library-classification.js";
 
 const workflows = {
   web: {
@@ -53,7 +52,6 @@ export function mountWorkflow(target, { href, l, t }, platform, theme) {
   );
   target.innerHTML = `<section class="scenario-workflow" data-workflow="${system.id}" aria-labelledby="workflow-title">
     <div class="workflow-header"><div>
-      <p>${t(...platforms[platform])} · ${t("完整流程", "Example flow")}</p>
       <h2 id="workflow-title">${title}</h2>
       <p>${esc(l(system.description))}</p>
     </div><a class="button" href="${href("case", system.id)}" data-open="${key(system)}" data-workflow-link="${system.id}">${t("体验完整案例", "Open full example")} ${icon("arrow-up-right")}</a></div>

@@ -25,6 +25,13 @@ test("The public catalogue has one primary home per resource", async ({
     "data-resource",
     "component:magicui-border-beam",
   );
+  await expect(
+    page.locator("#results .asset-type, #results .asset-libraries"),
+  ).toHaveCount(0);
+  await expect(page.locator("#results .asset-caption a")).toHaveCSS(
+    "font-size",
+    "16px",
+  );
 
   await page.locator("[data-primary-view=designs]").click();
   await page.locator("[data-gallery-choice=case]").click();
@@ -39,10 +46,14 @@ test("The public catalogue has one primary home per resource", async ({
 
   await page.locator("[data-primary-view=prompts]").click();
   await expect(page.locator(".prompt-grid .guidance-card")).toHaveCount(4);
+  await expect(
+    page.locator(".prompt-grid :is(.guidance-kind, .guidance-card-footer)"),
+  ).toHaveCount(0);
   await page.locator("[data-content-filter=task][data-value=improve]").click();
   await expect(page.locator(".prompt-grid .guidance-card")).toHaveCount(1);
   await page.locator(".prompt-grid h2 a").click();
   await expect(page.locator(".guidance-reading")).toBeVisible();
+  await expect(page.locator(".guidance-status")).toBeVisible();
   await page.getByRole("link", { name: /返回提示词/ }).click();
   await expect(page.locator(".prompt-grid .guidance-card")).toHaveCount(1);
   await expect(
@@ -74,6 +85,10 @@ test("A mobile gallery retains two rows and the original preview interaction", a
     );
     expect(new Set(rows.map((button) => button.y)).size).toBe(2);
     expect(rows.every((button) => button.height >= 44)).toBe(true);
+    const cards = page.locator("#results .asset-card");
+    expect((await cards.nth(1).boundingBox()).x).toBe(
+      (await cards.first().boundingBox()).x,
+    );
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

@@ -25,17 +25,22 @@ export function createResourceDetails({ appState, t, href, l }) {
         : null;
     const principle = r.principle || c?.principle;
     const rules = r.rules || c?.rules;
+    const useCase = l(r.useCases || c?.scene);
+    const useCaseHTML = useCase && useCase !== l(r.description)
+      ? `<section class="detail-section"><h3>${t("适用场景", "Use cases")}</h3><p>${esc(useCase)}</p></section>`
+      : "";
     const linked = guidanceForResource(key(r));
     const linkedHTML = linked.length
       ? `<section class="detail-section related-guidance"><h3>${t("相关设计指导", "Related guidance")}</h3>${linked.map((g) => `<a class="text-link" href="${href("guidance", g.id)}">${esc(l(g.name))}${icon("arrow-up-right")}</a>`).join("")}<a class="button" href="${href("compose", "", { reference: key(r) })}">${t("加入提示词组合", "Use in a prompt")}</a></section>`
       : "";
-    return `<section class="detail-section"><h3>${t("适用场景", "Use cases")}</h3><p>${esc(l(r.useCases || c?.scene || r.description))}</p></section><section class="detail-section"><h3>${t("设计解读 · 本站整理", "Design notes · Atlas interpretation")}</h3><p>${esc(l(principle) || l(r.description))}</p>${
+    const notes = principle || rules ? `<section class="detail-section"><h3>${t("设计解读 · 本站整理", "Design notes · Atlas interpretation")}</h3>${principle ? `<p>${esc(l(principle))}</p>` : ""}${
       rules
         ? `<ul>${l(rules)
             .map((x) => `<li>${esc(x)}</li>`)
             .join("")}</ul>`
         : ""
-    }</section>${promptHTML}${provenance(r)}${linkedHTML}`;
+    }</section>` : "";
+    return `${useCaseHTML}${notes}${promptHTML}${provenance(r)}${linkedHTML}`;
   }
 
   /** @param {import("./types").Resource} r */
@@ -70,19 +75,19 @@ export function createResourceDetails({ appState, t, href, l }) {
               (x.category === r.category || x.sourceId === r.sourceId),
           )
           .slice(0, 6);
-    const pages =
+    const pages = appState.detailResource?.type === "case" ? [] :
       c?.pages
         .map((p) => findResource(p.id, "page"))
         .filter((r) => r !== undefined) || [];
-    return `<section class="detail-section" id="related"><h3>${t(c ? "可复用组件" : "相关资源", c ? "Reusable components" : "Related resources")}</h3><div class="related-list">${parts
+    const partLinks = parts
       .filter((x) => x.id !== r.id)
       .map(
         (x) =>
           `<a href="${href(x.type, x.id)}" data-related="${key(x)}"><span>${esc(l(x.name))}</span>${icon("arrow-up-right")}</a>`,
       )
-      .join(
-        "",
-      )}</div>${c && pages.length ? `<h3>${t("所属系统与页面", "System & pages")}</h3><div class="related-list"><a href="${href("case", c.id)}" data-related="case:${c.id}">${esc(l(c.name))} ${icon("layout-template")}</a>${pages.map((x) => `<a href="${href(x.type, x.id)}" data-related="${key(x)}">${esc(l(x.name))}${icon("arrow-up-right")}</a>`).join("")}</div>` : ""}</section>`;
+      .join("");
+    if (!partLinks && !pages.length) return "";
+    return `<section class="detail-section" id="related">${partLinks ? `<h3>${t(c ? "可复用组件" : "相关资源", c ? "Reusable components" : "Related resources")}</h3><div class="related-list">${partLinks}</div>` : ""}${c && pages.length ? `<h3>${t("所属系统与页面", "System & pages")}</h3><div class="related-list"><a href="${href("case", c.id)}" data-related="case:${c.id}">${esc(l(c.name))} ${icon("layout-template")}</a>${pages.map((x) => `<a href="${href(x.type, x.id)}" data-related="${key(x)}">${esc(l(x.name))}${icon("arrow-up-right")}</a>`).join("")}</div>` : ""}</section>`;
   }
 
   function caseDirectory() {

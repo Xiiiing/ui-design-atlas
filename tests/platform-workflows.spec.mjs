@@ -74,7 +74,8 @@ test("Platform examples connect screens and components, and combine with technol
   await expect(component).toBeFocused();
   await page.locator('[data-primary-view="designs"]').click();
   await expect(page).toHaveURL(/#designs.*platform=mobile/);
-  await expect(page.locator("#results .asset-card")).toHaveCount(5);
+  await expect(workflow.locator(".phone-rail a")).toHaveCount(4);
+  await expect(page.locator("#results")).toBeEmpty();
 
   await page.getByRole("button", { name: "More filters" }).click();
   await expect(

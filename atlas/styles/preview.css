@@ -456,9 +456,6 @@ body.is-experience {
   min-width: 32px;
   height: 32px;
 }
-.experience-viewer #inspector > .resource-tags {
-  padding: 0 24px 16px;
-}
 .experience-viewer .inspector-content {
   padding: 0 24px 24px;
 }
@@ -617,14 +614,16 @@ html:has(body.is-experience) {
   border-block: 1px solid var(--line);
 }
 .prompt-disclosure summary,
-.provenance summary {
+.provenance summary,
+.detail-tags summary {
   cursor: pointer;
   padding: 12px 0;
   font-size: 14px;
   font-weight: 500;
 }
 .prompt-disclosure summary::marker,
-.provenance summary::marker {
+.provenance summary::marker,
+.detail-tags summary::marker {
   color: var(--action);
 }
 .provenance-content {
