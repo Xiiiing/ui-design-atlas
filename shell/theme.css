@@ -88,6 +88,8 @@ html[data-theme="dark"] {
   --panel: hsl(var(--card));
   --surface: hsl(var(--muted));
   --surface-strong: hsl(var(--secondary));
+  --stage: color-mix(in srgb, var(--canvas) 45%, var(--surface));
+  --action-wash: color-mix(in srgb, var(--action) 10%, var(--panel));
   --ink: hsl(var(--foreground));
   --muted-text: hsl(var(--muted-foreground));
   --line: hsl(var(--border));
@@ -104,6 +106,13 @@ html[data-theme="dark"] {
   --grid-dot: hsl(var(--border));
   --control-radius: 8px;
   --card-radius: 12px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --touch-target: 44px;
+  --reading-width: 72ch;
   --page-width: 1280px;
   --section-space: 64px;
   --page-intro-start: clamp(24px, 4.25vw, 60px);

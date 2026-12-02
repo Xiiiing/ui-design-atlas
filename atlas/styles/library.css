@@ -13,11 +13,18 @@
   text-wrap: balance;
 }
 
+.gallery-heading p {
+  margin: var(--space-2) 0 0;
+  color: var(--muted-text);
+  font-size: clamp(14px, 1.5vw, 17px);
+  text-wrap: pretty;
+}
+
 .library-intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: 8px clamp(20px, 4vw, 56px);
+  gap: var(--space-2) clamp(20px, 4vw, 56px);
   padding-bottom: var(--page-intro-end);
   border-bottom: 1px solid var(--line);
 }
@@ -25,8 +32,6 @@
 .library-intro p {
   grid-area: 2 / 1;
   margin: 0;
-  color: var(--muted-text);
-  font-size: clamp(14px, 1.5vw, 17px);
 }
 
 .library-intro .market-search {
@@ -36,6 +41,7 @@
   margin: 0;
   border-radius: var(--card-radius);
   background: var(--panel);
+  box-shadow: var(--shadow-sm);
 }
 
 .library-intro .market-search input {
@@ -54,14 +60,14 @@
   padding: 5px 11px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--panel);
+  background: var(--stage);
   color: var(--muted-text);
   font-size: 13px;
 }
 
 .library-search-suggestions button:hover {
-  color: var(--ink);
-  background: var(--surface);
+  color: var(--action);
+  background: var(--action-wash);
 }
 
 .atlas-gallery #filters:has(.library-intro) .gallery-search-tools {
@@ -73,7 +79,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 .gallery-topline {
   margin-bottom: 8px;
@@ -111,6 +117,12 @@
 .gallery-toolbar {
   margin-bottom: clamp(14px, 2.2vw, 28px);
 }
+.atlas-gallery .gallery-toolbar {
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--stage);
+}
 .platform-choices {
   display: flex;
   flex-wrap: wrap;
@@ -145,7 +157,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  --selection-fill: var(--ink);
+  --selection-fill: var(--action-wash);
   --selection-stroke: transparent;
   --selection-radius: 7px;
 }
@@ -161,12 +173,14 @@
 }
 .gallery-choice-strip button:hover {
   color: var(--ink);
+  background: var(--stage);
 }
 .gallery-choice-strip button[aria-pressed="true"] {
-  color: var(--panel);
+  color: var(--action);
+  background: transparent;
 }
 .gallery-choice-strip:not(.selection-group) button[aria-pressed="true"] {
-  background: var(--ink);
+  background: var(--action-wash);
 }
 .gallery-choice-strip button:disabled {
   opacity: 0.45;
@@ -308,6 +322,7 @@
   }
   .atlas-gallery .gallery-toolbar {
     margin-bottom: 8px;
+    padding: 4px;
   }
   .gallery-topline .market-search input {
     font-size: 16px;

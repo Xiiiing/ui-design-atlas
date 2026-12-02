@@ -321,9 +321,9 @@ html[data-theme="dark"] .brand-mark.brand-dark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-height: 36px;
-  padding: 7px 12px;
+  padding: 7px var(--space-3);
   border: 1px solid var(--line);
   border-radius: var(--control-radius);
   background: var(--panel);
@@ -335,6 +335,7 @@ html[data-theme="dark"] .brand-mark.brand-dark {
 }
 .button:hover {
   background: var(--surface);
+  border-color: var(--line-strong);
 }
 .button.primary {
   background: var(--action);
@@ -343,6 +344,7 @@ html[data-theme="dark"] .brand-mark.brand-dark {
 }
 .button.primary:hover {
   background: var(--primary-hover);
+  border-color: var(--action);
 }
 .button-row {
   display: flex;
@@ -382,16 +384,17 @@ html[data-theme="dark"] .brand-mark.brand-dark {
   align-items: center;
   gap: 10px;
   min-height: 42px;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
+  border-radius: var(--control-radius);
+  background: var(--panel);
   color: var(--muted-text);
   flex: 1;
   max-width: 480px;
   margin-right: auto;
 }
 .market-search:focus-within {
+  border-color: var(--focus);
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
@@ -591,8 +594,8 @@ kbd {
   height: 260px;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
+  border-radius: var(--card-radius);
+  background: var(--stage);
   transition: border-color 150ms;
 }
 .asset-card:hover .asset-preview,

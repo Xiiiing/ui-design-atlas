@@ -19,7 +19,7 @@
   height: 60px;
   min-height: 60px;
   gap: 40px;
-  padding: 8px 32px;
+  padding: var(--space-2) var(--space-8);
 }
 .market-navigation {
   gap: 24px;
@@ -49,8 +49,8 @@
 .market-header .language-trigger,
 .market-header .saved-shortcut,
 .market-header-actions > [data-search] {
-  width: 44px;
-  height: 44px;
+  width: var(--touch-target);
+  height: var(--touch-target);
   padding: 0;
 }
 .market-header .saved-shortcut {

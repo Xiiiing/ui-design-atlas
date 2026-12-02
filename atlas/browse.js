@@ -248,7 +248,7 @@ export function createBrowse({
     const legacyTypes = () => `<nav class="market-tabs" data-shell-group data-shell-key="market-types" aria-label="${t("资源类型", "Resource types")}">${Object.entries(viewModes).map(([v, labels]) => `<a href="${modeURL(v)}" data-market-mode="${v}" class="${activeMode() === v ? "active" : ""}" ${activeMode() === v ? 'aria-current="page"' : ""}>${t(...labels)}<span>${typeCount(typeCounts, v)}</span></a>`).join("")}</nav>`;
     const galleryFilters = () => `${library
       ? `<header class="gallery-heading library-intro"><h1>${t("组件库", "Component library")}</h1><p>${t("按用途找组件，直接试用交互。", "Find components by purpose and try them in place.")}</p>${search}<div class="library-search-suggestions"></div></header>`
-      : `<header class="gallery-heading"><h1>${t("界面设计", "Interface design")}</h1></header>`}
+      : `<header class="gallery-heading"><h1>${t("界面设计", "Interface design")}</h1><p>${t("按平台浏览单页界面和多屏流程。", "Browse individual screens and complete flows by platform.")}</p></header>`}
       <div class="gallery-topline">${platformChoices()}<div class="gallery-search-tools">${library ? "" : search}${filter}</div></div>
       <div class="gallery-toolbar">${galleryChoices()}</div>`;
     return `<form id="filters" class="market-filters${contentOnly ? " content-only-filters" : ""}" data-expanded="${expanded}">${appState.route.view === "favorites" ? `<input type="hidden" name="domain" value="${savedDomain()}">` : ""}
