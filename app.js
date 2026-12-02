@@ -1,4 +1,3 @@
-import { createFullscreen } from "./atlas/fullscreen.js";
 // @ts-check
 import { element, maybe, all } from "./atlas/dom.js";
 import {
@@ -36,9 +35,8 @@ import { createNavigation } from "./atlas/navigation.js";
 import { createClipboard } from "./atlas/clipboard.js";
 import { createResourceViews } from "./atlas/resource-views.js";
 
-import { createPreviewActions } from "./atlas/preview-actions.js";
-import { createSourceActions } from "./atlas/source-actions.js";
 import { createLazyViewer } from "./atlas/viewer-loader.js";
+import { isGallery } from "./atlas/library-classification.js";
 import { createBrowse } from "./atlas/browse.js";
 
 /** @type {import("./atlas/types").AppState} */
@@ -72,6 +70,46 @@ let guidanceSerial = 0;
 let savedContent;
 /** @type {Promise<void>|undefined} */
 let savedLoad;
+function renderHome() {
+  const serial = guidanceSerial;
+  appState.originBrowse = null;
+  document.title = "UI Design Atlas";
+  replaceShellHTML(main, "");
+  void import("./atlas/home.js")
+    .then(({ mountHome }) => {
+      if (serial !== guidanceSerial) return;
+      mountHome(main, {
+        href,
+        l,
+        t,
+        shellTheme,
+        params: appState.route.params,
+        updateLocation(params) {
+          history.replaceState(
+            history.state,
+            "",
+            href("home", "", Object.fromEntries(params)),
+          );
+          appState.route = parse();
+          appState.renderedNavigation =
+            location.href + JSON.stringify(history.state);
+        },
+      });
+      const browse = history.state?.browse;
+      if (browse) {
+        scrollBrowseTo(browse.scroll);
+        if (browse.workflowFocus === "home-case")
+          maybe("[data-exhibit-open]")?.focus({ preventScroll: true });
+      }
+    })
+    .catch(() => {
+      if (serial === guidanceSerial)
+        replaceShellHTML(
+          main,
+          `<p role="alert">${t("案例展台加载失败。", "The exhibition could not be loaded.")} <a href="${href("library")}">${t("浏览组件库", "Browse components")}</a></p>`,
+        );
+    });
+}
 function renderGuidance() {
   const serial = ++guidanceSerial;
   replaceShellHTML(main, `<p role="status">${t("正在加载…", "Loading…")}</p>`);
@@ -123,7 +161,7 @@ const l = (v) =>
     : v;
 
 /** @type {import("./atlas/types").Href} */
-const href = (view = "explore", id = "", params = {}) =>
+const href = (view = "library", id = "", params = {}) =>
   "#" +
   view +
   (id ? "/" + id : "") +
@@ -168,15 +206,28 @@ function render() {
   if (routeTheme === "dark" || routeTheme === "light")
     appState.theme = routeTheme;
   header();
+  main.classList.toggle("atlas-gallery", isGallery(appState.route.view));
+  main.classList.toggle("atlas-home", appState.route.view === "home");
+  main.classList.toggle("atlas-prompts", appState.route.view === "prompts");
   main.classList.toggle("library-page", !types[appState.route.view]);
   element("#topbar").hidden = false;
-  element("#footer").hidden = false;
+  element("#footer").hidden = appState.route.view === "home";
   fullscreen.reset();
-  document.body.classList.remove("is-viewer", "is-experience");
+  document.body.classList.remove(
+    "is-viewer",
+    "is-experience",
+    "is-gallery-experience",
+  );
+  if (appState.route.view === "home") return renderHome();
   if (types[appState.route.view]) {
     const r = findResource(appState.route.id || "", appState.route.view);
     if (r) {
       appState.originBrowse = history.state?.background || null;
+      if (
+        appState.originBrowse &&
+        isGallery(parseHash(appState.originBrowse.hash).view)
+      )
+        document.body.classList.add("is-gallery-experience");
       if (routeTheme !== "light" && routeTheme !== "dark")
         appState.theme = shellTheme();
       showViewer(r);
@@ -188,7 +239,7 @@ function render() {
     );
     return;
   }
-  if (["guidance", "tools", "compose"].includes(appState.route.view)) {
+  if (["prompts", "guidance", "tools", "compose"].includes(appState.route.view)) {
     renderGuidance();
     return;
   }
@@ -252,7 +303,11 @@ function render() {
   if (b)
     requestAnimationFrame(() => {
       scrollBrowseTo(b.scroll);
-      if (b.focus)
+      if (b.workflowFocus)
+        maybe(`[data-workflow-link="${CSS.escape(b.workflowFocus)}"]`)?.focus({
+          preventScroll: true,
+        });
+      else if (b.focus)
         maybe(
           `[data-resource="${b.focus}"] ${b.focusSelector || "[data-open]"}`,
         )?.focus({ preventScroll: true });
@@ -336,12 +391,13 @@ async function loadCode(resource, scope) {
 }
 
 const {
+  fullscreen,
+  handlePreviewAction,
+  handleSourceAction,
   inspector,
-  loadViewerDetails,
   promptText,
   showViewer,
   previewLoadState,
-  beginPreviewLoad,
   openResource,
   closeViewer,
   syncDetailsPanel,
@@ -356,6 +412,8 @@ const {
 } = createLazyViewer({
   appState,
   labelType,
+  copy,
+  download,
   t,
   saveButton,
   l,
@@ -369,11 +427,12 @@ const {
   render,
 });
 
-const { listing, filtered, updateResults, restoreFilters } =
+const { listing, filtered, updateResults, restoreFilters, pickExample } =
   createBrowse({
     appState,
     t,
     card,
+    saveButton,
     href,
     l,
     observeCards,
@@ -391,28 +450,6 @@ const handleNavigationClick = createNavigationActions({
   openResource,
 });
 
-const fullscreen = createFullscreen({
-  t,
-  scalePreview,
-  onChange: syncDetailsPanel,
-});
-const handlePreviewAction = createPreviewActions({
-  appState,
-  t,
-  toggleFullscreen: fullscreen.toggle,
-  toggleFullscreenTools: fullscreen.toggleTools,
-  beginPreviewLoad,
-  loadViewerDetails,
-  toggleDetails,
-  scalePreview,
-  updateThemeURL,
-});
-const handleSourceAction = createSourceActions({
-  appState,
-  loadCode,
-  copy,
-  download,
-});
 const favoriteActions = createFavorites({ appState, t, notify, updateResults });
 
 /** @type {ReturnType<typeof import("./atlas/search.js").createSearch>|undefined} */
@@ -499,6 +536,11 @@ document.addEventListener("click", async (e) => {
   if (handleNavigationClick(e)) return;
   const b = e.target.closest("button");
   if (!b) return;
+  if (b.matches("[data-component-pick], [data-component-more]")) {
+    listInput.flush();
+    pickExample(b);
+    return;
+  }
   if (b.hasAttribute("data-retry-guidance-module")) return renderGuidance();
   if (b.hasAttribute("data-retry-info")) return location.reload();
   if (b.hasAttribute("data-retry-saved")) return render();
@@ -739,7 +781,7 @@ window.addEventListener("message", (e) => {
   const c = getCase(appState.selected.caseId);
   previewLoadState("ready");
   const p = c?.pages.find((p) =>
-    c.source === "open-source" ? p.path === e.data.path : p.key === e.data.page,
+    e.data.page ? p.key === e.data.page : p.path && p.path === e.data.path,
   );
   if (p && p.id !== appState.selected.id) {
     appState.selected = findResource(p.id, "page") || null;

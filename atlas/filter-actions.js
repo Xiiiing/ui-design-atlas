@@ -8,7 +8,7 @@ export function createFilterActions({ appState, updateResults, cancelInput }) {
   return function handleFilterAction(b) {
     if (
       !b.matches(
-        "[data-more],[data-category],[data-visual],[data-remove-filter],[data-advanced-filters],[data-reset-filters],[data-classification],[data-compare-cards]",
+        "[data-more],[data-gallery-choice],[data-platform-choice],[data-category],[data-visual],[data-remove-filter],[data-advanced-filters],[data-reset-filters],[data-classification],[data-compare-cards]",
       )
     )
       return false;
@@ -22,6 +22,14 @@ export function createFilterActions({ appState, updateResults, cancelInput }) {
       return true;
     }
     cancelInput();
+    const choice = b.dataset.galleryChoice || b.dataset.platformChoice;
+    if (choice) {
+      const field = element(`#filters input[name="${b.dataset.galleryFacet || "platform"}"]`);
+      if (field instanceof HTMLInputElement) field.value = choice;
+      appState.limit = 24;
+      updateResults(true);
+      return true;
+    }
     if (b.hasAttribute("data-compare-cards")) {
       const field = element("input[name=compare]");
       field.value = field.value ? "" : "cards";
@@ -58,7 +66,7 @@ export function createFilterActions({ appState, updateResults, cancelInput }) {
       const name = b.dataset.removeFilter;
       const field = element(`#filters [name="${name}"]`);
       if (name === "q") field.value = "";
-      else if (name === "collection" || name === "style" || name === "audience")
+      else if (name === "collection" || name === "style" || name === "audience" || name === "platform")
         field.remove();
       else if (name === "category" || name === "visual")
         field.value = selections(field.value)
@@ -88,6 +96,8 @@ export function createFilterActions({ appState, updateResults, cancelInput }) {
         for (const el of all("select.atlas-select-native", form))
           setFieldValue(el.dataset.shellField || "", "all");
         element("[name=q]", form).value = "";
+        for (const field of all("input:is([name=purpose], [name=scope], [name=platform], [name=demo])", form))
+          if (field instanceof HTMLInputElement) field.value = "all";
         element("[name=category]", form).value = "all";
         element("[name=visual]", form).value = "all";
         element("input[name=compare]", form).value = "";

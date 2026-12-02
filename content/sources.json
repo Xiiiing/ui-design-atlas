@@ -140,5 +140,19 @@
       "zh-CN": "官方源码，本站适配预览、主题、语言和暂停。",
       "en": "Official source with Atlas preview, theme, locale and pause integration."
     }
+  },
+  "screenbench": {
+    "id": "screenbench",
+    "name": "ScreenBench",
+    "author": "ScreenBench",
+    "repo": "https://github.com/xintu1314/screenbench",
+    "docs": "https://screenbench.dev/",
+    "commit": "22bcf57fcc43bc865a85eb3030908bd4bafd328a",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/screenbench-LICENSE",
+    "notice": {
+      "zh-CN": "保留开源示例的浅色与中文内容。本站增加多屏导航和本地操作反馈。",
+      "en": "The open-source showcase keeps its light palette and Chinese sample content. Atlas adds screen navigation and local feedback."
+    }
   }
 }

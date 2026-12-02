@@ -6,9 +6,10 @@
   margin: 0 0 16px;
 }
 .library-page .market-intro h1 {
-  font-size: var(--text-page);
-  line-height: var(--leading-page);
   margin: 0;
+}
+.library-page:not(:has(.saved-domains)) .browse-intro h1 {
+  font-size: min(var(--display-page), 54px);
 }
 .catalog-toolbar {
   display: flex;
@@ -309,8 +310,6 @@
 }
 @media (max-width: 767px) {
   :root {
-    --text-page: 30px;
-    --leading-page: 38px;
     --section-space: 48px;
   }
   #main.library-page:has(#filters) {
@@ -318,10 +317,6 @@
   }
   .library-page .browse-intro {
     margin-bottom: 12px;
-  }
-  .library-page:not(:has(.saved-domains)) .browse-intro h1 {
-    font-size: 26px;
-    line-height: 32px;
   }
   .catalog-toolbar .market-tabs :is(a, button) {
     min-height: 44px;

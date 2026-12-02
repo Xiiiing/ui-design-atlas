@@ -1,5 +1,5 @@
 // @ts-check
-import discovery from "./content/discovery.json" with { type: "json" };
+import discovery from "./content/discovery.json?registry" with { type: "json" };
 // Capability overrides describe demo space, not the upstream component's type.
 const canvasComponents = new Set([
   "folio-card",

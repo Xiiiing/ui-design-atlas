@@ -1,10 +1,15 @@
 // @ts-check
 import { element, maybe, all } from "./dom.js";
 import { browseScroll, scrollBrowseTo } from "../shell/controls.tsx";
+import { isGallery, platforms } from "./library-classification.js";
 
 /** @type {readonly import('./types').View[]} */
 const views = [
+  "home",
   "discover",
+  "library",
+  "designs",
+  "prompts",
   "explore",
   "favorites",
   "motion",
@@ -30,9 +35,9 @@ export function parse() {
 /** @param {string} hash @returns {import('./types').Route} */
 export function parseHash(hash) {
   const [path, query = ""] = hash.replace(/^#/, "").split("?");
-  const [candidate = "explore", id] = path.split("/");
+  const [candidate, id] = path.split("/");
   return {
-    view: isView(candidate) ? candidate : "explore",
+    view: isView(candidate) ? candidate : candidate ? "library" : "home",
     id,
     params: new URLSearchParams(query),
   };
@@ -60,6 +65,10 @@ export function createNavigation({ appState, href, render }) {
       appState.route.id ||
       appState.selected ||
       ![
+        "home",
+        "library",
+        "designs",
+        "prompts",
         "explore",
         "cases",
         "favorites",
@@ -70,7 +79,7 @@ export function createNavigation({ appState, href, render }) {
       return;
     const browse = {
       ...history.state?.browse,
-      hash: location.hash || href(),
+      hash: location.hash || href(appState.route.view),
       scroll: browseScroll(),
       limit: appState.limit,
     };
@@ -112,11 +121,19 @@ export function createNavigation({ appState, href, render }) {
     )
       return;
     rememberSection();
-    const previous = sectionMemory.get(target);
+    let previous = sectionMemory.get(target);
+    const platform = appState.route.params.get("platform") || "";
+    const sharePlatform = isGallery(target) &&
+      isGallery(appState.route.view) && Object.hasOwn(platforms, platform);
+    if (
+      sharePlatform &&
+      (!previous || parseHash(previous.hash).params.get("platform") !== platform)
+    )
+      previous = { hash: href(target, "", { platform }), scroll: 0, limit: 24 };
     // Main navigation restores the section, not a previous detail-entry focus.
     const browse = {
       hash: previous?.hash || href(target),
-      scroll: previous?.scroll ?? browseScroll(),
+      scroll: previous?.scroll ?? 0,
       limit: previous?.limit || 24,
     };
     const destination = new URLSearchParams(browse.hash.split("?")[1] || "");

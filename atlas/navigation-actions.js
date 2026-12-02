@@ -1,6 +1,6 @@
 // @ts-check
 import { element } from "./dom.js";
-/** @param {{activatePrimary:(target:string)=>void;tagURL:(name:string,value:string)=>string;openResource:(id:string,type:string,replace?:boolean,details?:boolean)=>void}} actions */
+/** @param {{activatePrimary:(target:string)=>void;tagURL:(name:string,value:string)=>string;openResource:(id:string,type:string,replace?:boolean,details?:boolean,workflow?:{page?:string;focus?:string;tab?:string})=>void}} actions */
 export function createNavigationActions({
   activatePrimary,
   tagURL,
@@ -47,6 +47,7 @@ export function createNavigationActions({
         type,
         false,
         link.hasAttribute("data-details") || link.hasAttribute("data-related"),
+        { page: link.dataset.casePage, focus: link.dataset.workflowLink, tab: link.dataset.viewerTab },
       );
       return true;
     }

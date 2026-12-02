@@ -1,4 +1,28 @@
 @font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../assets/fonts/instrument-serif.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Serif SC Titles";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../../assets/fonts/noto-serif-sc-titles.woff2") format("woff2");
+  unicode-range:
+    U+3002, U+4e00, U+4e0e, U+4e2a, U+4ece, U+4ef6, U+4f5c, U+4f60, U+4f8b, U+5165,
+    U+5185, U+51fa, U+52a8, U+53c2, U+53cd, U+53d8, U+53f0, U+5408, U+540e, U+56fe,
+    U+5904, U+59cb, U+5bb9, U+5bfc, U+5c40, U+5c55, U+5e02-5e03, U+5e93, U+5f00,
+    U+6001, U+6210-6211, U+628a, U+6307, U+63d0, U+64cd, U+6536, U+6548, U+6670,
+    U+6709, U+679c, U+6848, U+684c, U+6bcf, U+6c42, U+6e05, U+6e90, U+72b6, U+7406,
+    U+7528, U+754c, U+7684, U+76ee, U+793a, U+79fb, U+7aef, U+7ba1, U+7cbe, U+7ec4,
+    U+7f51, U+8003, U+822a, U+85cf, U+89c6, U+89c9, U+8ba1, U+8bbe, U+8bcd, U+8bd5,
+    U+8d44, U+8f93, U+9009, U+90fd, U+9274, U+96c6, U+9700, U+9762, U+9875, U+9879,
+    U+9988, U+ff0c;
+}
+@font-face {
   font-family: Inter;
   font-style: normal;
   font-weight: 400;
@@ -333,9 +357,8 @@ html[data-theme="dark"] .brand-mark.brand-dark {
   margin-bottom: 24px;
 }
 .market-intro h1 {
-  font-size: var(--text-page);
-  line-height: var(--leading-page);
-  letter-spacing: -0.035em;
+  font: var(--display-weight) var(--display-page) / 1.08 var(--display-font);
+  letter-spacing: -0.015em;
   margin-bottom: 6px;
 }
 .market-intro p {
@@ -1471,10 +1494,6 @@ dialog {
     gap: 12px;
     align-items: flex-start;
     flex-direction: column;
-  }
-  .market-intro h1 {
-    font-size: 26px;
-    line-height: 34px;
   }
   .discovery-toolbar {
     gap: 8px;

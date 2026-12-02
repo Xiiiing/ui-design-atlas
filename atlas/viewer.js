@@ -1,4 +1,7 @@
 // @ts-check
+import { createSourceActions } from "./source-actions.js";
+import { createPreviewActions } from "./preview-actions.js";
+import { createFullscreen } from "./fullscreen.js";
 import { createResourceDetails } from "./resource-detail-views.js";
 import { loadResourceDetails } from "./resource-data.js";
 import { element, maybe, all } from "./dom.js";
@@ -20,7 +23,7 @@ import { resourcePresentation, embeddedPreviewURL } from "../presentation.js";
 import { key } from "./resource-views.js";
 import { parse } from "./navigation.js";
 
-/** @param {import("./types").BaseDependencies & Pick<ReturnType<typeof import("./resource-views").createResourceViews>, "labelType"|"saveButton"|"tagLinks"|"language"> & {loadCode:import("./types").LoadCode;stopAllLive:()=>void;main:HTMLElement;shellTheme:()=>import("./types").Theme;render:()=>void}} dependencies */
+/** @param {import("./types").BaseDependencies & Pick<ReturnType<typeof import("./resource-views").createResourceViews>, "labelType"|"saveButton"|"tagLinks"|"language"> & {loadCode:import("./types").LoadCode;stopAllLive:()=>void;main:HTMLElement;copy:(text:string)=>Promise<unknown>;download:(text:string,name:string)=>void;shellTheme:()=>import("./types").Theme;render:()=>void}} dependencies */
 export function createViewer({
   appState,
   labelType,
@@ -33,12 +36,20 @@ export function createViewer({
   stopAllLive,
   main,
   href,
+  copy,
+  download,
 }) {
   const { resourceDetails, related, caseDirectory } = createResourceDetails({
     appState,
     t,
     href,
     l,
+  });
+  const fullscreen = createFullscreen({ t, scalePreview, onChange: syncDetailsPanel });
+  const handleSourceAction = createSourceActions({ appState, loadCode, copy, download });
+  const handlePreviewAction = createPreviewActions({
+    appState, t, toggleFullscreen: fullscreen.toggle, toggleFullscreenTools: fullscreen.toggleTools,
+    beginPreviewLoad, loadViewerDetails, toggleDetails, scalePreview, updateThemeURL,
   });
   let detailsSerial = 0;
   /** @param {import("./types").Resource} resource */
@@ -69,10 +80,10 @@ export function createViewer({
     const r = appState.selected;
     const head = `<div class="inspector-head"><div class="detail-eyebrow"><span>${labelType(r)}${r.motion ? " · " + t("动效", "Motion") : ""}</span>${saveButton(r)}<button class="icon-button inspector-close" data-toggle-details aria-label="${t("收起说明", "Close details")}" title="${t("收起说明", "Close details")}">${icon("x")}</button></div><h2>${esc(l(r.name))}</h2><p>${esc(l(r.description))}</p></div>`;
     const promptExpanded = maybe(".prompt-disclosure")?.hasAttribute("open");
-    const prompt = `<section class="detail-section"><div class="section-heading"><h3>${t("当前提示词", "Current prompt")}</h3></div><p class="curator-label">${t("本站整理 · 对应当前演示", "Curated by Atlas · Matches this preview")}</p><select data-shell-control id="prompt-scope" aria-label="${t("提示词层级", "Prompt scope")}"><option value="current">${t("当前资源", "Current resource")}</option><option value="style">${t("只复用视觉风格", "Visual style only")}</option></select><details class="prompt-disclosure" ${promptExpanded ? "open" : ""}><summary>${t("阅读提示词全文", "Read the full prompt")}</summary><pre class="inline-prompt full-prompt prompt-text">${esc(promptText(r))}</pre></details><button class="button primary" data-copy-prompt>${icon("copy")}${t("复制提示词", "Copy prompt")}</button></section>`;
+    const prompt = `<section class="detail-section"><div class="section-heading"><h3>${t("当前提示词", "Current prompt")}</h3></div><select data-shell-control id="prompt-scope" aria-label="${t("提示词层级", "Prompt scope")}"><option value="current">${t("当前资源", "Current resource")}</option><option value="style">${t("只复用视觉风格", "Visual style only")}</option></select><details class="prompt-disclosure" ${promptExpanded ? "open" : ""}><summary>${t("阅读提示词全文", "Read the full prompt")}</summary><pre class="inline-prompt full-prompt prompt-text">${esc(promptText(r))}</pre></details><button class="button primary" data-copy-prompt>${icon("copy")}${t("复制提示词", "Copy prompt")}</button></section>`;
     replaceShellHTML(
       element("#inspector"),
-      `${head}${tagLinks(r, true)}<div class="inspector-content">${resourceDetails(r, prompt)}${caseDirectory()}${related(r)}</div>`,
+      `${head}<div class="inspector-content">${resourceDetails(r, prompt)}${caseDirectory()}${related(r)}<details class="detail-section detail-tags"><summary>${t("分类与标签", "Categories & tags")}</summary>${tagLinks(r, true)}</details></div>`,
     );
     {
       const code = element("#full-code");
@@ -152,8 +163,8 @@ export function createViewer({
       parameter = previewParameters(chosen);
     if (parameter && appState.previewValues.has(chosen.id))
       parameter[4] = appState.previewValues.get(chosen.id) ?? parameter[4];
-    return `<article class="resource-page"><div class="market-viewer full-viewer experience-viewer" data-preview-kind="${chosen.type}"><header class="market-viewer-toolbar"><div class="viewer-leading"><button class="icon-button" data-close-viewer aria-label="${t("返回资源市场", "Back to market")}">${icon("arrow-left")}</button><div class="viewer-title"><h1 tabindex="-1">${esc(l(r.type === "case" ? r.name : chosen.name))}</h1><small>${esc(resourceSource(chosen).name)}</small></div>${c && r.type !== "component" ? `<select data-shell-control id="preview-page" aria-label="${t("预览页面", "Preview page")}">${c.pages.map((p) => `<option value="${p.id}" ${p.id === chosen.id ? "selected" : ""}>${esc(l(p.name))}</option>`).join("")}</select>` : ""}</div><div class="viewer-tools"><div class="market-preview-bottom viewer-resource-nav"><div><button class="icon-button" data-neighbor="-1" aria-label="${t("上一个资源", "Previous resource")}">${icon("chevron-left")}</button><button class="icon-button" data-neighbor="1" aria-label="${t("下一个资源", "Next resource")}">${icon("chevron-right")}</button><span class="sr-only">${labelType(chosen)} · ${esc(resourceSource(chosen).license)}</span></div><button class="icon-button" data-focus-prompt aria-label="${t("查看提示词", "View prompt")}" title="${t("查看提示词", "View prompt")}">${icon("code-xml")}</button></div><button class="icon-button" data-share aria-label="${t("复制分享链接", "Copy share link")}">${icon("link")}</button><span data-shell-appearance></span>${language(true)}<button class="icon-button" data-close-viewer aria-label="${t("关闭预览", "Close preview")}">${icon("x")}</button></div></header>
-  <div class="experience-actions"><div class="full-resource-tabs" role="tablist" aria-label="${t("资源内容", "Resource content")}"><button data-full-tab data-tab="notes" role="tab" aria-selected="${appState.tab !== "code"}" aria-controls="preview-panel">${t("预览", "Preview")}</button><button data-full-tab data-tab="code" role="tab" aria-selected="${appState.tab === "code"}" aria-controls="full-code">${t("代码", "Code")}</button></div><button class="button" data-toggle-details aria-controls="inspector" aria-expanded="false">${t("详情", "Details")}</button><button class="button" data-copy-resource-prompt>${icon("copy")}${t("复制提示词", "Copy prompt")}</button></div><div class="market-detail-layout"><div class="full-preview-column"><section class="market-preview-panel" id="preview-panel" data-layout="${framing.layout}" style="--stage-height:${framing.stageHeight}px"><div class="fullscreen-hud" role="group" aria-label="${t("全屏控制", "Fullscreen controls")}"><button class="button" data-fullscreen-controls aria-expanded="false" aria-controls="preview-tools">${icon("sliders-horizontal")}${t("控制", "Controls")}</button><button class="button" data-exit-fullscreen>${icon("minimize")}${t("退出全屏", "Exit fullscreen")}</button></div><div class="preview-toolbar" id="preview-tools"><span class="preview-label">${t("交互预览", "Live preview")}</span><div class="viewer-devices" role="group" aria-label="${t("预览尺寸", "Preview size")}">${[
+    return `<article class="resource-page"><div class="market-viewer full-viewer experience-viewer" data-preview-kind="${chosen.type}"><header class="market-viewer-toolbar"><div class="viewer-leading"><button class="icon-button" data-close-viewer aria-label="${t("返回资源市场", "Back to market")}">${icon("arrow-left")}</button><div class="viewer-title"><h1 tabindex="-1">${esc(l(r.type === "case" ? r.name : chosen.name))}</h1></div>${c && r.type !== "component" ? `<select data-shell-control id="preview-page" aria-label="${t("预览页面", "Preview page")}">${c.pages.map((p) => `<option value="${p.id}" ${p.id === chosen.id ? "selected" : ""}>${esc(l(p.name))}</option>`).join("")}</select>` : ""}</div><div class="viewer-tools"><div class="market-preview-bottom viewer-resource-nav"><div><button class="icon-button" data-neighbor="-1" aria-label="${t("上一个资源", "Previous resource")}">${icon("chevron-left")}</button><button class="icon-button" data-neighbor="1" aria-label="${t("下一个资源", "Next resource")}">${icon("chevron-right")}</button><span class="sr-only">${labelType(chosen)} · ${esc(resourceSource(chosen).license)}</span></div><button class="icon-button" data-focus-prompt aria-label="${t("查看提示词", "View prompt")}" title="${t("查看提示词", "View prompt")}">${icon("code-xml")}</button></div><button class="icon-button" data-share aria-label="${t("复制分享链接", "Copy share link")}">${icon("link")}</button><span data-shell-appearance></span>${language(true)}<button class="icon-button" data-close-viewer aria-label="${t("关闭预览", "Close preview")}">${icon("x")}</button></div></header>
+  <div class="experience-actions"><div class="full-resource-tabs" role="tablist" aria-label="${t("资源内容", "Resource content")}"><button data-full-tab data-tab="notes" role="tab" aria-selected="${appState.tab !== "code"}" aria-controls="preview-panel">${t("预览", "Preview")}</button><button data-full-tab data-tab="code" role="tab" aria-selected="${appState.tab === "code"}" aria-controls="full-code">${t("代码", "Code")}</button></div><button class="button" data-toggle-details aria-controls="inspector" aria-expanded="false">${t("详情", "Details")}</button><button class="button" data-copy-resource-prompt>${icon("copy")}${t("复制提示词", "Copy prompt")}</button></div><div class="market-detail-layout"><div class="full-preview-column"><section class="market-preview-panel" id="preview-panel" data-layout="${framing.layout}" style="--stage-height:${framing.stageHeight}px"><div class="fullscreen-hud" role="group" aria-label="${t("全屏控制", "Fullscreen controls")}"><button class="button" data-fullscreen-controls aria-expanded="false" aria-controls="preview-tools">${icon("sliders-horizontal")}${t("控制", "Controls")}</button><button class="button" data-exit-fullscreen>${icon("minimize")}${t("退出全屏", "Exit fullscreen")}</button></div><div class="preview-toolbar" id="preview-tools"><div class="viewer-devices" role="group" aria-label="${t("预览尺寸", "Preview size")}">${[
     ["0", "monitor", t("自动画布", "Automatic canvas")],
     ["768", "tablet", "768px"],
     ["375", "smartphone", "375px"],
@@ -164,7 +175,7 @@ export function createViewer({
     )
     .join(
       "",
-    )}<button class="icon-button ${appState.fit ? "selected" : ""}" data-fit aria-label="${t("适应预览区域", "Fit preview area")}" aria-pressed="${appState.fit}">${icon("expand")}</button></div><output id="preview-scale" aria-label="${t("预览缩放", "Preview scale")}">100%</output>${parameter ? `<div class="preview-parameters"><label>${parameter[1]}<input type="number" data-preview-setting="${parameter[0]}" data-applied-value="${parameter[4]}" min="${parameter[2]}" max="${parameter[3]}" value="${parameter[4]}" aria-label="${parameter[1]}"></label></div>` : ""}<div class="preview-actions" role="group" aria-label="${t("演示操作", "Demo actions")}">${chosen.motion ? `<button class="icon-button" data-replay aria-label="${t("重播动效", "Replay animation")}">${icon("rotate-ccw")}</button>` : ""}<button class="icon-button" data-preview-theme aria-label="${t("切换演示主题", "Toggle preview theme")}">${icon(appState.theme === "dark" ? "sun" : "moon")}</button><button class="icon-button" data-fullscreen aria-label="${t("全屏预览", "Fullscreen preview")}">${icon("maximize")}</button><a id="standalone" class="icon-button" href="${esc(resourcePreview(chosen, appState.locale, appState.theme))}" target="_blank" rel="noopener noreferrer" aria-label="${t("独立打开演示", "Open standalone demo")}">${icon("arrow-up-right")}</a></div></div>
+    )}<button class="icon-button ${appState.fit ? "selected" : ""}" data-fit aria-label="${t("适应预览区域", "Fit preview area")}" aria-pressed="${appState.fit}">${icon("expand")}</button></div><output id="preview-scale" class="sr-only" aria-label="${t("预览缩放", "Preview scale")}">100%</output>${parameter ? `<div class="preview-parameters"><label>${parameter[1]}<input type="number" data-preview-setting="${parameter[0]}" data-applied-value="${parameter[4]}" min="${parameter[2]}" max="${parameter[3]}" value="${parameter[4]}" aria-label="${parameter[1]}"></label></div>` : ""}<div class="preview-actions" role="group" aria-label="${t("演示操作", "Demo actions")}">${chosen.motion ? `<button class="icon-button" data-replay aria-label="${t("重播动效", "Replay animation")}">${icon("rotate-ccw")}</button>` : ""}<button class="icon-button" data-preview-theme aria-label="${t("切换演示主题", "Toggle preview theme")}">${icon(appState.theme === "dark" ? "sun" : "moon")}</button><button class="icon-button" data-fullscreen aria-label="${t("全屏预览", "Fullscreen preview")}">${icon("maximize")}</button><a id="standalone" class="icon-button" href="${esc(resourcePreview(chosen, appState.locale, appState.theme))}" target="_blank" rel="noopener noreferrer" aria-label="${t("独立打开演示", "Open standalone demo")}">${icon("arrow-up-right")}</a></div></div>
   <div class="market-preview-viewport" id="preview-viewport"><div class="viewer-load-state" role="status"><span>${t("正在加载体验…", "Loading experience…")}</span><button class="button" data-retry-viewer hidden>${t("重试", "Retry")}</button></div><div id="preview-canvas"><iframe id="case-preview" src="${esc(embeddedPreviewURL(resourcePreview(chosen, appState.locale, appState.theme)))}" title="${esc(l(chosen.name))}" allow="clipboard-write"></iframe></div></div>
 </section><div id="full-code" role="tabpanel" hidden></div></div><aside id="inspector" class="market-inspector" aria-label="${t("设计说明", "Design details")}"></aside></div></div></article>`;
   }
@@ -179,6 +190,7 @@ export function createViewer({
     document.body.classList.add("is-experience");
     element("#footer").hidden = true;
     replaceShellHTML(main, viewer(r));
+    syncPreviewAppearance();
     inspector();
     void loadViewerDetails(appState.selected || r);
     scalePreview();
@@ -282,15 +294,16 @@ export function createViewer({
     if (layout.style.getPropertyValue("--preview-tools-height") !== toolsHeight)
       layout.style.setProperty("--preview-tools-height", toolsHeight);
     const automatic = !appState.width && (innerWidth < 1024 || appState.fit);
-    const desired = appState.width || appState.selected.preview.width;
+    const { width, height } = appState.selected.preview;
+    const desired = appState.width || width;
+    const portrait = appState.selected.type === "page" && width <= 430 && height > width;
+    const fittedWidth = `min(100%, ${desired}px)`;
     // Browser zoom produces fractional content boxes. Percentage constraints
     // fit those boxes exactly; writing rounded clientWidth/clientHeight back
     // can alternately add/remove classic scrollbars on every observer callback.
-    canvas.style.width = automatic
+    canvas.style.width = automatic && !portrait
       ? "100%"
-      : appState.fit
-        ? `min(100%, ${desired}px)`
-        : desired + "px";
+      : automatic || appState.fit ? fittedWidth : desired + "px";
     canvas.style.height =
       automatic || appState.width
         ? "100%"
@@ -306,7 +319,10 @@ export function createViewer({
         ? 100 / scale + "%"
         : appState.selected.preview.height + "px";
     frame.style.transform = `scale(${scale})`;
-    element("#preview-scale").textContent = `${Math.round(scale * 100)}%`;
+    const scaleLabel = element("#preview-scale");
+    const percent = Math.round(scale * 100);
+    scaleLabel.textContent = `${percent}%`;
+    scaleLabel.classList.toggle("sr-only", percent === 100);
   }
 
   function currentPrompt() {
@@ -335,6 +351,7 @@ export function createViewer({
       appState.detailResource = appState.selected;
     element(".viewer-title h1").textContent = l(appState.detailResource.name);
     element("#case-preview").title = l(appState.selected.name);
+    syncPreviewAppearance();
     document.title = l(appState.detailResource.name) + " · UI Design Atlas";
     const select = maybe("#preview-page");
     if (select) setFieldValue("preview-page", appState.selected.id);
@@ -371,6 +388,13 @@ export function createViewer({
       ),
     );
     scalePreview();
+  }
+
+  function syncPreviewAppearance() {
+    const button = element("[data-preview-theme]");
+    const fixed = Boolean(appState.selected?.preview.fixedAppearance);
+    button.toggleAttribute("disabled", fixed);
+    button.title = fixed ? t("演示使用固定外观", "This demo uses a fixed appearance") : "";
   }
 
   function sendPreviewTheme() {
@@ -420,6 +444,9 @@ export function createViewer({
     );
   }
   return {
+    fullscreen,
+    handlePreviewAction,
+    handleSourceAction,
     inspector,
     loadViewerDetails,
     promptText,
