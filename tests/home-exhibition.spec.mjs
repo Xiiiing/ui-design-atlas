@@ -4,23 +4,26 @@ test("The home index selects a case and featured components open ready to try", 
   page,
 }, info) => {
   await page.goto("#home?lang=en");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Good interfaces are worth opening up.",
-  );
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Explore the experience.");
+  await expect(page.locator(".home-hero-screens img")).toHaveCount(3);
   const cases = page.getByRole("region", { name: "Featured cases", exact: true });
   await expect(page.locator(".exhibit")).toBeHidden();
   await page.getByRole("button", { name: "Browse featured cases" }).click();
-  await expect(cases.getByRole("heading")).toBeFocused();
-  await expect(cases.getByRole("listitem")).toHaveCount(6);
-  await cases.getByRole("link", { name: "Bloom" }).click();
-  const stage = page.locator("[data-exhibit-stage]");
-  await expect(stage.locator("[data-active] button")).toBeFocused();
-  const selector = page.getByRole("group", { name: "Select system" });
-  const bloom = selector.getByRole("button", { name: "Bloom", exact: true });
+  await expect(cases.getByRole("heading", { level: 2 })).toBeFocused();
+  const mobile = cases.getByRole("region", { name: "Mobile", exact: true });
+  const wide = cases.getByRole("region", { name: "Web and desktop" });
+  await expect(mobile.getByRole("listitem")).toHaveCount(4);
+  await expect(wide.getByRole("listitem")).toHaveCount(5);
+  const track = wide.getByRole("list");
+  await wide.getByRole("button", { name: "Next preview" }).click();
+  await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+  const bloom = wide.getByRole("link", { name: "Bloom", exact: true });
   await bloom.click();
-  await expect(bloom).toHaveAttribute("aria-pressed", "true");
-  await expect(stage.locator("[data-active] button")).toHaveAccessibleName("Inspect Bloom");
-  await expect(page).toHaveURL(/system=bloom/);
+  await expect(page).toHaveURL(/#case\/bloom.*page=home/);
+  await expect(page.locator("#case-preview")).toHaveAttribute("src", /style=bloom/);
+  await page.locator(".viewer-leading [data-close-viewer]").click();
+  await expect(bloom).toBeFocused();
+  await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
 
   const featured = page.getByRole("region", { name: "Featured components" });
   await expect(featured.locator("img")).toHaveCount(3);
@@ -47,6 +50,36 @@ test("The home index selects a case and featured components open ready to try", 
   await expect(frame.getByRole("status")).toHaveText("Demo subscription confirmed.");
   await trial.getByRole("link", { name: "View source" }).click();
   await expect(page.locator("#code-text")).toContainText("SubscriptionCTA");
+});
+
+test("The mobile and wide galleries scroll independently and open their selected screens", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 800, height: 850 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("#home?lang=en");
+  const mobile = page.getByRole("region", { name: "Mobile", exact: true });
+  const track = mobile.getByRole("list");
+  await track.scrollIntoViewIfNeeded();
+  const box = await track.boundingBox();
+  const x = box.x + box.width * 0.68;
+  const y = box.y + box.height * 0.4;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - 284, y, { steps: 8 });
+  await page.mouse.up();
+  await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(120);
+  await expect(page).toHaveURL(/#home/);
+  await expect(page.getByRole("region", { name: "Web and desktop" }).getByRole("list")).toHaveJSProperty("scrollLeft", 0);
+  await track.focus();
+  await page.keyboard.press("ArrowRight");
+  const changeReview = mobile.getByRole("link", { name: "Change review" });
+  await changeReview.click();
+  await expect(page).toHaveURL(/#case\/screenbench-pureai.*page=review/);
+  await expect(page.locator("#case-preview")).toHaveAttribute("src", /pureai\/review\/index\.html/);
+  await page.locator(".viewer-leading [data-close-viewer]").click();
+  await expect(changeReview).toBeFocused();
+  await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(120);
 });
 
 test("Drag across systems, inspect a screen and return from the interactive case", async ({

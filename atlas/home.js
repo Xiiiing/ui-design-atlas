@@ -3,6 +3,7 @@ import { findResource, getCase } from "../catalog.js";
 import { icon } from "../icons.js";
 import { all, element } from "./dom.js";
 import { escapeHTML as esc } from "./html.js";
+import { mountHomeScenes, renderHomeScenes } from "./home-scenes.js";
 import { componentPurpose, componentPurposes } from "./library-classification.js";
 import { coverURL, key } from "./resource-views.js";
 
@@ -72,7 +73,7 @@ export function mountHome(
         const resource = getCase(id);
         return resource ? [exhibitItem(resource, color)] : [];
       });
-  /** @param {typeof systems[number]} system */
+  /** @param {{resource:import("./types").Resource}} system */
   const title = (system) =>
     system.resource.type === "case"
       ? l(system.resource.name).split(" · ")[0]
@@ -114,33 +115,9 @@ export function mountHome(
           <span class="home-component-caption"><span><small>${t(...componentPurposes[purpose])}</small><strong>${esc(l(resource.name))}</strong></span>${icon("arrow-up-right")}</span>
         </a></li>`;
       }).join("");
-  const introduction = items ? "" : `<header class="home-hero">
-      <div class="home-hero-art" aria-hidden="true"></div>
-      <div class="home-hero-content">
-        <h1>${t("<span>好界面，</span><span>值得拆开看。</span>", "Good interfaces are worth opening up.")}</h1>
-        <p>${t("从完整案例到可试用的组件，找到下一次设计的参考。", "Explore complete products and try the components behind your next interface.")}</p>
-        <div class="home-hero-actions">
-          <button type="button" data-home-browse>${t("浏览精选案例", "Browse featured cases")} ${icon("arrow-down")}</button>
-          <a href="${href("library")}">${t("进入组件库", "Explore components")} ${icon("arrow-up-right")}</a>
-        </div>
-      </div>
-    </header>
-    <section class="home-collection home-case-index" aria-labelledby="home-cases-title">
-      <header>
-        <h2 id="home-cases-title" tabindex="-1">${t("精选案例", "Featured cases")}</h2>
-        <a href="${href("designs")}">${t("浏览全部界面", "View all interfaces")} ${icon("arrow-up-right")}</a>
-      </header>
-      <ul>${systems.map((system) => {
-        const [page] = system.pages;
-        const portrait = page.preview.height > page.preview.width;
-        return `<li><a href="${href("home", "", { system: system.resource.id })}">
-          <span class="home-case-cover" data-portrait="${portrait}">
-            ${system.pages.slice(0, portrait ? 3 : 1).map((screen) => `<img data-cover="${esc(screen.cover)}" src="${esc(coverURL(screen.cover, shellTheme()))}" width="${screen.preview.width}" height="${screen.preview.height}" alt="" loading="lazy" decoding="async">`).join("")}
-          </span>
-          <span class="home-component-caption"><strong>${esc(title(system))}</strong>${icon("arrow-up-right")}</span>
-        </a></li>`;
-      }).join("")}</ul>
-    </section>`;
+  const introduction = items
+    ? ""
+    : renderHomeScenes(systems, title, { t, l, href, shellTheme });
   main.innerHTML = `${introduction}<section class="exhibit${items ? " exhibit-designs" : ""}" data-exhibit-resources="${systems.map(({ resource }) => key(resource)).join(" ")}" aria-label="${t("界面展台", "Interface exhibition")}"${!items && requested < 0 ? " hidden" : ""}>
     <div class="exhibit-gallery">
       <div class="exhibit-stage" data-exhibit-stage>
@@ -514,23 +491,7 @@ export function mountHome(
 
   sync();
   if (!items) {
-    const hero = element(".home-hero", main);
-    if (matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
-      hero.addEventListener("pointermove", (event) => {
-        const bounds = hero.getBoundingClientRect();
-        hero.style.setProperty("--hero-drift-x", `${((event.clientX - bounds.left) / bounds.width - 0.5) * 34}px`);
-        hero.style.setProperty("--hero-drift-y", `${((event.clientY - bounds.top) / bounds.height - 0.5) * 26}px`);
-      });
-      hero.addEventListener("pointerleave", () => {
-        hero.style.removeProperty("--hero-drift-x");
-        hero.style.removeProperty("--hero-drift-y");
-      });
-    }
-    const cases = element("#home-cases-title", main);
-    element("[data-home-browse]", main).addEventListener("click", () => {
-      cases.focus({ preventScroll: true });
-      cases.scrollIntoView({ block: "start" });
-    });
+    mountHomeScenes(main);
     if (requested >= 0 && !history.state?.browse) {
       root.scrollIntoView({ block: "start" });
       const entry = inspected ? back : element("[data-active] button", stage);
