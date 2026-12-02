@@ -182,6 +182,15 @@ export function mountHomeScenes(main) {
     }, true);
   }
   const origin = history.state?.browse?.workflowFocus;
-  if (typeof origin === "string" && /^home-(rail|feature)-/.test(origin))
-    maybe(`[data-workflow-link="${CSS.escape(origin)}"]`, main)?.focus({ preventScroll: true });
+  if (typeof origin !== "string" || !/^home-(rail|feature)-/.test(origin)) return;
+  const link = maybe(`[data-workflow-link="${CSS.escape(origin)}"]`, main);
+  if (!link) return;
+  const track = link.closest(".home-rail-track");
+  if (track) {
+    const viewport = track.getBoundingClientRect();
+    const item = link.getBoundingClientRect();
+    track.scrollLeft += Math.min(0, item.left - viewport.left) +
+      Math.max(0, item.right - viewport.right);
+  }
+  link.focus({ preventScroll: true });
 }

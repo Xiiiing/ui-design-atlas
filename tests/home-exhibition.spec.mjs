@@ -80,6 +80,13 @@ test("The mobile and wide galleries scroll independently and open their selected
   await page.locator(".viewer-leading [data-close-viewer]").click();
   await expect(changeReview).toBeFocused();
   await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(120);
+
+  await changeReview.click();
+  await expect(page.locator("#case-preview")).toHaveAttribute("src", /pureai\/review\/index\.html/);
+  await page.reload();
+  await page.locator(".viewer-leading [data-close-viewer]").click();
+  await expect(changeReview).toBeFocused();
+  await expect(changeReview).toBeInViewport({ ratio: 0.9 });
 });
 
 test("Drag across systems, inspect a screen and return from the interactive case", async ({
