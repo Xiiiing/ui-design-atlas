@@ -90,6 +90,11 @@ test("Home sections enter with the scroll and retain focus and reduced-motion be
 
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await expect(carousel).toHaveCSS("opacity", "1");
+
+  await page.setViewportSize({ width: 900, height: 720 });
+  await scrollTo(heading, 0.77);
+  await expect.poll(() => opacity(title)).toBeGreaterThan(0.2);
+  await expect.poll(() => opacity(title)).toBeLessThan(0.9);
 });
 
 test("A wheel gesture or Page Down lands on the next complete home chapter", async ({ page }) => {
@@ -255,6 +260,27 @@ test("The phone carousel rotates, pauses on hover and hands control to the keybo
   await hero.locator('[data-position="next"]').click();
   await expect(active).toHaveAttribute("data-open", "case:folio");
   await expect(page).toHaveURL(/#home/);
+});
+
+test("The carousel resumes autoplay when its stage returns to the viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.clock.install();
+  await page.goto("#home?lang=en");
+  const hero = page.getByRole("region", { name: "Featured mobile screens" });
+  const active = hero.locator('[data-position="current"]');
+  await expect(active).toHaveAttribute("data-case-page", "chat");
+
+  await page.locator('[data-home-panel="cases"]').evaluate((el) =>
+    el.scrollIntoView({ behavior: "instant", block: "start" }),
+  );
+  await expect(hero).not.toBeInViewport({ ratio: 0.15 });
+  await page.clock.runFor(14000);
+  await expect(active).toHaveAttribute("data-case-page", "chat");
+
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(hero).toBeInViewport({ ratio: 0.8 });
+  await page.clock.runFor(6800);
+  await expect(active).toHaveAttribute("data-case-page", "review");
 });
 
 test("Swiping the phone carousel at 320px changes screens without opening a case", async ({ browser, baseURL }) => {

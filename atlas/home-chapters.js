@@ -1,12 +1,10 @@
 // @ts-check
 import { all, element, maybe } from "./dom.js";
 
-/** @param {HTMLElement} main */
-export function mountHomeChapters(main) {
+/** @param {HTMLElement} main @param {MediaQueryList} canAnimate @param {AbortSignal} signal */
+export function mountHomeChapters(main, canAnimate, signal) {
   const panels = [...all("[data-home-panel]", main)];
   const navigation = element("#topbar");
-  const canAnimate = matchMedia("(prefers-reduced-motion: no-preference)");
-  const listeners = new AbortController();
   let lastWheel = -Infinity;
   let directionOfWheel = 0;
 
@@ -38,15 +36,19 @@ export function mountHomeChapters(main) {
     if (!event.cancelable || event.ctrlKey || event.metaKey || event.shiftKey ||
         Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
     const direction = Math.sign(event.deltaY);
+    const now = performance.now();
+    if (direction === directionOfWheel && now - lastWheel < 155) {
+      lastWheel = now;
+      event.preventDefault();
+      return;
+    }
     const panel = nextPanel(direction);
     if (panel === null) return;
     event.preventDefault();
-    const now = performance.now();
-    const momentum = direction === directionOfWheel && now - lastWheel < 155;
     lastWheel = now;
     directionOfWheel = direction;
-    if (!momentum) go(panel, false);
-  }, { passive: false, signal: listeners.signal });
+    go(panel, false);
+  }, { passive: false, signal });
 
   window.addEventListener("keydown", (event) => {
     if (!["PageDown", "PageUp"].includes(event.key) || event.defaultPrevented ||
@@ -58,10 +60,7 @@ export function mountHomeChapters(main) {
     if (panel === null) return;
     event.preventDefault();
     if (!event.repeat) go(panel, true);
-  }, { signal: listeners.signal });
+  }, { signal });
 
-  return () => {
-    listeners.abort();
-    main.removeAttribute("data-home-chapters");
-  };
+  signal.addEventListener("abort", () => main.removeAttribute("data-home-chapters"), { once: true });
 }

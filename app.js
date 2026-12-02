@@ -67,7 +67,7 @@ let guidanceController;
 let guidanceUI;
 let guidanceSerial = 0;
 /** @type {(() => void)|undefined} */
-let disposeHomeMotion;
+let disposeHome;
 /** @type {typeof import("./atlas/saved-content.js").savedContent|undefined} */
 let savedContent;
 /** @type {Promise<void>|undefined} */
@@ -80,7 +80,7 @@ function renderHome() {
   void import("./atlas/home.js")
     .then(({ mountHome }) => {
       if (serial !== guidanceSerial) return;
-      disposeHomeMotion = mountHome(main, {
+      disposeHome = mountHome(main, {
         href,
         l,
         t,
@@ -181,8 +181,8 @@ window.addEventListener(
 
 function render() {
   guidanceSerial++;
-  disposeHomeMotion?.();
-  disposeHomeMotion = undefined;
+  disposeHome?.();
+  disposeHome = undefined;
   guidanceUI?.dispose();
   main.classList.remove("has-guidance");
   listInput.cancel();

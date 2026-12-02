@@ -12,11 +12,6 @@ import { coverURL } from "./resource-views.js";
 /** @type {Map<string, number>} */
 const railOffsets = new Map();
 const responsiveCases = ["bloom", "folio"];
-const heroColors = {
-  "screenbench-pureai": "94 128 181",
-  bloom: "107 142 166",
-  folio: "122 126 177",
-};
 
 /** @param {Screen} screen @param {import("./types").Theme} theme @param {boolean} [priority] */
 function screenshot(screen, theme, priority = false) {
@@ -60,9 +55,8 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
     const selected = index === initial;
     const position = phonePosition(index, initial, heroScreens.length);
     const label = t("打开界面：", "Open screen: ") + (responsive ? `${title(system)} · ${caption}` : caption);
-    const hue = heroColors[/** @type {keyof typeof heroColors} */ (system.resource.id)] || heroColors["screenbench-pureai"];
     return `<a class="home-hero-device home-phone-frame" data-hero-slide data-position="${position}"
-      data-caption="${esc(caption)}" data-case-title="${esc(title(system))}" data-hero-hue="${hue}"
+      data-caption="${esc(caption)}" data-case-title="${esc(title(system))}"
       ${caseLink(system, screen, "feature", responsive)} aria-label="${esc(label)}"
       ${selected ? "" : 'tabindex="-1" aria-hidden="true"'} draggable="false">
       ${screenshot(screen, theme, selected)}
@@ -139,21 +133,11 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
   </section>`;
 }
 
-/** @param {HTMLElement} main */
-export function mountHomeScenes(main) {
-  const canAnimate = matchMedia("(prefers-reduced-motion: no-preference)");
-  const hero = element(".home-hero", main);
+/** @param {HTMLElement} main @param {MediaQueryList} canAnimate @param {AbortSignal} signal */
+export function mountHomeScenes(main, canAnimate, signal) {
   const origin = history.state?.browse?.workflowFocus;
-  const carousel = maybe(".home-hero-carousel", hero);
-  if (carousel) mountHomeCarousel(carousel, canAnimate, origin);
-  if (matchMedia("(pointer: fine)").matches) {
-    carousel?.addEventListener("pointermove", (event) => {
-      if (!canAnimate.matches || event.pointerType !== "mouse" || event.buttons) return;
-      const bounds = carousel.getBoundingClientRect();
-      hero.style.setProperty("--hero-drift-x", `${((event.clientX - bounds.left) / bounds.width - 0.5) * 20}px`);
-    });
-    carousel?.addEventListener("pointerleave", () => hero.style.removeProperty("--hero-drift-x"));
-  }
+  const carousel = maybe(".home-hero-carousel", main);
+  if (carousel) mountHomeCarousel(carousel, canAnimate, signal, origin);
   const cases = element("#home-cases-title", main);
   element("[data-home-browse]", main).addEventListener("click", () => {
     cases.focus({ preventScroll: true });
@@ -163,6 +147,14 @@ export function mountHomeScenes(main) {
     else cases.scrollIntoView({ block: "start" });
   });
 
+  /** @type {Map<HTMLElement, () => void>} */
+  const syncTracks = new Map();
+  const observer = new ResizeObserver((entries) => {
+    for (const { target } of entries)
+      if (target instanceof HTMLElement) syncTracks.get(target)?.();
+  });
+  signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+
   for (const rail of all("[data-home-rail]", main)) {
     const id = rail.dataset.homeRail || "";
     const track = element(".home-rail-track", rail);
@@ -170,7 +162,6 @@ export function mountHomeScenes(main) {
     const next = /** @type {HTMLButtonElement} */ (element('[data-home-rail-step="1"]', rail));
     const [first, second] = [...all("li", track)];
     const sync = () => {
-      if (!track.isConnected) return;
       const maximum = track.scrollWidth - track.clientWidth;
       const position = track.scrollLeft;
       previous.disabled = position <= 1;
@@ -179,11 +170,8 @@ export function mountHomeScenes(main) {
       railOffsets.set(id, position);
     };
     track.scrollLeft = railOffsets.get(id) || 0;
-    track.addEventListener("scroll", sync, { passive: true });
-    const observer = new ResizeObserver(() => {
-      if (rail.isConnected) sync();
-      else observer.disconnect();
-    });
+    track.addEventListener("scroll", sync, { passive: true, signal });
+    syncTracks.set(track, sync);
     observer.observe(track);
     sync();
 

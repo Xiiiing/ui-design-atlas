@@ -493,17 +493,16 @@ export function mountHome(
 
   sync();
   if (!items) {
-    mountHomeScenes(main);
+    const lifecycle = new AbortController();
+    const canAnimate = matchMedia("(prefers-reduced-motion: no-preference)");
+    if (requested < 0) mountHomeChapters(main, canAnimate, lifecycle.signal);
+    mountHomeScenes(main, canAnimate, lifecycle.signal);
     if (requested >= 0 && !history.state?.browse) {
       root.scrollIntoView({ block: "start" });
       const entry = inspected ? back : element("[data-active] button", stage);
       entry.focus({ preventScroll: true });
     }
-    const motion = mountHomeMotion(main);
-    const chapters = requested < 0 ? mountHomeChapters(main) : undefined;
-    return () => {
-      chapters?.();
-      motion();
-    };
+    mountHomeMotion(main, canAnimate, lifecycle.signal);
+    return () => lifecycle.abort();
   }
 }

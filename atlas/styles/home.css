@@ -530,30 +530,30 @@ html:has(#main.atlas-home) {
 }
 
 :root:has(#main.atlas-home) {
-  --home-night: #0c1320;
-  --home-paper: #f2f6fc;
-  --home-muted: #afbdd0;
-  --home-accent: #b7d0ff;
-  --home-line: #aabfdd32;
-  --home-surface: #1d2a3b;
-  --home-control-line: #687b96;
-  --home-chapter: #f1f4f9;
-  --home-chapter-text: #182438;
-  --home-chapter-muted: #52647b;
-  --home-chapter-line: #ccd6e4;
-  --home-chapter-stage: #e7edf5;
-  --home-chapter-action: #315785;
-  --home-chapter-hover: #e0e9f6;
+  --home-night: #141414;
+  --home-paper: #f5f5f5;
+  --home-muted: #bababa;
+  --home-accent: #ededed;
+  --home-line: #ffffff26;
+  --home-surface: #262626;
+  --home-control-line: #777;
+  --home-chapter: #f5f5f5;
+  --home-chapter-text: #222;
+  --home-chapter-muted: #565656;
+  --home-chapter-line: #d5d5d5;
+  --home-chapter-stage: #eaeaea;
+  --home-chapter-action: #434343;
+  --home-chapter-hover: #e5e5e5;
 }
 
 :root[data-theme="dark"]:has(#main.atlas-home) {
-  --home-chapter: #151e2b;
-  --home-chapter-text: #edf3fc;
-  --home-chapter-muted: #acbacd;
-  --home-chapter-line: #414f65;
-  --home-chapter-stage: #1e2b3d;
-  --home-chapter-action: #b7d0ff;
-  --home-chapter-hover: #263951;
+  --home-chapter: #202020;
+  --home-chapter-text: var(--home-paper);
+  --home-chapter-muted: var(--home-muted);
+  --home-chapter-line: #494949;
+  --home-chapter-stage: var(--home-surface);
+  --home-chapter-action: var(--home-accent);
+  --home-chapter-hover: #363636;
 }
 
 body:has(#main.atlas-home) #topbar {
@@ -573,7 +573,6 @@ body:has(#main.atlas-home) #topbar .brand { color: var(--home-paper); }
 
 .home-hero {
   --focus: var(--home-accent);
-  --hero-hue: 94 128 181;
   position: relative;
   isolation: isolate;
   display: grid;
@@ -590,26 +589,8 @@ body:has(#main.atlas-home) #topbar .brand { color: var(--home-paper); }
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 78% 63% at 50% 77%, #21354e, transparent 78%),
-    linear-gradient(180deg, var(--home-night) 3%, #111c2c 55%, var(--home-night));
-}
-
-.home-hero-art::before {
-  position: absolute;
-  inset: 24% 0 0;
-  background: radial-gradient(circle, #c5d6f72b 0.6px, transparent 0.8px) 50% 50% / 23px 23px;
-  mask-image: radial-gradient(ellipse 62% 52% at 50% 58%, black, transparent 80%);
-  content: "";
-}
-
-.home-hero-art::after {
-  position: absolute;
-  inset: 25% 0 0;
-  background-color: rgb(var(--hero-hue) / 0.43);
-  mask-image: radial-gradient(ellipse 50% 44% at 50% 56%, black, #0009 46%, transparent 96%);
-  content: "";
-  transform: translateX(var(--hero-drift-x, 0px));
-  transition: background-color 850ms ease, transform 740ms ease-out;
+    radial-gradient(ellipse 68% 47% at 50% 70%, #3d3d3d, #222 52%, transparent 88%),
+    var(--home-night);
 }
 
 .home-hero-inner {
@@ -684,7 +665,7 @@ body:has(#main.atlas-home) #topbar .brand { color: var(--home-paper); }
   border-color: var(--home-paper);
   background: var(--home-paper);
   color: var(--home-night);
-  box-shadow: 0 2px 12px #0b112361;
+  box-shadow: 0 2px 12px #0005;
 }
 
 .home-hero-actions a:hover { background: var(--home-surface); border-color: var(--home-accent); }
@@ -713,13 +694,13 @@ body:has(#main.atlas-home) #topbar .brand { color: var(--home-paper); }
   position: absolute;
   inset: auto 4% 8% 4%;
   height: clamp(40px, 8vw, 100px);
-  background: radial-gradient(ellipse at center, #9ab9e43b, #58779f21 44%, transparent 70%);
+  background: radial-gradient(ellipse at center, #ffffff24, transparent 70%);
   content: "";
   pointer-events: none;
 }
 
 .home-phone-frame {
-  --phone-edge: #7386a0;
+  --phone-edge: #747474;
   display: block;
   width: var(--phone-shell-width);
   max-width: 100%;
@@ -730,10 +711,10 @@ body:has(#main.atlas-home) #topbar .brand { color: var(--home-paper); }
   display: block;
   width: 100%;
   height: auto;
-  border: clamp(3px, calc(var(--phone-shell-width) * 0.034), 7px) solid #202d3e;
-  border-block-start-color: #394a61;
+  border: clamp(3px, calc(var(--phone-shell-width) * 0.034), 7px) solid #252525;
+  border-block-start-color: #3d3d3d;
   border-radius: inherit;
-  box-shadow: 0 0 0 1px var(--phone-edge), 0 15px 35px #060b17a8;
+  box-shadow: 0 0 0 1px var(--phone-edge), 0 15px 35px #000a;
   pointer-events: none;
 }
 
@@ -753,7 +734,7 @@ body:has(#main.atlas-home) #topbar .brand { color: var(--home-paper); }
 
 .home-hero-device[data-position="current"] {
   z-index: 3;
-  --phone-edge: #a2b5ce;
+  --phone-edge: #b3b3b3;
 }
 
 .home-hero-device[data-position="previous"],
@@ -761,7 +742,6 @@ body:has(#main.atlas-home) #topbar .brand { color: var(--home-paper); }
   --phone-scale: 0.79;
   --phone-drop: 16px;
   z-index: 2;
-  opacity: 0.9;
 }
 
 .home-hero-device[data-position="previous"] {
@@ -778,7 +758,6 @@ body:has(#main.atlas-home) #topbar .brand { color: var(--home-paper); }
   --phone-scale: 0.61;
   --phone-drop: 32px;
   z-index: 1;
-  opacity: 0.78;
 }
 
 .home-hero-device[data-position="previous-edge"] {
@@ -800,7 +779,6 @@ body:has(#main.atlas-home) #topbar .brand { color: var(--home-paper); }
 
 .home-hero-device:not([data-position="behind"]):hover {
   --phone-edge: var(--home-accent);
-  opacity: 1;
 }
 
 .home-hero-screens.is-dragging { cursor: grabbing; }
@@ -832,7 +810,7 @@ body:has(#main.atlas-home) #topbar .brand { color: var(--home-paper); }
 .home-hero-controls button:hover {
   border-color: var(--home-accent);
   color: var(--home-accent);
-  background: #2a3b52;
+  background: #363636;
 }
 
 .home-hero-pause {
@@ -880,7 +858,7 @@ body:has(#main.atlas-home) #topbar .brand { color: var(--home-paper); }
   width: 18px;
   height: 3px;
   border-radius: 99px;
-  background: #8095b2;
+  background: #858585;
   content: "";
 }
 
@@ -937,7 +915,6 @@ body:has(#main.atlas-home) #topbar .brand { color: var(--home-paper); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-hero-art::after,
   .home-hero-device { transition: none; }
 }
 
@@ -1271,7 +1248,7 @@ body:has(#main.atlas-home) #topbar .brand { color: var(--home-paper); }
 }
 
 .home-rail-phone .home-rail-track {
-  background: radial-gradient(ellipse at 52% 45%, #22344c, transparent 73%), var(--home-night);
+  background: radial-gradient(ellipse at 52% 45%, #303030, transparent 73%), var(--home-night);
 }
 
 .home-rail-track:focus-visible { outline-offset: -2px; }
