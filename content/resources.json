@@ -13349,7 +13349,7 @@
       "src/archive/i18n.ts"
     ],
     "originalUrl": "https://github.com/Xiiiing/ui-design-atlas",
-    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/src/demos/atlas/pattern-cta.tsx"
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/63820f2fa971152e86efc09581726ecc3159dec6/examples/ui-market/src/demos/atlas/pattern-cta.tsx"
   },
   {
     "id": "atlas-pattern-footer",
@@ -13426,7 +13426,7 @@
       "src/archive/i18n.ts"
     ],
     "originalUrl": "https://github.com/Xiiiing/ui-design-atlas",
-    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/src/demos/atlas/pattern-footer.tsx"
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/63820f2fa971152e86efc09581726ecc3159dec6/examples/ui-market/src/demos/atlas/pattern-footer.tsx"
   },
   {
     "id": "atlas-pattern-gradient",
@@ -13503,6 +13503,6 @@
       "src/archive/i18n.ts"
     ],
     "originalUrl": "https://github.com/Xiiiing/ui-design-atlas",
-    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/src/demos/atlas/pattern-gradient.tsx"
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/63820f2fa971152e86efc09581726ecc3159dec6/examples/ui-market/src/demos/atlas/pattern-gradient.tsx"
   }
 ]

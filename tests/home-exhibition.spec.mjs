@@ -1,5 +1,44 @@
 import { expect, test } from "@playwright/test";
 
+test("The home index selects a case and featured components open ready to try", async ({
+  page,
+}, info) => {
+  await page.goto("#home?lang=en");
+  const stage = page.locator("[data-exhibit-stage]");
+  const selector = page.getByRole("group", { name: "Select system" });
+  const bloom = selector.getByRole("button", { name: "Bloom", exact: true });
+  await bloom.click();
+  await expect(bloom).toHaveAttribute("aria-pressed", "true");
+  await expect(stage.locator("[data-active] button")).toHaveAccessibleName("Inspect Bloom");
+  await expect(page).toHaveURL(/system=bloom/);
+
+  const featured = page.getByRole("region", { name: "Featured components" });
+  await expect(featured.locator("img")).toHaveCount(3);
+  await featured.scrollIntoViewIfNeeded();
+  await expect.poll(() => featured.locator("img").evaluateAll((images) =>
+    images.every((image) => image.complete && image.naturalWidth > 0),
+  )).toBe(true);
+  await info.attach("home-and-featured-components", {
+    body: await page.screenshot({ fullPage: true, animations: "disabled" }),
+    contentType: "image/png",
+  });
+
+  await featured.getByRole("link", { name: /Newsletter CTA/ }).click();
+  await expect(page).toHaveURL(/purpose=input&demo=atlas-pattern-cta/);
+  await expect(page.locator("[data-component-pick=atlas-pattern-cta]")).toBeFocused();
+  const trial = page.locator("#component-try-atlas-pattern-cta");
+  const frame = trial.frameLocator("iframe");
+  const email = frame.getByRole("textbox", { name: "Email" });
+  await email.fill("invalid");
+  await frame.getByRole("button", { name: "Subscribe" }).click();
+  expect(await email.evaluate((input) => input.validity.typeMismatch)).toBe(true);
+  await email.fill("reader@example.com");
+  await frame.getByRole("button", { name: "Subscribe" }).click();
+  await expect(frame.getByRole("status")).toHaveText("Demo subscription confirmed.");
+  await trial.getByRole("link", { name: "View source" }).click();
+  await expect(page.locator("#code-text")).toContainText("SubscriptionCTA");
+});
+
 test("Drag across systems, inspect a screen and return from the interactive case", async ({
   page,
 }, info) => {

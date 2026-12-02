@@ -3,6 +3,7 @@ import { findResource, getCase } from "../catalog.js";
 import { icon } from "../icons.js";
 import { all, element } from "./dom.js";
 import { escapeHTML as esc } from "./html.js";
+import { componentPurpose, componentPurposes } from "./library-classification.js";
 import { coverURL, key } from "./resource-views.js";
 
 const featuredSystems = [
@@ -38,6 +39,11 @@ function exhibitItem(resource, color) {
   };
 }
 const defaultSystem = "screenbench-pureai";
+const featuredComponents = [
+  "atlas-pattern-cta",
+  "atlas-pattern-footer",
+  "atlas-pattern-gradient",
+];
 
 /** @param {number} index @param {number} count */
 const wrap = (index, count) => ((index % count) + count) % count;
@@ -97,12 +103,29 @@ export function mountHome(
         ),
       )
     : 0;
+  const componentCards = items
+    ? ""
+    : featuredComponents.flatMap((id) => {
+        const resource = findResource(id, "component");
+        if (!resource) return [];
+        const purpose = componentPurpose(resource);
+        return `<li><a href="${href("library", "", { purpose, demo: id })}">
+          <img data-cover="${esc(resource.cover)}" src="${esc(coverURL(resource.cover, shellTheme()))}" width="${resource.preview.width}" height="${resource.preview.height}" alt="" loading="lazy" decoding="async">
+          <span class="home-component-caption"><span><small>${t(...componentPurposes[purpose])}</small><strong>${esc(l(resource.name))}</strong></span>${icon("arrow-up-right")}</span>
+        </a></li>`;
+      }).join("");
   main.innerHTML = `<section class="exhibit${items ? " exhibit-designs" : ""}" data-exhibit-resources="${systems.map(({ resource }) => key(resource)).join(" ")}"${items ? ` aria-label="${t("界面展台", "Interface exhibition")}"` : ' aria-labelledby="exhibit-heading"'}>
     ${
       items
         ? ""
         : `
-      <h1 id="exhibit-heading" class="exhibit-heading">${t("界面设计图鉴", "UI Design Atlas")}</h1>`
+      <header class="home-intro">
+        <div>
+          <h1 id="exhibit-heading" class="exhibit-heading">${t("界面设计图鉴", "UI Design Atlas")}</h1>
+          <p>${t("拆解完整界面，试用可复用的组件。", "Explore complete interfaces and try reusable components.")}</p>
+        </div>
+        <a href="${href("designs")}">${t("浏览界面设计", "Browse interfaces")} ${icon("arrow-up-right")}</a>
+      </header>`
     }
     <div class="exhibit-gallery">
       <div class="exhibit-stage" data-exhibit-stage>
@@ -113,12 +136,14 @@ export function mountHome(
               const { pages } = system;
               const page = pages[0];
               const portrait = page.preview.height > page.preview.width;
+              const secondary = !items && portrait ? pages.slice(1, 3) : [];
               return `<li class="exhibit-slide" data-exhibit-slide="${index}" data-design-resource="${key(system.resource)}" inert>
               <button class="exhibit-device" type="button" data-exhibit-pick="${index}" data-form="${portrait ? "phone" : "window"}" aria-label="${esc(t("查看 ", "Inspect ") + title(system))}" draggable="false">
                 <span class="exhibit-device-frame">
                   <img data-cover="${esc(page.cover)}" src="${esc(coverURL(page.cover, shellTheme()))}" width="${page.preview.width}" height="${page.preview.height}" ${index === active ? 'fetchpriority="high"' : items ? 'loading="lazy"' : ""} alt="" draggable="false">
                 </span>
               </button>
+              ${secondary.map((entry) => `<img class="exhibit-side" data-cover="${esc(entry.cover)}" src="${esc(coverURL(entry.cover, shellTheme()))}" width="${entry.preview.width}" height="${entry.preview.height}" loading="lazy" decoding="async" alt="" draggable="false">`).join("")}
             </li>`;
             })
             .join("")}
@@ -139,7 +164,13 @@ export function mountHome(
         <a class="exhibit-open" data-exhibit-open data-workflow-link="${items ? "design-exhibit" : "home-case"}"><span></span> ${icon("arrow-up-right")}</a>
       </div>
     </div>
-  </section>`;
+  </section>${items ? "" : `<section class="home-components" aria-labelledby="home-components-title">
+    <header>
+      <h2 id="home-components-title">${t("精选组件", "Featured components")}</h2>
+      <a href="${href("library")}">${t("浏览组件库", "Browse components")} ${icon("arrow-up-right")}</a>
+    </header>
+    <ul>${componentCards}</ul>
+  </section>`}`;
 
   const root = element(".exhibit", main);
   const stage = element("[data-exhibit-stage]", root);
@@ -232,7 +263,7 @@ export function mountHome(
               )
               .join("");
     }
-    options.hidden = choices.length === 1 || (!items && !inspected);
+    options.hidden = choices.length === 1;
     const indexSelect = options.querySelector("select");
     if (indexSelect) indexSelect.value = String(selection);
     for (const button of all("button[data-exhibit-option]", options))
@@ -256,12 +287,12 @@ export function mountHome(
     }
     for (const [index, slide] of slides.entries()) {
       slide.toggleAttribute("data-active", index === active);
-      slide.inert =
-        inspected ||
-        Math.abs(
+      slide.inert = inspected || (items
+        ? Math.abs(
           wrap(index - active + systems.length / 2, systems.length) -
             systems.length / 2,
-        ) > 2;
+        ) > 2
+        : index !== active);
       const button = element("button", slide);
       button.tabIndex = index === active ? 0 : -1;
       const image = element("img", slide);
