@@ -1,5 +1,43 @@
 import { expect, test } from "@playwright/test";
 
+test("Phone previews keep an even rim and the original screen proportions", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("#home?lang=zh-CN");
+  for (const [width, height, visible] of [[1440, 900, 5], [390, 844, 3], [320, 680, 3]]) {
+    await page.setViewportSize({ width, height });
+    const hero = page.locator(".home-hero-device:visible");
+    await expect(hero).toHaveCount(visible);
+    const frames = page.locator(".home-hero-device:visible, .home-rail-phone .home-phone-frame");
+    const geometry = await frames.evaluateAll((devices) => devices.map((device) => {
+      const image = device.querySelector("img");
+      const outerStyle = getComputedStyle(device);
+      const imageStyle = getComputedStyle(image);
+      const rim = ["Top", "Right", "Bottom", "Left"].map((side) =>
+        parseFloat(imageStyle["border" + side + "Width"]),
+      );
+      const screenWidth = parseFloat(imageStyle.width) - rim[1] - rim[3];
+      const screenHeight = parseFloat(imageStyle.height) - rim[0] - rim[2];
+      return {
+        rim: rim[0],
+        rimDifference: Math.max(...rim) - Math.min(...rim),
+        radius: imageStyle.borderTopLeftRadius,
+        matchesShell: imageStyle.borderTopLeftRadius === outerStyle.borderTopLeftRadius,
+        proportionDifference: Math.abs(
+          screenWidth - screenHeight * Number(image.getAttribute("width")) / Number(image.getAttribute("height")),
+        ),
+      };
+    }));
+    expect(geometry).toHaveLength(visible + 4);
+    for (const frame of geometry) {
+      expect(frame.rim).toBeGreaterThanOrEqual(3);
+      expect(frame.rimDifference).toBeLessThan(0.1);
+      expect(frame.radius).toBe("18% 8.4%");
+      expect(frame.matchesShell).toBe(true);
+      expect(frame.proportionDifference).toBeLessThan(1);
+    }
+  }
+});
+
 test("Home sections enter with the scroll and retain focus and reduced-motion behavior", async ({
   page,
 }) => {

@@ -13,9 +13,9 @@ import { coverURL } from "./resource-views.js";
 const railOffsets = new Map();
 const responsiveCases = ["bloom", "folio"];
 const heroColors = {
-  "screenbench-pureai": "177 122 93",
-  bloom: "191 123 132",
-  folio: "165 137 200",
+  "screenbench-pureai": "94 128 181",
+  bloom: "107 142 166",
+  folio: "122 126 177",
 };
 
 /** @param {Screen} screen @param {import("./types").Theme} theme @param {boolean} [priority] */
@@ -61,7 +61,7 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
     const position = phonePosition(index, initial, heroScreens.length);
     const label = t("打开界面：", "Open screen: ") + (responsive ? `${title(system)} · ${caption}` : caption);
     const hue = heroColors[/** @type {keyof typeof heroColors} */ (system.resource.id)] || heroColors["screenbench-pureai"];
-    return `<a class="home-hero-device" data-hero-slide data-position="${position}"
+    return `<a class="home-hero-device home-phone-frame" data-hero-slide data-position="${position}"
       data-caption="${esc(caption)}" data-case-title="${esc(title(system))}" data-hero-hue="${hue}"
       ${caseLink(system, screen, "feature", responsive)} aria-label="${esc(label)}"
       ${selected ? "" : 'tabindex="-1" aria-hidden="true"'} draggable="false">
@@ -82,7 +82,9 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
       </header>
       <ul class="home-rail-track" id="home-rail-track-${id}" role="list" tabindex="0" aria-labelledby="home-rail-title-${id}">
         ${entries.map(({ system, screen, caption }) => `<li><a ${caseLink(system, screen, `rail-${id}`)} draggable="false">
-          <span class="home-rail-media">${screenshot(screen, theme)}</span>
+          <span class="home-rail-media">${id === "phone"
+            ? `<span class="home-phone-frame">${screenshot(screen, theme)}</span>`
+            : screenshot(screen, theme)}</span>
           <span class="home-rail-caption"><strong>${esc(caption)}</strong>${icon("arrow-up-right")}</span>
         </a></li>`).join("")}
       </ul>
