@@ -11,6 +11,12 @@ import { coverURL } from "./resource-views.js";
 /** @typedef {Pick<import("./types").BaseDependencies, "t" | "l" | "href"> & {shellTheme:()=>import("./types").Theme}} HomeDependencies */
 /** @type {Map<string, number>} */
 const railOffsets = new Map();
+const responsiveCases = ["bloom", "folio"];
+const heroColors = {
+  "screenbench-pureai": "177 122 93",
+  bloom: "191 123 132",
+  folio: "165 137 200",
+};
 
 /** @param {Screen} screen @param {import("./types").Theme} theme @param {boolean} [priority] */
 function screenshot(screen, theme, priority = false) {
@@ -27,22 +33,37 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
   const phoneScreens = phones.flatMap((system) =>
     system.pages.filter(isPortrait).map((screen) => ({ system, screen, caption: l(screen.name) })),
   );
-  const initial = Math.min(1, phoneScreens.length - 1);
+  const heroScreens = [
+    ...phoneScreens.map((entry) => ({ ...entry, responsive: false })),
+    ...responsiveCases.flatMap((id) => {
+      const system = systems.find(({ resource }) => resource.id === id);
+      const home = system?.pages.find((page) => page.key === "home");
+      if (!system || !home) return [];
+      return [{
+        system,
+        screen: { ...home, cover: `./assets/home/${id}-phone.png`, preview: { width: 375, height: 812 } },
+        caption: l(home.name),
+        responsive: true,
+      }];
+    }),
+  ];
+  const initial = Math.min(1, heroScreens.length - 1);
 
-  /** @param {System} system @param {Screen} screen @param {string} origin */
-  function caseLink(system, screen, origin) {
+  /** @param {System} system @param {Screen} screen @param {string} origin @param {boolean} [responsive] */
+  function caseLink(system, screen, origin, responsive = false) {
     const id = system.resource.id;
-    return `href="${href("case", id, { page: screen.key })}" data-open="case:${id}" data-case-page="${screen.key}" data-workflow-link="home-${origin}-${id}-${screen.key}"`;
+    return `href="${href("case", id, { page: screen.key, ...(responsive ? { size: "phone" } : {}) })}" data-open="case:${id}" data-case-page="${screen.key}" data-workflow-link="home-${origin}-${id}-${screen.key}"${responsive ? ' data-viewer-size="phone"' : ""}`;
   }
 
-  /** @param {(typeof phoneScreens)[number]} entry @param {number} index */
-  function heroSlide({ system, screen, caption }, index) {
+  /** @param {(typeof heroScreens)[number]} entry @param {number} index */
+  function heroSlide({ system, screen, caption, responsive }, index) {
     const selected = index === initial;
-    const position = phonePosition(index, initial, phoneScreens.length);
-    const label = t("打开界面：", "Open screen: ") + caption;
+    const position = phonePosition(index, initial, heroScreens.length);
+    const label = t("打开界面：", "Open screen: ") + (responsive ? `${title(system)} · ${caption}` : caption);
+    const hue = heroColors[/** @type {keyof typeof heroColors} */ (system.resource.id)] || heroColors["screenbench-pureai"];
     return `<a class="home-hero-device" data-hero-slide data-position="${position}"
-      data-caption="${esc(caption)}" data-case-title="${esc(title(system))}"
-      ${caseLink(system, screen, "feature")} aria-label="${esc(label)}"
+      data-caption="${esc(caption)}" data-case-title="${esc(title(system))}" data-hero-hue="${hue}"
+      ${caseLink(system, screen, "feature", responsive)} aria-label="${esc(label)}"
       ${selected ? "" : 'tabindex="-1" aria-hidden="true"'} draggable="false">
       ${screenshot(screen, theme, selected)}
     </a>`;
@@ -80,20 +101,23 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
           <a href="${href("library")}">${t("进入组件库", "Explore components")} ${icon("arrow-up-right")}</a>
         </div>
       </div>
-      ${phoneScreens.length ? `<section class="home-hero-carousel" aria-label="${t("精选手机界面", "Featured mobile screens")}" aria-roledescription="${t("轮播", "carousel")}">
-        <div class="home-hero-controls" ${phoneScreens.length > 1 ? "" : "data-single-screen"}>
+      ${heroScreens.length ? `<section class="home-hero-carousel" aria-label="${t("精选手机界面", "Featured mobile screens")}" aria-roledescription="${t("轮播", "carousel")}">
+        <div class="home-hero-controls" ${heroScreens.length > 1 ? "" : "data-single-screen"}>
           <button type="button" data-hero-rotation data-play-label="${t("播放轮播", "Play carousel")}" data-pause-label="${t("暂停轮播", "Pause carousel")}" aria-label="${t("播放轮播", "Play carousel")}" aria-controls="home-hero-screens">
             <span class="home-hero-pause" aria-hidden="true"></span><span class="home-hero-play" aria-hidden="true">${icon("play")}</span>
           </button>
           <button type="button" data-hero-step="-1" aria-controls="home-hero-screens" aria-label="${t("上一个手机界面", "Previous mobile screen")}">${icon("chevron-left")}</button>
           <div class="home-hero-caption" aria-live="off" aria-atomic="true">
-            <strong data-hero-caption>${esc(phoneScreens[initial].caption)}</strong>
-            <span data-hero-case>${esc(title(phoneScreens[initial].system))}</span>
+            <strong data-hero-caption>${esc(heroScreens[initial].caption)}</strong>
+            <span data-hero-case>${esc(title(heroScreens[initial].system))}</span>
           </div>
           <button type="button" data-hero-step="1" aria-controls="home-hero-screens" aria-label="${t("下一个手机界面", "Next mobile screen")}">${icon("chevron-right")}</button>
         </div>
         <div id="home-hero-screens" class="home-hero-screens">
-          ${phoneScreens.map(heroSlide).join("")}
+          ${heroScreens.map(heroSlide).join("")}
+        </div>
+        <div class="home-hero-pages" role="group" aria-label="${t("选择手机界面", "Choose a mobile screen")}">
+          ${heroScreens.map(({ system, caption }, index) => `<button type="button" data-hero-index="${index}" aria-current="${index === initial}" aria-controls="home-hero-screens" aria-label="${esc(`${title(system)} · ${caption}`)}"></button>`).join("")}
         </div>
       </section>` : ""}
     </div>
@@ -119,16 +143,12 @@ export function mountHomeScenes(main) {
   const carousel = maybe(".home-hero-carousel", hero);
   if (carousel) mountHomeCarousel(carousel, canAnimate, origin);
   if (matchMedia("(pointer: fine)").matches) {
-    hero.addEventListener("pointermove", (event) => {
-      if (!canAnimate.matches) return;
-      const bounds = hero.getBoundingClientRect();
-      hero.style.setProperty("--hero-drift-x", `${((event.clientX - bounds.left) / bounds.width - 0.5) * 38}px`);
-      hero.style.setProperty("--hero-drift-y", `${((event.clientY - bounds.top) / bounds.height - 0.5) * 28}px`);
+    carousel?.addEventListener("pointermove", (event) => {
+      if (!canAnimate.matches || event.pointerType !== "mouse" || event.buttons) return;
+      const bounds = carousel.getBoundingClientRect();
+      hero.style.setProperty("--hero-drift-x", `${((event.clientX - bounds.left) / bounds.width - 0.5) * 20}px`);
     });
-    hero.addEventListener("pointerleave", () => {
-      hero.style.removeProperty("--hero-drift-x");
-      hero.style.removeProperty("--hero-drift-y");
-    });
+    carousel?.addEventListener("pointerleave", () => hero.style.removeProperty("--hero-drift-x"));
   }
   const cases = element("#home-cases-title", main);
   element("[data-home-browse]", main).addEventListener("click", () => {

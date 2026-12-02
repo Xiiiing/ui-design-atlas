@@ -7,7 +7,8 @@ test("The home index selects a case and featured components open ready to try", 
   await page.goto("#home?lang=en");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Interface Design Atlas");
   const hero = page.getByRole("region", { name: "Featured mobile screens" });
-  await expect(hero.locator("img:visible")).toHaveCount(3);
+  await expect(hero.locator("img:visible")).toHaveCount(5);
+  await expect(hero.locator("[data-hero-slide]")).toHaveCount(6);
   await expect(hero.getByRole("link", { name: "Open screen: Agent conversation" })).toBeVisible();
   const next = hero.getByRole("button", { name: "Next mobile screen" });
   await next.press("ArrowRight");
@@ -18,6 +19,17 @@ test("The home index selects a case and featured components open ready to try", 
   await page.reload();
   await page.locator(".viewer-leading [data-close-viewer]").click();
   await expect(review).toBeFocused();
+  const choice = hero.getByRole("button", { name: "Bloom · Store home", exact: true });
+  await choice.click();
+  await expect(choice).toHaveAttribute("aria-current", "true");
+  const responsive = hero.getByRole("link", { name: "Open screen: Bloom · Store home" });
+  await responsive.click();
+  await expect(page).toHaveURL(/#case\/bloom.*page=home&size=phone/);
+  await expect(page.locator("#case-preview")).toHaveCSS("width", "375px");
+  await page.reload();
+  await expect(page.locator('[data-device="375"]')).toHaveAttribute("aria-pressed", "true");
+  await page.locator(".viewer-leading [data-close-viewer]").click();
+  await expect(responsive).toBeFocused();
   const cases = page.getByRole("region", { name: "Featured cases", exact: true });
   await expect(page.locator(".exhibit")).toBeHidden();
   await page.getByRole("button", { name: "Browse featured cases" }).click();
@@ -86,13 +98,13 @@ test("The phone carousel rotates, pauses on hover and hands control to the keybo
   await expect(active).toHaveAttribute("data-case-page", "upgrade");
   await hero.getByRole("button", { name: "Play carousel" }).press("Enter");
   await page.clock.runFor(6501);
-  await expect(active).toHaveAttribute("data-case-page", "workspaces");
+  await expect(active).toHaveAttribute("data-open", "case:bloom");
   await page.keyboard.press("Tab");
   await expect(hero.getByRole("button", { name: "Play carousel" })).toBeVisible();
   await page.clock.runFor(7000);
-  await expect(active).toHaveAttribute("data-case-page", "workspaces");
+  await expect(active).toHaveAttribute("data-open", "case:bloom");
   await hero.locator('[data-position="next"]').click();
-  await expect(active).toHaveAttribute("data-case-page", "chat");
+  await expect(active).toHaveAttribute("data-open", "case:folio");
   await expect(page).toHaveURL(/#home/);
 });
 
@@ -106,6 +118,7 @@ test("Swiping the phone carousel at 320px changes screens without opening a case
     const hero = page.getByRole("region", { name: "精选手机界面" });
     const active = hero.locator('[data-position="current"]');
     await expect(hero.locator("img:visible")).toHaveCount(3);
+    await expect(hero.locator("button[data-hero-index]")).toHaveCount(6);
     await expect(hero.getByRole("button", { name: "播放轮播" })).toBeVisible();
     const box = await active.boundingBox();
     const x = box.x + box.width * 0.7;

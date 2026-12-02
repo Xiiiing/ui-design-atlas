@@ -6,7 +6,10 @@ export function phonePosition(index, current, total) {
   const offset = (index - current + total) % total;
   if (offset === 0) return "current";
   if (offset === 1) return "next";
-  return offset === total - 1 ? "previous" : "behind";
+  if (offset === total - 1) return "previous";
+  if (total >= 5 && offset === 2) return "next-edge";
+  if (total >= 5 && offset === total - 2) return "previous-edge";
+  return "behind";
 }
 
 /** @param {HTMLElement} carousel @param {MediaQueryList} canAnimate @param {unknown} origin */
@@ -17,6 +20,8 @@ export function mountHomeCarousel(carousel, canAnimate, origin) {
   const caption = element("[data-hero-caption]", carousel);
   const caseTitle = element("[data-hero-case]", carousel);
   const announcement = element(".home-hero-caption", carousel);
+  const hero = carousel.closest(".home-hero");
+  const pageButtons = [...all("button[data-hero-index]", carousel)];
   const restored = slides.findIndex((slide) => slide.dataset.workflowLink === origin);
   let current = restored >= 0 ? restored : Math.min(1, slides.length - 1);
   let playing = canAnimate.matches && restored < 0 && slides.length > 1;
@@ -29,11 +34,14 @@ export function mountHomeCarousel(carousel, canAnimate, origin) {
       const selected = index === current;
       slide.dataset.position = phonePosition(index, current, slides.length);
       slide.tabIndex = selected ? 0 : -1;
+      pageButtons[index].setAttribute("aria-current", String(selected));
       if (selected) slide.removeAttribute("aria-hidden");
       else slide.setAttribute("aria-hidden", "true");
     });
     caption.textContent = slides[current].dataset.caption || "";
     caseTitle.textContent = slides[current].dataset.caseTitle || "";
+    if (hero instanceof HTMLElement)
+      hero.style.setProperty("--hero-hue", slides[current].dataset.heroHue || "");
   }
 
   function schedule() {
@@ -81,6 +89,8 @@ export function mountHomeCarousel(carousel, canAnimate, origin) {
   rotation.addEventListener("click", () => setPlaying(!playing));
   for (const button of all("button[data-hero-step]", carousel))
     button.addEventListener("click", () => choose(current + Number(button.dataset.heroStep)));
+  for (const button of pageButtons)
+    button.addEventListener("click", () => choose(Number(button.dataset.heroIndex)));
   carousel.addEventListener("focusin", (event) => {
     if (event.target instanceof HTMLElement && event.target.matches(":focus-visible"))
       setPlaying(false);
