@@ -170,6 +170,15 @@ test("Touch swipe moves the devices in place and the lineup fits a narrow phone"
       "href",
       /#case\/bloom\?.*page=home/,
     );
+    const index = exhibit.getByRole("group", { name: "Select system" });
+    await index.getByRole("button", { name: "Bloom", exact: true }).focus();
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowRight");
+    const morrow = index.getByRole("button", { name: "Morrow", exact: true });
+    await expect(morrow).toBeFocused();
+    await expect(morrow).toHaveAttribute("aria-pressed", "true");
+    const [strip, button] = await Promise.all([index.boundingBox(), morrow.boundingBox()]);
+    expect(button.x + button.width).toBeLessThanOrEqual(strip.x + strip.width + 1);
   } finally {
     await context.close();
   }

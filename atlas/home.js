@@ -271,6 +271,14 @@ export function mountHome(
         "aria-pressed",
         String(Number(button.dataset.exhibitOption) === selection),
       );
+    const selectedOption = options.querySelector('button[aria-pressed="true"]');
+    if (!items && selectedOption && options.scrollWidth > options.clientWidth) {
+      const strip = options.getBoundingClientRect();
+      const selected = selectedOption.getBoundingClientRect();
+      options.scrollLeft +=
+        Math.min(0, selected.left - strip.left) +
+        Math.max(0, selected.right - strip.right);
+    }
     for (const arrow of root.querySelectorAll("button[data-exhibit-step]")) {
       if (!(arrow instanceof HTMLButtonElement)) continue;
       arrow.disabled = choices.length === 1;
