@@ -149,15 +149,21 @@ test("Detail reading disclosures keep the preview stable and prompt shortcut ope
 });
 
 for (const width of [1440, 1024, 768, 390]) {
-  test(`Content tools share the editorial scale and fit at ${width}px`, async ({
+  test(`Top-level pages share the display scale and fit at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 1000 });
     for (const lang of ["en", "zh-CN"]) {
+      const displaySize = lang === "en"
+        ? Math.min(70, Math.max(38, width * 0.05))
+        : Math.min(56, Math.max(31, width * 0.04));
       await page.emulateMedia({
         colorScheme: lang === "en" ? "dark" : "light",
       });
       for (const route of [
+        "library",
+        "designs",
+        "prompts",
         "guidance",
         "tools",
         "compose",
@@ -176,7 +182,7 @@ for (const width of [1440, 1024, 768, 390]) {
           await page
             .locator("#main h1")
             .evaluate((el) => parseFloat(getComputedStyle(el).fontSize)),
-        ).toBe(width < 768 ? 30 : 40);
+        ).toBeCloseTo(displaySize, 1);
         if (route === "compose") {
           await expect(page.locator(".composer-group")).toHaveCount(3);
           const input = await page.locator(".composer-inputs").boundingBox();

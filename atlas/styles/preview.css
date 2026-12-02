@@ -230,6 +230,7 @@ body.is-experience {
   gap: 12px;
   padding-right: 12px;
   border-bottom: 1px solid var(--line);
+  background: var(--panel);
   flex-shrink: 0;
 }
 .experience-actions .full-resource-tabs {
@@ -315,6 +316,7 @@ body.is-experience {
 .experience-viewer .market-viewer-toolbar {
   min-height: 44px;
   padding: 0 8px;
+  background: var(--canvas);
 }
 .experience-viewer .full-resource-tabs button {
   min-height: 40px;

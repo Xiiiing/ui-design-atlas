@@ -37,6 +37,7 @@
 }
 .market-navigation a.active {
   color: var(--action);
+  font-weight: 600;
 }
 .market-navigation.selection-group {
   --selection-stroke: var(--action);

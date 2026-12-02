@@ -4,8 +4,17 @@ test("The home index selects a case and featured components open ready to try", 
   page,
 }, info) => {
   await page.goto("#home?lang=en");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Explore the experience.");
-  await expect(page.locator(".home-hero-screens img")).toHaveCount(3);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Interface Design Atlas");
+  const hero = page.locator(".home-hero-specimens");
+  const orbit = hero.getByRole("link", { name: "Orbit", exact: true });
+  const pureAI = hero.getByRole("link", { name: "Pure AI Native", exact: true });
+  await expect(hero.locator("img")).toHaveCount(2);
+  await expect(pureAI).toHaveAttribute("href", /#case\/screenbench-pureai.*page=workspaces/);
+  await orbit.click();
+  await expect(page).toHaveURL(/#case\/orbit.*page=home/);
+  await expect(page.locator("#case-preview")).toBeVisible();
+  await page.locator(".viewer-leading [data-close-viewer]").click();
+  await expect(orbit).toBeFocused();
   const cases = page.getByRole("region", { name: "Featured cases", exact: true });
   await expect(page.locator(".exhibit")).toBeHidden();
   await page.getByRole("button", { name: "Browse featured cases" }).click();

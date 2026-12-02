@@ -23,13 +23,23 @@ const isPortrait = ({ preview }) => preview.height > preview.width;
 export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
   const theme = shellTheme();
   const phones = systems.filter((system) => system.pages.some(isPortrait));
-  const feature = phones[0];
-  const heroScreens = feature?.pages.filter(isPortrait).slice(0, 3) || [];
+  const mobile = phones[0];
+  const mobileScreen = mobile?.pages.find(isPortrait);
+  const desktop = systems.find(({ resource }) => resource.id === "orbit");
+  const desktopScreen = desktop?.pages.find((screen) => !isPortrait(screen));
 
   /** @param {System} system @param {Screen} screen @param {string} origin */
   function caseLink(system, screen, origin) {
     const id = system.resource.id;
     return `href="${href("case", id, { page: screen.key })}" data-open="case:${id}" data-case-page="${screen.key}" data-workflow-link="home-${origin}-${id}-${screen.key}"`;
+  }
+
+  /** @param {System} system @param {Screen} screen @param {"desktop"|"mobile"} device */
+  function heroPreview(system, screen, device) {
+    return `<a class="home-hero-preview home-hero-${device}" ${caseLink(system, screen, "feature")}>
+      <span class="home-hero-device">${screenshot(screen, theme, true)}</span>
+      <span class="home-hero-caption">${esc(title(system))} ${icon("arrow-up-right")}</span>
+    </a>`;
   }
 
   /** @param {string} id @param {string} name @param {string} context @param {{system:System; screen:Screen; caption:string}[]} entries */
@@ -57,17 +67,17 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
     <div class="home-hero-art" aria-hidden="true"></div>
     <div class="home-hero-inner">
       <div class="home-hero-content">
-        <h1>${t('<span>看见界面。</span><span>拆解体验。</span>', '<span>See the interface.</span><span>Explore the experience.</span>')}</h1>
-        <p>${t("从完整案例到具体交互，找到能带回你项目的界面与组件。", "Go from complete product flows to individual interactions you can reuse.")}</p>
+        <h1>${t('<span>界面设计</span><span>图鉴</span>', '<span>Interface</span> <span>Design Atlas</span>')}</h1>
+        <p>${t("逐屏浏览真实产品流程，试用可复用的界面组件。", "Explore real product flows screen by screen and try components you can reuse.")}</p>
         <div class="home-hero-actions">
           <button type="button" data-home-browse>${t("浏览精选案例", "Browse featured cases")} ${icon("arrow-down")}</button>
           <a href="${href("library")}">${t("进入组件库", "Explore components")} ${icon("arrow-up-right")}</a>
         </div>
       </div>
-      ${feature && heroScreens.length ? `<a class="home-hero-preview" ${caseLink(feature, heroScreens[0], "feature")}>
-        <span class="home-hero-screens">${heroScreens.map((screen, index) => screenshot(screen, theme, index === 0)).join("")}</span>
-        <span class="home-hero-caption">${esc(title(feature))} <span>${t("移动端案例", "Mobile case")} ${icon("arrow-up-right")}</span></span>
-      </a>` : ""}
+      <div class="home-hero-specimens">
+        ${desktop && desktopScreen ? heroPreview(desktop, desktopScreen, "desktop") : ""}
+        ${mobile && mobileScreen ? heroPreview(mobile, mobileScreen, "mobile") : ""}
+      </div>
     </div>
   </header>
   <section class="home-case-index" aria-labelledby="home-cases-title">
