@@ -4,6 +4,7 @@ import { icon } from "../icons.js";
 import { all, element } from "./dom.js";
 import { escapeHTML as esc } from "./html.js";
 import { mountHomeScenes, renderHomeScenes } from "./home-scenes.js";
+import { mountHomeMotion } from "./home-motion.js";
 import { componentPurpose, componentPurposes } from "./library-classification.js";
 import { coverURL, key } from "./resource-views.js";
 
@@ -497,5 +498,6 @@ export function mountHome(
       const entry = inspected ? back : element("[data-active] button", stage);
       entry.focus({ preventScroll: true });
     }
+    return mountHomeMotion(main);
   }
 }

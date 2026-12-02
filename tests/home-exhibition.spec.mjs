@@ -1,5 +1,56 @@
 import { expect, test } from "@playwright/test";
 
+test("Home sections enter with the scroll and retain focus and reduced-motion behavior", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("#home?lang=en");
+  await page.evaluate(() => document.fonts.ready);
+  const hero = page.locator(".home-hero");
+  const carousel = hero.locator(".home-hero-carousel");
+  const heading = page.locator(".home-case-index > header");
+  const featured = page.locator(".home-components li").first();
+  const opacity = (node) =>
+    node.evaluate((el) => Number(getComputedStyle(el).opacity));
+  const scrollTo = (node, part, edge = "top") =>
+    node.evaluate((el, { part, edge }) => {
+      window.scrollBy({ top: el.getBoundingClientRect()[edge] - innerHeight * part, behavior: "instant" });
+    }, { part, edge });
+
+  await expect(carousel).toHaveCSS("opacity", "1");
+  await scrollTo(hero, 0.6, "bottom");
+  await expect.poll(() => opacity(carousel)).toBeLessThan(0.8);
+
+  const title = heading.getByRole("heading");
+  await scrollTo(heading, 0.77);
+  await expect.poll(() => opacity(title)).toBeGreaterThan(0.2);
+  await expect.poll(() => opacity(title)).toBeLessThan(0.9);
+  await scrollTo(heading, 0.45);
+  await expect(title).toHaveCSS("opacity", "1");
+
+  const rail = page.locator(".home-rail-track").first();
+  const first = rail.getByRole("link").first();
+  const third = rail.getByRole("link").nth(2);
+  await scrollTo(rail, 0.77);
+  await expect.poll(async () => (await opacity(first)) - (await opacity(third))).toBeGreaterThan(0.08);
+  await first.evaluate((el) => el.focus({ preventScroll: true }));
+  await expect(first).toHaveCSS("opacity", "1");
+  await expect(third).toHaveCSS("opacity", "1");
+
+  await scrollTo(featured, 0.77);
+  const component = featured.getByRole("link");
+  await expect.poll(() => opacity(component)).toBeLessThan(0.9);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(component).toHaveCSS("opacity", "1");
+  await expect(component).toHaveCSS("translate", "none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect.poll(() => opacity(component)).toBeLessThan(0.9);
+
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(carousel).toHaveCSS("opacity", "1");
+});
+
 test("The home index selects a case and featured components open ready to try", async ({
   page,
 }, info) => {
