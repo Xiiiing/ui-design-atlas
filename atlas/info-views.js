@@ -1,6 +1,8 @@
 // @ts-check
-import { sourceProjects } from "../catalog.js";
+import sources from "../content/sources.json" with { type: "json" };
 import { escapeHTML as esc } from "./html.js";
+/** @type {Record<string, import("./types").Source>} */
+const sourceProjects = sources;
 /** @param {{t:import('./types').BaseDependencies['t'];external:(url:string,label:string)=>string}} deps */
 export function createInfoViews({ t, external }) {
   function sourcePage() {

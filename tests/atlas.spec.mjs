@@ -89,18 +89,22 @@ test("Bilingual market searches, library and source filters retain existing cont
   page,
 }) => {
   const errors = watch(page);
+  const allPages = resources.filter((r) => r.type === "page");
+  const openSourcePages = allPages.filter((r) => r.provenance === "open-source");
+  const cards = page.locator("#results .card");
   await page.goto("#pages?lang=en");
-  await expect(page.locator("#results .card")).toHaveCount(
-    resources.filter((r) => r.type === "page").length,
-  );
-  await page.locator("[name=q]").fill("任务");
-  await expect(page.locator("#results .card")).toHaveCount(1);
+  await expect(cards).toHaveCount(Math.min(24, allPages.length));
+  if (allPages.length > 24) await page.locator("[data-more]").click();
+  await expect(cards).toHaveCount(allPages.length);
+  await page.locator("[name=q]").fill("任务管理");
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toHaveAttribute("data-resource", "page:shadcn-admin-tasks");
   await page.locator("[data-reset-filters]").click();
   await page.locator("[data-advanced-filters]").click();
   await page.locator("input[name=source][value=open-source]").check();
-  await expect(page.locator("#results .card")).toHaveCount(6);
+  await expect(cards).toHaveCount(openSourcePages.length);
   await page.reload();
-  await expect(page.locator("#results .card")).toHaveCount(6);
+  await expect(cards).toHaveCount(openSourcePages.length);
   await page.goto("#cases?lang=zh-CN");
   await expect(page.locator("#results .card")).toHaveCount(cases.length);
   await expect(page.locator("[data-advanced-filters]")).toHaveAttribute(
@@ -108,7 +112,7 @@ test("Bilingual market searches, library and source filters retain existing cont
     "true",
   );
   await page.goto("#cases?lang=zh-CN&audience=b2b");
-  await expect(page.locator("#results .card")).toHaveCount(2);
+  await expect(cards).toHaveCount(cases.filter((r) => r.audience === "b2b").length);
   expect(errors).toEqual([]);
 });
 test("Task create, search, edit, delete and reload update the actual table", async ({
@@ -677,6 +681,13 @@ for (const lang of ["en", "zh-CN"])
     async function check(r, width, theme) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(resourcePreview(r, lang, theme));
+      if (r.preview.fixedAppearance) {
+        await expect(page.locator("#preview-root")).toBeVisible();
+        await expect(page.locator("html")).toHaveCSS("background-color", "rgb(246, 246, 245)");
+        await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
+        await noOverflow(page);
+        return;
+      }
       if (r.codeFormat === "static") {
         await expect(page.locator("#stage")).toBeVisible();
         await expect.poll(() => page.locator("#stage").evaluate((stage) => stage.querySelectorAll("button, input, svg, [role=img]").length)).toBeGreaterThan(0);

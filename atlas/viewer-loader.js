@@ -1,7 +1,8 @@
 // @ts-check
-import { all } from "./dom.js";
+import { all, maybe } from "./dom.js";
 import { key } from "./resource-views.js";
 import { findResource } from "../catalog.js";
+import { designScope } from "./library-classification.js";
 import { parse } from "./navigation.js";
 import {
   browseScroll,
@@ -55,23 +56,25 @@ export function createLazyViewer(dependencies) {
     }
   }
 
-  /** @param {string} id @param {string} type */
-  function openResource(id, type, replace = false, details = false) {
+  /** @param {string} id @param {string} type @param {{page?:string;focus?:string;tab?:string}} [workflow] */
+  function openResource(id, type, replace = false, details = false, workflow) {
     const r = findResource(id, type);
     if (!r) return;
     if (!appState.selected) {
+      const exhibition = maybe("[data-exhibit-resources]")?.dataset.exhibitResources;
       appState.theme = shellTheme();
       appState.originBrowse = {
-        hash: location.hash || href(),
+        hash: location.hash || href(appState.route.view),
         scroll: browseScroll(),
         limit: appState.limit,
         focus: key(r),
-        focusSelector: document.activeElement?.closest(".asset-actions")
-          ? ".card-menu-trigger"
-          : document.activeElement?.closest(".asset-caption")
-            ? ".asset-caption [data-open]"
-            : "[data-open]",
-        items: [...all(".asset-card")].map((el) => el.dataset.resource || ""),
+        workflowFocus: workflow?.focus,
+        focusSelector: entrySelector(workflow?.tab, workflow?.page),
+        items: exhibition
+          ? exhibition.split(" ")
+          : workflow?.focus
+            ? [...new Set([...all("[data-workflow-link]")].map((el) => el.dataset.open || ""))]
+            : [...all(".asset-card")].map((el) => el.dataset.resource || ""),
       };
       history.replaceState(
         { ...history.state, browse: appState.originBrowse },
@@ -86,6 +89,8 @@ export function createLazyViewer(dependencies) {
     };
     const url = href(r.type, r.id, {
       ...(details ? { panel: "details" } : {}),
+      ...(workflow?.page ? { page: workflow.page } : {}),
+      ...(workflow?.tab === "code" ? { tab: "code" } : {}),
     });
     history[replace ? "replaceState" : "pushState"](state, "", url);
     appState.route = parse();
@@ -93,15 +98,37 @@ export function createLazyViewer(dependencies) {
     scrollBrowseTo(0);
   }
 
+  /** @param {string} [tab] @param {string} [page] */
+  function entrySelector(tab, page) {
+    if (tab === "code") return "[data-viewer-tab]";
+    if (page) return `[data-case-page="${CSS.escape(page)}"]`;
+    const entry = document.activeElement;
+    if (entry?.closest(".asset-actions")) return ".card-menu-trigger";
+    if (entry?.closest(".asset-caption")) return ".asset-caption [data-open]";
+    return "[data-open]";
+  }
+
   function closeViewer() {
     if (appState.originBrowse && history.state?.resourceDepth) {
       history.go(-history.state.resourceDepth);
       return;
     }
-    location.hash = href("explore").slice(1);
+    const resource = appState.selected;
+    const platform = resource?.platformIds?.length === 1 ? resource.platformIds[0] : "";
+    const gallery = resource && designScope(resource) ? "designs" : "library";
+    location.hash = href(gallery, "", platform ? { platform } : {}).slice(1);
   }
 
   return {
+    fullscreen: {
+      sync: () => viewer?.fullscreen.sync(),
+      active: () => viewer?.fullscreen.active() ?? false,
+      reset: () => viewer?.fullscreen.reset(),
+    },
+    /** @param {HTMLButtonElement} button */
+    handlePreviewAction: (button) => viewer?.handlePreviewAction(button),
+    /** @param {HTMLButtonElement} button */
+    handleSourceAction: (button) => viewer?.handleSourceAction(button),
     showViewer,
     openResource,
     closeViewer,
