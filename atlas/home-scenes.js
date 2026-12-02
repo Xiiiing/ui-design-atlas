@@ -1,6 +1,7 @@
 // @ts-check
 import { icon } from "../icons.js";
 import { all, element, maybe } from "./dom.js";
+import { mountHomeCarousel, phonePosition } from "./home-carousel.js";
 import { escapeHTML as esc } from "./html.js";
 import { coverURL } from "./resource-views.js";
 
@@ -23,10 +24,10 @@ const isPortrait = ({ preview }) => preview.height > preview.width;
 export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
   const theme = shellTheme();
   const phones = systems.filter((system) => system.pages.some(isPortrait));
-  const mobile = phones[0];
-  const mobileScreen = mobile?.pages.find(isPortrait);
-  const desktop = systems.find(({ resource }) => resource.id === "orbit");
-  const desktopScreen = desktop?.pages.find((screen) => !isPortrait(screen));
+  const phoneScreens = phones.flatMap((system) =>
+    system.pages.filter(isPortrait).map((screen) => ({ system, screen, caption: l(screen.name) })),
+  );
+  const initial = Math.min(1, phoneScreens.length - 1);
 
   /** @param {System} system @param {Screen} screen @param {string} origin */
   function caseLink(system, screen, origin) {
@@ -34,11 +35,16 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
     return `href="${href("case", id, { page: screen.key })}" data-open="case:${id}" data-case-page="${screen.key}" data-workflow-link="home-${origin}-${id}-${screen.key}"`;
   }
 
-  /** @param {System} system @param {Screen} screen @param {"desktop"|"mobile"} device */
-  function heroPreview(system, screen, device) {
-    return `<a class="home-hero-preview home-hero-${device}" ${caseLink(system, screen, "feature")}>
-      <span class="home-hero-device">${screenshot(screen, theme, true)}</span>
-      <span class="home-hero-caption">${esc(title(system))} ${icon("arrow-up-right")}</span>
+  /** @param {(typeof phoneScreens)[number]} entry @param {number} index */
+  function heroSlide({ system, screen, caption }, index) {
+    const selected = index === initial;
+    const position = phonePosition(index, initial, phoneScreens.length);
+    const label = t("打开界面：", "Open screen: ") + caption;
+    return `<a class="home-hero-device" data-hero-slide data-position="${position}"
+      data-caption="${esc(caption)}" data-case-title="${esc(title(system))}"
+      ${caseLink(system, screen, "feature")} aria-label="${esc(label)}"
+      ${selected ? "" : 'tabindex="-1" aria-hidden="true"'} draggable="false">
+      ${screenshot(screen, theme, selected)}
     </a>`;
   }
 
@@ -74,10 +80,22 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
           <a href="${href("library")}">${t("进入组件库", "Explore components")} ${icon("arrow-up-right")}</a>
         </div>
       </div>
-      <div class="home-hero-specimens">
-        ${desktop && desktopScreen ? heroPreview(desktop, desktopScreen, "desktop") : ""}
-        ${mobile && mobileScreen ? heroPreview(mobile, mobileScreen, "mobile") : ""}
-      </div>
+      ${phoneScreens.length ? `<section class="home-hero-carousel" aria-label="${t("精选手机界面", "Featured mobile screens")}" aria-roledescription="${t("轮播", "carousel")}">
+        <div class="home-hero-controls" ${phoneScreens.length > 1 ? "" : "data-single-screen"}>
+          <button type="button" data-hero-rotation data-play-label="${t("播放轮播", "Play carousel")}" data-pause-label="${t("暂停轮播", "Pause carousel")}" aria-label="${t("播放轮播", "Play carousel")}" aria-controls="home-hero-screens">
+            <span class="home-hero-pause" aria-hidden="true"></span><span class="home-hero-play" aria-hidden="true">${icon("play")}</span>
+          </button>
+          <button type="button" data-hero-step="-1" aria-controls="home-hero-screens" aria-label="${t("上一个手机界面", "Previous mobile screen")}">${icon("chevron-left")}</button>
+          <div class="home-hero-caption" aria-live="off" aria-atomic="true">
+            <strong data-hero-caption>${esc(phoneScreens[initial].caption)}</strong>
+            <span data-hero-case>${esc(title(phoneScreens[initial].system))}</span>
+          </div>
+          <button type="button" data-hero-step="1" aria-controls="home-hero-screens" aria-label="${t("下一个手机界面", "Next mobile screen")}">${icon("chevron-right")}</button>
+        </div>
+        <div id="home-hero-screens" class="home-hero-screens">
+          ${phoneScreens.map(heroSlide).join("")}
+        </div>
+      </section>` : ""}
     </div>
   </header>
   <section class="home-case-index" aria-labelledby="home-cases-title">
@@ -85,9 +103,7 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
       <h2 id="home-cases-title" tabindex="-1">${t("精选案例", "Featured cases")}</h2>
       <a href="${href("designs")}">${t("浏览全部界面", "View all interfaces")} ${icon("arrow-up-right")}</a>
     </header>
-    ${rail("phone", t("移动端", "Mobile"), phones.map(title).join(" · "), phones.flatMap((system) =>
-      system.pages.filter(isPortrait).map((screen) => ({ system, screen, caption: l(screen.name) })),
-    ))}
+    ${rail("phone", t("移动端", "Mobile"), phones.map(title).join(" · "), phoneScreens)}
     ${rail("wide", t("网页与桌面端", "Web and desktop"), t("从产品首页到管理后台", "From landing pages to admin dashboards"), systems.flatMap((system) => {
       const screen = system.pages.find((page) => !isPortrait(page));
       return screen ? [{ system, screen, caption: title(system) }] : [];
@@ -99,6 +115,9 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
 export function mountHomeScenes(main) {
   const canAnimate = matchMedia("(prefers-reduced-motion: no-preference)");
   const hero = element(".home-hero", main);
+  const origin = history.state?.browse?.workflowFocus;
+  const carousel = maybe(".home-hero-carousel", hero);
+  if (carousel) mountHomeCarousel(carousel, canAnimate, origin);
   if (matchMedia("(pointer: fine)").matches) {
     hero.addEventListener("pointermove", (event) => {
       if (!canAnimate.matches) return;
@@ -191,7 +210,6 @@ export function mountHomeScenes(main) {
       dragged = false;
     }, true);
   }
-  const origin = history.state?.browse?.workflowFocus;
   if (typeof origin !== "string" || !/^home-(rail|feature)-/.test(origin)) return;
   const link = maybe(`[data-workflow-link="${CSS.escape(origin)}"]`, main);
   if (!link) return;
