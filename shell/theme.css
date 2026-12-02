@@ -122,3 +122,12 @@ html[data-theme="dark"] {
   --display-page: clamp(31px, 4vw, 56px);
   --display-section: clamp(29px, 3.8vw, 54px);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .selection-marker:not([data-selection-motion]) {
+    transition:
+      transform 220ms ease-out,
+      width 220ms ease-out,
+      height 220ms ease-out;
+  }
+}
