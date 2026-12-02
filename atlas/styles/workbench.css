@@ -93,6 +93,41 @@
   object-fit: cover;
 }
 
+.component-motion-preview {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--component-stage);
+  pointer-events: none;
+}
+
+.component-motion-preview .component-trial-stage:not([data-state="ready"]) {
+  visibility: hidden;
+}
+
+.component-motion-toggle {
+  position: absolute;
+  inset: var(--space-2) var(--space-2) auto auto;
+  z-index: 2;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.component-motion-toggle[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .component-motion-toggle { display: none; }
+}
+
+.motion-pause {
+  width: 10px;
+  height: 12px;
+  border-inline: 2px solid currentColor;
+}
+
 .component-caption {
   min-width: 0;
   padding: var(--space-3) 4px var(--space-3) var(--space-4);
@@ -101,7 +136,8 @@
 .component-name {
   display: block;
   font-size: clamp(15px, 1.3vw, 18px);
-  font-weight: 650;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 
@@ -124,7 +160,8 @@
   min-height: 32px;
   margin-inline-end: var(--space-3);
   padding: 4px var(--space-2);
-  border-radius: var(--control-radius);
+  border: 1px solid var(--line);
+  border-radius: 999px;
   gap: 6px;
   color: var(--action);
   font-size: 14px;
@@ -133,6 +170,7 @@
 
 .component-row:is(:hover, :focus-visible, [aria-expanded="true"]) .component-try-label {
   background: var(--action-wash);
+  border-color: var(--action);
 }
 
 .component-try-label svg,

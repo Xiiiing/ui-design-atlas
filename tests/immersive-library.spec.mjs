@@ -147,6 +147,43 @@ test("A mobile gallery retains two rows and the original preview interaction", a
   }
 });
 
+test("Motion previews play in view and keep interactive components opt-in", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 960, height: 360 });
+  await page.goto("#library?lang=en&purpose=effects");
+  const card = page.locator('[data-resource="component:magicui-meteors"]');
+  await card.locator(".component-cover").scrollIntoViewIfNeeded();
+  const automatic = card.locator(".component-motion-preview");
+  const trial = card.locator(".component-trial");
+  await expect(automatic.locator('[data-state="ready"] iframe')).toHaveCount(1);
+  await expect(trial.locator("iframe")).toHaveCount(0);
+  await expect(page).toHaveURL(/purpose=effects$/);
+  await expect(automatic.frameLocator("iframe").getByRole("button", { name: "Pause" })).toHaveCount(0);
+
+  await card.getByRole("button", { name: "Pause motion preview" }).click();
+  await expect(automatic.locator("iframe")).toHaveCount(0);
+  await card.getByRole("button", { name: "Play motion preview" }).click();
+  await expect(automatic.locator('[data-state="ready"] iframe')).toHaveCount(1);
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(automatic.locator("iframe")).toHaveCount(0);
+  await card.locator(".component-cover").scrollIntoViewIfNeeded();
+  await expect(automatic.locator('[data-state="ready"] iframe')).toHaveCount(1);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(automatic.locator("iframe")).toHaveCount(0);
+  await card.locator("[data-component-pick]").press("Enter");
+  await expect(trial.locator('[data-state="ready"] iframe')).toHaveCount(1);
+  await expect(trial.frameLocator("iframe").getByRole("button", { name: "Pause" })).toBeVisible();
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("#library?lang=en&q=border%20beam");
+  const beam = page.locator('[data-resource="component:magicui-border-beam"]');
+  await expect(beam.locator(".component-cover")).toBeVisible();
+  await expect(beam.locator("iframe")).toHaveCount(0);
+  await beam.locator("[data-component-pick]").press("Enter");
+  await expect(beam.frameLocator("iframe").getByRole("textbox", { name: "Email" })).toBeVisible();
+});
+
 test("Category cards try several examples in place and restore the source entry", async ({
   page,
 }) => {

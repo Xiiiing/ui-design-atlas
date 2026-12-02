@@ -183,6 +183,7 @@ function render() {
   main.classList.remove("has-guidance");
   listInput.cancel();
   stopAllLive();
+  stopMotionPreviews();
   clearTimeout(appState.previewLoadTimer);
   appState.previewResizeObserver?.disconnect();
   appState.renderedNavigation = location.href + JSON.stringify(history.state);
@@ -427,7 +428,7 @@ const {
   render,
 });
 
-const { listing, filtered, updateResults, restoreFilters, pickExample } =
+const { listing, filtered, updateResults, restoreFilters, pickExample, stopMotionPreviews } =
   createBrowse({
     appState,
     t,

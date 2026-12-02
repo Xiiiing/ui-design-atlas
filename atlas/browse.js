@@ -634,6 +634,7 @@ export function createBrowse({
       updateFacetCounts();
       return;
     }
+    workbench?.stopMotionPreviews();
     reconcileResults(
       results,
       `${resultsSummary(visible.length + extra.count, items.length + extra.count)}${items.length + extra.count ? `${resultGroups(visible, layout)}${extra.html}${more}` : `<div class="market-empty">${icon("search")}<h2 tabindex="-1">${t("调整搜索或筛选", "Adjust search or filters")}</h2><button class="button" data-reset-filters>${t("清空筛选", "Clear filters")}</button></div>`}`,
@@ -652,6 +653,7 @@ export function createBrowse({
     updateResults();
   }
   return { listing, filtered, updateResults, restoreFilters,
+    stopMotionPreviews: () => workbench?.stopMotionPreviews(),
     /** @param {HTMLElement} button */
     pickExample: (button) => workbench?.activate(button, updateResults),
   };

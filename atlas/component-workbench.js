@@ -10,6 +10,7 @@ import {
 import { coverURL, key } from "./resource-views.js";
 import { reconcileResults } from "./results.js";
 import { element, maybe, all } from "./dom.js";
+import { createMotionPreviews, hasMotionPreview } from "./component-motion.js";
 
 /** @typedef {import("./types").Resource} Resource */
 /** @typedef {import("./types").BaseDependencies & {saveButton:(resource:Resource)=>string}} Dependencies */
@@ -20,6 +21,8 @@ const examples = [
   "antd-table",
   "bencho-context-meter",
   "magicui-border-beam",
+  "magicui-meteors",
+  "magicui-word-rotate",
   "bencho-slide-confirm",
   "atlas-pattern-cta",
   "atlas-pattern-footer",
@@ -42,6 +45,11 @@ const spotlightExamples = [
   "atlas-pattern-gradient",
 ];
 const spotlightTrials = new Set();
+const motionPreviews = createMotionPreviews();
+/** @type {Set<string>} */
+const pausedPreviews = new Set();
+
+export const stopMotionPreviews = () => motionPreviews.stop();
 
 /** @param {import("./types").Translate} t */
 export function mountSearchSuggestions(t) {
@@ -206,6 +214,8 @@ export function renderGallery(
               <span class="component-try-label" data-try-open>${t("试用", "Try")}${icon("arrow-down")}</span>
               <span class="component-try-label" data-try-close>${t("收起", "Close")}${icon("x")}</span>
             </button>
+            ${hasMotionPreview(item.id) ? `<div class="component-motion-preview" inert aria-hidden="true" hidden></div>
+              <button type="button" class="component-motion-toggle icon-button" hidden></button>` : ""}
             <div class="component-trial" id="component-try-${item.id}" hidden></div>
           </li>`;
           })
@@ -215,12 +225,48 @@ export function renderGallery(
     .join("");
   reconcileResults(results, html + (overview ? "" : more));
 
+  /** @type {Parameters<typeof motionPreviews.observe>[0]} */
+  const previews = [];
   for (const row of all(".component-rows > li", results)) {
     const trigger = element("[data-component-pick]", row);
     const resource = rendered.get(trigger.dataset.componentPick || "");
     if (!resource) continue;
     const panel = element(".component-trial", row);
     const open = trials.has(resource.id);
+    const motionPanel = maybe(".component-motion-preview", row);
+    const toggle = row.querySelector("button.component-motion-toggle");
+    if (motionPanel && toggle instanceof HTMLButtonElement) {
+      if (open) {
+        motionPanel.replaceChildren();
+        motionPanel.hidden = true;
+      }
+      const show = (/** @type {boolean} */ playing) => {
+        const paused = pausedPreviews.has(resource.id);
+        motionPanel.hidden = !playing;
+        if (playing && !motionPanel.firstElementChild)
+          mountTrial(motionPanel, dependencies, resource, undefined, true);
+        if (!playing && motionPanel.firstElementChild)
+          motionPanel.replaceChildren();
+        toggle.hidden = open || (!playing && !paused);
+        const label = paused
+          ? t("播放动效预览", "Play motion preview")
+          : t("暂停动效预览", "Pause motion preview");
+        if (toggle.getAttribute("aria-label") !== label) {
+          toggle.setAttribute("aria-label", label);
+          toggle.title = label;
+          toggle.innerHTML = paused ? icon("play") : '<span class="motion-pause" aria-hidden="true"></span>';
+        }
+      };
+      toggle.onclick = () => {
+        if (!pausedPreviews.delete(resource.id)) pausedPreviews.add(resource.id);
+        motionPreviews.refresh();
+      };
+      previews.push({
+        cover: element(".component-cover", row),
+        enabled: () => !open && !pausedPreviews.has(resource.id),
+        show,
+      });
+    }
     trigger.setAttribute("aria-expanded", String(open));
     panel.hidden = !open;
     if (open) {
@@ -237,6 +283,7 @@ export function renderGallery(
       }
     } else panel.replaceChildren();
   }
+  motionPreviews.observe(previews);
 }
 
 /** @param {HTMLIFrameElement} frame */
@@ -253,7 +300,7 @@ function sendTheme(frame) {
   );
 }
 
-const trialFrames = ":is(.component-trial, .library-sample-panel) iframe";
+const trialFrames = ":is(.component-trial, .library-sample-panel, .component-motion-preview) iframe";
 window.addEventListener("atlas:shell-theme", () => {
   for (const frame of document.querySelectorAll(trialFrames))
     if (frame instanceof HTMLIFrameElement) sendTheme(frame);
@@ -276,29 +323,33 @@ window.addEventListener("message", (event) => {
   else frame?.failed();
 });
 
-/** @param {HTMLElement} panel @param {Dependencies} dependencies @param {Resource} resource @param {string} [origin] */
-function mountTrial(panel, { appState, l, href, t, saveButton }, resource, origin) {
+/** @param {HTMLElement} panel @param {Dependencies} dependencies @param {Resource} resource @param {string} [origin] @param {boolean} [automatic] */
+function mountTrial(panel, { appState, l, href, t, saveButton }, resource, origin, automatic = false) {
   const name = esc(l(resource.name));
-  const url = embeddedPreviewURL(
-    resourcePreview(
-      resource,
-      appState.locale,
-      document.documentElement.dataset.theme,
+  const url = new URL(
+    embeddedPreviewURL(
+      resourcePreview(
+        resource,
+        appState.locale,
+        document.documentElement.dataset.theme,
+      ),
     ),
+    location.href,
   );
-  const waitsForDemo = new URL(url, location.href).searchParams.has("item");
-  panel.innerHTML = `<div class="component-trial-tools">
+  if (automatic) url.searchParams.set("motion-preview", "1");
+  const waitsForDemo = url.searchParams.has("item");
+  const tools = automatic ? "" : `<div class="component-trial-tools">
     <div class="component-trial-actions">
       <a class="button" data-open="${key(resource)}"${origin ? ` data-workflow-link="${origin}-preview"` : ""} href="${href(resource.type, resource.id)}">${t("打开大画布", "Open full preview")}${icon("arrow-up-right")}</a>
       <a class="button" data-open="${key(resource)}" data-viewer-tab="code"${origin ? ` data-workflow-link="${origin}-code"` : ""} href="${href(resource.type, resource.id, { tab: "code" })}">${t("查看源码", "View source")}</a>
       ${saveButton(resource)}
       <a class="text-link" data-trial-context hidden>${t("同场景案例", "Designs for this platform")}</a>
-    </div></div>
-    <div class="component-trial-stage" data-state="loading">
+    </div></div>`;
+  panel.innerHTML = `${tools}<div class="component-trial-stage" data-state="loading">
       <div class="component-trial-status"><p role="status">${t("正在加载演示…", "Loading demo…")}</p>
         <button type="button" class="button" hidden>${t("重试", "Retry")}</button>
       </div>
-      <iframe title="${name}" data-resource="${resource.id}" allow="clipboard-write"></iframe>
+      <iframe title="${name}" data-resource="${resource.id}" ${automatic ? 'tabindex="-1"' : 'allow="clipboard-write"'}></iframe>
     </div>`;
   const stage = element(".component-trial-stage", panel);
   const frame = stage.querySelector("iframe");
@@ -331,7 +382,7 @@ function mountTrial(panel, { appState, l, href, t, saveButton }, resource, origi
     retry.hidden = true;
     status.textContent = t("正在加载演示…", "Loading demo…");
     timeout = setTimeout(failed, 15000);
-    frame.src = url;
+    frame.src = url.href;
   };
   retry.addEventListener("click", start);
   start();

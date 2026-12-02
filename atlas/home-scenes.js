@@ -73,8 +73,8 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
     <div class="home-hero-art" aria-hidden="true"></div>
     <div class="home-hero-inner">
       <div class="home-hero-content">
-        <h1>${t('<span>界面设计</span><span>图鉴</span>', '<span>Interface</span> <span>Design Atlas</span>')}</h1>
-        <p>${t("逐屏浏览真实产品流程，试用可复用的界面组件。", "Explore real product flows screen by screen and try components you can reuse.")}</p>
+        <h1>${t("界面设计图鉴", "Interface Design Atlas")}</h1>
+        <p>${t("浏览真实产品流程，现场试用界面组件。", "Explore real product flows and try the components in place.")}</p>
         <div class="home-hero-actions">
           <button type="button" data-home-browse>${t("浏览精选案例", "Browse featured cases")} ${icon("arrow-down")}</button>
           <a href="${href("library")}">${t("进入组件库", "Explore components")} ${icon("arrow-up-right")}</a>
