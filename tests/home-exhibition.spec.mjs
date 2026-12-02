@@ -14,6 +14,7 @@ test("The home index selects a case and featured components open ready to try", 
   await expect(cases.getByRole("listitem")).toHaveCount(6);
   await cases.getByRole("link", { name: "Bloom" }).click();
   const stage = page.locator("[data-exhibit-stage]");
+  await expect(stage.locator("[data-active] button")).toBeFocused();
   const selector = page.getByRole("group", { name: "Select system" });
   const bloom = selector.getByRole("button", { name: "Bloom", exact: true });
   await bloom.click();

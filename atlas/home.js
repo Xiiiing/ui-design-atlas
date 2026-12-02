@@ -531,7 +531,10 @@ export function mountHome(
       cases.focus({ preventScroll: true });
       cases.scrollIntoView({ block: "start" });
     });
-    if (requested >= 0 && !history.state?.browse)
+    if (requested >= 0 && !history.state?.browse) {
       root.scrollIntoView({ block: "start" });
+      const entry = inspected ? back : element("[data-active] button", stage);
+      entry.focus({ preventScroll: true });
+    }
   }
 }
