@@ -49,6 +49,7 @@ test("Static resource delivery keeps binary font bytes separate from source text
   const source = {
     ...resource,
     codeFormat: "static",
+    preview: { width: 320, height: 480 },
     files: ["public/demo/index.html"],
     supportFiles: ["public/font.woff2", "licenses/font-OFL"],
   };
