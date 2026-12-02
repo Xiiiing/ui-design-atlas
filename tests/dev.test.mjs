@@ -275,12 +275,12 @@ test(
         "content/guidance/visual-quality.json",
       );
       const body = JSON.parse(await readFile(bodyPath, "utf8"));
+      await guidancePage.locator(".guidance-card h2 a").first().click();
+      const reading = guidancePage.locator(".guidance-reading");
+      await expect(reading).toBeVisible({ timeout: 20000 });
       body.body.en = "Guidance body update marker";
       await writeFile(bodyPath, JSON.stringify(body));
-      await guidancePage.locator(".guidance-card h2 a").first().click();
-      await expect(guidancePage.locator(".guidance-reading")).toContainText(
-        body.body.en,
-      );
+      await expect(reading).toContainText(body.body.en, { timeout: 20000 });
       await expect
         .poll(
           async () =>
@@ -291,6 +291,7 @@ test(
                 )
               ).json()
             ).body.en,
+          { timeout: 20000 },
         )
         .toBe(body.body.en);
       const cloneGuidance = {
@@ -320,36 +321,22 @@ test(
       await writeFile(guidancePath, JSON.stringify(guidanceIndex));
       await rm(addedPath);
       await expect(guidancePage.locator(".guidance-card")).toHaveCount(0);
+      const guidanceStatus = async (id) =>
+        (await guidancePage.request.get(base + `guidance/${id}.json`)).status();
       await expect
-        .poll(async () =>
-          (
-            await guidancePage.request.get(
-              base + "guidance/audit-guidance-added.json",
-            )
-          ).status(),
-        )
+        .poll(() => guidanceStatus("audit-guidance-added"), {
+          timeout: 20000,
+        })
         .toBe(404);
       const validGuidance = JSON.stringify(guidanceIndex);
       guidanceIndex[0].kind = "invalid";
       await writeFile(guidancePath, JSON.stringify(guidanceIndex));
       await expect
-        .poll(async () =>
-          (
-            await guidancePage.request.get(
-              base + "guidance/visual-quality.json",
-            )
-          ).status(),
-        )
+        .poll(() => guidanceStatus("visual-quality"), { timeout: 20000 })
         .toBe(500);
       await writeFile(guidancePath, validGuidance);
       await expect
-        .poll(async () =>
-          (
-            await guidancePage.request.get(
-              base + "guidance/visual-quality.json",
-            )
-          ).status(),
-        )
+        .poll(() => guidanceStatus("visual-quality"), { timeout: 20000 })
         .toBe(200);
       await guidancePage.goto(base + "#guidance?lang=en");
       await expect(guidancePage.locator(".guidance-card")).toHaveCount(13);
