@@ -10,16 +10,16 @@ import { componentPurpose, componentPurposes } from "./library-classification.js
 import { coverURL, key } from "./resource-views.js";
 
 const featuredSystems = [
-  ["shadcn-admin", "blue"],
-  ["orbit", "lilac"],
-  ["screenbench-pureai", "violet"],
-  ["bloom", "green"],
-  ["forma", "amber"],
-  ["folio", "rose"],
+  "shadcn-admin",
+  "orbit",
+  "screenbench-pureai",
+  "bloom",
+  "forma",
+  "folio",
 ];
 
-/** @param {import("./types").Resource} resource @param {string} color */
-function exhibitItem(resource, color) {
+/** @param {import("./types").Resource} resource */
+function exhibitItem(resource) {
   const pages = (resource.pages || []).flatMap(({ id, key }) => {
     const page = findResource(id, "page");
     return page
@@ -28,7 +28,6 @@ function exhibitItem(resource, color) {
   });
   return {
     resource,
-    color,
     pages: pages.length
       ? pages
       : [
@@ -65,15 +64,10 @@ export function mountHome(
   { t, l, href, shellTheme, params, updateLocation, items },
 ) {
   const systems = items
-    ? items.map((resource) =>
-        exhibitItem(
-          resource,
-          featuredSystems.find(([id]) => id === resource.id)?.[1] || "blue",
-        ),
-      )
-    : featuredSystems.flatMap(([id, color]) => {
+    ? items.map(exhibitItem)
+    : featuredSystems.flatMap((id) => {
         const resource = getCase(id);
-        return resource ? [exhibitItem(resource, color)] : [];
+        return resource ? [exhibitItem(resource)] : [];
       });
   /** @param {{resource:import("./types").Resource}} system */
   const title = (system) =>
@@ -212,7 +206,7 @@ export function mountHome(
 
   /** @param {string} [focus] */
   function sync(focus) {
-    const { resource, color, pages } = systems[active];
+    const { resource, pages } = systems[active];
     const page = pages[screen];
     if (
       atmosphere instanceof HTMLImageElement &&
@@ -226,7 +220,6 @@ export function mountHome(
       : systems.map(title);
     const selection = inspected ? screen : active;
     root.dataset.mode = inspected ? "inspect" : "lineup";
-    root.dataset.color = color;
     inspection.hidden = !inspected;
     element("[data-exhibit-title]", inspection).textContent = title(
       systems[active],

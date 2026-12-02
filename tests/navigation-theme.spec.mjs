@@ -3,6 +3,34 @@ import { test, expect } from "@playwright/test";
 const appearance = (page) => page.locator("#topbar .appearance-trigger");
 const frameTheme = (frame) => frame.locator("html");
 
+test("Home and the catalog share the navigation and selection palette in both themes", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const palettes = {
+    light: { canvas: "rgb(245, 245, 245)", action: "rgb(60, 60, 60)", panel: "rgb(255, 255, 255)" },
+    dark: { canvas: "rgb(20, 20, 20)", action: "rgb(237, 237, 237)", panel: "rgb(30, 30, 30)" },
+  };
+
+  for (const colorScheme of ["light", "dark"]) {
+    const { canvas, action, panel } = palettes[colorScheme];
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.goto("#home?lang=zh-CN");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", colorScheme);
+    await expect(page.locator(".home-hero")).toHaveCSS("background-color", palettes.dark.canvas);
+    for (const view of ["home", "library", "designs", "prompts"]) {
+      const link = page.locator(`.market-navigation [data-primary-view="${view}"]`);
+      if (view !== "home") await link.click();
+      await expect(link).toHaveAttribute("aria-current", "page");
+      await expect(link).toHaveCSS("color", action);
+      await expect(page.locator("#topbar .market-header")).toHaveCSS("background-color", canvas);
+      if (view === "library") {
+        await expect(page.locator(".library-intro .market-search")).toHaveCSS("background-color", panel);
+        await expect(page.locator('.gallery-choice-strip [aria-pressed="true"]')).toHaveCSS("color", action);
+      }
+      if (view === "designs") await expect(page.locator(".exhibit-gallery")).toHaveCSS("background-color", panel);
+    }
+  }
+});
+
 test("Navigation stays readable and pinned without moving content", async ({
   page,
 }) => {

@@ -6,16 +6,16 @@ Atlas 是一套可以浏览、试用和拆解真实 UI 的图鉴。首页提供�
 
 | 角色 | 定义和用途 |
 | --- | --- |
-| 页面 `--canvas` | 浅色主题用暖纸色，深色主题用墨蓝色。导航和页面背景共用这个角色。 |
+| 页面 `--canvas` | 浅色主题用浅灰，深色主题用石墨黑。所有页面的导航和页面背景共用这个角色。 |
 | 内容 `--panel` | 用于搜索框、阅读面板和卡片的说明区。 |
 | 演示画布 `--stage` | 用于缩略图、试用和预览外层。实际演示沿用它自己的配色和比例。 |
 | 文字 `--ink` 和 `--muted-text` | 标题和操作用主文字，说明和辅助信息用次要文字。 |
-| 操作 `--action` 和 `--action-wash` | 铜色用于主要操作、焦点和当前筛选。淡色底用于选中和试用状态。 |
+| 操作 `--action` 和 `--action-wash` | 高对比灰阶用于主要操作、焦点和导航选中。较浅的表面变化用于筛选和试用状态。 |
 | 分隔线 `--line` 和 `--line-strong` | 普通边界用细线，悬停和聚焦时强化局部边界。 |
 
-配色来自 [主题变量](shell/theme.css)。交互完成、失败和等待状态应附可读文字。首页首屏与横滑画布可以使用深色背景，案例标题和控件跟随主题。
+全站配色来自 `shell/theme.css`，首页首屏与横滑画布使用同一套深色展台角色。交互完成、失败和等待状态应附可读文字。[主题变量](shell/theme.css)
 
-首页用中性的黑、白、灰区分展台和章节。柔光集中在设备后方，导航和控制按钮沿用同一组灰阶。手机展台和移动案例轨道共用设备外框，截图保留原始颜色和比例，内圆角随边框厚度缩小。
+首页用中性的黑、白、灰区分展台和章节。柔光集中在设备后方，手机展台和移动案例轨道共用设备外框。截图和可交互示例保留原始颜色和比例，内圆角随边框厚度缩小。
 
 ## 排版和间距
 
@@ -45,4 +45,4 @@ Atlas 是一套可以浏览、试用和拆解真实 UI 的图鉴。首页提供�
 
 - VoltAgent 的 [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md) 提供了将角色、尺度和组件状态写成共享规则的方法。
 - [Vercel 分析](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/vercel/DESIGN.md) 的中性色工具区与间距层次适用于图鉴的搜索和试用界面。
-- [Claude 分析](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/claude/DESIGN.md) 的暖纸色、衬线标题和阅读排版启发了案例与提示词的内容区。
+- Claude 的阅读排版启发了案例与提示词的内容区。[Claude 分析](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/claude/DESIGN.md)
