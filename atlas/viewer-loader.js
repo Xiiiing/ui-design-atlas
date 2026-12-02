@@ -56,7 +56,7 @@ export function createLazyViewer(dependencies) {
     }
   }
 
-  /** @param {string} id @param {string} type @param {{page?:string;focus?:string;tab?:string}} [workflow] */
+  /** @param {string} id @param {string} type @param {{page?:string;focus?:string;tab?:string;size?:string}} [workflow] */
   function openResource(id, type, replace = false, details = false, workflow) {
     const r = findResource(id, type);
     if (!r) return;
@@ -91,6 +91,7 @@ export function createLazyViewer(dependencies) {
       ...(details ? { panel: "details" } : {}),
       ...(workflow?.page ? { page: workflow.page } : {}),
       ...(workflow?.tab === "code" ? { tab: "code" } : {}),
+      ...(workflow?.size === "phone" ? { size: "phone" } : {}),
     });
     history[replace ? "replaceState" : "pushState"](state, "", url);
     appState.route = parse();

@@ -39,8 +39,13 @@ export function createFilterActions({ appState, updateResults, cancelInput }) {
       return true;
     }
     if (b.hasAttribute("data-more")) {
+      const existing = appState.route.view === "library"
+        ? new Set(all("[data-component-pick]"))
+        : null;
       appState.limit += 24;
       updateResults(true);
+      if (existing)
+        [...all("[data-component-pick]")].find((item) => !existing.has(item))?.focus();
       return true;
     }
     const facet = b.dataset.category ? "category" : "visual";

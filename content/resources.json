@@ -117,6 +117,12 @@
       "zh-CN": "筛选排序表格",
       "en": "Filterable Table"
     },
+    "aliases": [
+      "数据表格",
+      "数据表",
+      "Data table",
+      "Sortable table"
+    ],
     "description": {
       "zh-CN": "姓名与地址筛选、姓名长度与年龄排序，展示四条本地记录。",
       "en": "Name/address filters and name-length/age sorting over four local records."
@@ -1523,6 +1529,12 @@
       "zh-CN": "校验登录表单",
       "en": "Validated Form"
     },
+    "aliases": [
+      "表单校验",
+      "表单验证",
+      "Form validation",
+      "Login form"
+    ],
     "description": {
       "zh-CN": "带必填校验、密码输入和提交反馈的原版表单。",
       "en": "An original form with required validation, password input and local submission feedback."
@@ -3129,6 +3141,10 @@
       "zh-CN": "流星背景",
       "en": "Meteor background"
     },
+    "aliases": [
+      "Meteors",
+      "流星动效"
+    ],
     "description": {
       "zh-CN": "带暂停控制的流星背景，前景文字与操作保持清晰。",
       "en": "A pausable meteor background with readable foreground content and controls."
@@ -9561,6 +9577,8 @@
     ],
     "provenance": "open-source",
     "aliases": [
+      "选项卡",
+      "标签页",
       "beUI (free)",
       "展开式标签导航",
       "Expandable icon tabs"

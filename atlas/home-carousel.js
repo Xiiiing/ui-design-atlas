@@ -6,22 +6,27 @@ export function phonePosition(index, current, total) {
   const offset = (index - current + total) % total;
   if (offset === 0) return "current";
   if (offset === 1) return "next";
-  return offset === total - 1 ? "previous" : "behind";
+  if (offset === total - 1) return "previous";
+  if (total >= 5 && offset === 2) return "next-edge";
+  if (total >= 5 && offset === total - 2) return "previous-edge";
+  return "behind";
 }
 
-/** @param {HTMLElement} carousel @param {MediaQueryList} canAnimate @param {unknown} origin */
-export function mountHomeCarousel(carousel, canAnimate, origin) {
+/** @param {HTMLElement} carousel @param {MediaQueryList} canAnimate @param {AbortSignal} signal @param {unknown} origin */
+export function mountHomeCarousel(carousel, canAnimate, signal, origin) {
   const stage = element("#home-hero-screens", carousel);
   const slides = [...all("a[data-hero-slide]", stage)];
   const rotation = element("button[data-hero-rotation]", carousel);
   const caption = element("[data-hero-caption]", carousel);
   const caseTitle = element("[data-hero-case]", carousel);
   const announcement = element(".home-hero-caption", carousel);
+  const pageButtons = [...all("button[data-hero-index]", carousel)];
   const restored = slides.findIndex((slide) => slide.dataset.workflowLink === origin);
   let current = restored >= 0 ? restored : Math.min(1, slides.length - 1);
   let playing = canAnimate.matches && restored < 0 && slides.length > 1;
   let startedWithMotion = canAnimate.matches;
   let hovered = false;
+  let inView = true;
   let timer = 0;
 
   function show() {
@@ -29,6 +34,7 @@ export function mountHomeCarousel(carousel, canAnimate, origin) {
       const selected = index === current;
       slide.dataset.position = phonePosition(index, current, slides.length);
       slide.tabIndex = selected ? 0 : -1;
+      pageButtons[index].setAttribute("aria-current", String(selected));
       if (selected) slide.removeAttribute("aria-hidden");
       else slide.setAttribute("aria-hidden", "true");
     });
@@ -38,14 +44,9 @@ export function mountHomeCarousel(carousel, canAnimate, origin) {
 
   function schedule() {
     clearTimeout(timer);
-    if (!playing || hovered) return;
+    if (!playing || hovered || !inView || document.hidden) return;
     timer = window.setTimeout(() => {
-      if (!carousel.isConnected) return;
-      if (startedWithMotion && !canAnimate.matches) {
-        setPlaying(false);
-        return;
-      }
-      if (!document.hidden) select(current + 1);
+      select(current + 1);
       schedule();
     }, 6500);
   }
@@ -78,9 +79,29 @@ export function mountHomeCarousel(carousel, canAnimate, origin) {
   setPlaying(playing);
   if (slides.length < 2) return;
 
+  // A small sliver of the carousel may remain behind the fixed navigation.
+  const visibilityThreshold = 0.15;
+  const observer = new IntersectionObserver(([entry]) => {
+    const visible = entry.intersectionRatio >= visibilityThreshold;
+    if (visible === inView) return;
+    inView = visible;
+    schedule();
+  }, { threshold: visibilityThreshold });
+  observer.observe(carousel);
+  signal.addEventListener("abort", () => {
+    observer.disconnect();
+    clearTimeout(timer);
+  }, { once: true });
+  document.addEventListener("visibilitychange", schedule, { signal });
+  canAnimate.addEventListener("change", () => {
+    if (startedWithMotion && !canAnimate.matches) setPlaying(false);
+  }, { signal });
+
   rotation.addEventListener("click", () => setPlaying(!playing));
   for (const button of all("button[data-hero-step]", carousel))
     button.addEventListener("click", () => choose(current + Number(button.dataset.heroStep)));
+  for (const button of pageButtons)
+    button.addEventListener("click", () => choose(Number(button.dataset.heroIndex)));
   carousel.addEventListener("focusin", (event) => {
     if (event.target instanceof HTMLElement && event.target.matches(":focus-visible"))
       setPlaying(false);

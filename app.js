@@ -66,6 +66,8 @@ let guidanceController;
 /** @type {Awaited<typeof guidanceController>} */
 let guidanceUI;
 let guidanceSerial = 0;
+/** @type {(() => void)|undefined} */
+let disposeHome;
 /** @type {typeof import("./atlas/saved-content.js").savedContent|undefined} */
 let savedContent;
 /** @type {Promise<void>|undefined} */
@@ -78,7 +80,7 @@ function renderHome() {
   void import("./atlas/home.js")
     .then(({ mountHome }) => {
       if (serial !== guidanceSerial) return;
-      mountHome(main, {
+      disposeHome = mountHome(main, {
         href,
         l,
         t,
@@ -179,10 +181,13 @@ window.addEventListener(
 
 function render() {
   guidanceSerial++;
+  disposeHome?.();
+  disposeHome = undefined;
   guidanceUI?.dispose();
   main.classList.remove("has-guidance");
   listInput.cancel();
   stopAllLive();
+  stopMotionPreviews();
   clearTimeout(appState.previewLoadTimer);
   appState.previewResizeObserver?.disconnect();
   appState.renderedNavigation = location.href + JSON.stringify(history.state);
@@ -427,7 +432,7 @@ const {
   render,
 });
 
-const { listing, filtered, updateResults, restoreFilters, pickExample } =
+const { listing, filtered, updateResults, restoreFilters, pickExample, stopMotionPreviews } =
   createBrowse({
     appState,
     t,
@@ -536,7 +541,7 @@ document.addEventListener("click", async (e) => {
   if (handleNavigationClick(e)) return;
   const b = e.target.closest("button");
   if (!b) return;
-  if (b.matches("[data-component-pick], [data-component-more]")) {
+  if (b.hasAttribute("data-component-pick")) {
     listInput.flush();
     pickExample(b);
     return;

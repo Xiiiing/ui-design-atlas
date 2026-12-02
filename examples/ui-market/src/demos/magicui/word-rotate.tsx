@@ -6,6 +6,7 @@ export default function Demo() {
   const reduced = useReducedMotion(),
     [paused, setPaused] = useState(false);
   const en = locale === "en";
+  const showControl = !new URLSearchParams(location.search).has("motion-preview");
   const words = en ? ["Design", "Build", "Share"] : ["设计", "构建", "分享"];
   return (
     <div className="text-center">
@@ -17,14 +18,16 @@ export default function Demo() {
           <WordRotate words={words} className="text-4xl font-semibold" />
         )}
       </div>
-      <button
-        className="rounded-md border px-4 py-2"
-        style={{ minHeight: 44 }}
-        onClick={() => setPaused(!paused)}
-        aria-pressed={paused}
-      >
-        {paused ? (en ? "Play" : "播放") : en ? "Pause" : "暂停"}
-      </button>
+      {showControl && (
+        <button
+          className="rounded-md border px-4 py-2"
+          style={{ minHeight: 44 }}
+          onClick={() => setPaused(!paused)}
+          aria-pressed={paused}
+        >
+          {paused ? (en ? "Play" : "播放") : en ? "Pause" : "暂停"}
+        </button>
+      )}
     </div>
   );
 }

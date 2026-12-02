@@ -13,33 +13,36 @@
   text-wrap: balance;
 }
 
-.library-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 8px clamp(20px, 4vw, 56px);
-  padding-bottom: var(--page-intro-end);
-  border-bottom: 1px solid var(--line);
-}
-
-.library-intro p {
-  grid-area: 2 / 1;
-  margin: 0;
+.gallery-heading p {
+  margin: var(--space-2) 0 0;
   color: var(--muted-text);
   font-size: clamp(14px, 1.5vw, 17px);
+  text-wrap: pretty;
+}
+
+.library-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 5px clamp(16px, 4vw, 56px);
+  margin-bottom: var(--space-4);
+}
+
+.library-intro h1 {
+  grid-row: 1 / span 2;
 }
 
 .library-intro .market-search {
   width: 100%;
   max-width: none;
-  min-height: 56px;
+  min-height: 52px;
   margin: 0;
   border-radius: var(--card-radius);
   background: var(--panel);
 }
 
 .library-intro .market-search input {
-  min-height: 50px;
+  min-height: 48px;
   font-size: 16px;
 }
 
@@ -54,26 +57,54 @@
   padding: 5px 11px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--panel);
+  background: var(--stage);
   color: var(--muted-text);
   font-size: 13px;
 }
 
 .library-search-suggestions button:hover {
-  color: var(--ink);
-  background: var(--surface);
+  color: var(--action);
+  background: var(--action-wash);
 }
 
-.atlas-gallery #filters:has(.library-intro) .gallery-search-tools {
-  width: auto;
-  align-self: end;
+.library-search-suggestions button:focus-visible {
+  outline-offset: 2px;
+}
+
+.library-browse-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px var(--space-3);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--space-4);
+}
+
+.atlas-gallery .library-browse-tools .gallery-toolbar {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.atlas-gallery .library-browse-tools .gallery-topline {
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.library-browse-tools .advanced-filters-toggle {
+  flex: none;
+  margin: 0;
 }
 .gallery-topline,
 .gallery-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 .gallery-topline {
   margin-bottom: 8px;
@@ -111,6 +142,12 @@
 .gallery-toolbar {
   margin-bottom: clamp(14px, 2.2vw, 28px);
 }
+.atlas-gallery .gallery-toolbar {
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--stage);
+}
 .platform-choices {
   display: flex;
   flex-wrap: wrap;
@@ -145,7 +182,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  --selection-fill: var(--ink);
+  --selection-fill: var(--action-wash);
   --selection-stroke: transparent;
   --selection-radius: 7px;
 }
@@ -161,12 +198,14 @@
 }
 .gallery-choice-strip button:hover {
   color: var(--ink);
+  background: var(--stage);
 }
 .gallery-choice-strip button[aria-pressed="true"] {
-  color: var(--panel);
+  color: var(--action);
+  background: transparent;
 }
 .gallery-choice-strip:not(.selection-group) button[aria-pressed="true"] {
-  background: var(--ink);
+  background: var(--action-wash);
 }
 .gallery-choice-strip button:disabled {
   opacity: 0.45;
@@ -262,15 +301,17 @@
   .library-intro {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
-    padding-bottom: 8px;
   }
   .library-intro .market-search {
     margin-top: 4px;
   }
-  .atlas-gallery #filters:has(.library-intro) .gallery-topline {
+  .atlas-gallery .library-browse-tools .gallery-topline {
+    width: 100%;
     flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
+    padding: 0;
+  }
+  .atlas-gallery .library-browse-tools .gallery-toolbar {
+    width: 100%;
   }
 
   .atlas-gallery .gallery-topline,
@@ -308,6 +349,7 @@
   }
   .atlas-gallery .gallery-toolbar {
     margin-bottom: 8px;
+    padding: 4px;
   }
   .gallery-topline .market-search input {
     font-size: 16px;

@@ -1,16 +1,9 @@
 @font-face {
-  font-family: "Instrument Serif";
+  font-family: "Noto Sans SC Display";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 650;
   font-display: swap;
-  src: url("../../assets/fonts/instrument-serif.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Noto Serif SC Titles";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../../assets/fonts/noto-serif-sc-titles.woff2") format("woff2");
+  src: url("../../assets/fonts/noto-sans-sc-display.woff2") format("woff2");
   unicode-range:
     U+3002, U+4e00, U+4e0e, U+4e2a, U+4ece, U+4ef6, U+4f5c, U+4f60, U+4f8b, U+5165,
     U+5185, U+51fa, U+52a8, U+53c2, U+53cd, U+53d8, U+53f0, U+5408, U+540e, U+56fe,
@@ -95,7 +88,8 @@ html[data-theme="dark"] {
 body {
   margin: 0;
   font:
-    14px/1.5 Inter,
+    14px/1.5 Geist,
+    Inter,
     "PingFang SC",
     "Microsoft YaHei",
     system-ui,
@@ -321,9 +315,9 @@ html[data-theme="dark"] .brand-mark.brand-dark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-height: 36px;
-  padding: 7px 12px;
+  padding: 7px var(--space-3);
   border: 1px solid var(--line);
   border-radius: var(--control-radius);
   background: var(--panel);
@@ -335,6 +329,7 @@ html[data-theme="dark"] .brand-mark.brand-dark {
 }
 .button:hover {
   background: var(--surface);
+  border-color: var(--line-strong);
 }
 .button.primary {
   background: var(--action);
@@ -343,6 +338,7 @@ html[data-theme="dark"] .brand-mark.brand-dark {
 }
 .button.primary:hover {
   background: var(--primary-hover);
+  border-color: var(--action);
 }
 .button-row {
   display: flex;
@@ -382,16 +378,17 @@ html[data-theme="dark"] .brand-mark.brand-dark {
   align-items: center;
   gap: 10px;
   min-height: 42px;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
+  border-radius: var(--control-radius);
+  background: var(--panel);
   color: var(--muted-text);
   flex: 1;
   max-width: 480px;
   margin-right: auto;
 }
 .market-search:focus-within {
+  border-color: var(--focus);
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
@@ -591,8 +588,8 @@ kbd {
   height: 260px;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
+  border-radius: var(--card-radius);
+  background: var(--stage);
   transition: border-color 150ms;
 }
 .asset-card:hover .asset-preview,

@@ -4,20 +4,22 @@ import { icon } from "../icons.js";
 import { all, element } from "./dom.js";
 import { escapeHTML as esc } from "./html.js";
 import { mountHomeScenes, renderHomeScenes } from "./home-scenes.js";
+import { mountHomeMotion } from "./home-motion.js";
+import { mountHomeChapters } from "./home-chapters.js";
 import { componentPurpose, componentPurposes } from "./library-classification.js";
 import { coverURL, key } from "./resource-views.js";
 
 const featuredSystems = [
-  ["shadcn-admin", "blue"],
-  ["orbit", "lilac"],
-  ["screenbench-pureai", "violet"],
-  ["bloom", "green"],
-  ["forma", "amber"],
-  ["folio", "rose"],
+  "shadcn-admin",
+  "orbit",
+  "screenbench-pureai",
+  "bloom",
+  "forma",
+  "folio",
 ];
 
-/** @param {import("./types").Resource} resource @param {string} color */
-function exhibitItem(resource, color) {
+/** @param {import("./types").Resource} resource */
+function exhibitItem(resource) {
   const pages = (resource.pages || []).flatMap(({ id, key }) => {
     const page = findResource(id, "page");
     return page
@@ -26,7 +28,6 @@ function exhibitItem(resource, color) {
   });
   return {
     resource,
-    color,
     pages: pages.length
       ? pages
       : [
@@ -63,15 +64,10 @@ export function mountHome(
   { t, l, href, shellTheme, params, updateLocation, items },
 ) {
   const systems = items
-    ? items.map((resource) =>
-        exhibitItem(
-          resource,
-          featuredSystems.find(([id]) => id === resource.id)?.[1] || "blue",
-        ),
-      )
-    : featuredSystems.flatMap(([id, color]) => {
+    ? items.map(exhibitItem)
+    : featuredSystems.flatMap((id) => {
         const resource = getCase(id);
-        return resource ? [exhibitItem(resource, color)] : [];
+        return resource ? [exhibitItem(resource)] : [];
       });
   /** @param {{resource:import("./types").Resource}} system */
   const title = (system) =>
@@ -156,9 +152,9 @@ export function mountHome(
         <a class="exhibit-open" data-exhibit-open data-workflow-link="${items ? "design-exhibit" : "home-case"}"><span></span> ${icon("arrow-up-right")}</a>
       </div>
     </div>
-  </section>${items ? "" : `<section class="home-collection home-components" aria-labelledby="home-components-title">
+  </section>${items ? "" : `<section class="home-collection home-components" data-home-panel="components" aria-labelledby="home-components-title">
     <header>
-      <h2 id="home-components-title">${t("精选组件", "Featured components")}</h2>
+      <h2 id="home-components-title" tabindex="-1">${t("精选组件", "Featured components")}</h2>
       <a href="${href("library")}">${t("浏览组件库", "Browse components")} ${icon("arrow-up-right")}</a>
     </header>
     <ul>${componentCards}</ul>
@@ -210,7 +206,7 @@ export function mountHome(
 
   /** @param {string} [focus] */
   function sync(focus) {
-    const { resource, color, pages } = systems[active];
+    const { resource, pages } = systems[active];
     const page = pages[screen];
     if (
       atmosphere instanceof HTMLImageElement &&
@@ -224,7 +220,6 @@ export function mountHome(
       : systems.map(title);
     const selection = inspected ? screen : active;
     root.dataset.mode = inspected ? "inspect" : "lineup";
-    root.dataset.color = color;
     inspection.hidden = !inspected;
     element("[data-exhibit-title]", inspection).textContent = title(
       systems[active],
@@ -491,11 +486,16 @@ export function mountHome(
 
   sync();
   if (!items) {
-    mountHomeScenes(main);
+    const lifecycle = new AbortController();
+    const canAnimate = matchMedia("(prefers-reduced-motion: no-preference)");
+    if (requested < 0) mountHomeChapters(main, canAnimate, lifecycle.signal);
+    mountHomeScenes(main, canAnimate, lifecycle.signal);
     if (requested >= 0 && !history.state?.browse) {
       root.scrollIntoView({ block: "start" });
       const entry = inspected ? back : element("[data-active] button", stage);
       entry.focus({ preventScroll: true });
     }
+    mountHomeMotion(main, canAnimate, lifecycle.signal);
+    return () => lifecycle.abort();
   }
 }

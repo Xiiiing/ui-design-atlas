@@ -185,7 +185,7 @@ export function createViewer({
     stopAllLive();
     appState.tab =
       appState.route.params.get("tab") === "code" ? "code" : "notes";
-    appState.width = 0;
+    appState.width = appState.route.params.get("size") === "phone" ? 375 : 0;
     appState.fit = true;
     document.body.classList.add("is-experience");
     element("#footer").hidden = true;

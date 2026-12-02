@@ -11,6 +11,7 @@ import { coverURL } from "./resource-views.js";
 /** @typedef {Pick<import("./types").BaseDependencies, "t" | "l" | "href"> & {shellTheme:()=>import("./types").Theme}} HomeDependencies */
 /** @type {Map<string, number>} */
 const railOffsets = new Map();
+const responsiveCases = ["bloom", "folio"];
 
 /** @param {Screen} screen @param {import("./types").Theme} theme @param {boolean} [priority] */
 function screenshot(screen, theme, priority = false) {
@@ -27,22 +28,36 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
   const phoneScreens = phones.flatMap((system) =>
     system.pages.filter(isPortrait).map((screen) => ({ system, screen, caption: l(screen.name) })),
   );
-  const initial = Math.min(1, phoneScreens.length - 1);
+  const heroScreens = [
+    ...phoneScreens.map((entry) => ({ ...entry, responsive: false })),
+    ...responsiveCases.flatMap((id) => {
+      const system = systems.find(({ resource }) => resource.id === id);
+      const home = system?.pages.find((page) => page.key === "home");
+      if (!system || !home) return [];
+      return [{
+        system,
+        screen: { ...home, cover: `./assets/home/${id}-phone.png`, preview: { width: 375, height: 812 } },
+        caption: l(home.name),
+        responsive: true,
+      }];
+    }),
+  ];
+  const initial = Math.min(1, heroScreens.length - 1);
 
-  /** @param {System} system @param {Screen} screen @param {string} origin */
-  function caseLink(system, screen, origin) {
+  /** @param {System} system @param {Screen} screen @param {string} origin @param {boolean} [responsive] */
+  function caseLink(system, screen, origin, responsive = false) {
     const id = system.resource.id;
-    return `href="${href("case", id, { page: screen.key })}" data-open="case:${id}" data-case-page="${screen.key}" data-workflow-link="home-${origin}-${id}-${screen.key}"`;
+    return `href="${href("case", id, { page: screen.key, ...(responsive ? { size: "phone" } : {}) })}" data-open="case:${id}" data-case-page="${screen.key}" data-workflow-link="home-${origin}-${id}-${screen.key}"${responsive ? ' data-viewer-size="phone"' : ""}`;
   }
 
-  /** @param {(typeof phoneScreens)[number]} entry @param {number} index */
-  function heroSlide({ system, screen, caption }, index) {
+  /** @param {(typeof heroScreens)[number]} entry @param {number} index */
+  function heroSlide({ system, screen, caption, responsive }, index) {
     const selected = index === initial;
-    const position = phonePosition(index, initial, phoneScreens.length);
-    const label = t("打开界面：", "Open screen: ") + caption;
-    return `<a class="home-hero-device" data-hero-slide data-position="${position}"
+    const position = phonePosition(index, initial, heroScreens.length);
+    const label = t("打开界面：", "Open screen: ") + (responsive ? `${title(system)} · ${caption}` : caption);
+    return `<a class="home-hero-device home-phone-frame" data-hero-slide data-position="${position}"
       data-caption="${esc(caption)}" data-case-title="${esc(title(system))}"
-      ${caseLink(system, screen, "feature")} aria-label="${esc(label)}"
+      ${caseLink(system, screen, "feature", responsive)} aria-label="${esc(label)}"
       ${selected ? "" : 'tabindex="-1" aria-hidden="true"'} draggable="false">
       ${screenshot(screen, theme, selected)}
     </a>`;
@@ -51,9 +66,9 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
   /** @param {string} id @param {string} name @param {string} context @param {{system:System; screen:Screen; caption:string}[]} entries */
   function rail(id, name, context, entries) {
     if (!entries.length) return "";
-    return `<section class="home-rail home-rail-${id}" data-home-rail="${id}" aria-labelledby="home-rail-title-${id}">
+    return `<section class="home-rail home-rail-${id}" data-home-rail="${id}"${id === "wide" ? ' data-home-panel="wide"' : ""} aria-labelledby="home-rail-title-${id}">
       <header class="home-rail-heading">
-        <div><h3 id="home-rail-title-${id}">${name}</h3><p>${esc(context)}</p></div>
+        <div><h3 id="home-rail-title-${id}" tabindex="-1">${name}</h3><p>${esc(context)}</p></div>
         <div class="home-rail-controls">
           <button type="button" data-home-rail-step="-1" aria-controls="home-rail-track-${id}" aria-label="${t("上一项", "Previous preview")}">${icon("chevron-left")}</button>
           <button type="button" data-home-rail-step="1" aria-controls="home-rail-track-${id}" aria-label="${t("下一项", "Next preview")}">${icon("chevron-right")}</button>
@@ -61,7 +76,9 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
       </header>
       <ul class="home-rail-track" id="home-rail-track-${id}" role="list" tabindex="0" aria-labelledby="home-rail-title-${id}">
         ${entries.map(({ system, screen, caption }) => `<li><a ${caseLink(system, screen, `rail-${id}`)} draggable="false">
-          <span class="home-rail-media">${screenshot(screen, theme)}</span>
+          <span class="home-rail-media">${id === "phone"
+            ? `<span class="home-phone-frame">${screenshot(screen, theme)}</span>`
+            : screenshot(screen, theme)}</span>
           <span class="home-rail-caption"><strong>${esc(caption)}</strong>${icon("arrow-up-right")}</span>
         </a></li>`).join("")}
       </ul>
@@ -69,41 +86,46 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
     </section>`;
   }
 
-  return `<header class="home-hero">
+  return `<header class="home-hero" data-home-panel="intro">
     <div class="home-hero-art" aria-hidden="true"></div>
     <div class="home-hero-inner">
       <div class="home-hero-content">
-        <h1>${t('<span>界面设计</span><span>图鉴</span>', '<span>Interface</span> <span>Design Atlas</span>')}</h1>
-        <p>${t("逐屏浏览真实产品流程，试用可复用的界面组件。", "Explore real product flows screen by screen and try components you can reuse.")}</p>
+        <h1 tabindex="-1">${t("界面设计图鉴", "Interface Design Atlas")}</h1>
+        <p>${t("浏览真实产品流程，现场试用界面组件。", "Explore real product flows and try the components in place.")}</p>
         <div class="home-hero-actions">
           <button type="button" data-home-browse>${t("浏览精选案例", "Browse featured cases")} ${icon("arrow-down")}</button>
           <a href="${href("library")}">${t("进入组件库", "Explore components")} ${icon("arrow-up-right")}</a>
         </div>
       </div>
-      ${phoneScreens.length ? `<section class="home-hero-carousel" aria-label="${t("精选手机界面", "Featured mobile screens")}" aria-roledescription="${t("轮播", "carousel")}">
-        <div class="home-hero-controls" ${phoneScreens.length > 1 ? "" : "data-single-screen"}>
+      ${heroScreens.length ? `<section class="home-hero-carousel" aria-label="${t("精选手机界面", "Featured mobile screens")}" aria-roledescription="${t("轮播", "carousel")}">
+        <div class="home-hero-controls" ${heroScreens.length > 1 ? "" : "data-single-screen"}>
           <button type="button" data-hero-rotation data-play-label="${t("播放轮播", "Play carousel")}" data-pause-label="${t("暂停轮播", "Pause carousel")}" aria-label="${t("播放轮播", "Play carousel")}" aria-controls="home-hero-screens">
             <span class="home-hero-pause" aria-hidden="true"></span><span class="home-hero-play" aria-hidden="true">${icon("play")}</span>
           </button>
           <button type="button" data-hero-step="-1" aria-controls="home-hero-screens" aria-label="${t("上一个手机界面", "Previous mobile screen")}">${icon("chevron-left")}</button>
           <div class="home-hero-caption" aria-live="off" aria-atomic="true">
-            <strong data-hero-caption>${esc(phoneScreens[initial].caption)}</strong>
-            <span data-hero-case>${esc(title(phoneScreens[initial].system))}</span>
+            <strong data-hero-caption>${esc(heroScreens[initial].caption)}</strong>
+            <span data-hero-case>${esc(title(heroScreens[initial].system))}</span>
           </div>
           <button type="button" data-hero-step="1" aria-controls="home-hero-screens" aria-label="${t("下一个手机界面", "Next mobile screen")}">${icon("chevron-right")}</button>
         </div>
         <div id="home-hero-screens" class="home-hero-screens">
-          ${phoneScreens.map(heroSlide).join("")}
+          ${heroScreens.map(heroSlide).join("")}
+        </div>
+        <div class="home-hero-pages" role="group" aria-label="${t("选择手机界面", "Choose a mobile screen")}">
+          ${heroScreens.map(({ system, caption }, index) => `<button type="button" data-hero-index="${index}" aria-current="${index === initial}" aria-controls="home-hero-screens" aria-label="${esc(`${title(system)} · ${caption}`)}"></button>`).join("")}
         </div>
       </section>` : ""}
     </div>
   </header>
   <section class="home-case-index" aria-labelledby="home-cases-title">
-    <header>
+    <div class="home-case-panel" data-home-panel="cases">
+    <header class="home-cases-heading">
       <h2 id="home-cases-title" tabindex="-1">${t("精选案例", "Featured cases")}</h2>
       <a href="${href("designs")}">${t("浏览全部界面", "View all interfaces")} ${icon("arrow-up-right")}</a>
     </header>
     ${rail("phone", t("移动端", "Mobile"), phones.map(title).join(" · "), phoneScreens)}
+    </div>
     ${rail("wide", t("网页与桌面端", "Web and desktop"), t("从产品首页到管理后台", "From landing pages to admin dashboards"), systems.flatMap((system) => {
       const screen = system.pages.find((page) => !isPortrait(page));
       return screen ? [{ system, screen, caption: title(system) }] : [];
@@ -111,30 +133,27 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
   </section>`;
 }
 
-/** @param {HTMLElement} main */
-export function mountHomeScenes(main) {
-  const canAnimate = matchMedia("(prefers-reduced-motion: no-preference)");
-  const hero = element(".home-hero", main);
+/** @param {HTMLElement} main @param {MediaQueryList} canAnimate @param {AbortSignal} signal */
+export function mountHomeScenes(main, canAnimate, signal) {
   const origin = history.state?.browse?.workflowFocus;
-  const carousel = maybe(".home-hero-carousel", hero);
-  if (carousel) mountHomeCarousel(carousel, canAnimate, origin);
-  if (matchMedia("(pointer: fine)").matches) {
-    hero.addEventListener("pointermove", (event) => {
-      if (!canAnimate.matches) return;
-      const bounds = hero.getBoundingClientRect();
-      hero.style.setProperty("--hero-drift-x", `${((event.clientX - bounds.left) / bounds.width - 0.5) * 38}px`);
-      hero.style.setProperty("--hero-drift-y", `${((event.clientY - bounds.top) / bounds.height - 0.5) * 28}px`);
-    });
-    hero.addEventListener("pointerleave", () => {
-      hero.style.removeProperty("--hero-drift-x");
-      hero.style.removeProperty("--hero-drift-y");
-    });
-  }
+  const carousel = maybe(".home-hero-carousel", main);
+  if (carousel) mountHomeCarousel(carousel, canAnimate, signal, origin);
   const cases = element("#home-cases-title", main);
   element("[data-home-browse]", main).addEventListener("click", () => {
     cases.focus({ preventScroll: true });
-    cases.scrollIntoView({ block: "start" });
+    const panel = cases.closest("[data-home-panel]");
+    if (panel && main.hasAttribute("data-home-chapters"))
+      panel.scrollIntoView({ block: "start", behavior: canAnimate.matches ? "smooth" : "instant" });
+    else cases.scrollIntoView({ block: "start" });
   });
+
+  /** @type {Map<HTMLElement, () => void>} */
+  const syncTracks = new Map();
+  const observer = new ResizeObserver((entries) => {
+    for (const { target } of entries)
+      if (target instanceof HTMLElement) syncTracks.get(target)?.();
+  });
+  signal.addEventListener("abort", () => observer.disconnect(), { once: true });
 
   for (const rail of all("[data-home-rail]", main)) {
     const id = rail.dataset.homeRail || "";
@@ -143,7 +162,6 @@ export function mountHomeScenes(main) {
     const next = /** @type {HTMLButtonElement} */ (element('[data-home-rail-step="1"]', rail));
     const [first, second] = [...all("li", track)];
     const sync = () => {
-      if (!track.isConnected) return;
       const maximum = track.scrollWidth - track.clientWidth;
       const position = track.scrollLeft;
       previous.disabled = position <= 1;
@@ -152,11 +170,8 @@ export function mountHomeScenes(main) {
       railOffsets.set(id, position);
     };
     track.scrollLeft = railOffsets.get(id) || 0;
-    track.addEventListener("scroll", sync, { passive: true });
-    const observer = new ResizeObserver(() => {
-      if (rail.isConnected) sync();
-      else observer.disconnect();
-    });
+    track.addEventListener("scroll", sync, { passive: true, signal });
+    syncTracks.set(track, sync);
     observer.observe(track);
     sync();
 

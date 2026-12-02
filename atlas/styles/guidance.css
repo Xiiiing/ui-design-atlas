@@ -3,8 +3,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 32px;
-  margin: 32px 0;
+  gap: var(--space-8);
+  margin: var(--space-8) 0;
 }
 .guidance-eyebrow {
   font-size: 12px;
@@ -18,7 +18,7 @@
   margin: 12px 0;
 }
 .guidance-intro p {
-  max-width: 64ch;
+  max-width: var(--reading-width);
   color: var(--muted-text);
   font-size: 16px;
   line-height: 1.7;
@@ -77,17 +77,20 @@
 .guidance-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: var(--space-4);
 }
 .guidance-card {
-  padding: 16px;
+  padding: var(--space-4);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--card-radius);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
   background: var(--panel);
+}
+.guidance-card:focus-within {
+  border-color: var(--line-strong);
 }
 .guidance-card-heading {
   display: flex;
@@ -170,6 +173,9 @@
   margin: 32px 0;
   border-bottom: 1px solid var(--line);
   padding-bottom: 28px;
+}
+.guidance-reader .guidance-reading > :is(p, ul, ol, blockquote) {
+  max-width: var(--reading-width);
 }
 .guidance-reader h1 {
   font: var(--display-weight) var(--display-section) / 1.12 var(--display-font);

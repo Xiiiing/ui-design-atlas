@@ -96,10 +96,9 @@ test("A mobile gallery retains two rows and the original preview interaction", a
     );
     expect(new Set(rows.map((button) => button.y)).size).toBe(2);
     expect(rows.every((button) => button.height >= 44)).toBe(true);
-    const firstGroup = page.locator(".component-group").first();
-    const previews = firstGroup.locator(".component-cover");
-    await expect(previews).toHaveCount(3);
-    await expect(page.locator(".library-sample .component-cover").first()).toBeInViewport();
+    const previews = page.locator(".component-group .component-cover");
+    await expect(previews).toHaveCount(12);
+    await expect(previews.first()).toBeInViewport();
     const [first, second] = await Promise.all([
       previews.first().boundingBox(),
       previews.nth(1).boundingBox(),
@@ -147,29 +146,65 @@ test("A mobile gallery retains two rows and the original preview interaction", a
   }
 });
 
-test("Category cards try several examples in place and restore the source entry", async ({
+test("Motion previews play in view and keep interactive components opt-in", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 960, height: 360 });
+  await page.goto("#library?lang=en&purpose=effects");
+  const card = page.locator('[data-resource="component:magicui-meteors"]');
+  await card.locator(".component-cover").scrollIntoViewIfNeeded();
+  const automatic = card.locator(".component-motion-preview");
+  const trial = card.locator(".component-trial");
+  await expect(automatic.locator('[data-state="ready"] iframe')).toHaveCount(1);
+  await expect(trial.locator("iframe")).toHaveCount(0);
+  await expect(page).toHaveURL(/purpose=effects$/);
+  await expect(automatic.frameLocator("iframe").getByRole("button", { name: "Pause" })).toHaveCount(0);
+
+  await card.getByRole("button", { name: "Pause motion preview" }).click();
+  await expect(automatic.locator("iframe")).toHaveCount(0);
+  await card.getByRole("button", { name: "Play motion preview" }).click();
+  await expect(automatic.locator('[data-state="ready"] iframe')).toHaveCount(1);
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(automatic.locator("iframe")).toHaveCount(0);
+  await card.locator(".component-cover").scrollIntoViewIfNeeded();
+  await expect(automatic.locator('[data-state="ready"] iframe')).toHaveCount(1);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(automatic.locator("iframe")).toHaveCount(0);
+  await card.locator("[data-component-pick]").press("Enter");
+  await expect(trial.locator('[data-state="ready"] iframe')).toHaveCount(1);
+  await expect(trial.frameLocator("iframe").getByRole("button", { name: "Pause" })).toBeVisible();
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("#library?lang=en&q=border%20beam");
+  const beam = page.locator('[data-resource="component:magicui-border-beam"]');
+  await expect(beam.locator(".component-cover")).toBeVisible();
+  await expect(beam.locator("iframe")).toHaveCount(0);
+  await beam.locator("[data-component-pick]").press("Enter");
+  await expect(beam.frameLocator("iframe").getByRole("textbox", { name: "Email" })).toBeVisible();
+});
+
+test("A single result stream loads more and restores independent trials and source focus", async ({
   page,
 }) => {
   await page.goto("#library?lang=en");
   const groups = page.locator(".component-group");
-  await expect(groups.locator("h2")).toHaveText([
-    "Input",
-    "Navigation",
-    "Content",
-    "Feedback",
-    "Effects",
-  ]);
+  await expect(groups).toHaveCount(1);
+  await expect(groups.locator("h2")).toHaveText("All components");
+  const cards = groups.locator(".component-row");
+  await expect(cards).toHaveCount(12);
   await expect(page.locator(".component-trial iframe")).toHaveCount(0);
   await expect(
     groups.first().locator(".component-cover img").first(),
   ).toHaveAttribute("src", /assets\/previews\//);
-  const more = page.locator("[data-component-more=input]");
+  const more = groups.getByRole("button", { name: /Show more/ });
   await more.click();
-  await expect(more).toHaveAttribute("aria-expanded", "true");
-  await expect(groups.first().locator(".component-row").nth(3)).toBeVisible();
-  await expect(groups).toHaveCount(5);
+  await expect(cards).toHaveCount(24);
+  await expect(cards.nth(12)).toBeFocused();
+  await page.locator("[data-gallery-choice=input]").click();
+  await expect(groups.locator("h2")).toHaveText("Input");
+  await expect(page.locator("[data-component-pick=antd-table]")).toHaveCount(0);
+  await page.locator("[data-gallery-choice=all]").click();
   await expect(page).not.toHaveURL(/purpose=/);
-  await more.click();
 
   const form = page.locator("[data-component-pick=antd-form]");
   await form.press("Enter");
@@ -248,21 +283,21 @@ test("The footer and gradient demos remain operable at phone width", async ({
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
 
-test("The market offers search suggestions and independent inline samples", async ({
+test("Search suggestions and bilingual aliases find components in the existing result stream", async ({
   page,
 }) => {
   await page.goto("#library?lang=en");
-  const featured = page.getByRole("region", { name: "Try featured components" });
-  const subscribe = featured.locator("[data-library-try=atlas-pattern-cta]");
-  const footerButton = featured.locator("[data-library-try=atlas-pattern-footer]");
-  await expect(featured.locator("iframe")).toHaveCount(0);
+  const result = page.locator(".component-group");
+  const subscribe = result.locator("[data-component-pick=atlas-pattern-cta]");
+  const footerButton = result.locator("[data-component-pick=atlas-pattern-footer]");
+  await expect(result.locator(".component-trial iframe")).toHaveCount(0);
 
   await subscribe.click();
-  const trial = featured.locator("#library-sample-atlas-pattern-cta");
+  const trial = result.locator("#component-try-atlas-pattern-cta");
   const input = trial.frameLocator("iframe").getByRole("textbox", { name: "Email" });
   await input.fill("atlas@example.com");
   await footerButton.click();
-  const footer = featured.locator("#library-sample-atlas-pattern-footer").frameLocator("iframe");
+  const footer = result.locator("#component-try-atlas-pattern-footer").frameLocator("iframe");
   await expect(footer.getByRole("navigation", { name: "Footer navigation" })).toBeVisible();
   await expect(input).toHaveValue("atlas@example.com");
   await trial.getByRole("link", { name: "View source" }).click();
@@ -272,9 +307,18 @@ test("The market offers search suggestions and independent inline samples", asyn
 
   await page.getByRole("button", { name: "Validated form", exact: true }).click();
   await expect(page).toHaveURL(/q=Validated\+form/);
-  await expect(featured).toHaveCount(0);
-  await expect(page.locator("[data-component-pick=antd-form]")).toBeVisible();
-  await expect(page.getByRole("searchbox", { name: "Search UI" })).toBeFocused();
+  await expect(result.locator("h2")).toHaveText("Search results");
+  await expect(result.locator(".component-row").first()).toHaveAttribute("data-component-pick", "antd-form");
+  await expect(page.getByRole("searchbox", { name: "Search components" })).toBeFocused();
+  await page.goto("#library?lang=zh-CN");
+  for (const [query, match] of [
+    ["表单校验", "antd-form"],
+    ["数据表格", "antd-table"],
+    ["选项卡", "beui-expandable-tabs"],
+  ]) {
+    await page.getByRole("button", { name: query, exact: true }).click();
+    await expect(result.locator(".component-row").first()).toHaveAttribute("data-component-pick", match);
+  }
 });
 
 test("Navigation and two-row purpose choices move the same spring marker", async ({
