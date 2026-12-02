@@ -13,6 +13,64 @@
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
+
+.library-intro {
+  padding: clamp(16px, 2.2vw, 35px) 0 clamp(12px, 1.4vw, 20px);
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.library-intro h1 {
+  font-size: clamp(34px, 4.5vw, 58px);
+}
+
+.library-intro p {
+  margin: 8px 0 clamp(12px, 1.5vw, 19px);
+  color: var(--muted-text);
+  font-size: clamp(14px, 1.5vw, 17px);
+}
+
+.library-intro .market-search {
+  width: min(100%, 660px);
+  max-width: none;
+  min-height: 56px;
+  margin: 0 auto;
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.library-intro .market-search input {
+  min-height: 50px;
+  font-size: 16px;
+}
+
+.library-search-suggestions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 34px;
+  margin-top: 8px;
+}
+
+.library-search-suggestions button {
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted-text);
+  font-size: 13px;
+}
+
+.library-search-suggestions button:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.atlas-gallery #filters:has(.library-intro) .gallery-search-tools {
+  width: auto;
+  align-self: end;
+}
 .gallery-topline,
 .gallery-toolbar {
   display: flex;
@@ -193,6 +251,12 @@
   }
 }
 @media (max-width: 767px) {
+  .atlas-gallery #filters:has(.library-intro) .gallery-topline {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
   .atlas-gallery .gallery-topline,
   .atlas-prompts .gallery-topline {
     flex-direction: column;

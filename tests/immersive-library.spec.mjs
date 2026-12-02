@@ -99,7 +99,7 @@ test("A mobile gallery retains two rows and the original preview interaction", a
     const firstGroup = page.locator(".component-group").first();
     const previews = firstGroup.locator(".component-cover");
     await expect(previews).toHaveCount(3);
-    await expect(previews.first()).toBeInViewport();
+    await expect(page.locator(".library-sample .component-cover").first()).toBeInViewport();
     const [first, second] = await Promise.all([
       previews.first().boundingBox(),
       previews.nth(1).boundingBox(),
@@ -246,6 +246,35 @@ test("The footer and gradient demos remain operable at phone width", async ({
   await gradient.getByRole("button", { name: "Pause" }).click();
   await expect(backdrop).toHaveAttribute("data-playing", "false");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+});
+
+test("The market offers search suggestions and independent inline samples", async ({
+  page,
+}) => {
+  await page.goto("#library?lang=en");
+  const featured = page.getByRole("region", { name: "Try featured components" });
+  const subscribe = featured.locator("[data-library-try=atlas-pattern-cta]");
+  const footerButton = featured.locator("[data-library-try=atlas-pattern-footer]");
+  await expect(featured.locator("iframe")).toHaveCount(0);
+
+  await subscribe.click();
+  const trial = featured.locator("#library-sample-atlas-pattern-cta");
+  const input = trial.frameLocator("iframe").getByRole("textbox", { name: "Email" });
+  await input.fill("atlas@example.com");
+  await footerButton.click();
+  const footer = featured.locator("#library-sample-atlas-pattern-footer").frameLocator("iframe");
+  await expect(footer.getByRole("navigation", { name: "Footer navigation" })).toBeVisible();
+  await expect(input).toHaveValue("atlas@example.com");
+  await trial.getByRole("link", { name: "View source" }).click();
+  await expect(page.locator("#code-text")).toContainText("SubscriptionCTA");
+  await page.locator(".viewer-leading [data-close-viewer]").click();
+  await expect(trial.getByRole("link", { name: "View source" })).toBeFocused();
+
+  await page.getByRole("button", { name: "Validated form", exact: true }).click();
+  await expect(page).toHaveURL(/q=Validated\+form/);
+  await expect(featured).toHaveCount(0);
+  await expect(page.locator("[data-component-pick=antd-form]")).toBeVisible();
+  await expect(page.getByRole("searchbox", { name: "Search UI" })).toBeFocused();
 });
 
 test("Navigation and two-row purpose choices move the same spring marker", async ({

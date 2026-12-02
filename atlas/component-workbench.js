@@ -36,6 +36,79 @@ const trials = new Set();
 const expanded = new Set();
 /** @type {WeakMap<HTMLIFrameElement, {ready:()=>void;failed:()=>void}>} */
 const frames = new WeakMap();
+const spotlightExamples = [
+  "atlas-pattern-cta",
+  "atlas-pattern-footer",
+  "atlas-pattern-gradient",
+];
+const spotlightTrials = new Set();
+
+/** @param {import("./types").Translate} t */
+export function mountSearchSuggestions(t) {
+  const suggestions = maybe(".library-search-suggestions");
+  const search = maybe('#filters input[name="q"]');
+  if (!suggestions || suggestions.childElementCount ||
+      !(search instanceof HTMLInputElement)) return;
+  const queries = [
+    t("表单校验", "Validated form"),
+    t("数据表格", "Data table"),
+    t("选项卡", "Tabs"),
+    t("动效", "Motion"),
+  ];
+  suggestions.innerHTML = queries.map((query) =>
+    `<button type="button" value="${esc(query)}">${esc(query)}</button>`
+  ).join("");
+  suggestions.addEventListener("click", (event) => {
+    if (!(event.target instanceof HTMLButtonElement)) return;
+    search.value = event.target.value;
+    search.focus({ preventScroll: true });
+    search.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+}
+
+/** @param {HTMLElement} root @param {Dependencies} deps @param {Resource[]} items */
+export function renderSpotlight(root, deps, items) {
+  const featured = spotlightExamples.flatMap((id) => {
+    const item = items.find((resource) => resource.id === id);
+    return item ? [item] : [];
+  });
+  root.hidden = featured.length === 0;
+  if (root.hidden) {
+    root.replaceChildren();
+    return;
+  }
+  if (root.firstElementChild) return;
+  const { l, t } = deps;
+  root.innerHTML = `<section class="library-spotlight" aria-labelledby="library-spotlight-title">
+    <h2 id="library-spotlight-title">${t("精选试用", "Try featured components")}</h2>
+    <ul>${featured.map((item) => `<li class="library-sample">
+      <button type="button" class="component-row" data-library-try="${item.id}" aria-controls="library-sample-${item.id}" aria-expanded="false">
+        <span class="component-cover">${exampleCover(item)}</span>
+        <span class="component-caption"><span class="component-name">${esc(l(item.name))}</span></span>
+        <span class="component-try-label" data-try-open>${t("试用", "Try")}${icon("arrow-down")}</span>
+        <span class="component-try-label" data-try-close>${t("收起", "Close")}${icon("x")}</span>
+      </button>
+      <div class="library-sample-panel" id="library-sample-${item.id}" hidden></div>
+    </li>`).join("")}</ul>
+  </section>`;
+  for (const item of featured) {
+    const trigger = element(`button[data-library-try="${item.id}"]`, root);
+    const panel = element(`#library-sample-${item.id}`, root);
+    const sync = () => {
+      const active = spotlightTrials.has(item.id);
+      panel.hidden = !active;
+      trigger.setAttribute("aria-expanded", String(active));
+      if (active)
+        mountTrial(panel, deps, item, `library-sample-${item.id}`);
+      else panel.replaceChildren();
+    };
+    trigger.addEventListener("click", () => {
+      if (!spotlightTrials.delete(item.id)) spotlightTrials.add(item.id);
+      sync();
+    });
+    sync();
+  }
+}
 
 /** @param {Resource[]} items */
 export function orderExamples(items) {
@@ -180,8 +253,9 @@ function sendTheme(frame) {
   );
 }
 
+const trialFrames = ":is(.component-trial, .library-sample-panel) iframe";
 window.addEventListener("atlas:shell-theme", () => {
-  for (const frame of document.querySelectorAll(".component-trial iframe"))
+  for (const frame of document.querySelectorAll(trialFrames))
     if (frame instanceof HTMLIFrameElement) sendTheme(frame);
 });
 
@@ -191,23 +265,19 @@ window.addEventListener("message", (event) => {
     !["atlas:inline-ready", "atlas:inline-error"].includes(event.data?.type)
   )
     return;
-  const root = maybe(
-    '.component-trial iframe[data-resource="' +
-      CSS.escape(String(event.data.resourceId)) +
-      '"]',
+  const iframe = Array.from(document.querySelectorAll(trialFrames)).find(
+    (candidate) => candidate instanceof HTMLIFrameElement &&
+      candidate.contentWindow === event.source &&
+      candidate.dataset.resource === event.data.resourceId,
   );
-  if (
-    !(root instanceof HTMLIFrameElement) ||
-    root.contentWindow !== event.source
-  )
-    return;
-  const frame = frames.get(root);
+  if (!(iframe instanceof HTMLIFrameElement)) return;
+  const frame = frames.get(iframe);
   if (event.data.type === "atlas:inline-ready") frame?.ready();
   else frame?.failed();
 });
 
-/** @param {HTMLElement} panel @param {Dependencies} dependencies @param {Resource} resource */
-function mountTrial(panel, { appState, l, href, t, saveButton }, resource) {
+/** @param {HTMLElement} panel @param {Dependencies} dependencies @param {Resource} resource @param {string} [origin] */
+function mountTrial(panel, { appState, l, href, t, saveButton }, resource, origin) {
   const name = esc(l(resource.name));
   const url = embeddedPreviewURL(
     resourcePreview(
@@ -219,8 +289,8 @@ function mountTrial(panel, { appState, l, href, t, saveButton }, resource) {
   const waitsForDemo = new URL(url, location.href).searchParams.has("item");
   panel.innerHTML = `<div class="component-trial-tools">
     <div class="component-trial-actions">
-      <a class="button" data-open="${key(resource)}" href="${href(resource.type, resource.id)}">${t("打开大画布", "Open full preview")}${icon("arrow-up-right")}</a>
-      <a class="button" data-open="${key(resource)}" data-viewer-tab="code" href="${href(resource.type, resource.id, { tab: "code" })}">${t("查看源码", "View source")}</a>
+      <a class="button" data-open="${key(resource)}"${origin ? ` data-workflow-link="${origin}-preview"` : ""} href="${href(resource.type, resource.id)}">${t("打开大画布", "Open full preview")}${icon("arrow-up-right")}</a>
+      <a class="button" data-open="${key(resource)}" data-viewer-tab="code"${origin ? ` data-workflow-link="${origin}-code"` : ""} href="${href(resource.type, resource.id, { tab: "code" })}">${t("查看源码", "View source")}</a>
       ${saveButton(resource)}
       <a class="text-link" data-trial-context hidden>${t("同场景案例", "Designs for this platform")}</a>
     </div></div>

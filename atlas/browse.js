@@ -216,7 +216,8 @@ export function createBrowse({
 
   function listing() {
     const results = '<div id="results" class="browse-results" aria-live="polite"></div>';
-    return `${isGallery(appState.route.view) ? "" : browseIntro()}${savedDomains()}<section class="market-collection" id="collection">${browseFilters()}${results}</section>`;
+    const spotlight = appState.route.view === "library" ? '<div id="library-spotlight" hidden></div>' : "";
+    return `${isGallery(appState.route.view) ? "" : browseIntro()}${savedDomains()}<section class="market-collection" id="collection">${browseFilters()}${spotlight}${results}</section>`;
   }
 
   function browseFilters() {
@@ -235,6 +236,7 @@ export function createBrowse({
     ].some((k) => appState.route.params.has(k)));
     const contentOnly = savedContentOnly();
     const gallery = isGallery(appState.route.view);
+    const library = appState.route.view === "library";
     const typeCounts = gallery ? new Map() : countsFor("type");
     const searchLabel = appState.route.view === "favorites"
       ? t("搜索收藏", "Search saved")
@@ -244,8 +246,13 @@ export function createBrowse({
     const search = `<label class="market-search">${icon("search")}<input name="q" type="search" aria-label="${appState.route.view === "favorites" ? searchLabel : t("搜索 UI", "Search UI")}" placeholder="${searchLabel}" value="${esc(appState.route.params.get("q") || "")}"><button class="icon-button" type="submit" aria-label="${t("搜索", "Search")}">${icon("arrow-right")}</button></label>`;
     const filter = `<div class="catalog-facets"><button type="button" class="button advanced-filters-toggle" data-advanced-filters aria-controls="advanced-filters" aria-expanded="${expanded}" aria-label="${t("更多筛选", "More filters")}">${icon("sliders-horizontal")}${t("筛选", "Filters")}</button></div>`;
     const legacyTypes = () => `<nav class="market-tabs" data-shell-group data-shell-key="market-types" aria-label="${t("资源类型", "Resource types")}">${Object.entries(viewModes).map(([v, labels]) => `<a href="${modeURL(v)}" data-market-mode="${v}" class="${activeMode() === v ? "active" : ""}" ${activeMode() === v ? 'aria-current="page"' : ""}>${t(...labels)}<span>${typeCount(typeCounts, v)}</span></a>`).join("")}</nav>`;
+    const galleryFilters = () => `${library
+      ? `<header class="gallery-heading library-intro"><h1>${t("组件库", "Component library")}</h1><p>${t("按用途找组件，直接试用交互。", "Find components by purpose and try them in place.")}</p>${search}<div class="library-search-suggestions"></div></header>`
+      : `<header class="gallery-heading"><h1>${t("界面设计", "Interface design")}</h1></header>`}
+      <div class="gallery-topline">${platformChoices()}<div class="gallery-search-tools">${library ? "" : search}${filter}</div></div>
+      <div class="gallery-toolbar">${galleryChoices()}</div>`;
     return `<form id="filters" class="market-filters${contentOnly ? " content-only-filters" : ""}" data-expanded="${expanded}">${appState.route.view === "favorites" ? `<input type="hidden" name="domain" value="${savedDomain()}">` : ""}
-  ${gallery ? `<header class="gallery-heading"><h1>${appState.route.view === "designs" ? t("界面设计", "Interface design") : t("组件库", "Component library")}</h1></header><div class="gallery-topline">${platformChoices()}<div class="gallery-search-tools">${search}${filter}</div></div><div class="gallery-toolbar">${galleryChoices()}</div>` : `<div class="catalog-toolbar">${legacyTypes()}${search}${filter}</div>`}
+  ${gallery ? galleryFilters() : `<div class="catalog-toolbar">${legacyTypes()}${search}${filter}</div>`}
   ${!gallery && appState.route.params.has("platform") ? `<input type="hidden" name="platform" value="${esc(appState.route.params.get("platform") || "")}">` : ""}
   ${appState.route.view === "library" ? `<input type="hidden" name="demo" value="${esc(appState.route.params.get("demo") || "")}">` : ""}
   ${collection ? `<input type="hidden" name="collection" value="${collection.id}">` : ""}
@@ -581,6 +588,12 @@ export function createBrowse({
         extra.counts[link.dataset.savedDomain || "all"] || 0,
       );
     const results = element("#results");
+    const spotlight = maybe("#library-spotlight");
+    if (spotlight && workbench) {
+      workbench.mountSearchSuggestions(t);
+      const featured = Object.keys(filterParameters()).length === 0;
+      workbench.renderSpotlight(spotlight, { appState, saveButton, l, t, href }, featured ? ordered : []);
+    }
     if (layout === "designs" && ordered.length) {
       showExhibit(results, ordered);
       updateFilterChips();
