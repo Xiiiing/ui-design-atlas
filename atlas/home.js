@@ -114,22 +114,37 @@ export function mountHome(
           <span class="home-component-caption"><span><small>${t(...componentPurposes[purpose])}</small><strong>${esc(l(resource.name))}</strong></span>${icon("arrow-up-right")}</span>
         </a></li>`;
       }).join("");
-  main.innerHTML = `<section class="exhibit${items ? " exhibit-designs" : ""}" data-exhibit-resources="${systems.map(({ resource }) => key(resource)).join(" ")}"${items ? ` aria-label="${t("界面展台", "Interface exhibition")}"` : ' aria-labelledby="exhibit-heading"'}>
-    ${
-      items
-        ? ""
-        : `
-      <header class="home-intro">
-        <div>
-          <h1 id="exhibit-heading" class="exhibit-heading">${t("界面设计图鉴", "UI Design Atlas")}</h1>
-          <p>${t("拆解完整界面，试用可复用的组件。", "Explore complete interfaces and try reusable components.")}</p>
+  const introduction = items ? "" : `<header class="home-hero">
+      <div class="home-hero-art" aria-hidden="true"></div>
+      <div class="home-hero-content">
+        <h1>${t("<span>好界面，</span><span>值得拆开看。</span>", "Good interfaces are worth opening up.")}</h1>
+        <p>${t("从完整案例到可试用的组件，找到下一次设计的参考。", "Explore complete products and try the components behind your next interface.")}</p>
+        <div class="home-hero-actions">
+          <button type="button" data-home-browse>${t("浏览精选案例", "Browse featured cases")} ${icon("arrow-down")}</button>
+          <a href="${href("library")}">${t("进入组件库", "Explore components")} ${icon("arrow-up-right")}</a>
         </div>
-        <a href="${href("designs")}">${t("浏览界面设计", "Browse interfaces")} ${icon("arrow-up-right")}</a>
-      </header>`
-    }
+      </div>
+    </header>
+    <section class="home-collection home-case-index" aria-labelledby="home-cases-title">
+      <header>
+        <h2 id="home-cases-title" tabindex="-1">${t("精选案例", "Featured cases")}</h2>
+        <a href="${href("designs")}">${t("浏览全部界面", "View all interfaces")} ${icon("arrow-up-right")}</a>
+      </header>
+      <ul>${systems.map((system) => {
+        const [page] = system.pages;
+        const portrait = page.preview.height > page.preview.width;
+        return `<li><a href="${href("home", "", { system: system.resource.id })}">
+          <span class="home-case-cover" data-portrait="${portrait}">
+            ${system.pages.slice(0, portrait ? 3 : 1).map((screen) => `<img data-cover="${esc(screen.cover)}" src="${esc(coverURL(screen.cover, shellTheme()))}" width="${screen.preview.width}" height="${screen.preview.height}" alt="" loading="lazy" decoding="async">`).join("")}
+          </span>
+          <span class="home-component-caption"><strong>${esc(title(system))}</strong>${icon("arrow-up-right")}</span>
+        </a></li>`;
+      }).join("")}</ul>
+    </section>`;
+  main.innerHTML = `${introduction}<section class="exhibit${items ? " exhibit-designs" : ""}" data-exhibit-resources="${systems.map(({ resource }) => key(resource)).join(" ")}" aria-label="${t("界面展台", "Interface exhibition")}"${!items && requested < 0 ? " hidden" : ""}>
     <div class="exhibit-gallery">
       <div class="exhibit-stage" data-exhibit-stage>
-        ${items ? "" : '<img class="exhibit-atmosphere" alt="" aria-hidden="true" draggable="false">'}
+        ${items ? "" : '<img class="exhibit-atmosphere" alt="" aria-hidden="true" loading="lazy" draggable="false">'}
         <ul class="exhibit-lineup" aria-label="${items ? t("界面预览", "Interface previews") : t("精选案例", "Featured systems")}">
           ${systems
             .map((system, index) => {
@@ -140,7 +155,7 @@ export function mountHome(
               return `<li class="exhibit-slide" data-exhibit-slide="${index}" data-design-resource="${key(system.resource)}" inert>
               <button class="exhibit-device" type="button" data-exhibit-pick="${index}" data-form="${portrait ? "phone" : "window"}" aria-label="${esc(t("查看 ", "Inspect ") + title(system))}" draggable="false">
                 <span class="exhibit-device-frame">
-                  <img data-cover="${esc(page.cover)}" src="${esc(coverURL(page.cover, shellTheme()))}" width="${page.preview.width}" height="${page.preview.height}" ${index === active ? 'fetchpriority="high"' : items ? 'loading="lazy"' : ""} alt="" draggable="false">
+                  <img data-cover="${esc(page.cover)}" src="${esc(coverURL(page.cover, shellTheme()))}" width="${page.preview.width}" height="${page.preview.height}" ${index === active && (items || requested >= 0) ? 'fetchpriority="high"' : 'loading="lazy"'} alt="" draggable="false">
                 </span>
               </button>
               ${secondary.map((entry) => `<img class="exhibit-side" data-cover="${esc(entry.cover)}" src="${esc(coverURL(entry.cover, shellTheme()))}" width="${entry.preview.width}" height="${entry.preview.height}" loading="lazy" decoding="async" alt="" draggable="false">`).join("")}
@@ -164,7 +179,7 @@ export function mountHome(
         <a class="exhibit-open" data-exhibit-open data-workflow-link="${items ? "design-exhibit" : "home-case"}"><span></span> ${icon("arrow-up-right")}</a>
       </div>
     </div>
-  </section>${items ? "" : `<section class="home-components" aria-labelledby="home-components-title">
+  </section>${items ? "" : `<section class="home-collection home-components" aria-labelledby="home-components-title">
     <header>
       <h2 id="home-components-title">${t("精选组件", "Featured components")}</h2>
       <a href="${href("library")}">${t("浏览组件库", "Browse components")} ${icon("arrow-up-right")}</a>
@@ -498,4 +513,25 @@ export function mountHome(
   );
 
   sync();
+  if (!items) {
+    const hero = element(".home-hero", main);
+    if (matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+      hero.addEventListener("pointermove", (event) => {
+        const bounds = hero.getBoundingClientRect();
+        hero.style.setProperty("--hero-drift-x", `${((event.clientX - bounds.left) / bounds.width - 0.5) * 34}px`);
+        hero.style.setProperty("--hero-drift-y", `${((event.clientY - bounds.top) / bounds.height - 0.5) * 26}px`);
+      });
+      hero.addEventListener("pointerleave", () => {
+        hero.style.removeProperty("--hero-drift-x");
+        hero.style.removeProperty("--hero-drift-y");
+      });
+    }
+    const cases = element("#home-cases-title", main);
+    element("[data-home-browse]", main).addEventListener("click", () => {
+      cases.focus({ preventScroll: true });
+      cases.scrollIntoView({ block: "start" });
+    });
+    if (requested >= 0 && !history.state?.browse)
+      root.scrollIntoView({ block: "start" });
+  }
 }

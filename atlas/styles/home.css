@@ -497,7 +497,8 @@ html:has(#main.atlas-home) {
   --home-image-top: 18px;
   display: flex;
   flex-direction: column;
-  min-height: calc(100svh - var(--home-nav-height));
+  min-height: clamp(420px, 78svh, 750px);
+  scroll-margin-top: var(--home-nav-height);
   position: relative;
   color: var(--exhibit-ink);
   background: radial-gradient(
@@ -505,6 +506,10 @@ html:has(#main.atlas-home) {
     var(--exhibit-paper) 20%,
     color-mix(in srgb, var(--exhibit-tint) 65%, var(--exhibit-paper)) 100%
   );
+}
+
+.atlas-home .exhibit[hidden] {
+  display: none;
 }
 
 [data-theme="dark"] .atlas-home .exhibit {
@@ -515,8 +520,7 @@ html:has(#main.atlas-home) {
   );
 }
 
-.home-intro,
-.home-components > header {
+.home-collection > header {
   display: flex;
   align-items: end;
   justify-content: space-between;
@@ -524,26 +528,122 @@ html:has(#main.atlas-home) {
   gap: 8px 24px;
 }
 
-.home-intro {
-  padding: clamp(18px, 3.5svh, 46px) var(--home-inset) 0;
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: clamp(480px, calc(83svh - var(--home-nav-height)), 820px);
+  padding: clamp(54px, 10svh, 112px) var(--home-inset);
+  overflow: hidden;
+  background: #080b16;
+  color: #f5f7ff;
+  text-align: center;
 }
 
-.atlas-home .exhibit-heading {
+.home-hero-art {
+  position: absolute;
+  z-index: -1;
+  inset: -22%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 45%, #090b17 9%, #090b17c7 24%, transparent 57%),
+    radial-gradient(ellipse at 76% 70%, #6158e9 0%, #373abb 11%, #171b73 24%, transparent 50%),
+    radial-gradient(ellipse at 29% 65%, #126a84 0%, #123859 15%, transparent 46%);
+  transform: translate(var(--hero-drift-x, 0), var(--hero-drift-y, 0)) rotate(-12deg);
+  transition: transform 780ms ease-out;
+}
+
+.home-hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-radial-gradient(
+    ellipse at 56% 82%,
+    #d0ecff42 0 1px,
+    #9bbcff18 2px,
+    transparent 4px 16px
+  );
+  mask-image: radial-gradient(ellipse at 61% 75%, #000 2%, #0009 31%, transparent 62%);
+  animation: home-contours-arrive 3.2s cubic-bezier(0.17, 0.66, 0.3, 1) both;
+}
+
+@keyframes home-contours-arrive {
+  from { transform: translateY(7%) scale(1.12); opacity: 0.2; }
+  to { transform: translateY(0) scale(1); opacity: 0.88; }
+}
+
+.home-hero-content {
+  width: min(100%, 860px);
+}
+
+.home-hero h1 {
   margin: 0;
-  font-size: clamp(30px, 4.6vw, 64px);
-  line-height: 1.04;
+  font-size: clamp(42px, 7.1vw, 102px);
+  line-height: 1.02;
+  font-weight: 675;
+  letter-spacing: -0.062em;
+  text-wrap: balance;
+}
+
+.home-hero h1:lang(zh) {
+  letter-spacing: -0.075em;
+}
+
+.home-hero h1 span {
+  display: block;
+}
+
+.home-hero p {
+  max-width: 42ch;
+  margin: clamp(18px, 3vw, 30px) auto 0;
+  color: #d3d9f0;
+  font-size: clamp(15px, 1.55vw, 20px);
+  text-wrap: balance;
+}
+
+.home-hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(22px, 4vw, 38px);
+}
+
+.home-hero-actions :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 19px;
+  border: 1px solid #e7ecff9e;
+  border-radius: 999px;
+  background: #0e1225cc;
+  color: #f5f7ff;
+  text-decoration: none;
+  font-size: 14px;
   font-weight: 650;
-  letter-spacing: -0.055em;
 }
 
-.home-intro p {
-  margin: 8px 0 0;
-  color: var(--exhibit-muted);
-  font-size: clamp(14px, 1.35vw, 17px);
+.home-hero-actions button {
+  border-color: #ecf7ff;
+  background: #ecf7ff;
+  color: #10162b;
 }
 
-.home-intro a,
-.home-components > header a {
+.home-hero-actions a:hover { background: #242c4c; }
+.home-hero-actions button:hover { background: #dce9ff; }
+.home-hero-actions :focus-visible { outline-color: #c2b6ff; }
+
+.home-hero-actions svg,
+.home-collection svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.home-collection > header a {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -553,16 +653,13 @@ html:has(#main.atlas-home) {
   font-weight: 600;
 }
 
-.home-intro a:hover,
-.home-components > header a:hover {
+.home-collection > header a:hover {
   text-decoration: underline;
 }
 
-.home-intro svg,
-.home-components svg {
-  flex: none;
-  width: 16px;
-  height: 16px;
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-art { transition: none; }
+  .home-hero-art::before { animation: none; }
 }
 
 .atlas-home .exhibit-gallery {
@@ -764,19 +861,23 @@ html:has(#main.atlas-home) {
   }
 }
 
-.home-components {
+.home-collection {
   max-width: 1540px;
   margin-inline: auto;
   padding: clamp(28px, 5vw, 72px) var(--home-inset);
 }
 
-.home-components h2 {
+.home-collection h2 {
   margin: 0;
   font-size: clamp(23px, 3vw, 42px);
   letter-spacing: -0.04em;
 }
 
-.home-components ul {
+.home-case-index h2 {
+  scroll-margin-top: calc(var(--home-nav-height) + 16px);
+}
+
+.home-collection ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 2vw, 24px);
@@ -785,10 +886,43 @@ html:has(#main.atlas-home) {
   list-style: none;
 }
 
-.home-components li > a {
+.home-collection li > a {
   display: block;
   color: var(--ink);
   text-decoration: none;
+}
+
+.home-case-cover {
+  display: grid;
+  align-items: center;
+  justify-content: center;
+  grid-auto-flow: column;
+  gap: 7px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.home-case-cover img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.home-case-cover[data-portrait="true"] {
+  grid-auto-columns: minmax(0, 1fr);
+  padding-inline: 11%;
+}
+
+.home-case-cover[data-portrait="true"] img {
+  width: 100%;
 }
 
 .home-components img {
@@ -823,7 +957,7 @@ html:has(#main.atlas-home) {
   font-size: clamp(15px, 1.5vw, 20px);
 }
 
-.home-components li > a:hover strong {
+.home-collection li > a:hover strong {
   text-decoration: underline;
 }
 
@@ -836,13 +970,13 @@ html:has(#main.atlas-home) {
     --home-image-top: 70px;
   }
 
-  .home-components ul {
+  .home-collection ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 470px) {
-  .home-components ul {
+  .home-collection ul {
     grid-template-columns: minmax(0, 1fr);
   }
 }

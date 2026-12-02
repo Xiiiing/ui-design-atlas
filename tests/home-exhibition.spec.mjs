@@ -4,6 +4,15 @@ test("The home index selects a case and featured components open ready to try", 
   page,
 }, info) => {
   await page.goto("#home?lang=en");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Good interfaces are worth opening up.",
+  );
+  const cases = page.getByRole("region", { name: "Featured cases", exact: true });
+  await expect(page.locator(".exhibit")).toBeHidden();
+  await page.getByRole("button", { name: "Browse featured cases" }).click();
+  await expect(cases.getByRole("heading")).toBeFocused();
+  await expect(cases.getByRole("listitem")).toHaveCount(6);
+  await cases.getByRole("link", { name: "Bloom" }).click();
   const stage = page.locator("[data-exhibit-stage]");
   const selector = page.getByRole("group", { name: "Select system" });
   const bloom = selector.getByRole("button", { name: "Bloom", exact: true });
@@ -42,7 +51,7 @@ test("The home index selects a case and featured components open ready to try", 
 test("Drag across systems, inspect a screen and return from the interactive case", async ({
   page,
 }, info) => {
-  await page.goto("./");
+  await page.goto("#home?lang=zh-CN&system=screenbench-pureai");
   const exhibit = page.locator(".exhibit");
   const stage = exhibit.locator("[data-exhibit-stage]");
   const active = exhibit.locator("[data-active] .exhibit-device");
@@ -127,7 +136,7 @@ test("Touch swipe moves the devices in place and the lineup fits a narrow phone"
   });
   try {
     const page = await context.newPage();
-    await page.goto("#home?lang=en");
+    await page.goto("#home?lang=en&system=screenbench-pureai");
     const exhibit = page.locator(".exhibit");
     const stage = exhibit.locator("[data-exhibit-stage]");
     const active = exhibit.locator("[data-active] .exhibit-device");
