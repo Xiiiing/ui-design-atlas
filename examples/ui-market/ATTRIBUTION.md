@@ -10,6 +10,10 @@
 
 Each imported project is pinned in `sources.lock.json`. Dependency notices are included in the built download as `THIRD_PARTY_NOTICES.md`.
 
+ScreenBench’s MIT-licensed Pure AI Native example is included as four standalone
+mobile web screens. See [the showcase attribution](public/screenbench/pureai/ATTRIBUTION.md)
+for the pinned source and Atlas adaptations.
+
 - **Ant Group and Ant Design contributors**, MIT: https://github.com/ant-design/ant-design/tree/f8f5595ab5e891fff6a2a06c5b3b98af643d008e
   - Official table filtering/sorting and form basic, advanced-search and form-in-modal demos are retained in `upstream/antd/` and adapted in `src/demos/antd/`.
   - Adaptations: bilingual display, visible local-only submit feedback, readable local select values, responsive search columns, and keyboard-accessible expand control. No credentials are stored or logged.

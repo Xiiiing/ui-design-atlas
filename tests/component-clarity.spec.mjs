@@ -24,6 +24,9 @@ test("Detail layout gives real component controls readable native pixels and con
     await expect(
       page.locator(".preview-toolbar [data-preview-setting=duration]"),
     ).toBeVisible();
+    await expect(
+      page.frameLocator("#case-preview").locator("#email"),
+    ).toBeVisible();
     const sample = await page.locator("#case-preview").evaluate((frame) => {
       const card = frame.contentDocument.querySelector(
         ".demo-surface > div > [data-slot=card]",

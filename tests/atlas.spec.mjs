@@ -1,5 +1,11 @@
 import { test, expect } from "@playwright/test";
-import { cases, pages, components, resources, resourcePreview } from "../catalog.js";
+import {
+  cases,
+  pages,
+  components,
+  resources,
+  resourcePreview,
+} from "../catalog.js";
 const example = (path = "/", lang = "en", extra = "") =>
   `examples/shadcn-admin/index.html?lang=${lang}${extra}#${path}`;
 function watch(page) {
@@ -89,18 +95,22 @@ test("Bilingual market searches, library and source filters retain existing cont
   page,
 }) => {
   const errors = watch(page);
+  const allPages = resources.filter((r) => r.type === "page");
+  const openSourcePages = allPages.filter((r) => r.provenance === "open-source");
+  const cards = page.locator("#results .card");
   await page.goto("#pages?lang=en");
-  await expect(page.locator("#results .card")).toHaveCount(
-    resources.filter((r) => r.type === "page").length,
-  );
-  await page.locator("[name=q]").fill("任务");
-  await expect(page.locator("#results .card")).toHaveCount(1);
+  await expect(cards).toHaveCount(Math.min(24, allPages.length));
+  if (allPages.length > 24) await page.locator("[data-more]").click();
+  await expect(cards).toHaveCount(allPages.length);
+  await page.locator("[name=q]").fill("任务管理");
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toHaveAttribute("data-resource", "page:shadcn-admin-tasks");
   await page.locator("[data-reset-filters]").click();
   await page.locator("[data-advanced-filters]").click();
   await page.locator("input[name=source][value=open-source]").check();
-  await expect(page.locator("#results .card")).toHaveCount(6);
+  await expect(cards).toHaveCount(openSourcePages.length);
   await page.reload();
-  await expect(page.locator("#results .card")).toHaveCount(6);
+  await expect(cards).toHaveCount(openSourcePages.length);
   await page.goto("#cases?lang=zh-CN");
   await expect(page.locator("#results .card")).toHaveCount(cases.length);
   await expect(page.locator("[data-advanced-filters]")).toHaveAttribute(
@@ -108,7 +118,7 @@ test("Bilingual market searches, library and source filters retain existing cont
     "true",
   );
   await page.goto("#cases?lang=zh-CN&audience=b2b");
-  await expect(page.locator("#results .card")).toHaveCount(2);
+  await expect(cards).toHaveCount(cases.filter((r) => r.audience === "b2b").length);
   expect(errors).toEqual([]);
 });
 test("Task create, search, edit, delete and reload update the actual table", async ({
@@ -578,7 +588,18 @@ test("Independent upstream resources load locally with source, prompts and reduc
     await page.goto(resourcePreview(r, "en"));
     if (r.codeFormat === "static") {
       await expect(page.locator("#stage")).toBeVisible();
-      await expect.poll(() => page.locator("#stage").evaluate((stage) => stage.querySelectorAll("button, input, svg, [role=img]").length)).toBeGreaterThan(0);
+      await expect
+        .poll(() =>
+          page
+            .locator("#stage")
+            .evaluate(
+              (stage) =>
+                stage.querySelectorAll(
+                  "button, input, svg, canvas, [tabindex], [role=img]",
+                ).length,
+            ),
+        )
+        .toBeGreaterThan(0);
       continue;
     }
     await expect(page.locator(".demo-surface")).not.toContainText(
@@ -677,9 +698,27 @@ for (const lang of ["en", "zh-CN"])
     async function check(r, width, theme) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(resourcePreview(r, lang, theme));
+      if (r.preview.fixedAppearance) {
+        await expect(page.locator("#preview-root")).toBeVisible();
+        await expect(page.locator("html")).toHaveCSS("background-color", "rgb(246, 246, 245)");
+        await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
+        await noOverflow(page);
+        return;
+      }
       if (r.codeFormat === "static") {
         await expect(page.locator("#stage")).toBeVisible();
-        await expect.poll(() => page.locator("#stage").evaluate((stage) => stage.querySelectorAll("button, input, svg, [role=img]").length)).toBeGreaterThan(0);
+        await expect
+          .poll(() =>
+            page
+              .locator("#stage")
+              .evaluate(
+                (stage) =>
+                  stage.querySelectorAll(
+                    "button, input, svg, canvas, [tabindex], [role=img]",
+                  ).length,
+              ),
+          )
+          .toBeGreaterThan(0);
         await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       } else {
         await expect(page.locator(".demo-surface")).not.toContainText(
@@ -688,7 +727,9 @@ for (const lang of ["en", "zh-CN"])
         await expect(page.locator(".demo-surface [role=alert]")).toHaveCount(0);
         await expect
           .poll(() =>
-            page.locator("html").evaluate((el) => el.classList.contains("dark")),
+            page
+              .locator("html")
+              .evaluate((el) => el.classList.contains("dark")),
           )
           .toBe(theme === "dark");
       }

@@ -1,0 +1,75 @@
+body {
+  max-width: 430px;
+  margin-inline: auto;
+}
+
+.think-row {
+  align-self: flex-start;
+  min-height: 34px;
+  background: transparent;
+}
+
+.composer {
+  bottom: 70px;
+}
+
+.composer input {
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+}
+
+a.list-item:hover,
+.demo-nav a:hover {
+  background: var(--surface-2);
+}
+
+.demo-nav {
+  position: sticky;
+  z-index: 31;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: auto;
+  padding: 6px 12px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.demo-nav a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding-inline: 4px;
+  color: var(--ink-2);
+  text-align: center;
+  font-size: 12px;
+  border-radius: 10px;
+}
+
+.demo-nav a[aria-current] {
+  color: var(--ink);
+  background: var(--surface-2);
+  font-weight: 600;
+}
+
+#demo-messages:empty {
+  display: none;
+}
+
+#demo-messages .user-msg {
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .think-row::before,
+  .tool-pill::after {
+    animation: none;
+  }
+
+  .tool-pill {
+    transition: none;
+  }
+}

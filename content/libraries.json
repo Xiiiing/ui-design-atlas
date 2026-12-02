@@ -125,18 +125,6 @@
       "effect-atlas"
     ]
   },
-  "ui-moments-atlas": {
-    "id": "ui-moments-atlas",
-    "name": "UI Moments · Atlas",
-    "version": "episode-04",
-    "docs": "https://x.com/guanmo_ai/status/2124714808779972850/video/1",
-    "aliases": [
-      "UI Moments",
-      "观默",
-      "guanmo_ai",
-      "microinteractions"
-    ]
-  },
   "radix-primitives": {
     "id": "radix-primitives",
     "name": "Radix Primitives",
@@ -224,5 +212,32 @@
       "主题切换",
       "theme switcher"
     ]
+  },
+  "atlas-compositions": {
+    "id": "atlas-compositions",
+    "name": "Atlas Compositions",
+    "version": "React · CSS",
+    "docs": "https://github.com/Xiiiing/ui-design-atlas",
+    "aliases": [
+      "图鉴原创",
+      "Atlas patterns"
+    ]
+  },
+  "ui-moments": {
+    "id": "ui-moments",
+    "name": "UI Moments",
+    "version": "cd49fd2",
+    "docs": "https://github.com/guanmo-ai/ui-moments",
+    "aliases": [
+      "uimoments",
+      "guanmo_ai",
+      "观默"
+    ]
+  },
+  "screenbench": {
+    "id": "screenbench",
+    "name": "ScreenBench",
+    "version": "22bcf57",
+    "docs": "https://github.com/xintu1314/screenbench"
   }
 }

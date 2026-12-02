@@ -26,6 +26,7 @@ export interface Resource {
   interactions: Interaction[];
   styleIds: VisualStyle[];
   technologyIds: Technology[];
+  platformIds?: ("web" | "desktop" | "mobile")[];
   provenance: keyof typeof import("../content/taxonomy.json").provenance;
   aliases?: string[];
   scene?: Localized;
@@ -47,6 +48,7 @@ export interface Resource {
     height: number;
     url?: string;
     mode?: "inline" | "canvas";
+    fixedAppearance?: boolean;
   };
   files?: string[];
   codeFormat?: "static";
@@ -60,7 +62,11 @@ export interface Resource {
 }
 export type View =
   | ResourceType
+  | "home"
   | "discover"
+  | "library"
+  | "designs"
+  | "prompts"
   | "explore"
   | "favorites"
   | "motion"
@@ -84,6 +90,7 @@ export interface BrowseState {
   limit: number;
   focus?: string;
   focusSelector?: string;
+  workflowFocus?: string;
   items?: string[];
 }
 export interface AppState {
@@ -126,6 +133,8 @@ export type LoadCode = (
 ) => Promise<boolean | undefined>;
 export interface SourceManifest {
   files: Record<string, string>;
+  /** Base64-encoded assets; ZIP delivery writes their original bytes. */
+  binaryFiles?: Record<string, string>;
   entryFiles?: string[];
   instructions?: Localized<string[]>;
   install?: string;

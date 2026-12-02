@@ -130,9 +130,15 @@ test("Sonner expands stacked toasts and Vaul applies or discards edits", async (
   await page.getByRole("radio", { name: "Name" }).check();
   await page.getByRole("button", { name: "Apply order" }).click();
   await expect(page.getByRole("status")).toHaveText("Name");
+  const drawer = page.getByRole("dialog");
+  await expect(drawer).toHaveCount(0);
   await open.click();
   const handle = page.locator(".refs-sheet-handle");
   await expect(handle).toBeVisible();
+  // Vaul blocks drags while its entry animation is running.
+  await drawer.evaluate((element) =>
+    Promise.allSettled(element.getAnimations().map((animation) => animation.finished)),
+  );
   const box = await handle.boundingBox();
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();

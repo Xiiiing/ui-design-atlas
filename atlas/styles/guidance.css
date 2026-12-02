@@ -13,9 +13,8 @@
 }
 .guidance-intro h1 {
   max-width: 24ch;
-  font-size: var(--text-page);
-  line-height: 1.18;
-  letter-spacing: -0.04em;
+  font: var(--display-weight) var(--display-page) / 1.08 var(--display-font);
+  letter-spacing: -0.015em;
   margin: 12px 0;
 }
 .guidance-intro p {
@@ -28,12 +27,11 @@
   white-space: nowrap;
 }
 .content-intro {
-  margin: 8px 0 24px;
+  margin: var(--page-intro-start) 0 var(--page-intro-end);
   gap: 16px;
 }
 .content-intro h1 {
   margin: 0;
-  line-height: var(--leading-page);
 }
 .guidance-filters {
   margin: 0;
@@ -174,9 +172,8 @@
   padding-bottom: 28px;
 }
 .guidance-reader h1 {
-  font-size: var(--text-page);
-  line-height: 1.2;
-  letter-spacing: -0.04em;
+  font: var(--display-weight) var(--display-section) / 1.12 var(--display-font);
+  letter-spacing: -0.015em;
   margin: 12px 0;
 }
 .guidance-reader .guidance-lead {

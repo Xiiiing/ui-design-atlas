@@ -2,12 +2,12 @@ import { openClassification } from "./navigation.mjs";
 import { test, expect } from "@playwright/test";
 
 for (const lang of ["en", "zh-CN"]) {
-  test(`Library home replaces discovery and preserves legacy filters (${lang})`, async ({
+  test(`Legacy discovery links redirect to browsing and preserve filters (${lang})`, async ({
     page,
   }) => {
     await page.goto(`#discover?lang=${lang}`);
     await expect(page).toHaveURL(/#explore/);
-    await expect(page.locator(".market-navigation a")).toHaveCount(3);
+    await expect(page.locator(".market-navigation a")).toHaveCount(4);
     await expect(page.locator('[data-primary-view="discover"]')).toHaveCount(0);
     await expect(page.locator("#filters")).toBeVisible();
     await expect(page.locator(".browse-intro p, .browse-intro .guidance-eyebrow")).toHaveCount(0);
@@ -149,15 +149,21 @@ test("Detail reading disclosures keep the preview stable and prompt shortcut ope
 });
 
 for (const width of [1440, 1024, 768, 390]) {
-  test(`Content tools share the editorial scale and fit at ${width}px`, async ({
+  test(`Top-level pages share the display scale and fit at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 1000 });
     for (const lang of ["en", "zh-CN"]) {
+      const displaySize = lang === "en"
+        ? Math.min(70, Math.max(38, width * 0.05))
+        : Math.min(56, Math.max(31, width * 0.04));
       await page.emulateMedia({
         colorScheme: lang === "en" ? "dark" : "light",
       });
       for (const route of [
+        "library",
+        "designs",
+        "prompts",
         "guidance",
         "tools",
         "compose",
@@ -176,7 +182,7 @@ for (const width of [1440, 1024, 768, 390]) {
           await page
             .locator("#main h1")
             .evaluate((el) => parseFloat(getComputedStyle(el).fontSize)),
-        ).toBe(width < 768 ? 30 : 40);
+        ).toBeCloseTo(displaySize, 1);
         if (route === "compose") {
           await expect(page.locator(".composer-group")).toHaveCount(3);
           const input = await page.locator(".composer-inputs").boundingBox();
@@ -219,14 +225,13 @@ test("Touch card menus and independent saved shortcut remain operable", async ({
   await context.close();
 });
 
-test("Systems share the library's navigation memory", async ({ page }) => {
-  await page.goto("#cases?lang=en");
-  await page.locator('[data-primary-view="guidance"]').click();
-  await expect(page.locator(".guidance-card").first()).toBeVisible();
-  await page.locator('[data-primary-view="explore"]').click();
-  await expect(page).toHaveURL(/#cases/);
-  await expect(page.locator('[data-market-mode="cases"]')).toHaveAttribute(
-    "aria-current",
-    "page",
+test("Design navigation restores the complete systems selection", async ({ page }) => {
+  await page.goto("#designs?lang=en&scope=case");
+  await page.locator('[data-primary-view="library"]').click();
+  await page.locator('[data-primary-view="designs"]').click();
+  await expect(page).toHaveURL(/#designs.*scope=case/);
+  await expect(page.locator('[data-gallery-choice="case"]')).toHaveAttribute(
+    "aria-pressed",
+    "true",
   );
 });

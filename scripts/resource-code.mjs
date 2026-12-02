@@ -43,23 +43,29 @@ export function imports(file, content) {
   return [];
 }
 
-export function resourceCode(resource, allFiles, project) {
+export function resourceCode(resource, allFiles, project, binaryFiles = {}) {
   if (resource.codeFormat === "static") {
     const entryFiles = [resource.files[0]];
     const files = {};
+    const assets = {};
     for (const file of [...resource.files, ...(resource.supportFiles || [])]) {
+      if (Object.hasOwn(binaryFiles, file)) {
+        assets[file] = binaryFiles[file];
+        continue;
+      }
       if (!Object.hasOwn(allFiles, file))
         throw Error(`Missing static resource file: ${resource.id} -> ${file}`);
       files[file] = allFiles[file];
     }
-    const instructions = {
-      "zh-CN": [
-        `解压后直接打开 ${entryFiles[0]}。无需安装依赖；可在地址后添加 ?lang=zh-CN&theme=dark 切换语言和主题。保留相对目录与随附许可。`,
-      ],
-      en: [
-        `Extract and open ${entryFiles[0]} directly. No installation is needed. Add ?lang=zh-CN&theme=dark to select Chinese and dark mode. Preserve the relative paths and included license.`,
-      ],
-    };
+    const instructions = resource.preview.fixedAppearance
+      ? {
+          "zh-CN": [`解压后直接打开 ${entryFiles[0]}。通过页内导航体验各屏。使用 tokens.css 调整界面样式，保留相对目录与随附许可。`],
+          en: [`Extract and open ${entryFiles[0]} directly. Use the in-demo navigation to switch screens. Edit tokens.css to adapt the visuals and preserve relative paths and the included license.`],
+        }
+      : {
+          "zh-CN": [`解压后直接打开 ${entryFiles[0]}。无需安装依赖；可在地址后添加 ?lang=zh-CN&theme=dark 切换语言和主题。保留相对目录与随附许可。`],
+          en: [`Extract and open ${entryFiles[0]} directly. No installation is needed. Add ?lang=zh-CN&theme=dark to select Chinese and dark mode. Preserve the relative paths and included license.`],
+        };
     files["ATLAS-REUSE.md"] =
       `# ${resource.name["zh-CN"]} / ${resource.name.en}\n\n${instructions["zh-CN"][0]}\n\n${instructions.en[0]}\n\nSource: ${resource.sourceUrl}\n`;
     return {
@@ -68,6 +74,7 @@ export function resourceCode(resource, allFiles, project) {
       entryFiles,
       instructions,
       files,
+      ...(Object.keys(assets).length ? { binaryFiles: assets } : {}),
     };
   }
   const entryFiles = resource.files?.length ? resource.files : ["src/main.tsx"];

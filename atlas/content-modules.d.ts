@@ -8,3 +8,11 @@ declare module "*tools.json?registry" {
   const records: Array<{ id: string }>;
   export default records;
 }
+declare module "*sources.json?registry" {
+  const records: Record<string, import("./types").Source>;
+  export default records;
+}
+declare module "*discovery.json?registry" {
+  const records: typeof import("../content/discovery.json");
+  export default records;
+}
