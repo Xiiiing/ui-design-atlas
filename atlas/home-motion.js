@@ -1,7 +1,7 @@
 // @ts-check
 import { all, element } from "./dom.js";
 
-const entrances = ".home-case-index > header, .home-rail-heading, .home-rail-track, .home-components > header, .home-components li";
+const entrances = ".home-cases-heading, .home-rail-heading, .home-rail-track, .home-components > header, .home-components li";
 
 /** @param {number} ratio */
 function easedProgress(ratio) {

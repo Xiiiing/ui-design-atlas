@@ -6,10 +6,13 @@ test("Home sections enter with the scroll and retain focus and reduced-motion be
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("#home?lang=en");
+  await expect(page.locator("#main")).toHaveAttribute("data-home-chapters", "");
+  // Sample the intermediate animation frames independently of scroll snapping.
+  await page.evaluate(() => { document.documentElement.style.scrollSnapType = "none"; });
   await page.evaluate(() => document.fonts.ready);
   const hero = page.locator(".home-hero");
   const carousel = hero.locator(".home-hero-carousel");
-  const heading = page.locator(".home-case-index > header");
+  const heading = page.locator(".home-cases-heading");
   const featured = page.locator(".home-components li").first();
   const opacity = (node) =>
     node.evaluate((el) => Number(getComputedStyle(el).opacity));
@@ -49,6 +52,63 @@ test("Home sections enter with the scroll and retain focus and reduced-motion be
 
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await expect(carousel).toHaveCSS("opacity", "1");
+});
+
+test("A wheel gesture or Page Down lands on the next complete home chapter", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("#home?lang=zh-CN");
+  await expect(page.locator("#main")).toHaveAttribute("data-home-chapters", "");
+  const panel = (name) => page.locator(`[data-home-panel="${name}"]`);
+  const expectAligned = async (name) => {
+    await expect.poll(() => panel(name).evaluate((el) =>
+      Math.abs(el.getBoundingClientRect().top - document.querySelector("#topbar").getBoundingClientRect().bottom),
+    )).toBeLessThan(2);
+    await expect.poll(() => panel(name).evaluate((el) =>
+      Math.abs(el.getBoundingClientRect().bottom - innerHeight),
+    )).toBeLessThan(2);
+  };
+
+  await expectAligned("intro");
+  await page.mouse.move(980, 410);
+  await page.mouse.wheel(0, 85);
+  await page.mouse.wheel(0, 180);
+  await page.mouse.wheel(0, 280);
+  await expectAligned("cases");
+  await expect(panel("cases").getByRole("heading", { name: "精选案例" })).toBeInViewport();
+  await page.keyboard.press("PageDown");
+  await expectAligned("wide");
+  await expect(panel("wide").getByRole("heading")).toBeFocused();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.keyboard.press("PageDown");
+  await expectAligned("components");
+  await page.keyboard.press("PageUp");
+  await expectAligned("wide");
+});
+
+test("A vertical touch swipe settles on the full featured case chapter", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({
+    baseURL, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true,
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto("#home?lang=zh-CN");
+    await expect(page.locator("#main")).toHaveAttribute("data-home-chapters", "");
+    const client = await context.newCDPSession(page);
+    const swipe = (type, y) => client.send("Input.dispatchTouchEvent", {
+      type, touchPoints: y === undefined ? [] : [{ x: 185, y }],
+    });
+    await swipe("touchStart", 735);
+    for (let y = 675; y >= 135; y -= 60) await swipe("touchMove", y);
+    await swipe("touchEnd");
+    const cases = page.locator('[data-home-panel="cases"]');
+    await expect.poll(() => cases.evaluate((el) =>
+      Math.abs(el.getBoundingClientRect().top - document.querySelector("#topbar").getBoundingClientRect().bottom),
+    )).toBeLessThan(2);
+    await expect(cases.getByRole("heading", { name: "精选案例" })).toBeInViewport();
+    await expect(cases.getByRole("list")).toBeInViewport({ ratio: 0.98 });
+  } finally {
+    await context.close();
+  }
 });
 
 test("The home index selects a case and featured components open ready to try", async ({

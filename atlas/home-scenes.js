@@ -72,9 +72,9 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
   /** @param {string} id @param {string} name @param {string} context @param {{system:System; screen:Screen; caption:string}[]} entries */
   function rail(id, name, context, entries) {
     if (!entries.length) return "";
-    return `<section class="home-rail home-rail-${id}" data-home-rail="${id}" aria-labelledby="home-rail-title-${id}">
+    return `<section class="home-rail home-rail-${id}" data-home-rail="${id}"${id === "wide" ? ' data-home-panel="wide"' : ""} aria-labelledby="home-rail-title-${id}">
       <header class="home-rail-heading">
-        <div><h3 id="home-rail-title-${id}">${name}</h3><p>${esc(context)}</p></div>
+        <div><h3 id="home-rail-title-${id}" tabindex="-1">${name}</h3><p>${esc(context)}</p></div>
         <div class="home-rail-controls">
           <button type="button" data-home-rail-step="-1" aria-controls="home-rail-track-${id}" aria-label="${t("上一项", "Previous preview")}">${icon("chevron-left")}</button>
           <button type="button" data-home-rail-step="1" aria-controls="home-rail-track-${id}" aria-label="${t("下一项", "Next preview")}">${icon("chevron-right")}</button>
@@ -90,11 +90,11 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
     </section>`;
   }
 
-  return `<header class="home-hero">
+  return `<header class="home-hero" data-home-panel="intro">
     <div class="home-hero-art" aria-hidden="true"></div>
     <div class="home-hero-inner">
       <div class="home-hero-content">
-        <h1>${t("界面设计图鉴", "Interface Design Atlas")}</h1>
+        <h1 tabindex="-1">${t("界面设计图鉴", "Interface Design Atlas")}</h1>
         <p>${t("浏览真实产品流程，现场试用界面组件。", "Explore real product flows and try the components in place.")}</p>
         <div class="home-hero-actions">
           <button type="button" data-home-browse>${t("浏览精选案例", "Browse featured cases")} ${icon("arrow-down")}</button>
@@ -123,11 +123,13 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
     </div>
   </header>
   <section class="home-case-index" aria-labelledby="home-cases-title">
-    <header>
+    <div class="home-case-panel" data-home-panel="cases">
+    <header class="home-cases-heading">
       <h2 id="home-cases-title" tabindex="-1">${t("精选案例", "Featured cases")}</h2>
       <a href="${href("designs")}">${t("浏览全部界面", "View all interfaces")} ${icon("arrow-up-right")}</a>
     </header>
     ${rail("phone", t("移动端", "Mobile"), phones.map(title).join(" · "), phoneScreens)}
+    </div>
     ${rail("wide", t("网页与桌面端", "Web and desktop"), t("从产品首页到管理后台", "From landing pages to admin dashboards"), systems.flatMap((system) => {
       const screen = system.pages.find((page) => !isPortrait(page));
       return screen ? [{ system, screen, caption: title(system) }] : [];
@@ -153,7 +155,10 @@ export function mountHomeScenes(main) {
   const cases = element("#home-cases-title", main);
   element("[data-home-browse]", main).addEventListener("click", () => {
     cases.focus({ preventScroll: true });
-    cases.scrollIntoView({ block: "start" });
+    const panel = cases.closest("[data-home-panel]");
+    if (panel && main.hasAttribute("data-home-chapters"))
+      panel.scrollIntoView({ block: "start", behavior: canAnimate.matches ? "smooth" : "instant" });
+    else cases.scrollIntoView({ block: "start" });
   });
 
   for (const rail of all("[data-home-rail]", main)) {

@@ -5,6 +5,7 @@ import { all, element } from "./dom.js";
 import { escapeHTML as esc } from "./html.js";
 import { mountHomeScenes, renderHomeScenes } from "./home-scenes.js";
 import { mountHomeMotion } from "./home-motion.js";
+import { mountHomeChapters } from "./home-chapters.js";
 import { componentPurpose, componentPurposes } from "./library-classification.js";
 import { coverURL, key } from "./resource-views.js";
 
@@ -157,9 +158,9 @@ export function mountHome(
         <a class="exhibit-open" data-exhibit-open data-workflow-link="${items ? "design-exhibit" : "home-case"}"><span></span> ${icon("arrow-up-right")}</a>
       </div>
     </div>
-  </section>${items ? "" : `<section class="home-collection home-components" aria-labelledby="home-components-title">
+  </section>${items ? "" : `<section class="home-collection home-components" data-home-panel="components" aria-labelledby="home-components-title">
     <header>
-      <h2 id="home-components-title">${t("精选组件", "Featured components")}</h2>
+      <h2 id="home-components-title" tabindex="-1">${t("精选组件", "Featured components")}</h2>
       <a href="${href("library")}">${t("浏览组件库", "Browse components")} ${icon("arrow-up-right")}</a>
     </header>
     <ul>${componentCards}</ul>
@@ -498,6 +499,11 @@ export function mountHome(
       const entry = inspected ? back : element("[data-active] button", stage);
       entry.focus({ preventScroll: true });
     }
-    return mountHomeMotion(main);
+    const motion = mountHomeMotion(main);
+    const chapters = requested < 0 ? mountHomeChapters(main) : undefined;
+    return () => {
+      chapters?.();
+      motion();
+    };
   }
 }
