@@ -22,30 +22,27 @@
 
 .library-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-2) clamp(20px, 4vw, 56px);
-  padding-bottom: var(--page-intro-end);
-  border-bottom: 1px solid var(--line);
+  gap: 5px clamp(16px, 4vw, 56px);
+  margin-bottom: var(--space-4);
 }
 
-.library-intro p {
-  grid-area: 2 / 1;
-  margin: 0;
+.library-intro h1 {
+  grid-row: 1 / span 2;
 }
 
 .library-intro .market-search {
   width: 100%;
   max-width: none;
-  min-height: 56px;
+  min-height: 52px;
   margin: 0;
   border-radius: var(--card-radius);
   background: var(--panel);
-  box-shadow: var(--shadow-sm);
 }
 
 .library-intro .market-search input {
-  min-height: 50px;
+  min-height: 48px;
   font-size: 16px;
 }
 
@@ -70,9 +67,37 @@
   background: var(--action-wash);
 }
 
-.atlas-gallery #filters:has(.library-intro) .gallery-search-tools {
-  width: auto;
-  align-self: end;
+.library-search-suggestions button:focus-visible {
+  outline-offset: 2px;
+}
+
+.library-browse-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px var(--space-3);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--space-4);
+}
+
+.atlas-gallery .library-browse-tools .gallery-toolbar {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.atlas-gallery .library-browse-tools .gallery-topline {
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.library-browse-tools .advanced-filters-toggle {
+  flex: none;
+  margin: 0;
 }
 .gallery-topline,
 .gallery-toolbar {
@@ -276,15 +301,17 @@
   .library-intro {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
-    padding-bottom: 8px;
   }
   .library-intro .market-search {
     margin-top: 4px;
   }
-  .atlas-gallery #filters:has(.library-intro) .gallery-topline {
+  .atlas-gallery .library-browse-tools .gallery-topline {
+    width: 100%;
     flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
+    padding: 0;
+  }
+  .atlas-gallery .library-browse-tools .gallery-toolbar {
+    width: 100%;
   }
 
   .atlas-gallery .gallery-topline,

@@ -47,7 +47,7 @@ test("Primary navigation keeps current scroll and restores each section and hist
 }) => {
   await page.setViewportSize({ width: 1440, height: 550 });
   await page.goto("#library?lang=en");
-  await page.locator("[data-component-more=input]").click();
+  await page.getByRole("button", { name: /Show more/ }).click();
   await page.evaluate(() => scrollTo(0, 650));
   await expect(page.locator("#topbar")).toHaveClass("is-compact");
   const start = await page.evaluate(() => scrollY);

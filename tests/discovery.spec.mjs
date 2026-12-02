@@ -6,7 +6,7 @@ test("The home exhibition links to components and their existing collections", a
   await expect(page.locator(".exhibit")).toHaveAttribute("data-mode", "lineup");
   await page.locator('[data-primary-view="library"]').click();
   await expect(page.locator("#filters")).toBeVisible();
-  await expect(page.locator("#results .asset-card")).toHaveCount(15);
+  await expect(page.locator("#results .asset-card")).toHaveCount(12);
   await expect(page.locator("[data-primary-view=designs]")).toBeVisible();
   await expect(page.locator("[data-gallery-choice]")).toHaveCount(6);
   await page.locator("[data-advanced-filters]").click();

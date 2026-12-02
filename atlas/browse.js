@@ -216,8 +216,7 @@ export function createBrowse({
 
   function listing() {
     const results = '<div id="results" class="browse-results" aria-live="polite"></div>';
-    const spotlight = appState.route.view === "library" ? '<div id="library-spotlight" hidden></div>' : "";
-    return `${isGallery(appState.route.view) ? "" : browseIntro()}${savedDomains()}<section class="market-collection" id="collection">${browseFilters()}${spotlight}${results}</section>`;
+    return `${isGallery(appState.route.view) ? "" : browseIntro()}${savedDomains()}<section class="market-collection" id="collection">${browseFilters()}${results}</section>`;
   }
 
   function browseFilters() {
@@ -243,14 +242,16 @@ export function createBrowse({
       : appState.route.view === "library"
         ? t("搜索组件", "Search components")
         : t("搜索界面", "Search interfaces");
-    const search = `<label class="market-search">${icon("search")}<input name="q" type="search" aria-label="${appState.route.view === "favorites" ? searchLabel : t("搜索 UI", "Search UI")}" placeholder="${searchLabel}" value="${esc(appState.route.params.get("q") || "")}"><button class="icon-button" type="submit" aria-label="${t("搜索", "Search")}">${icon("arrow-right")}</button></label>`;
+    const search = `<label class="market-search">${icon("search")}<input name="q" type="search" aria-label="${library || appState.route.view === "favorites" ? searchLabel : t("搜索 UI", "Search UI")}" placeholder="${library ? t("搜索名称、用途或组件库", "Search by name, purpose or library") : searchLabel}" value="${esc(appState.route.params.get("q") || "")}"><button class="icon-button" type="submit" aria-label="${t("搜索", "Search")}">${icon("arrow-right")}</button></label>`;
     const filter = `<div class="catalog-facets"><button type="button" class="button advanced-filters-toggle" data-advanced-filters aria-controls="advanced-filters" aria-expanded="${expanded}" aria-label="${t("更多筛选", "More filters")}">${icon("sliders-horizontal")}${t("筛选", "Filters")}</button></div>`;
     const legacyTypes = () => `<nav class="market-tabs" data-shell-group data-shell-key="market-types" aria-label="${t("资源类型", "Resource types")}">${Object.entries(viewModes).map(([v, labels]) => `<a href="${modeURL(v)}" data-market-mode="${v}" class="${activeMode() === v ? "active" : ""}" ${activeMode() === v ? 'aria-current="page"' : ""}>${t(...labels)}<span>${typeCount(typeCounts, v)}</span></a>`).join("")}</nav>`;
     const galleryFilters = () => `${library
-      ? `<header class="gallery-heading library-intro"><h1>${t("组件库", "Component library")}</h1><p>${t("按用途找组件，直接试用交互。", "Find components by purpose and try them in place.")}</p>${search}<div class="library-search-suggestions"></div></header>`
-      : `<header class="gallery-heading"><h1>${t("界面设计", "Interface design")}</h1><p>${t("按平台浏览单页界面和多屏流程。", "Browse individual screens and complete flows by platform.")}</p></header>`}
-      <div class="gallery-topline">${platformChoices()}<div class="gallery-search-tools">${library ? "" : search}${filter}</div></div>
-      <div class="gallery-toolbar">${galleryChoices()}</div>`;
+      ? `<header class="gallery-heading library-intro"><h1>${t("组件库", "Component library")}</h1>${search}<div class="library-search-suggestions"></div></header>
+      <div class="library-browse-tools"><div class="gallery-toolbar">${galleryChoices()}</div>
+      <div class="gallery-topline">${platformChoices()}${filter}</div></div>`
+      : `<header class="gallery-heading"><h1>${t("界面设计", "Interface design")}</h1><p>${t("按平台浏览单页界面和多屏流程。", "Browse individual screens and complete flows by platform.")}</p></header>
+      <div class="gallery-topline">${platformChoices()}<div class="gallery-search-tools">${search}${filter}</div></div>
+      <div class="gallery-toolbar">${galleryChoices()}</div>`}`;
     return `<form id="filters" class="market-filters${contentOnly ? " content-only-filters" : ""}" data-expanded="${expanded}">${appState.route.view === "favorites" ? `<input type="hidden" name="domain" value="${savedDomain()}">` : ""}
   ${gallery ? galleryFilters() : `<div class="catalog-toolbar">${legacyTypes()}${search}${filter}</div>`}
   ${!gallery && appState.route.params.has("platform") ? `<input type="hidden" name="platform" value="${esc(appState.route.params.get("platform") || "")}">` : ""}
@@ -588,12 +589,7 @@ export function createBrowse({
         extra.counts[link.dataset.savedDomain || "all"] || 0,
       );
     const results = element("#results");
-    const spotlight = maybe("#library-spotlight");
-    if (spotlight && workbench) {
-      workbench.mountSearchSuggestions(t);
-      const featured = Object.keys(filterParameters()).length === 0;
-      workbench.renderSpotlight(spotlight, { appState, saveButton, l, t, href }, featured ? ordered : []);
-    }
+    if (appState.route.view === "library") workbench?.mountSearchSuggestions(t);
     if (layout === "designs" && ordered.length) {
       showExhibit(results, ordered);
       updateFilterChips();
@@ -604,15 +600,15 @@ export function createBrowse({
     const more = items.length > appState.limit
       ? `<button class="button load-more" data-more>${t("再看一些", "Explore more")} ${icon("arrow-down")}</button>` : "";
     if (layout === "library" && items.length && workbench) {
-      const overview = !searching && !selections(values.purpose).length &&
-        Object.keys(filterParameters()).every((name) => name === "platform" || name === "demo");
+      const batch = ordered.slice(0, appState.limit / 2);
       const linked = ordered.find((item) => item.id === values.demo);
-      const listed = overview ? ordered : linked && !visible.includes(linked) ? [...visible, linked] : visible;
+      const listed = linked && !batch.includes(linked) ? [...batch, linked] : batch;
+      const remaining = items.length - listed.length;
       workbench.renderGallery(results, { appState, saveButton, l, t, href }, listed, {
         purpose: values.purpose === "all" ? "" : values.purpose,
-        searching, overview, demo: values.demo,
+        searching, demo: values.demo, total: items.length,
         platform: Object.hasOwn(platforms, platform) ? platform : "",
-        more,
+        more: remaining > 0 ? `<button type="button" class="button load-more" data-more>${t("显示更多", "Show more")} <span>(${remaining})</span>${icon("arrow-down")}</button>` : "",
       });
       updateFilterChips();
       updateFacetCounts();

@@ -4,47 +4,33 @@
 }
 
 .atlas-gallery #results .component-group {
-  margin: 0 0 clamp(34px, 4vw, 58px);
+  margin: 0 0 var(--section-space);
 }
 
 .component-group-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: var(--space-3);
-  border-top: 1px solid var(--line);
-  padding-top: var(--space-3);
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
 .atlas-gallery #results .component-group-header h2 {
   margin: 0;
-  font: var(--display-weight) clamp(23px, 2.8vw, 38px) / 1.15 var(--display-font);
+  font: var(--display-weight) clamp(21px, 2.15vw, 30px) / 1.15 var(--display-font);
 }
 
-.component-group-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0;
+.component-results-count {
   color: var(--muted-text);
-  background: transparent;
-  border: 0;
-  font-size: 14px;
-}
-
-.component-group-more:hover {
-  color: var(--ink);
-  text-decoration: underline;
+  font-size: 13px;
 }
 
 .component-rows {
-  --component-stage: clamp(220px, 25vw, 302px);
+  --component-stage: clamp(158px, 14.5vw, 220px);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: start;
-  gap: clamp(12px, 1.5vw, 22px);
+  gap: var(--space-4) clamp(10px, 1.1vw, 16px);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -55,9 +41,10 @@
   display: block;
   min-width: 0;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--card-radius);
-  background: var(--panel);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
   box-shadow: none;
   transform: none;
 }
@@ -70,7 +57,7 @@
   width: 100%;
   padding: 0;
   border: 0;
-  border-radius: inherit;
+  border-radius: var(--control-radius) var(--control-radius) 0 0;
   background: transparent;
   color: var(--ink);
   text-align: start;
@@ -82,21 +69,23 @@
   display: block;
   overflow: hidden;
   height: var(--component-stage);
+  border-radius: var(--control-radius);
   background: var(--stage);
-  border-bottom: 1px solid var(--line);
 }
 
 .component-cover img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .component-motion-preview {
   position: absolute;
   inset: 0 0 auto;
   height: var(--component-stage);
+  border-radius: var(--control-radius);
+  overflow: hidden;
   pointer-events: none;
 }
 
@@ -130,47 +119,43 @@
 
 .component-caption {
   min-width: 0;
-  padding: var(--space-3) 4px var(--space-3) var(--space-4);
+  padding: var(--space-2) 3px var(--space-2) 1px;
 }
 
 .component-name {
   display: block;
-  font-size: clamp(15px, 1.3vw, 18px);
+  font-size: clamp(14px, 1.14vw, 17px);
   font-weight: 600;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 
-.component-description {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+.component-origin {
+  display: block;
   overflow: hidden;
-  margin-top: 3px;
+  margin-top: 2px;
   color: var(--muted-text);
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.4;
-  min-height: 2lh;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .component-try-label {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 32px;
-  margin-inline-end: var(--space-3);
-  padding: 4px var(--space-2);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  gap: 6px;
+  min-height: 36px;
+  padding: 4px 4px 4px 7px;
+  border-radius: var(--control-radius);
+  gap: 4px;
   color: var(--action);
-  font-size: 14px;
+  font-size: 13px;
   white-space: nowrap;
 }
 
 .component-row:is(:hover, :focus-visible, [aria-expanded="true"]) .component-try-label {
   background: var(--action-wash);
-  border-color: var(--action);
 }
 
 .component-try-label svg,
@@ -212,8 +197,7 @@
   inset: 0 0 auto;
   height: var(--component-stage);
   overflow: hidden;
-  border-radius: var(--card-radius) var(--card-radius) 0 0;
-  border-bottom: 1px solid var(--line);
+  border-radius: var(--control-radius);
   background: var(--stage);
 }
 
@@ -246,61 +230,26 @@
   display: none;
 }
 
-.library-spotlight {
-  --component-stage: clamp(232px, 19vw, 254px);
-  margin-bottom: clamp(32px, 4vw, 56px);
+.component-group .load-more {
+  margin: var(--space-6) auto 0;
 }
 
-.library-spotlight h2 {
-  margin: 0 0 var(--space-4);
-  font: var(--display-weight) clamp(25px, 3vw, 42px) / 1.15 var(--display-font);
-}
-
-.library-spotlight ul {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(12px, 1.6vw, 24px);
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.library-sample {
-  position: relative;
-  min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--card-radius);
-  background: var(--panel);
-}
-
-.library-sample .component-cover {
-  background: var(--stage);
-}
-
-.library-sample .component-cover img {
-  object-fit: contain;
-  padding: clamp(4px, 0.65vw, 10px);
-}
-
-@media (max-width: 950px) {
-  .library-spotlight ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 599px) {
-  .library-spotlight { --component-stage: clamp(232px, 65vw, 280px); }
-  .library-spotlight ul { grid-template-columns: minmax(0, 1fr); }
-}
-
-@media (max-width: 950px) {
+@media (max-width: 1100px) {
   .component-rows {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .component-rows {
+    --component-stage: clamp(164px, 26vw, 215px);
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 599px) {
+@media (max-width: 550px) {
   .component-rows {
-    --component-stage: clamp(248px, 77vw, 345px);
+    --component-stage: clamp(195px, 59vw, 260px);
     grid-template-columns: minmax(0, 1fr);
   }
 }
