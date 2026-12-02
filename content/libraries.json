@@ -10,6 +10,13 @@
       "HTML"
     ]
   },
+  "atlas-compositions": {
+    "id": "atlas-compositions",
+    "name": "Atlas Compositions",
+    "version": "React · CSS",
+    "docs": "https://github.com/Xiiiing/ui-design-atlas",
+    "aliases": ["图鉴原创", "Atlas patterns"]
+  },
   "shadcn": {
     "id": "shadcn",
     "name": "shadcn/ui",

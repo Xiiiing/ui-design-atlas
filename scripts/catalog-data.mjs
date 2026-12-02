@@ -28,6 +28,7 @@ const detailFields = new Set([
   "libraries",
   "notes",
 ]);
+const marketPreviewPrefix = "./examples/ui-market/index.html?item=";
 export const summaryOf = (resource) => ({
   ...Object.fromEntries(
     Object.entries(resource).filter(
@@ -251,6 +252,10 @@ export function catalogEsbuildPlugin(root) {
             const row = summaryOf(resource);
             if (row.cover === `./assets/previews/${row.type}-${row.id}.png`)
               delete row.cover;
+            if (row.category === row.categories[0]) delete row.category;
+            if (row.preview.url === marketPreviewPrefix + row.id) {
+              row.preview = { ...row.preview, url: true };
+            }
             return row;
           });
           // Keep repeated fields together for compression. Sparse slots
@@ -266,8 +271,12 @@ export function catalogEsbuildPlugin(root) {
               const rows = Array.from({ length: ${rows.length} }, () => ({}));
               for (const [key, column] of Object.entries(columns))
                 column.forEach((value, index) => { rows[index][key] = value; });
-              for (const row of rows)
+              for (const row of rows) {
                 row.cover ??= "./assets/previews/" + row.type + "-" + row.id + ".png";
+                row.category ??= row.categories[0];
+                if (row.preview.url === true)
+                  row.preview.url = ${JSON.stringify(marketPreviewPrefix)} + row.id;
+              }
               export default rows;
             `,
             loader: "js",

@@ -317,7 +317,7 @@ test("Every added resource copies its own prompt in the selected language", asyn
         "magicui-meteors",
       ].includes(r.id),
   );
-  expect(added).toHaveLength(10);
+  expect(added).toHaveLength(13);
   for (const lang of ["en", "zh-CN"])
     for (const r of added) {
       await page.goto(

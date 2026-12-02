@@ -93,11 +93,28 @@
   object-fit: cover;
 }
 
+.component-caption {
+  min-width: 0;
+  padding: 10px 4px 11px 13px;
+}
+
 .component-name {
-  padding: 10px 4px 10px 13px;
+  display: block;
   font-size: clamp(15px, 1.3vw, 18px);
   font-weight: 650;
   overflow-wrap: anywhere;
+}
+
+.component-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 3px;
+  color: var(--muted-text);
+  font-size: 13px;
+  line-height: 1.4;
+  min-height: 2lh;
 }
 
 .component-try-label {

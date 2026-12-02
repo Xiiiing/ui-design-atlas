@@ -1,0 +1,196 @@
+.atlas-pattern {
+  box-sizing: border-box;
+  width: min(100%, 584px);
+  margin-inline: auto;
+  padding: clamp(12px, 4vw, 34px);
+  border: 1px solid #92889845;
+  border-radius: 16px;
+  color: #192226;
+}
+
+.atlas-pattern h1 {
+  margin: 0;
+  font-size: clamp(20px, 6vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.atlas-pattern :is(button, input, select, summary, a):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.atlas-pattern :is(button, input, select) {
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 7px;
+  padding: 6px 10px;
+  font: inherit;
+}
+
+.atlas-pattern button {
+  border: 0;
+  background: #1a2922;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.atlas-pattern button:focus-visible {
+  outline-color: #326646;
+}
+
+.atlas-pattern-cta {
+  background: #eaf2b8;
+}
+
+.dark .atlas-pattern-cta {
+  background: #d0de84;
+}
+
+.atlas-pattern-cta p {
+  margin: 7px 0 14px;
+  font-size: clamp(13px, 2.7vw, 16px);
+  line-height: 1.35;
+}
+
+.atlas-pattern-cta label {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.atlas-pattern-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+}
+
+.atlas-pattern-form input {
+  border: 1px solid #677044;
+  background: #fffef3;
+}
+
+.atlas-pattern-cta .atlas-pattern-status {
+  margin: 8px 0 0;
+}
+
+.atlas-pattern-footer {
+  background: #e9e4fc;
+}
+
+.dark .atlas-pattern-footer {
+  background: #2c2348;
+  color: #fbf8ff;
+}
+
+.atlas-pattern-footer strong {
+  display: block;
+  padding-block-end: 8px;
+  border-bottom: 1px solid currentColor;
+  font-size: clamp(20px, 5vw, 38px);
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+.atlas-pattern-footer nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.atlas-pattern-footer summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.atlas-pattern-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.atlas-pattern-footer a {
+  display: inline-block;
+  padding-block: 9px;
+  color: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.atlas-pattern-gradient {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: space-between;
+  gap: 14px;
+  min-height: clamp(168px, 58cqh, 340px);
+  overflow: hidden;
+  background: #141426;
+  color: #fff;
+  --glow: #a74cd0;
+  --shade: #4647c9;
+}
+
+.atlas-pattern-gradient[data-palette="tide"] {
+  --glow: #1eb2a5;
+  --shade: #147490;
+}
+
+.atlas-pattern-gradient[data-palette="ember"] {
+  --glow: #de7641;
+  --shade: #9f3761;
+}
+
+.atlas-pattern-gradient::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -45% -25%;
+  background:
+    radial-gradient(ellipse at 65% 65%, var(--glow), transparent 32%),
+    radial-gradient(ellipse at 45% 78%, var(--shade), transparent 37%);
+  animation: atlas-gradient-drift 9s ease-in-out infinite alternate paused;
+}
+
+.atlas-pattern-gradient[data-playing="true"]::before {
+  animation-play-state: running;
+}
+
+@keyframes atlas-gradient-drift {
+  to {
+    transform: translate(-20%, -10%) rotate(12deg);
+  }
+}
+
+.atlas-pattern-gradient-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: fit-content;
+  padding: 5px;
+  border-radius: 9px;
+  background: #151524;
+  font-size: 13px;
+}
+
+.atlas-pattern-gradient-controls label {
+  padding-inline: 4px;
+}
+
+.atlas-pattern-gradient-controls select,
+.atlas-pattern-gradient-controls button {
+  border: 1px solid #ffffff65;
+  background: #24243b;
+  color: #fff;
+}
+
+.atlas-pattern-gradient-controls button:focus-visible {
+  outline-color: #fff;
+}

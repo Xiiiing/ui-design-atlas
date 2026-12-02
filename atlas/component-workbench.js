@@ -21,10 +21,13 @@ const examples = [
   "bencho-context-meter",
   "magicui-border-beam",
   "bencho-slide-confirm",
+  "atlas-pattern-cta",
+  "atlas-pattern-footer",
   "shadcn-admin-trend-chart",
   "orbit-card",
   "libraries-thinking-orb",
   "effect-atlas-pixel-wipe-button",
+  "atlas-pattern-gradient",
   "ui-moments-gooey-tab-bar",
 ];
 const rank = new Map(examples.map((id, index) => [id, index]));
@@ -83,6 +86,8 @@ export function renderGallery(
 ) {
   const { l, t } = dependencies;
   const linked = demo && items.find((item) => item.id === demo);
+  const focusLinked = !results.dataset.componentGallery && !history.state?.browse;
+  results.dataset.componentGallery = "true";
   if (linked) trials.add(linked.id);
   /** @type {[string,string,Resource[]][]} */
   const groups = searching
@@ -121,7 +126,10 @@ export function renderGallery(
             return `<li class="asset-card" data-resource="${key(item)}">
             <button class="component-row" type="button" data-component-pick="${item.id}" aria-expanded="false" aria-controls="component-try-${item.id}">
               <span class="component-cover">${exampleCover(item)}</span>
-              <span class="component-name">${esc(l(item.name))}</span>
+              <span class="component-caption">
+                <span class="component-name">${esc(l(item.name))}</span>
+                <span class="component-description">${esc(l(item.description))}</span>
+              </span>
               <span class="component-try-label" data-try-open>${t("试用", "Try")}${icon("arrow-down")}</span>
               <span class="component-try-label" data-try-close>${t("收起", "Close")}${icon("x")}</span>
             </button>
@@ -150,6 +158,10 @@ export function renderGallery(
         "href",
         dependencies.href("designs", "", { platform }),
       );
+      if (focusLinked && linked && resource.id === linked.id) {
+        row.scrollIntoView({ block: "nearest" });
+        trigger.focus({ preventScroll: true });
+      }
     } else panel.replaceChildren();
   }
 }

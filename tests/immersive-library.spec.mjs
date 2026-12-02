@@ -215,6 +215,39 @@ test("Category cards try several examples in place and restore the source entry"
   await expect(form).toHaveAttribute("aria-expanded", "true");
 });
 
+test("The footer and gradient demos remain operable at phone width", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
+  await page.goto("#library?lang=en&purpose=navigation&demo=atlas-pattern-footer");
+  const footer = page.frameLocator("#component-try-atlas-pattern-footer iframe");
+  const nav = footer.getByRole("navigation", { name: "Footer navigation" });
+  const explore = nav.getByText("Explore", { exact: true });
+  const components = nav.getByRole("link", { name: "Components" });
+  await expect(components).toBeVisible();
+  await explore.press("Enter");
+  await expect(components).toBeHidden();
+  await explore.press("Space");
+  const popupPromise = page.waitForEvent("popup");
+  await components.click();
+  const popup = await popupPromise;
+  await expect(popup).toHaveURL(/#library\?lang=en/);
+  await popup.close();
+
+  await page.goto("#library?lang=en&purpose=effects&demo=atlas-pattern-gradient");
+  const gradient = page.frameLocator("#component-try-atlas-pattern-gradient iframe");
+  const backdrop = gradient.getByRole("region", { name: "Gradient in motion" });
+  await expect(backdrop).toHaveAttribute("data-playing", "false");
+  await gradient.getByLabel("Palette").selectOption("tide");
+  await expect(backdrop).toHaveAttribute("data-palette", "tide");
+  await gradient.getByRole("button", { name: "Play" }).click();
+  await expect(backdrop).toHaveAttribute("data-playing", "true");
+  await gradient.getByRole("button", { name: "Pause" }).click();
+  await expect(backdrop).toHaveAttribute("data-playing", "false");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+});
+
 test("Navigation and two-row purpose choices move the same spring marker", async ({
   page,
 }) => {

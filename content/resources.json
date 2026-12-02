@@ -13272,5 +13272,237 @@
     "sourceUrl": "https://github.com/xintu1314/screenbench/blob/22bcf57fcc43bc865a85eb3030908bd4bafd328a/styles/pureai/showcase/04-upgrade.html",
     "caseId": "screenbench-pureai",
     "key": "upgrade"
+  },
+  {
+    "id": "atlas-pattern-cta",
+    "type": "component",
+    "sourceId": "atlas-compositions",
+    "libraryIds": [
+      "atlas-compositions"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "input",
+      "click"
+    ],
+    "motion": false,
+    "styleId": "editorial",
+    "styleIds": [
+      "editorial"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "style": {
+      "zh-CN": "编辑式",
+      "en": "Editorial"
+    },
+    "audience": "b2c",
+    "provenance": "original",
+    "name": {
+      "zh-CN": "订阅行动区",
+      "en": "Newsletter CTA"
+    },
+    "description": {
+      "zh-CN": "输入邮箱，体验表单校验和订阅确认。",
+      "en": "Enter an email to try validation and subscription confirmation."
+    },
+    "useCases": {
+      "zh-CN": "落地页、媒体通讯及等待名单。",
+      "en": "Landing pages, newsletters, and waitlists."
+    },
+    "principle": {
+      "zh-CN": "让标题、邮箱与主按钮形成清楚的阅读顺序。",
+      "en": "Let the heading, email field, and primary button form a clear reading order."
+    },
+    "rules": {
+      "zh-CN": [
+        "使用原生邮件校验，提交后以可读的状态消息确认，编辑邮箱时清除确认。示例只保留本地状态。"
+      ],
+      "en": [
+        "Use native email validation and announce success in a status message. Clear confirmation when the email changes. Keep the sample state local."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用交付的 React、TypeScript 和 CSS 文件复用「订阅行动区」。使用原生邮件校验，提交后以可读的状态消息确认，编辑邮箱时清除确认。示例只保留本地状态。让标题、邮箱与主按钮形成清楚的阅读顺序。保留中英文、明暗主题和键盘焦点样式，将演示文案替换为产品文案。",
+      "en": "Reuse Newsletter CTA from the supplied React, TypeScript and CSS files. Use native email validation and announce success in a status message. Clear confirmation when the email changes. Keep the sample state local. Let the heading, email field, and primary button form a clear reading order. Preserve bilingual copy, light and dark themes, and keyboard focus styling while adapting the sample text."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「订阅行动区」调整现有区域。让标题、邮箱与主按钮形成清楚的阅读顺序。迁移文字层级、配色与间距，保留现有内容和操作。",
+      "en": "Use Newsletter CTA as a visual reference. Let the heading, email field, and primary button form a clear reading order. Transfer the type hierarchy, color and spacing while preserving the existing content and actions."
+    },
+    "cover": "./assets/previews/component-atlas-pattern-cta.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/index.html?item=atlas-pattern-cta"
+    },
+    "files": [
+      "src/demos/atlas/pattern-cta.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/atlas/patterns.css",
+      "src/archive/i18n.ts"
+    ],
+    "originalUrl": "https://github.com/Xiiiing/ui-design-atlas",
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/src/demos/atlas/pattern-cta.tsx"
+  },
+  {
+    "id": "atlas-pattern-footer",
+    "type": "component",
+    "sourceId": "atlas-compositions",
+    "libraryIds": [
+      "atlas-compositions"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": false,
+    "styleId": "minimal",
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "style": {
+      "zh-CN": "中性极简",
+      "en": "Neutral minimal"
+    },
+    "audience": "b2c",
+    "provenance": "original",
+    "name": {
+      "zh-CN": "分组导航页脚",
+      "en": "Grouped navigation footer"
+    },
+    "description": {
+      "zh-CN": "展开或收起链接分组，直接进入对应资源。",
+      "en": "Expand or collapse link groups and open the corresponding resources."
+    },
+    "useCases": {
+      "zh-CN": "内容目录、服务网站和设计系统文档的页脚。",
+      "en": "Footers for directories, service websites, and design-system documentation."
+    },
+    "principle": {
+      "zh-CN": "以站点名建立页脚层级，用并列分组组织次级导航。",
+      "en": "Establish hierarchy with the site name and organize secondary navigation into side-by-side groups."
+    },
+    "rules": {
+      "zh-CN": [
+        "使用原生 details 和 summary，使分组默认展开、可用键盘收起。将示例链接替换为目标站点的真实路径。"
+      ],
+      "en": [
+        "Use native details and summary to keep groups open by default and keyboard operable. Replace the sample links with actual routes from the destination site."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用交付的 React、TypeScript 和 CSS 文件复用「分组导航页脚」。使用原生 details 和 summary，使分组默认展开、可用键盘收起。将示例链接替换为目标站点的真实路径。以站点名建立页脚层级，用并列分组组织次级导航。保留中英文、明暗主题和键盘焦点样式，将演示文案替换为产品文案。",
+      "en": "Reuse Grouped navigation footer from the supplied React, TypeScript and CSS files. Use native details and summary to keep groups open by default and keyboard operable. Replace the sample links with actual routes from the destination site. Establish hierarchy with the site name and organize secondary navigation into side-by-side groups. Preserve bilingual copy, light and dark themes, and keyboard focus styling while adapting the sample text."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「分组导航页脚」调整现有区域。以站点名建立页脚层级，用并列分组组织次级导航。迁移文字层级、配色与间距，保留现有内容和操作。",
+      "en": "Use Grouped navigation footer as a visual reference. Establish hierarchy with the site name and organize secondary navigation into side-by-side groups. Transfer the type hierarchy, color and spacing while preserving the existing content and actions."
+    },
+    "cover": "./assets/previews/component-atlas-pattern-footer.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/index.html?item=atlas-pattern-footer"
+    },
+    "files": [
+      "src/demos/atlas/pattern-footer.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/atlas/patterns.css",
+      "src/archive/i18n.ts"
+    ],
+    "originalUrl": "https://github.com/Xiiiing/ui-design-atlas",
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/src/demos/atlas/pattern-footer.tsx"
+  },
+  {
+    "id": "atlas-pattern-gradient",
+    "type": "component",
+    "sourceId": "atlas-compositions",
+    "libraryIds": [
+      "atlas-compositions"
+    ],
+    "category": "backgrounds",
+    "categories": [
+      "backgrounds"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "audience": "b2c",
+    "provenance": "original",
+    "name": {
+      "zh-CN": "可控渐变背景",
+      "en": "Gradient backdrop"
+    },
+    "description": {
+      "zh-CN": "切换三种配色，按需播放或暂停渐变。",
+      "en": "Switch among three palettes and play or pause the gradient on demand."
+    },
+    "useCases": {
+      "zh-CN": "落地页首屏、活动背景和展示卡片。",
+      "en": "Landing page heroes, event backdrops, and showcase cards."
+    },
+    "principle": {
+      "zh-CN": "让渐变在背景层独立移动，文字和操作保持稳定并有对比度。",
+      "en": "Move the gradient on its own layer and keep text and controls stable and legible."
+    },
+    "rules": {
+      "zh-CN": [
+        "默认静止。播放和暂停只改变背景动效，切换配色时保留播放状态，不引入 WebGL 或额外依赖。"
+      ],
+      "en": [
+        "Start paused. Play and pause affect only the background. Preserve playback when the palette changes, using CSS gradients without WebGL or extra dependencies."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用交付的 React、TypeScript 和 CSS 文件复用「可控渐变背景」。默认静止。播放和暂停只改变背景动效，切换配色时保留播放状态，不引入 WebGL 或额外依赖。让渐变在背景层独立移动，文字和操作保持稳定并有对比度。保留中英文、明暗主题和键盘焦点样式，将演示文案替换为产品文案。",
+      "en": "Reuse Gradient backdrop from the supplied React, TypeScript and CSS files. Start paused. Play and pause affect only the background. Preserve playback when the palette changes, using CSS gradients without WebGL or extra dependencies. Move the gradient on its own layer and keep text and controls stable and legible. Preserve bilingual copy, light and dark themes, and keyboard focus styling while adapting the sample text."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「可控渐变背景」调整现有区域。让渐变在背景层独立移动，文字和操作保持稳定并有对比度。迁移文字层级、配色与间距，保留现有内容和操作。",
+      "en": "Use Gradient backdrop as a visual reference. Move the gradient on its own layer and keep text and controls stable and legible. Transfer the type hierarchy, color and spacing while preserving the existing content and actions."
+    },
+    "cover": "./assets/previews/component-atlas-pattern-gradient.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/index.html?item=atlas-pattern-gradient"
+    },
+    "files": [
+      "src/demos/atlas/pattern-gradient.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/atlas/patterns.css",
+      "src/archive/i18n.ts"
+    ],
+    "originalUrl": "https://github.com/Xiiiing/ui-design-atlas",
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/src/demos/atlas/pattern-gradient.tsx"
   }
 ]
