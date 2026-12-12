@@ -1,6 +1,15 @@
 // @ts-check
-import { componentPurpose, designScope, resourcePlatforms } from "./library-classification.js";
-import { searchResources, collectionResources } from "../catalog.js";
+import {
+  componentPurpose,
+  designScope,
+  resourcePlatforms,
+} from "./library-classification.js";
+import {
+  findResource,
+  isListed,
+  searchResources,
+  collectionResources,
+} from "../catalog.js";
 /** @typedef {import('./types').Resource} Resource */
 /** @typedef {{view:string;params:URLSearchParams}} Route */
 /** @param {string|undefined|null} value */
@@ -35,18 +44,60 @@ export const selectedType = (route) =>
   route.view === "favorites"
     ? route.params.get("type") || ""
     : modeTypes[route.view] || "";
-export const cardStyleExamples = [
-  "folio-card",
-  "forma-card",
-  "orbit-card",
-  "bloom-card",
+// Each comparison shows a single pattern in the four case styles.
+export const comparisonStyles = ["folio", "forma", "orbit", "bloom"];
+export const comparisons = [
+  { id: "cards", key: "card", category: "cards", zh: "卡片", en: "Cards" },
+  {
+    id: "buttons",
+    key: "button",
+    category: "buttons",
+    zh: "按钮",
+    en: "Buttons",
+  },
+  { id: "forms", key: "form", category: "forms", zh: "表单", en: "Forms" },
+  {
+    id: "navigation",
+    key: "navigation",
+    category: "navigation",
+    zh: "导航",
+    en: "Navigation",
+  },
+  {
+    id: "pricing",
+    key: "pricing",
+    category: "cards",
+    zh: "方案卡",
+    en: "Pricing",
+  },
+  { id: "data", key: "stats", category: "data", zh: "数据概览", en: "Metrics" },
+  { id: "table", key: "table", category: "data", zh: "表格", en: "Tables" },
+  {
+    id: "feedback",
+    key: "dialog",
+    category: "feedback",
+    zh: "对话框",
+    en: "Dialogs",
+  },
 ];
 /** @param {Route} route @param {Record<string,string>} values */
-export const canCompareCards = (route, values) =>
-  ["explore", "components", "library"].includes(route.view) &&
-  values.category === "cards" &&
-  !selections(values.platform).some((value) => value !== "web") &&
-  (!selections(values.purpose).length || values.purpose === "content");
+export function comparisonFor(route, values) {
+  if (
+    !["explore", "components", "library"].includes(route.view) ||
+    selections(values.platform).some((value) => value !== "web")
+  )
+    return;
+  const choices = comparisons.filter(
+    (item) => item.category === values.category,
+  );
+  const choice =
+    choices.find((item) => item.id === values.compare) || choices[0];
+  if (choice && selections(values.purpose).length) {
+    const sample = findResource(`folio-${choice.key}`, "component");
+    if (!sample || values.purpose !== componentPurpose(sample)) return;
+  }
+  return choice;
+}
 /** Explicit inputs: computing counts or detail neighbors never mutates navigation. @param {Resource[]} resources @param {Route} route @param {ReadonlySet<string>} favorites @param {Record<string,string>} [values] @param {string} [omit] */
 export function filterResources(
   resources,
@@ -56,8 +107,8 @@ export function filterResources(
   omit = "",
 ) {
   const type = selectedType(route),
-    compare =
-      !omit && values.compare === "cards" && canCompareCards(route, values),
+    choice = comparisonFor(route, values),
+    compare = choice && choice.id === values.compare && omit !== "category",
     collection = values.collection
       ? new Set(collectionResources(values.collection).map((r) => r.id))
       : null;
@@ -66,7 +117,14 @@ export function filterResources(
     resources.filter((r) => {
       if (route.view === "library" && designScope(r)) return false;
       if (route.view === "designs" && !designScope(r)) return false;
-      if (compare && !cardStyleExamples.includes(r.id)) return false;
+      if (compare) {
+        if (
+          r.sourceId !== "original" ||
+          r.type !== "component" ||
+          r.key !== choice.key
+        )
+          return false;
+      } else if (route.view !== "favorites" && !isListed(r)) return false;
       if (collection && !collection.has(r.id)) return false;
       if (route.view === "favorites" && !favorites.has(`${r.type}:${r.id}`))
         return false;

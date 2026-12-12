@@ -42,9 +42,9 @@ function exhibitItem(resource) {
 }
 const defaultSystem = "screenbench-pureai";
 const featuredComponents = [
-  "atlas-pattern-cta",
-  "atlas-pattern-footer",
-  "atlas-pattern-gradient",
+  "tabler-icon-browser",
+  "ui-moments-detent-dial",
+  "bencho-context-meter",
 ];
 
 /** @param {number} index @param {number} count */

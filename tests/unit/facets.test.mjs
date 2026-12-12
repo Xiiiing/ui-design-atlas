@@ -54,7 +54,7 @@ test("Facets combine OR within, AND across and count without their own selection
   );
 });
 test("Whole words outrank Forma noise and legacy filters keep matching identities", () => {
-  const ranked = searchResources("form");
+  const ranked = searchResources("form", resources);
   assert.ok(
     ranked.findIndex((r) => r.id === "antd-form") <
       ranked.findIndex((r) => r.id === "forma-button"),
@@ -63,7 +63,10 @@ test("Whole words outrank Forma noise and legacy filters keep matching identitie
   assert.deepEqual(
     filterResources(
       resources,
-      route("components", "category=buttons&style=folio&source=original"),
+      route(
+        "components",
+        "category=buttons&compare=buttons&style=folio&source=original",
+      ),
       new Set(),
     ).map((r) => r.id),
     ["folio-button"],
@@ -78,4 +81,62 @@ test("Whole words outrank Forma noise and legacy filters keep matching identitie
     "type",
   );
   assert.equal(original.params.toString(), before);
+});
+
+test("Public results, facet totals and quick search share the curated catalogue", async () => {
+  const { listedResources, discoveryGallery } =
+    await import("../../catalog.js");
+  const { searchContent } = await import("../../atlas/content-search.js");
+  const hidden = resources.filter((r) => !listedResources.includes(r));
+  assert.equal(hidden.filter((r) => r.sourceId === "original").length, 32);
+  assert.equal(
+    hidden.filter((r) => r.sourceId === "atlas-compositions").length,
+    7,
+  );
+  assert.ok(hidden.every((r) => r.type === "component"));
+  assert.deepEqual(new Set(discoveryGallery()), new Set(listedResources));
+  assert.deepEqual(
+    searchContent("")
+      .filter((r) => r.domain === "ui")
+      .map((r) => r.item),
+    listedResources,
+  );
+  for (const view of ["explore", "components", "library", "motion"]) {
+    const result = filterResources(resources, route(view), new Set());
+    assert.ok(result.every((r) => listedResources.includes(r)));
+    assert.equal(
+      facetCounts(resources, route(view), new Set(), {}, "source").get("all"),
+      result.length,
+    );
+  }
+  const saved = new Set(hidden.map((r) => `component:${r.id}`));
+  assert.deepEqual(
+    filterResources(resources, route("favorites"), saved),
+    hidden,
+  );
+  for (const item of hidden) {
+    assert.ok(!searchResources(item.name.en).includes(item));
+    assert.ok(
+      !searchContent(item.name["zh-CN"]).some((hit) => hit.item === item),
+    );
+  }
+});
+
+test("Each comparison contains one pattern across the four original cases", async () => {
+  const { comparisons } = await import("../../atlas/filter-model.js");
+  const compared = new Set();
+  for (const { id, category, key } of comparisons) {
+    const matches = filterResources(
+      resources,
+      route("library", `category=${category}&compare=${id}`),
+      new Set(),
+    );
+    assert.deepEqual(
+      new Set(matches.map((r) => r.caseId)),
+      new Set(["folio", "forma", "orbit", "bloom"]),
+    );
+    assert.ok(matches.every((r) => r.key === key));
+    for (const item of matches) compared.add(item);
+  }
+  assert.equal(compared.size, 32);
 });

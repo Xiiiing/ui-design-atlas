@@ -71,7 +71,7 @@
     ],
     "related": [
       "case:shadcn-admin",
-      "component:folio-form"
+      "component:antd-form"
     ],
     "aliases": [
       "仪表盘",
@@ -100,7 +100,7 @@
     ],
     "related": [
       "block:magicui-bento-grid",
-      "component:folio-form"
+      "component:antd-form"
     ],
     "aliases": [
       "复用",
@@ -126,7 +126,7 @@
       "review"
     ],
     "related": [
-      "component:folio-form"
+      "component:antd-form"
     ],
     "aliases": [
       "baseline-ui",
@@ -264,7 +264,7 @@
     ],
     "related": [
       "case:shadcn-admin",
-      "component:folio-form"
+      "component:antd-form"
     ],
     "aliases": [
       "break-ui",
@@ -388,7 +388,7 @@
     ],
     "related": [
       "block:magicui-bento-grid",
-      "component:folio-form",
+      "component:antd-form",
       "case:shadcn-admin"
     ],
     "aliases": [],
@@ -412,7 +412,7 @@
     ],
     "related": [
       "block:magicui-bento-grid",
-      "component:folio-form",
+      "component:antd-form",
       "case:shadcn-admin"
     ],
     "aliases": [],

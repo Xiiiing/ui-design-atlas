@@ -3,6 +3,8 @@ import { element, maybe, all } from "./dom.js";
 import { reconcileResults } from "./results.js";
 import {
   sourceProjects,
+  findResource,
+  isListed,
   resources,
   discovery,
   libraries,
@@ -18,8 +20,9 @@ import {
   facetCounts,
   selections,
   modeTypes,
-  canCompareCards,
-  cardStyleExamples,
+  comparisonFor,
+  comparisons,
+  comparisonStyles,
 } from "./filter-model.js";
 import {
   componentPurposes,
@@ -107,8 +110,14 @@ export function createBrowse({
       return resultGroup(items, layout, t("组件列表", "Components"));
     if (layout === "mixed")
       return resultGroup(items, layout, t("全部资源", "All resources"));
-    if (layout === "styles")
-      return resultGroup(items, layout, t("卡片风格对照", "Card styles"));
+    if (layout === "styles") {
+      const current = currentValues().compare;
+      const links = comparisons.map(({ id, category, zh, en }) =>
+        `<a href="${href(appState.route.view, "", { category, compare: id })}" ${current === id ? 'aria-current="page"' : ""}>${t(zh, en)}</a>`,
+      );
+      return `<nav class="style-comparisons" aria-label="${t("对照组件", "Compare patterns")}">${links.join("")}</nav>` +
+        resultGroup(items, layout, t("风格对照", "Style comparison"));
+    }
     if (layout === "search")
       return resultGroup(items, layout, t("搜索结果", "Search results"));
     return order
@@ -257,7 +266,7 @@ export function createBrowse({
   ${!gallery && appState.route.params.has("platform") ? `<input type="hidden" name="platform" value="${esc(appState.route.params.get("platform") || "")}">` : ""}
   ${appState.route.view === "library" ? `<input type="hidden" name="demo" value="${esc(appState.route.params.get("demo") || "")}">` : ""}
   ${collection ? `<input type="hidden" name="collection" value="${collection.id}">` : ""}
-  <input type="hidden" name="compare" value="${appState.route.params.get("compare") === "cards" ? "cards" : ""}">
+  <input type="hidden" name="compare" value="${esc(appState.route.params.get("compare") || "")}">
   <div class="classification-tools"${gallery ? ' data-gallery-refinements' : ""}>${Object.entries(classificationNames)
     .map(
       ([name, label]) =>
@@ -514,10 +523,16 @@ export function createBrowse({
   function updateResults(updateURL = false) {
     if (!maybe("#results")) return;
     const values = currentValues();
-    const compareAvailable = canCompareCards(appState.route, values);
-    const comparing = compareAvailable && values.compare === "cards";
-    const compareButton = element("[data-compare-cards]");
-    compareButton.hidden = !compareAvailable;
+    const choice = comparisonFor(appState.route, values);
+    const comparing = Boolean(choice && choice.id === values.compare);
+    const compareButton = element("button[data-compare-cards]");
+    compareButton.hidden = !choice;
+    if (choice) {
+      compareButton.setAttribute("value", choice.id);
+      compareButton.textContent = choice.id === "cards"
+        ? t("对比卡片风格", "Compare card styles")
+        : t("风格对照", "Compare styles");
+    }
     compareButton.setAttribute("aria-pressed", String(comparing));
     if (!comparing) element("input[name=compare]").value = "";
     if (updateURL) {
@@ -573,7 +588,7 @@ export function createBrowse({
     } else if (comparing && !values.q?.trim()) {
       ordered = items.sort(
         (a, b) =>
-          cardStyleExamples.indexOf(a.id) - cardStyleExamples.indexOf(b.id),
+          comparisonStyles.indexOf(a.styleId) - comparisonStyles.indexOf(b.styleId),
       );
     }
     const searching = Boolean(values.q?.trim());
@@ -602,9 +617,12 @@ export function createBrowse({
     if (layout === "library" && items.length && workbench) {
       const batch = ordered.slice(0, appState.limit / 2);
       const linked = ordered.find((item) => item.id === values.demo);
-      const listed = linked && !batch.includes(linked) ? [...batch, linked] : batch;
-      const remaining = items.length - listed.length;
-      workbench.renderGallery(results, { appState, saveButton, l, t, href }, listed, {
+      if (linked && !batch.includes(linked)) batch.push(linked);
+      const remaining = items.length - batch.length;
+      // Preserve shared trials without adding retired demos to results or facet counts.
+      const legacy = !linked && !searching && values.demo && findResource(values.demo, "component");
+      if (legacy && !isListed(legacy)) batch.unshift(legacy);
+      workbench.renderGallery(results, { appState, saveButton, l, t, href }, batch, {
         purpose: values.purpose === "all" ? "" : values.purpose,
         searching, demo: values.demo, total: items.length,
         platform: Object.hasOwn(platforms, platform) ? platform : "",

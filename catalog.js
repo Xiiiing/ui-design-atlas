@@ -16,6 +16,12 @@ export const resources = resolveCasePages(
     /** @type {unknown} */ (records)
   ),
 );
+// Keep the complete registry for stable links, saved items, case parts and delivery.
+/** @param {import("./atlas/types").Resource} resource */
+export const isListed = ({type, sourceId}) =>
+  type !== "component" || (sourceId !== "original" && sourceId !== "atlas-compositions");
+export const listedResources = resources.filter(isListed);
+
 /** @type {Record<string,import("./atlas/types").Source>} */
 export const sourceProjects = sourceRecords;
 /** @type {Record<string,import("./atlas/types").Library>} */
@@ -99,7 +105,7 @@ export const resourceSearchFields = (r) => ({
 });
 const searchIndex = createSearchIndex(resources, resourceSearchFields);
 /** @param {string} query @param {import("./atlas/types").Resource[]} [items] */
-export const searchResources = (query, items = resources) =>
+export const searchResources = (query, items = listedResources) =>
   rankSearch(items, query, searchIndex);
 
 // Editorial discovery modules reference existing resources; no duplicate records.
@@ -110,7 +116,7 @@ export function collectionResources(id) {
   if (!collection) return [];
   if (collection.resources)
     return collection.resources.map((id) => requireResource(id));
-  return resources.filter(
+  return listedResources.filter(
     (r) =>
       (!collection.motion || r.motion) &&
       collection.categories.includes(r.category),
@@ -125,7 +131,7 @@ export function discoveryGallery() {
   const ordered = [
     ...discovery.featured,
     ...discovery.gallery,
-    ...resources.map((r) => r.id),
+    ...listedResources.map((r) => r.id),
   ];
   return [...new Set(ordered)].map((id) => requireResource(id));
 }

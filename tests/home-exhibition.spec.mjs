@@ -214,20 +214,18 @@ test("The home index selects a case and featured components open ready to try", 
     contentType: "image/png",
   });
 
-  await featured.getByRole("link", { name: /Newsletter CTA/ }).click();
-  await expect(page).toHaveURL(/purpose=input&demo=atlas-pattern-cta/);
-  await expect(page.locator("[data-component-pick=atlas-pattern-cta]")).toBeFocused();
-  const trial = page.locator("#component-try-atlas-pattern-cta");
+  await featured.getByRole("link", { name: /Outline icon browser/ }).click();
+  await expect(page).toHaveURL(/purpose=content&demo=tabler-icon-browser/);
+  await expect(page.locator("[data-component-pick=tabler-icon-browser]")).toBeFocused();
+  const trial = page.locator("#component-try-tabler-icon-browser");
   const frame = trial.frameLocator("iframe");
-  const email = frame.getByRole("textbox", { name: "Email" });
-  await email.fill("invalid");
-  await frame.getByRole("button", { name: "Subscribe" }).click();
-  expect(await email.evaluate((input) => input.validity.typeMismatch)).toBe(true);
-  await email.fill("reader@example.com");
-  await frame.getByRole("button", { name: "Subscribe" }).click();
-  await expect(frame.getByRole("status")).toHaveText("Demo subscription confirmed.");
+  const search = frame.getByRole("searchbox", { name: "Search icons" });
+  await search.fill("missing");
+  await expect(frame.getByText("No matching icons.", { exact: true })).toBeVisible();
+  await search.fill("star");
+  await expect(frame.getByRole("listitem")).toHaveCount(1);
   await trial.getByRole("link", { name: "View source" }).click();
-  await expect(page.locator("#code-text")).toContainText("SubscriptionCTA");
+  await expect(page.locator("#code-text")).toContainText("TablerIcons");
 });
 
 test("The phone carousel rotates, pauses on hover and hands control to the keyboard", async ({ page }) => {

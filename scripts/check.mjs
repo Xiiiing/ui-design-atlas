@@ -296,8 +296,8 @@ for (const [id, theme] of Object.entries(discovery.previewThemes)) {
   assert.ok(resources.some((r) => r.id === id));
   assert.ok(["light", "dark"].includes(theme));
 }
-const { discoveryGallery } = await import("../catalog.js");
-assert.equal(discoveryGallery().length, resources.length);
+const { discoveryGallery, listedResources } = await import("../catalog.js");
+assert.deepEqual(new Set(discoveryGallery()), new Set(listedResources));
 
 assert.equal(
   new Set([...discovery.featured, ...discovery.gallery]).size,

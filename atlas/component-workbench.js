@@ -16,22 +16,22 @@ import { createMotionPreviews, hasMotionPreview } from "./component-motion.js";
 /** @typedef {import("./types").BaseDependencies & {saveButton:(resource:Resource)=>string}} Dependencies */
 
 const examples = [
-  "antd-form",
-  "beui-expandable-tabs",
-  "antd-table",
   "bencho-context-meter",
-  "magicui-border-beam",
+  "ui-moments-detent-dial",
+  "cmdk-workspace-command",
   "magicui-meteors",
-  "magicui-word-rotate",
-  "bencho-slide-confirm",
-  "atlas-pattern-cta",
-  "atlas-pattern-footer",
-  "shadcn-admin-trend-chart",
-  "orbit-card",
-  "libraries-thinking-orb",
   "effect-atlas-pixel-wipe-button",
-  "atlas-pattern-gradient",
-  "ui-moments-gooey-tab-bar",
+  "tabler-icon-browser",
+  "bencho-slide-confirm",
+  "magicui-marquee",
+  "beui-expandable-tabs",
+  "antd-form",
+  "ui-moments-leaf-tabs",
+  "magicui-border-beam",
+  "antd-table",
+  "shadcn-admin-trend-chart",
+  "libraries-thinking-orb",
+  "magicui-word-rotate",
 ];
 const rank = new Map(examples.map((id, index) => [id, index]));
 /** @type {Set<string>} */

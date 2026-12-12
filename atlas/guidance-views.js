@@ -8,7 +8,7 @@ import {
   findGuidance,
   findTool,
 } from "../guidance-catalog.js";
-import { libraries, resources } from "../catalog.js";
+import { libraries, listedResources } from "../catalog.js";
 import { icon } from "../icons.js";
 import { searchContent, contentEntries } from "./content-search.js";
 import { contentCard } from "./content-cards.js";
@@ -210,7 +210,7 @@ export function createGuidanceViews(deps) {
       detail = data;
       chosen = item;
       const source = data.source;
-      const related = resources.filter((r) =>
+      const related = listedResources.filter((r) =>
         item.related.includes(`${r.type}:${r.id}`),
       );
       const checks = l(data.checks) || [];

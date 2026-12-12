@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { searchResources, resources } from "../catalog.js";
+import { searchResources, listedResources } from "../catalog.js";
 
 test("List and keyboard search rank exact names first and preserve filters and history", async ({
   page,
@@ -46,7 +46,7 @@ test("List and keyboard search rank exact names first and preserve filters and h
   await expect(page.locator(".market-empty")).toBeVisible();
   await page.locator(".market-empty [data-reset-filters]").click();
   const cards = page.locator("#results .asset-card");
-  const total = resources.filter((r) => r.motion).length;
+  const total = listedResources.filter((r) => r.motion).length;
   await expect(cards.first()).toBeVisible();
   for (
     let visible = await cards.count();

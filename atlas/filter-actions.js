@@ -32,7 +32,7 @@ export function createFilterActions({ appState, updateResults, cancelInput }) {
     }
     if (b.hasAttribute("data-compare-cards")) {
       const field = element("input[name=compare]");
-      field.value = field.value ? "" : "cards";
+      field.value = field.value ? "" : b.value;
       maybe('[data-classification][aria-expanded="true"]')?.click();
       appState.limit = 24;
       updateResults(true);

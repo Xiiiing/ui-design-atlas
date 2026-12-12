@@ -288,20 +288,20 @@ test("Search suggestions and bilingual aliases find components in the existing r
 }) => {
   await page.goto("#library?lang=en");
   const result = page.locator(".component-group");
-  const subscribe = result.locator("[data-component-pick=atlas-pattern-cta]");
-  const footerButton = result.locator("[data-component-pick=atlas-pattern-footer]");
+  const icons = result.locator("[data-component-pick=tabler-icon-browser]");
+  const commandButton = result.locator("[data-component-pick=cmdk-workspace-command]");
   await expect(result.locator(".component-trial iframe")).toHaveCount(0);
 
-  await subscribe.click();
-  const trial = result.locator("#component-try-atlas-pattern-cta");
-  const input = trial.frameLocator("iframe").getByRole("textbox", { name: "Email" });
-  await input.fill("atlas@example.com");
-  await footerButton.click();
-  const footer = result.locator("#component-try-atlas-pattern-footer").frameLocator("iframe");
-  await expect(footer.getByRole("navigation", { name: "Footer navigation" })).toBeVisible();
-  await expect(input).toHaveValue("atlas@example.com");
+  await icons.click();
+  const trial = result.locator("#component-try-tabler-icon-browser");
+  const input = trial.frameLocator("iframe").getByRole("searchbox", { name: "Search icons" });
+  await input.fill("bell");
+  await commandButton.click();
+  const command = result.locator("#component-try-cmdk-workspace-command").frameLocator("iframe");
+  await expect(command.getByRole("combobox")).toBeVisible();
+  await expect(input).toHaveValue("bell");
   await trial.getByRole("link", { name: "View source" }).click();
-  await expect(page.locator("#code-text")).toContainText("SubscriptionCTA");
+  await expect(page.locator("#code-text")).toContainText("TablerIcons");
   await page.locator(".viewer-leading [data-close-viewer]").click();
   await expect(trial.getByRole("link", { name: "View source" })).toBeFocused();
 

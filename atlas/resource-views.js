@@ -111,7 +111,7 @@ export function createResourceViews({
     const params = context.view === "home" ? {} : Object.fromEntries(context.params);
     for (const field of ["panel", "tab", "theme", "page"]) delete params[field];
     params[name] = value;
-    if (params.category !== "cards") delete params.compare;
+    if (name === "category" && value !== context.params.get("category")) delete params.compare;
     return href(
       types[context.view] || ["home", "discover"].includes(context.view)
         ? "explore"

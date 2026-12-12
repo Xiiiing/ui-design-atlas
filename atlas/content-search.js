@@ -1,5 +1,5 @@
 // @ts-check
-import { resources, resourceSearchFields } from "../catalog.js";
+import { resources, resourceSearchFields, isListed } from "../catalog.js";
 import { guidance, tools } from "../guidance-catalog.js";
 import { createSearchIndex, rankSearch } from "../search.js";
 /** @type {import('./guidance-types').ContentHit[]} */
@@ -36,6 +36,8 @@ export const contentEntries = [
     item: g,
   })),
 ];
+// Saved items use the complete index, including links from earlier editions.
+const publicEntries = contentEntries.filter(({item}) => !("preview" in item) || isListed(item));
 const index = createSearchIndex(contentEntries, (r) =>
   r.domain === "ui" && "sourceId" in r.item
     ? resourceSearchFields(r.item)
@@ -47,5 +49,5 @@ const index = createSearchIndex(contentEntries, (r) =>
       },
 );
 /** @param {string} q @param {typeof contentEntries} [items] */
-export const searchContent = (q, items = contentEntries) =>
+export const searchContent = (q, items = publicEntries) =>
   rankSearch(items, q, index);

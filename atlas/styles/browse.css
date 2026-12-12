@@ -362,3 +362,28 @@
 .asset-actions [data-shell-mounted="card-menu"] {
   display: flex;
 }
+
+.browse-results:has(.style-comparisons) .market-results-line {
+  position: static;
+}
+
+.style-comparisons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: var(--space-4);
+}
+
+.style-comparisons a {
+  padding: 10px 14px;
+  border-radius: var(--control-radius);
+  color: var(--muted-text);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.style-comparisons a:hover { background: var(--action-wash); }
+.style-comparisons a[aria-current] {
+  color: var(--on-primary);
+  background: var(--action);
+}
