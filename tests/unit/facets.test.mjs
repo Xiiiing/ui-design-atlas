@@ -1,7 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { resources, searchResources } from "../../catalog.js";
-import { filterResources, facetCounts } from "../../atlas/filter-model.js";
+import {
+  filterResources,
+  facetCounts,
+  sharedTrial,
+} from "../../atlas/filter-model.js";
 const route = (view = "explore", query = "") => ({
   view,
   params: new URLSearchParams(query),
@@ -115,6 +119,15 @@ test("Public results, facet totals and quick search share the curated catalogue"
     hidden,
   );
   for (const item of hidden) {
+    const values = { demo: item.id, project: item.sourceId, q: item.name.en };
+    assert.equal(sharedTrial(values), item);
+    assert.equal(sharedTrial({ ...values, q: "missing-component" }), undefined);
+    assert.equal(sharedTrial({ ...values, project: "magicui" }), undefined);
+    assert.ok(
+      !filterResources(resources, route("library"), saved, values).includes(
+        item,
+      ),
+    );
     assert.ok(!searchResources(item.name.en).includes(item));
     assert.ok(
       !searchContent(item.name["zh-CN"]).some((hit) => hit.item === item),

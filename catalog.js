@@ -16,10 +16,21 @@ export const resources = resolveCasePages(
     /** @type {unknown} */ (records)
   ),
 );
-// Keep the complete registry for stable links, saved items, case parts and delivery.
+// An explicit selection keeps new submissions from inheriting a project's
+// previous editorial decision. Case variants belong with their system.
+const retired = new Set([
+  "atlas-upload",
+  "atlas-steps",
+  "atlas-search",
+  "atlas-feedback",
+  "atlas-pattern-cta",
+  "atlas-pattern-footer",
+  "atlas-pattern-gradient",
+]);
 /** @param {import("./atlas/types").Resource} resource */
-export const isListed = ({type, sourceId}) =>
-  type !== "component" || (sourceId !== "original" && sourceId !== "atlas-compositions");
+export const isListed = ({ type, sourceId, caseId, id }) =>
+  type !== "component" ||
+  (!retired.has(id) && !(sourceId === "original" && caseId));
 export const listedResources = resources.filter(isListed);
 
 /** @type {Record<string,import("./atlas/types").Source>} */
@@ -115,7 +126,7 @@ export function collectionResources(id) {
   const collection = discovery.collections.find((item) => item.id === id);
   if (!collection) return [];
   if (collection.resources)
-    return collection.resources.map((id) => requireResource(id));
+    return collection.resources.map((id) => requireResource(id)).filter(isListed);
   return listedResources.filter(
     (r) =>
       (!collection.motion || r.motion) &&
@@ -124,7 +135,7 @@ export function collectionResources(id) {
 }
 /** @param {"featured"|"gallery"|"cases"} section @returns {import("./atlas/types").Resource[]} */
 export const discoveryResources = (section) =>
-  discovery[section].map((id) => requireResource(id));
+  discovery[section].map((id) => requireResource(id)).filter(isListed);
 
 /** @returns {import("./atlas/types").Resource[]} */
 export function discoveryGallery() {
@@ -133,7 +144,7 @@ export function discoveryGallery() {
     ...discovery.gallery,
     ...listedResources.map((r) => r.id),
   ];
-  return [...new Set(ordered)].map((id) => requireResource(id));
+  return [...new Set(ordered)].map((id) => requireResource(id)).filter(isListed);
 }
 
 /** @param {string} id @returns {import("./atlas/types").Resource} */

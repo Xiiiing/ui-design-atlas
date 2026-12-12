@@ -13,7 +13,7 @@ export function contentCard(item, { appState, t, l, href }) {
   const saved = appState.favorites.has(key);
   const label = t(labels[0], labels[1]);
   const save = `<button type="button" class="icon-button asset-save${saved ? " saved" : ""}" data-save="${key}" aria-pressed="${saved}" aria-label="${t("收藏", "Save")} ${esc(l(item.name))}">${icon("bookmark")}</button>`;
-  const heading = `<h2><a href="${itemURL}">${esc(l(item.name))}</a></h2>`;
+  const heading = `<h2><a href="${itemURL}">${esc(l(item.name))}${isPromptGallery ? icon("arrow-up-right") : ""}</a></h2>`;
   const description = `<p>${esc(l(item.description))}</p>`;
   if (isPromptGallery)
     return `<article class="asset-card guidance-card" data-resource="${key}"><div class="guidance-card-heading">${heading}${save}</div>${description}</article>`;

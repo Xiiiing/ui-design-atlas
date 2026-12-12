@@ -1,6 +1,6 @@
 // @ts-check
-import { libraries, resourcePreview } from "../catalog.js";
-import { embeddedPreviewURL } from "../presentation.js";
+import { isListed, resourcePreview, resourceSource } from "../catalog.js";
+import { embeddedPreviewURL, inlinePreviewURL } from "../presentation.js";
 import { icon } from "../icons.js";
 import { escapeHTML as esc } from "./html.js";
 import {
@@ -16,8 +16,8 @@ import { createMotionPreviews, hasMotionPreview } from "./component-motion.js";
 /** @typedef {import("./types").BaseDependencies & {saveButton:(resource:Resource)=>string}} Dependencies */
 
 const examples = [
-  "bencho-context-meter",
   "ui-moments-detent-dial",
+  "bencho-context-meter",
   "cmdk-workspace-command",
   "magicui-meteors",
   "effect-atlas-pixel-wipe-button",
@@ -78,13 +78,17 @@ export function orderExamples(items) {
 export function activate(button, update) {
   const id = button.dataset.componentPick;
   if (!id) return;
-  const selector = `[data-component-pick="${CSS.escape(id)}"]`;
+  /** @param {string} resourceId */
+  const triggerFor = (resourceId) =>
+    maybe(`#results [data-component-pick="${CSS.escape(resourceId)}"]`);
   const field = element("#filters input[name=demo]");
   if (!(field instanceof HTMLInputElement)) return;
   if (!trials.delete(id)) trials.add(id);
-  field.value = [...trials].at(-1) || "";
+  // Returning to another list must not revive a shared or filtered-out trial.
+  field.value = [...trials].reverse().find(triggerFor) || "";
   update(true);
-  maybe(selector)?.focus({ preventScroll: true });
+  const target = triggerFor(id) || maybe("#results .component-row, #results .market-empty h2");
+  target?.focus({ preventScroll: true });
 }
 
 /** @param {Resource} resource */
@@ -108,18 +112,20 @@ export function renderGallery(
   results.dataset.componentGallery = "true";
   if (linked) trials.add(linked.id);
   const category = Object.entries(componentPurposes).find(([id]) => id === purpose)?.[1];
-  const title = searching ? t("搜索结果", "Search results")
+  const title = !total && linked ? t("分享的组件", "Shared component")
+    : searching ? t("搜索结果", "Search results")
     : category ? t(...category) : t("全部组件", "All components");
   const rendered = new Map(items.map((item) => [item.id, item]));
   const html = `<section class="resource-group component-group" aria-labelledby="component-results-title">
         <header class="component-group-header">
           <h2 id="component-results-title">${title}</h2>
-          <span class="component-results-count">${t(`${total} 个组件`, `${total} components`)}</span>
+          ${total ? `<span class="component-results-count">${t(`${total} 个组件`, `${total} components`)}</span>` : ""}
         </header>
         <ul class="comparison-grid component-rows" role="list">${items
           .map((item) => {
-            const origin = libraries[item.libraryIds[0]]?.name;
-            const meta = [origin, t(...componentPurposes[componentPurpose(item)])].filter(Boolean);
+            const origin = resourceSource(item).name;
+            const meta = [origin, t(...componentPurposes[componentPurpose(item)])];
+            if (!isListed(item)) meta.unshift(t("旧链接", "Shared"));
             return `<li class="asset-card" data-resource="${key(item)}">
             <button class="component-row" type="button" data-component-pick="${item.id}" aria-expanded="false" aria-controls="component-try-${item.id}">
               <span class="component-cover">${exampleCover(item)}</span>
@@ -193,10 +199,18 @@ export function renderGallery(
         dependencies.href("designs", "", { platform }),
       );
       if (focusLinked && linked && resource.id === linked.id) {
-        row.scrollIntoView({ block: "nearest" });
+        // Navigation resets scroll after a synchronous render. Align the
+        // linked card after that reset, leaving room for taller demos to grow.
         trigger.focus({ preventScroll: true });
+        requestAnimationFrame(() => {
+          if (trigger === document.activeElement && !panel.hidden)
+            row.scrollIntoView({ block: "start", behavior: "instant" });
+        });
       }
-    } else panel.replaceChildren();
+    } else {
+      panel.replaceChildren();
+      row.style.removeProperty("--trial-height");
+    }
   }
   motionPreviews.observe(previews);
 }
@@ -241,8 +255,12 @@ window.addEventListener("message", (event) => {
 /** @param {HTMLElement} panel @param {Dependencies} dependencies @param {Resource} resource @param {boolean} [automatic] */
 function mountTrial(panel, { appState, l, href, t, saveButton }, resource, automatic = false) {
   const name = esc(l(resource.name));
+  // Compact hosts hide duplicate headings and fit fixed-height motion stages.
+  const compact = resource.sourceId === "ui-moments" ||
+    resource.sourceId === "effect-atlas" || hasMotionPreview(resource.id);
+  const preview = compact ? inlinePreviewURL : embeddedPreviewURL;
   const url = new URL(
-    embeddedPreviewURL(
+    preview(
       resourcePreview(
         resource,
         appState.locale,
@@ -283,6 +301,13 @@ function mountTrial(panel, { appState, l, href, t, saveButton }, resource, autom
     clearTimeout(timeout);
     stage.dataset.state = "ready";
     sendTheme(frame);
+    // Measure once after mount. Changes inside a running demo must not move
+    // neighbouring cards. Long pages keep their own scroll and full-view link.
+    if (!automatic) {
+      const root = frame.contentDocument?.scrollingElement;
+      if (root && root.scrollHeight > root.clientHeight + 1)
+        panel.closest("li")?.style.setProperty("--trial-height", `${root.scrollHeight}px`);
+    }
   };
   frames.set(frame, { ready, failed });
   frame.addEventListener("load", () => {

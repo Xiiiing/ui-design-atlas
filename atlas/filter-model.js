@@ -98,6 +98,28 @@ export function comparisonFor(route, values) {
   }
   return choice;
 }
+/** @param {Resource} item @param {Record<string,string>} values @param {string} [omit] */
+function matchesFacets(item, values, omit = "") {
+  return Object.entries(facetValues).every(([name, get]) => {
+    const selected = selections(values[name]);
+    return (
+      name === omit ||
+      !selected.length ||
+      selected.some((v) => get(item).includes(v))
+    );
+  });
+}
+
+// An unlisted item can be opened via a saved trial URL, even when the public
+// query is empty. Keep it separate from ordinary results and their counts.
+/** @param {Record<string,string>} values */
+export function sharedTrial(values) {
+  if (!values.demo) return;
+  const item = findResource(values.demo, "component");
+  if (item && !isListed(item) && matchesFacets(item, values))
+    return searchResources(values.q || "", [item])[0];
+}
+
 /** Explicit inputs: computing counts or detail neighbors never mutates navigation. @param {Resource[]} resources @param {Route} route @param {ReadonlySet<string>} favorites @param {Record<string,string>} [values] @param {string} [omit] */
 export function filterResources(
   resources,
@@ -134,12 +156,7 @@ export function filterResources(
         (type === "motion" ? !r.motion : r.type !== type)
       )
         return false;
-      return Object.entries(facetValues).every(
-        ([name, get]) =>
-          name === omit ||
-          !selections(values[name]).length ||
-          selections(values[name]).some((v) => get(r).includes(v)),
-      );
+      return matchesFacets(r, values, omit);
     }),
   );
 }

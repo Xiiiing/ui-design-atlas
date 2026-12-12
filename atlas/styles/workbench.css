@@ -17,7 +17,7 @@
 
 .atlas-gallery #results .component-group-header h2 {
   margin: 0;
-  font: var(--display-weight) clamp(21px, 2.15vw, 30px) / 1.15 var(--display-font);
+  font: var(--display-weight) clamp(17px, 1.6vw, 22px) / 1.15 var(--display-font);
 }
 
 .component-results-count {
@@ -26,27 +26,32 @@
 }
 
 .component-rows {
-  --component-stage: clamp(158px, 14.5vw, 220px);
+  --cover-height: clamp(232px, 21vw, 300px);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
-  gap: var(--space-4) clamp(10px, 1.1vw, 16px);
+  gap: var(--space-6) clamp(14px, 1.4vw, 20px);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .library-page.atlas-gallery .component-rows > li {
+  scroll-margin-top: var(--space-3);
+  --component-stage: max(var(--cover-height), min(65dvh, 520px, var(--trial-height, 0px)));
   position: relative;
   display: block;
   min-width: 0;
   padding: 0;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
   transform: none;
+}
+
+.library-page.atlas-gallery .component-rows > li:is(:hover, :focus-within) {
+  border-color: var(--line-strong);
 }
 
 .component-row {
@@ -57,7 +62,7 @@
   width: 100%;
   padding: 0;
   border: 0;
-  border-radius: var(--control-radius) var(--control-radius) 0 0;
+  border-radius: calc(var(--card-radius) - 1px);
   background: transparent;
   color: var(--ink);
   text-align: start;
@@ -69,8 +74,21 @@
   display: block;
   overflow: hidden;
   height: var(--component-stage);
-  border-radius: var(--control-radius);
-  background: var(--stage);
+  background: #fff;
+}
+
+[data-theme="dark"] .component-cover { background: #0a0a0a; }
+.component-cover, .component-trial-stage, .component-motion-preview {
+  border-radius: calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px) 0 0;
+}
+
+.component-row::after {
+  content: "";
+  position: absolute;
+  top: var(--component-stage);
+  inset-inline: 0;
+  height: 1px;
+  background: var(--line);
 }
 
 .component-cover img {
@@ -84,7 +102,6 @@
   position: absolute;
   inset: 0 0 auto;
   height: var(--component-stage);
-  border-radius: var(--control-radius);
   overflow: hidden;
   pointer-events: none;
 }
@@ -119,7 +136,7 @@
 
 .component-caption {
   min-width: 0;
-  padding: var(--space-2) 3px var(--space-2) 1px;
+  padding: 14px 6px 14px var(--space-4);
 }
 
 .component-name {
@@ -133,7 +150,7 @@
 .component-origin {
   display: block;
   overflow: hidden;
-  margin-top: 2px;
+  margin-top: 4px;
   color: var(--muted-text);
   font-size: 12px;
   line-height: 1.4;
@@ -146,7 +163,9 @@
   align-items: center;
   justify-content: center;
   min-height: 36px;
-  padding: 4px 4px 4px 7px;
+  margin-right: 12px;
+  padding: 4px 10px;
+  background: var(--stage);
   border-radius: var(--control-radius);
   gap: 4px;
   color: var(--action);
@@ -155,7 +174,8 @@
 }
 
 .component-row:is(:hover, :focus-visible, [aria-expanded="true"]) .component-try-label {
-  background: var(--action-wash);
+  background: var(--action);
+  color: var(--on-primary);
 }
 
 .component-try-label svg,
@@ -178,6 +198,7 @@
   padding: var(--space-2);
   border-top: 1px solid var(--line);
   background: var(--stage);
+  border-radius: 0 0 var(--card-radius) var(--card-radius);
 }
 
 .component-trial-actions .asset-save {
@@ -197,7 +218,6 @@
   inset: 0 0 auto;
   height: var(--component-stage);
   overflow: hidden;
-  border-radius: var(--control-radius);
   background: var(--stage);
 }
 
@@ -234,53 +254,19 @@
   margin: var(--space-6) auto 0;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 960px) {
   .component-rows {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 850px) {
-  .component-rows {
-    --component-stage: clamp(164px, 26vw, 215px);
+    --cover-height: clamp(225px, 32vw, 300px);
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 550px) {
+@media (max-width: 630px) {
+  .component-group-header { margin-bottom: 12px; }
+  .library-page.atlas-gallery .component-rows > li { scroll-margin-top: 36px; }
   .component-rows {
-    --component-stage: clamp(195px, 59vw, 260px);
+    gap: 16px;
+    --cover-height: clamp(205px, 65vw, 300px);
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-.atlas-prompts .prompt-grid {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
-}
-
-.atlas-prompts .prompt-grid .guidance-card {
-  border: 0;
-  border-radius: 0;
-  border-block-end: 1px solid var(--line);
-  padding: clamp(var(--space-4), 2vw, var(--space-6)) var(--space-3);
-  box-shadow: none;
-  background: transparent;
-}
-
-.atlas-prompts .prompt-grid .guidance-card:is(:hover, :focus-within) {
-  background: var(--stage);
-}
-
-.atlas-prompts .guidance-card h2 {
-  font-size: clamp(16px, 1.55vw, 22px);
-}
-
-.atlas-prompts .guidance-card h2 a:hover {
-  color: var(--action);
-  text-decoration: underline;
-}
-
-.atlas-prompts .guidance-card p {
-  max-width: var(--reading-width);
 }

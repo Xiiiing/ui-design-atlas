@@ -48,7 +48,7 @@ test("Home sections enter with the scroll and retain focus and reduced-motion be
   // Sample the intermediate animation frames independently of scroll snapping.
   await page.evaluate(() => { document.documentElement.style.scrollSnapType = "none"; });
   await page.evaluate(() => document.fonts.ready);
-  const hero = page.locator(".home-hero");
+  const hero = page.locator('[data-home-panel="intro"]');
   const carousel = hero.locator(".home-hero-carousel");
   const heading = page.locator(".home-cases-heading");
   const featured = page.locator(".home-components li").first();

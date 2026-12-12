@@ -155,8 +155,8 @@ for (const width of [1440, 1024, 768, 390]) {
     await page.setViewportSize({ width, height: 1000 });
     for (const lang of ["en", "zh-CN"]) {
       const displaySize = lang === "en"
-        ? Math.min(70, Math.max(38, width * 0.05))
-        : Math.min(56, Math.max(31, width * 0.04));
+        ? Math.min(52, Math.max(24, width * 0.037))
+        : Math.min(48, Math.max(26, width * 0.036));
       await page.emulateMedia({
         colorScheme: lang === "en" ? "dark" : "light",
       });

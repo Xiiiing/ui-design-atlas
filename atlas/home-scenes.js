@@ -21,8 +21,9 @@ function screenshot(screen, theme, priority = false) {
 /** @param {Screen} screen */
 const isPortrait = ({ preview }) => preview.height > preview.width;
 
-/** @param {System[]} systems @param {(system:System)=>string} title @param {HomeDependencies} deps */
-export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
+/** @param {System[]} systems @param {(system:System)=>string} title @param {HomeDependencies} deps
+ * @param {{total:number;sourceCount:number;trials:string}} collection */
+export function renderHomeScenes(systems, title, { t, l, href, shellTheme }, collection) {
   const theme = shellTheme();
   const phones = systems.filter((system) => system.pages.some(isPortrait));
   const phoneScreens = phones.flatMap((system) =>
@@ -86,15 +87,22 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
     </section>`;
   }
 
-  return `<header class="home-hero" data-home-panel="intro">
+  return `<div class="home-intro" data-home-panel="intro">
+    <header class="home-hero">
     <div class="home-hero-art" aria-hidden="true"></div>
     <div class="home-hero-inner">
       <div class="home-hero-content">
+        <div class="home-meta">${t(`${collection.sourceCount} 个来源 · ${collection.total} 个可试用组件`, `${collection.total} components from ${collection.sourceCount} sources`)}</div>
         <h1 tabindex="-1">${t("界面设计图鉴", "Interface Design Atlas")}</h1>
-        <p>${t("浏览真实产品流程，现场试用界面组件。", "Explore real product flows and try the components in place.")}</p>
+        <p>${t("试用交互组件，浏览完整界面，查看源码与提示词。", "Try live components, explore complete interfaces and take the code and prompts with you.")}</p>
+        <form class="home-search" role="search">
+          ${icon("search")}
+          <input type="search" name="q" aria-label="${t("搜索组件", "Search components")}" placeholder="${t("搜索组件、动效或组件库", "Search components")}">
+          <button type="submit" aria-label="${t("搜索", "Search")}">${icon("arrow-right")}</button>
+        </form>
         <div class="home-hero-actions">
-          <button type="button" data-home-browse>${t("浏览精选案例", "Browse featured cases")} ${icon("arrow-down")}</button>
-          <a href="${href("library")}">${t("进入组件库", "Explore components")} ${icon("arrow-up-right")}</a>
+          <a href="${href("library")}">${t("浏览组件库", "Explore components")} ${icon("arrow-right")}</a>
+          <button type="button" data-home-browse aria-label="${t("浏览精选案例", "Browse featured cases")}">${t("浏览精选案例", "Featured cases")} ${icon("arrow-down")}</button>
         </div>
       </div>
       ${heroScreens.length ? `<section class="home-hero-carousel" aria-label="${t("精选手机界面", "Featured mobile screens")}" aria-roledescription="${t("轮播", "carousel")}">
@@ -117,7 +125,11 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }) {
         </div>
       </section>` : ""}
     </div>
-  </header>
+    </header>
+    <nav class="home-trials" aria-label="${t("快速试用", "Quick trials")}">
+      <ul>${collection.trials}</ul>
+    </nav>
+  </div>
   <section class="home-case-index" aria-labelledby="home-cases-title">
     <div class="home-case-panel" data-home-panel="cases">
     <header class="home-cases-heading">

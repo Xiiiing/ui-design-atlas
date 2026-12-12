@@ -382,6 +382,21 @@
   text-decoration: none;
 }
 
+@media (max-width: 600px) {
+  .style-comparisons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .style-comparisons a {
+    display: grid;
+    place-items: center;
+    padding: 4px 0;
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .style-comparisons:lang(en) a { font-size: clamp(11px, 3.2vw, 13px); }
+}
+
 .style-comparisons a:hover { background: var(--action-wash); }
 .style-comparisons a[aria-current] {
   color: var(--on-primary);

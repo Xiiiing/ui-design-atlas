@@ -5,7 +5,10 @@ test("Phone gallery shows component cards and runs a trial within its preview", 
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("#library?lang=zh-CN");
+  await page.goto("#home?lang=zh-CN");
+  await expect(page.locator(".home-trials a")).toHaveCount(3);
+  await page.getByRole("searchbox", { name: "搜索组件" }).press("Enter");
+  await expect(page.locator(".component-row")).toHaveCount(12);
   await page.evaluate(() => document.fonts.ready);
   const choices = page.locator("[data-gallery-choice]");
   const sizes = await choices.evaluateAll((buttons) =>
