@@ -362,3 +362,43 @@
 .asset-actions [data-shell-mounted="card-menu"] {
   display: flex;
 }
+
+.browse-results:has(.style-comparisons) .market-results-line {
+  position: static;
+}
+
+.style-comparisons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: var(--space-4);
+}
+
+.style-comparisons a {
+  padding: 10px 14px;
+  border-radius: var(--control-radius);
+  color: var(--muted-text);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .style-comparisons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .style-comparisons a {
+    display: grid;
+    place-items: center;
+    padding: 4px 0;
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .style-comparisons:lang(en) a { font-size: clamp(11px, 3.2vw, 13px); }
+}
+
+.style-comparisons a:hover { background: var(--action-wash); }
+.style-comparisons a[aria-current] {
+  color: var(--on-primary);
+  background: var(--action);
+}

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { findResource, resources } from "../catalog.js";
+import { findResource, isListed, resources } from "../catalog.js";
 import { experienceMode } from "../presentation.js";
 
 test("Library mixes compact and double-width previews with consistent metadata", async ({
@@ -86,7 +86,7 @@ test("Tall demos use a compact overview and remain fully usable in the responsiv
     "fluent-dialog",
   ]) {
     await page.goto(
-      `#components?lang=en&q=${encodeURIComponent(findResource(id).name.en)}`,
+      `#components?lang=en&${id.startsWith("folio-") ? "category=cards&compare=" + (id === "folio-pricing" ? "pricing" : "cards") + "&" : ""}q=${encodeURIComponent(findResource(id).name.en)}`,
     );
     const card = page.locator(`[data-resource="component:${id}"]`);
     await expect(card).toHaveAttribute("data-layout", "compact");
@@ -115,12 +115,14 @@ test("Inline resources retain their content and controls within phone squares", 
   page,
 }) => {
   test.setTimeout(90000);
+  const unlisted = resources.filter((r) => !isListed(r));
+  await page.addInitScript((ids) => localStorage.setItem("design-atlas-favorites", JSON.stringify(ids)),
+    unlisted.map((r) => `component:${r.id}`));
   await page.setViewportSize({ width: 375, height: 1000 });
   for (const lang of ["en", "zh-CN"])
     for (const r of resources.filter((r) => experienceMode(r) === "inline")) {
-      await page.goto(
-        `#components?lang=${lang}&q=${encodeURIComponent(r.name[lang])}`,
-      );
+      const view = unlisted.includes(r) ? "favorites" : "components";
+      await page.goto(`#${view}?lang=${lang}&q=${encodeURIComponent(r.name[lang])}`);
       const card = page.locator(`[data-resource="${r.type}:${r.id}"]`);
       await card.scrollIntoViewIfNeeded();
       await card.locator("[data-start-preview]").click();

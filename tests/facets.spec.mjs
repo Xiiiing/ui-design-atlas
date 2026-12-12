@@ -7,11 +7,11 @@ test("Style categories combine with type and purpose and persist in links", asyn
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("#components?lang=en&category=cards");
+  await page.goto("#components?lang=en&category=cards&compare=cards");
   await openClassification(page, "visual");
   const styles = page.getByRole("group", { name: "Style", exact: true });
-  const editorial = styles.getByRole("button", { name: "Editorial 2" });
-  const natural = styles.getByRole("button", { name: "Natural 2" });
+  const editorial = styles.getByRole("button", { name: "Editorial 1" });
+  const natural = styles.getByRole("button", { name: "Natural 1" });
   const cards = page.locator("#results .asset-card");
   await expect(page.locator("#advanced-filters")).toBeHidden();
   await expect(
@@ -20,25 +20,25 @@ test("Style categories combine with type and purpose and persist in links", asyn
   await editorial.press("Space");
   await expect(editorial).toBeFocused();
   await expect(editorial).toHaveAttribute("aria-pressed", "true");
-  await expect(cards).toHaveCount(2);
+  await expect(cards).toHaveCount(1);
   await expect(cards.first()).toHaveAttribute(
     "data-resource",
     "component:folio-card",
   );
   await natural.click();
-  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveCount(2);
   await expect(page).toHaveURL(/category=cards.*visual=editorial%2Cnatural/);
   await page.reload();
   await expect(page.locator("#advanced-filters")).toBeHidden();
   await openClassification(page, "visual");
   await expect(styles.locator("button[aria-pressed=true]")).toHaveCount(2);
-  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveCount(2);
   await page.locator("[data-market-mode=explore]").click();
   await page.goBack();
   await openClassification(page, "visual");
   await expect(natural).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Remove Style: Editorial" }).click();
-  await expect(cards).toHaveCount(2);
+  await expect(cards).toHaveCount(1);
   await expect(cards.first()).toHaveAttribute(
     "data-resource",
     "component:bloom-card",
@@ -52,14 +52,14 @@ test("Style categories combine with type and purpose and persist in links", asyn
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
-  await page.goto("#components?lang=zh-CN&category=cards&visual=editorial");
+  await page.goto("#components?lang=zh-CN&category=cards&compare=cards&visual=editorial");
   await openClassification(page, "visual");
   await expect(
     page
       .getByRole("group", { name: "风格", exact: true })
-      .getByRole("button", { name: "编辑式 2" }),
+      .getByRole("button", { name: "编辑式 1" }),
   ).toHaveAttribute("aria-pressed", "true");
-  await expect(cards).toHaveCount(2);
+  await expect(cards).toHaveCount(1);
   await page.goto("#components?lang=en&visual=constructor");
   await expect(page.locator(".market-empty")).toBeVisible();
   await page.getByRole("button", { name: "Remove Style: constructor" }).click();
@@ -117,7 +117,7 @@ test("Facet combinations, scoped counts, zero options and URL history are cohere
     .click();
   await expect(page.locator("[name=library][value=native]")).not.toBeChecked();
   await page.goto(
-    "#components?lang=en&category=buttons&style=folio&source=original",
+    "#components?lang=en&category=buttons&compare=buttons&style=folio&source=original",
   );
   await expect(page.locator(".asset-card")).toHaveCount(1);
   await expect(page.locator(".asset-card")).toHaveAttribute(

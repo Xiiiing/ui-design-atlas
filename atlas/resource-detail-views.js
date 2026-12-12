@@ -6,6 +6,7 @@ import {
   getCase,
   libraries,
   resources,
+  listedResources,
   findResource,
 } from "../catalog.js";
 import sourceProjects from "../content/sources.json" with { type: "json" };
@@ -68,7 +69,7 @@ export function createResourceDetails({ appState, t, href, l }) {
               x.pageIds?.includes(r.id) ||
               r.pageIds?.some((p) => x.pageIds?.includes(p))),
         )
-      : resources
+      : listedResources
           .filter(
             (x) =>
               x.id !== r.id &&

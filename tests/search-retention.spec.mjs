@@ -78,7 +78,7 @@ test("Unchanged previews retain their document, input and frame across search an
     )
       docs.push(req.url());
   });
-  await page.goto("#components?lang=en&category=forms&q=folio");
+  await page.goto("#components?lang=en&category=forms&compare=forms&q=folio");
   const card = page.locator('[data-resource="component:folio-form"]');
   await card.locator("[data-start-preview]").click();
   await expect(card).toHaveAttribute("data-preview-state", "ready");

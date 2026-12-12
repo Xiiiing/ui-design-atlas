@@ -17,6 +17,34 @@ const browser = await chromium.launch();
 const failures = [];
 const referenceDemo = (r) =>
   r.files?.[0]?.startsWith("src/demos/ui-references/");
+// Use the live control's own open state and a viewport suited to the example.
+// The viewer and its authored viewport stay unchanged.
+const galleryCovers = {
+  "antd-form": { width: 420, height: 344 },
+  "fluent-toast": { width: 496, height: 400, button: "显示通知" },
+  "fluent-toolbar": { width: 408, height: 334, button: "更多操作" },
+  "magicui-animated-list": { width: 392, height: 310, settle: 3500 },
+  "shadcn-admin-filter-toolbar": { width: 374, height: 288, button: "优先级" },
+  "shadcn-admin-sidebar": { width: 438, height: 388, button: "切换侧栏" },
+  "watermelon-frequency-selector": {
+    width: 440,
+    height: 460,
+    button: "重复频率",
+  },
+  "ui-moments-radial-menu": {
+    width: 360,
+    height: 270,
+    selector: ".radial-main",
+  },
+  "ui-moments-bloom-toggle": { width: 320, height: 240, selector: ".bloom" },
+  "ui-moments-ripple-pad": {
+    width: 320,
+    height: 240,
+    selector: ".ripples",
+    hold: 800,
+    settle: 390,
+  },
+};
 const referenceCoverActions = {
   "radix-file-menu": "文件选项",
   "sonner-toast-stack": "发送三条通知",
@@ -36,6 +64,8 @@ try {
   const jobs = resources.filter(
     (r) =>
       !process.argv[2] ||
+      (process.argv[2] === "--gallery" &&
+        (Object.hasOwn(galleryCovers, r.id) || r.sourceId === "ui-moments")) ||
       (process.argv[2] === "--canvas"
         ? resourcePresentation(r).mode === "canvas"
         : process.argv[2] === "--controls"
@@ -56,31 +86,45 @@ try {
         const r = jobs[index++];
         try {
           const framing = resourcePresentation(r);
-          const action = referenceCoverActions[r.id];
-          await page.setViewportSize(
-            referenceDemo(r)
-              ? { width: 640, height: 426 }
-              : { width: framing.width, height: framing.height },
-          );
+          const cover = galleryCovers[r.id];
+          const action = cover?.button || referenceCoverActions[r.id];
+          const { width, height } =
+            cover || (referenceDemo(r) ? { width: 640, height: 426 } : framing);
+          await page.setViewportSize({ width, height });
           for (const theme of ["light", "dark"]) {
             await page.emulateMedia({ colorScheme: theme });
             const url = new URL(
               resourcePreview(r, "zh-CN", theme),
               `http://127.0.0.1:${port}/`,
             );
-            url.searchParams.set(action ? "embed" : "thumb", "1");
+            const admin = r.sourceId === "shadcn-admin";
+            url.searchParams.set(action && !admin ? "embed" : "thumb", "1");
             await page.goto(url.href, {
               waitUntil: "networkidle",
               timeout: 20000,
             });
             await page.evaluate(() => document.fonts.ready);
-            if (action) {
-              await page
-                .getByRole("button", { name: action, exact: true })
-                .click();
+            // The standalone pause button is interactive only in a live trial.
+            if (r.sourceId === "ui-moments")
+              await page.addStyleTag({
+                content: "#root > footer:has(#pause) { display: none; }",
+              });
+            if (action || cover?.selector) {
+              // Admin's standalone thumbnail hides its outer site controls
+              // and starts inert. Enable interaction in this capture only.
+              if (admin)
+                await page.evaluate(() => {
+                  document.body.inert = false;
+                });
+              const target = action
+                ? page.getByRole("button", { name: action, exact: true })
+                : page.locator(cover.selector);
+              await target.click({ delay: cover?.hold });
               await page.mouse.move(0, 0);
             }
-            await page.waitForTimeout(r.motion ? 1100 : 200);
+            await page.waitForTimeout(
+              cover?.settle ?? (cover ? 620 : r.motion ? 1100 : 200),
+            );
             // Screenshot-only chrome removal: live demos keep all native scrolling.
             await page.addStyleTag({
               content:

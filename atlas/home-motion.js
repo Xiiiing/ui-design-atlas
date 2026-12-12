@@ -11,7 +11,7 @@ function easedProgress(ratio) {
 
 /** @param {HTMLElement} main @param {MediaQueryList} canAnimate @param {AbortSignal} signal */
 export function mountHomeMotion(main, canAnimate, signal) {
-  const hero = element(".home-hero", main);
+  const hero = element(".home-intro", main);
   const sections = [...all(entrances, main)].map((node) => ({ node, top: 0, progress: "" }));
   let frame = 0;
   let needsMeasurement = true;

@@ -1,7 +1,11 @@
 import { ComponentPreview } from "@/archive/component-preview";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { SkipToMain } from "@/components/skip-to-main";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import {
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
 import { LayoutProvider } from "@/context/layout-provider";
 import { SearchProvider } from "@/context/search-provider";
 import { getCookie } from "@/lib/cookies";
@@ -37,7 +41,15 @@ export function AuthenticatedLayout({ children }: AuthenticatedLayoutProps) {
           >
             {componentId && componentId !== "sidebar" ? (
               <ComponentPreview id={componentId} />
-            ) : componentId === "sidebar" ? null : (
+            ) : componentId === "sidebar" ? (
+              <div className="grid min-h-svh place-items-center">
+                <SidebarTrigger
+                  size="lg"
+                  variant="outline"
+                  className="min-h-11 w-auto [&>span]:not-sr-only"
+                />
+              </div>
+            ) : (
               (children ?? <Outlet />)
             )}
           </SidebarInset>

@@ -185,7 +185,17 @@ function Sidebar({
           data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"
-          className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
+          onCloseAutoFocus={(event) => {
+            // The trigger lives in the layout, outside the controlled Sheet.
+            const trigger = document.querySelector<HTMLButtonElement>(
+              '[data-sidebar="trigger"]',
+            );
+            if (trigger) {
+              event.preventDefault();
+              trigger.focus();
+            }
+          }}
+          className="w-(--sidebar-width) max-w-[calc(100%-2.75rem)] bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
           style={
             {
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,

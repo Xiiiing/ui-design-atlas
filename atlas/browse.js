@@ -18,8 +18,10 @@ import {
   facetCounts,
   selections,
   modeTypes,
-  canCompareCards,
-  cardStyleExamples,
+  comparisonFor,
+  comparisons,
+  comparisonStyles,
+  sharedTrial,
 } from "./filter-model.js";
 import {
   componentPurposes,
@@ -101,6 +103,20 @@ export function createBrowse({
   function resultGroup(items, type, title) {
     return `<section class="resource-group" data-type="${type}"><h2>${title}</h2><div class="market-grid comparison-grid comparison-${type}">${items.map(card).join("")}</div></section>`;
   }
+  /** @param {Record<string,string>} values */
+  function comparisonNav(values) {
+    const links = comparisons.map(({ id, category, zh, en }) => {
+      const params = {
+        category,
+        compare: id,
+        ...(selections(values.visual).length ? { visual: values.visual } : {}),
+        ...(selections(values.style).length ? { style: values.style } : {}),
+      };
+      return `<a href="${href(appState.route.view, "", params)}" ${values.compare === id ? 'aria-current="page"' : ""}>${t(zh, en)}</a>`;
+    });
+    return `<nav class="style-comparisons" aria-label="${t("对照组件", "Compare patterns")}">${links.join("")}</nav>`;
+  }
+
   /** @param {import("./types").Resource[]} items @param {string} layout */
   function resultGroups(items, layout) {
     if (layout === "library")
@@ -108,7 +124,7 @@ export function createBrowse({
     if (layout === "mixed")
       return resultGroup(items, layout, t("全部资源", "All resources"));
     if (layout === "styles")
-      return resultGroup(items, layout, t("卡片风格对照", "Card styles"));
+      return resultGroup(items, layout, t("风格对照", "Style comparison"));
     if (layout === "search")
       return resultGroup(items, layout, t("搜索结果", "Search results"));
     return order
@@ -242,12 +258,12 @@ export function createBrowse({
       : appState.route.view === "library"
         ? t("搜索组件", "Search components")
         : t("搜索界面", "Search interfaces");
-    const search = `<label class="market-search">${icon("search")}<input name="q" type="search" aria-label="${library || appState.route.view === "favorites" ? searchLabel : t("搜索 UI", "Search UI")}" placeholder="${library ? t("搜索名称、用途或组件库", "Search by name, purpose or library") : searchLabel}" value="${esc(appState.route.params.get("q") || "")}"><button class="icon-button" type="submit" aria-label="${t("搜索", "Search")}">${icon("arrow-right")}</button></label>`;
+    const search = `<label class="market-search">${icon("search")}<input name="q" type="search" aria-label="${library || appState.route.view === "favorites" ? searchLabel : t("搜索 UI", "Search UI")}" placeholder="${library ? t("搜索名称、用途或组件库", "Search components") : searchLabel}" value="${esc(appState.route.params.get("q") || "")}"><button class="icon-button" type="submit" aria-label="${t("搜索", "Search")}">${icon("arrow-right")}</button></label>`;
     const filter = `<div class="catalog-facets"><button type="button" class="button advanced-filters-toggle" data-advanced-filters aria-controls="advanced-filters" aria-expanded="${expanded}" aria-label="${t("更多筛选", "More filters")}">${icon("sliders-horizontal")}${t("筛选", "Filters")}</button></div>`;
     const legacyTypes = () => `<nav class="market-tabs" data-shell-group data-shell-key="market-types" aria-label="${t("资源类型", "Resource types")}">${Object.entries(viewModes).map(([v, labels]) => `<a href="${modeURL(v)}" data-market-mode="${v}" class="${activeMode() === v ? "active" : ""}" ${activeMode() === v ? 'aria-current="page"' : ""}>${t(...labels)}<span>${typeCount(typeCounts, v)}</span></a>`).join("")}</nav>`;
     const galleryFilters = () => `${library
-      ? `<header class="gallery-heading library-intro"><h1>${t("组件库", "Component library")}</h1>${search}<div class="library-search-suggestions"></div></header>
-      <div class="library-browse-tools"><div class="gallery-toolbar">${galleryChoices()}</div>
+      ? `<header class="gallery-heading library-intro"><div class="library-title"><h1></h1><a></a></div>${search}<div class="library-search-suggestions"></div></header>
+      <div class="library-browse-tools"><p class="compare-description">${t("比较同一组件在四个案例中的设计。", "Explore the same component in four design systems.")}</p><div class="gallery-toolbar">${galleryChoices()}</div>
       <div class="gallery-topline">${platformChoices()}${filter}</div></div>`
       : `<header class="gallery-heading"><h1>${t("界面设计", "Interface design")}</h1><p>${t("按平台浏览单页界面和多屏流程。", "Browse individual screens and complete flows by platform.")}</p></header>
       <div class="gallery-topline">${platformChoices()}<div class="gallery-search-tools">${search}${filter}</div></div>
@@ -257,7 +273,7 @@ export function createBrowse({
   ${!gallery && appState.route.params.has("platform") ? `<input type="hidden" name="platform" value="${esc(appState.route.params.get("platform") || "")}">` : ""}
   ${appState.route.view === "library" ? `<input type="hidden" name="demo" value="${esc(appState.route.params.get("demo") || "")}">` : ""}
   ${collection ? `<input type="hidden" name="collection" value="${collection.id}">` : ""}
-  <input type="hidden" name="compare" value="${appState.route.params.get("compare") === "cards" ? "cards" : ""}">
+  <input type="hidden" name="compare" value="${esc(appState.route.params.get("compare") || "")}">
   <div class="classification-tools"${gallery ? ' data-gallery-refinements' : ""}>${Object.entries(classificationNames)
     .map(
       ([name, label]) =>
@@ -350,6 +366,7 @@ export function createBrowse({
         ([name, v]) =>
           !["domain", "compare", "purpose", "scope", "demo"].includes(name) &&
           !(name === "platform" && isGallery(appState.route.view)) &&
+          !(name === "category" && form.dataset.comparing === "true") &&
           v && v !== "all",
       );
     element("#active-filters").innerHTML =
@@ -514,10 +531,33 @@ export function createBrowse({
   function updateResults(updateURL = false) {
     if (!maybe("#results")) return;
     const values = currentValues();
-    const compareAvailable = canCompareCards(appState.route, values);
-    const comparing = compareAvailable && values.compare === "cards";
-    const compareButton = element("[data-compare-cards]");
-    compareButton.hidden = !compareAvailable;
+    const choice = comparisonFor(appState.route, values);
+    const comparing = Boolean(choice && choice.id === values.compare);
+    if (appState.route.view === "library") {
+      const filters = element("#filters");
+      if (filters.dataset.comparing !== String(comparing)) {
+        filters.dataset.comparing = String(comparing);
+        element(".library-title h1").textContent = comparing
+          ? t("风格对照", "Compare styles") : t("组件库", "Components");
+        element('#filters input[name="q"]').setAttribute("placeholder", comparing
+          ? t("在对照中搜索", "Search these styles")
+          : t("搜索名称、用途或组件库", "Search components"));
+        const link = element(".library-title a");
+        link.setAttribute("href", comparing ? href("library") :
+          href("library", "", { category: "cards", compare: "cards" }));
+        link.innerHTML = comparing
+          ? `${icon("arrow-left")} ${t("返回组件库", "All components")}`
+          : `${t("风格对照", "Compare styles")} ${icon("arrow-up-right")}`;
+      }
+    }
+    const compareButton = element("button[data-compare-cards]");
+    compareButton.hidden = !choice;
+    if (choice) {
+      compareButton.setAttribute("value", choice.id);
+      compareButton.textContent = choice.id === "cards"
+        ? t("对比卡片风格", "Compare card styles")
+        : t("风格对照", "Compare styles");
+    }
     compareButton.setAttribute("aria-pressed", String(comparing));
     if (!comparing) element("input[name=compare]").value = "";
     if (updateURL) {
@@ -573,7 +613,7 @@ export function createBrowse({
     } else if (comparing && !values.q?.trim()) {
       ordered = items.sort(
         (a, b) =>
-          cardStyleExamples.indexOf(a.id) - cardStyleExamples.indexOf(b.id),
+          comparisonStyles.indexOf(a.styleId) - comparisonStyles.indexOf(b.styleId),
       );
     }
     const searching = Boolean(values.q?.trim());
@@ -599,12 +639,14 @@ export function createBrowse({
     delete results.dataset.exhibit;
     const more = items.length > appState.limit
       ? `<button class="button load-more" data-more>${t("再看一些", "Explore more")} ${icon("arrow-down")}</button>` : "";
-    if (layout === "library" && items.length && workbench) {
+    const shared = layout === "library" ? sharedTrial(values) : undefined;
+    if (layout === "library" && (items.length || shared) && workbench) {
       const batch = ordered.slice(0, appState.limit / 2);
       const linked = ordered.find((item) => item.id === values.demo);
-      const listed = linked && !batch.includes(linked) ? [...batch, linked] : batch;
-      const remaining = items.length - listed.length;
-      workbench.renderGallery(results, { appState, saveButton, l, t, href }, listed, {
+      if (linked && !batch.includes(linked)) batch.push(linked);
+      const remaining = items.length - batch.length;
+      if (shared) batch.unshift(shared);
+      workbench.renderGallery(results, { appState, saveButton, l, t, href }, batch, {
         purpose: values.purpose === "all" ? "" : values.purpose,
         searching, demo: values.demo, total: items.length,
         platform: Object.hasOwn(platforms, platform) ? platform : "",
@@ -624,7 +666,7 @@ export function createBrowse({
         if (results.isConnected) updateResults();
       });
     }
-    if (layout === "library" && !workbench && results.dataset.loading === "true" && items.length) {
+    if (layout === "library" && !workbench && results.dataset.loading === "true" && (items.length || shared)) {
       results.innerHTML = `<p role="status">${t("正在加载组件预览…", "Loading component previews…")}</p>`;
       updateFilterChips();
       updateFacetCounts();
@@ -633,7 +675,7 @@ export function createBrowse({
     workbench?.stopMotionPreviews();
     reconcileResults(
       results,
-      `${resultsSummary(visible.length + extra.count, items.length + extra.count)}${items.length + extra.count ? `${resultGroups(visible, layout)}${extra.html}${more}` : `<div class="market-empty">${icon("search")}<h2 tabindex="-1">${t("调整搜索或筛选", "Adjust search or filters")}</h2><button class="button" data-reset-filters>${t("清空筛选", "Clear filters")}</button></div>`}`,
+      `${resultsSummary(visible.length + extra.count, items.length + extra.count)}${comparing ? comparisonNav(values) : ""}${items.length + extra.count ? `${resultGroups(visible, layout)}${extra.html}${more}` : `<div class="market-empty">${icon("search")}<h2 tabindex="-1">${t("调整搜索或筛选", "Adjust search or filters")}</h2><button class="button" data-reset-filters>${t("清空筛选", "Clear filters")}</button></div>`}`,
     );
     updateFilterChips();
     updateFacetCounts();

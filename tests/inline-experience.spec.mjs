@@ -1,13 +1,13 @@
 import { copyCardPrompt } from "./navigation.mjs";
 import { test, expect } from "@playwright/test";
-import { findResource, resourcePrompt, resources } from "../catalog.js";
+import { findResource, resourcePrompt } from "../catalog.js";
 
 test("Visible cards operate directly and expose prompt, details and filter tags", async ({
   page,
   context,
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("#components?lang=en&category=buttons");
+  await page.goto("#components?lang=en&category=buttons&compare=buttons");
   const card = page.locator('[data-resource="component:folio-button"]');
   await card.locator("[data-start-preview]").click();
   await expect(card).toHaveAttribute("data-preview-state", "ready");
@@ -27,11 +27,7 @@ test("Visible cards operate directly and expose prompt, details and filter tags"
   await expect(page).toHaveURL(/category=buttons.*style=folio/);
   await expect(page.locator(".asset-card")).toHaveCount(1);
   await page.goBack();
-  await expect(page.locator(".asset-card")).toHaveCount(
-    resources.filter(
-      (r) => r.type === "component" && r.categories.includes("buttons"),
-    ).length,
-  );
+  await expect(page.locator(".comparison-styles .asset-card")).toHaveCount(4);
 });
 
 test("Inline forms accept input on touch devices without opening a viewer", async ({
@@ -44,7 +40,7 @@ test("Inline forms accept input on touch devices without opening a viewer", asyn
   });
   const page = await context.newPage();
   await page.goto(
-    "http://127.0.0.1:4173/ui-design-atlas/#components?lang=en&q=folio&category=forms",
+    "http://127.0.0.1:4173/ui-design-atlas/#components?lang=en&q=folio&category=forms&compare=forms",
   );
   const card = page.locator('[data-resource="component:folio-form"]');
   await card.locator("[data-start-preview]").tap();
@@ -68,7 +64,7 @@ test("Failed card loads retry in place and scrolling never starts other previews
   await page.route("**/component-preview.html?**", (r) =>
     r.fulfill({ status: 503, contentType: "text/html", body: "Unavailable" }),
   );
-  await page.goto("#components?lang=en&category=buttons");
+  await page.goto("#components?lang=en&category=buttons&compare=buttons");
   const card = page.locator('[data-resource="component:folio-button"]');
   await card.locator("[data-start-preview]").click();
   await expect(card).toHaveAttribute("data-preview-state", "error");
@@ -141,7 +137,7 @@ test("Card copy fallback preserves the exact selected resource and language with
     }),
   );
   for (const lang of ["en", "zh-CN"]) {
-    await page.goto(`#components?lang=${lang}&category=buttons`);
+    await page.goto(`#components?lang=${lang}&category=buttons&compare=buttons`);
     const card = page.locator('[data-resource="component:folio-button"]');
     await card.scrollIntoViewIfNeeded();
     const before = await card.boundingBox();
@@ -161,7 +157,7 @@ test("Tag URLs combine filters, survive reload and history, and remove one condi
   page,
   context,
 }) => {
-  await page.goto("#components?lang=en&category=buttons&source=original");
+  await page.goto("#components?lang=en&category=buttons&compare=buttons&source=original");
   const tag = page.locator(
     '[data-resource="component:folio-button"] [data-resource-tag=style]',
   );
@@ -194,7 +190,7 @@ test("Adjusted compact previews fit phone cards without truncation", async ({
   await page.setViewportSize({ width: 375, height: 1000 });
   for (const id of ["magicui-dock", "orbit-card"]) {
     await page.goto(
-      `#components?lang=en&q=${encodeURIComponent(findResource(id).name.en)}`,
+      `#components?lang=en&${id === "orbit-card" ? "category=cards&compare=cards&" : ""}q=${encodeURIComponent(findResource(id).name.en)}`,
     );
     const card = page.locator(`[data-resource="component:${id}"]`);
     await card.locator("[data-start-preview]").click();
@@ -229,7 +225,7 @@ test("A touch swipe starting inside a compact iframe scrolls the resource list",
   try {
     const page = await context.newPage();
     await page.goto(
-      "http://127.0.0.1:4173/ui-design-atlas/#components?lang=en&category=buttons",
+      "http://127.0.0.1:4173/ui-design-atlas/#components?lang=en&category=buttons&compare=buttons",
     );
     const card = page.locator('[data-resource="component:folio-button"]');
     await card.locator("[data-start-preview]").click();

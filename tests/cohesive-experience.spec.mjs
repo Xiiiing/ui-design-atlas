@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { activatePrimary, copyCardPrompt } from "./navigation.mjs";
-import { resources, resourcePrompt } from "../catalog.js";
+import { isListed, resources, resourcePrompt } from "../catalog.js";
 
 test("Original pages and components follow the shell, retain local overrides and keep themed links", async ({
   page,
@@ -212,18 +212,18 @@ test("New motion resources pause or act, and reduced motion keeps rotation stati
   ).toBeVisible();
 });
 
-test("Mobile navigation restores combined filters and original compositions remain discoverable", async ({
+test("Mobile navigation restores combined filters and unlisted compositions stay out of search", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("#library?lang=zh-CN&source=original&style=neutral");
+  await page.goto("#library?lang=zh-CN&source=open-source&style=motion-neutral");
   await page.evaluate(() => scrollTo(0, 550));
   await expect(page.locator("#topbar")).toHaveClass("is-compact");
   const before = await page.evaluate(() => scrollY);
   await activatePrimary(page, "guidance");
   await activatePrimary(page, "library");
   await expect(page).toHaveURL(
-    /#library\?lang=zh-CN&source=original&style=neutral/,
+    /#library\?lang=zh-CN&source=open-source&style=motion-neutral/,
   );
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(before);
   await activatePrimary(page, "library");
@@ -231,7 +231,7 @@ test("Mobile navigation restores combined filters and original compositions rema
   await page.goto("#explore?lang=en&source=original&q=Local%20file");
   await expect(
     page.locator('[data-resource="component:atlas-upload"]'),
-  ).toBeVisible();
+  ).toHaveCount(0);
   await page.goto("#explore?lang=en&source=open-source&q=Local%20file");
   await expect(
     page.locator('[data-resource="component:atlas-upload"]'),
@@ -318,11 +318,12 @@ test("Every added resource copies its own prompt in the selected language", asyn
       ].includes(r.id),
   );
   expect(added).toHaveLength(13);
+  await page.addInitScript((ids) => localStorage.setItem("design-atlas-favorites", JSON.stringify(ids)),
+    added.filter((r) => !isListed(r)).map((r) => `component:${r.id}`));
   for (const lang of ["en", "zh-CN"])
     for (const r of added) {
-      await page.goto(
-        `#explore?lang=${lang}&q=${encodeURIComponent(r.name[lang])}`,
-      );
+      const view = isListed(r) ? "explore" : "favorites";
+      await page.goto(`#${view}?lang=${lang}&q=${encodeURIComponent(r.name[lang])}`);
       await copyCardPrompt(
         page,
         page.locator(`[data-resource="${r.type}:${r.id}"]`),
@@ -330,6 +331,6 @@ test("Every added resource copies its own prompt in the selected language", asyn
       await expect
         .poll(() => page.evaluate(() => navigator.clipboard.readText()))
         .toBe(resourcePrompt(r, lang));
-      await expect(page).toHaveURL(/#explore/);
+      await expect(page).toHaveURL(new RegExp("#" + view));
     }
 });

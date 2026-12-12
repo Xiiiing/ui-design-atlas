@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createSearchIndex, rankSearch } from "../../search.js";
-import { resources, searchResources } from "../../catalog.js";
+import { listedResources, resources, searchResources } from "../../catalog.js";
 
 test("Exact bilingual names outrank partial names, aliases and descriptions; ties remain stable", () => {
   const rows = [
@@ -37,7 +37,7 @@ test("Catalog searches preserve aliases, all-word matching, candidate filters an
   assert.ok(
     searchResources("antd", candidates).every((r) => candidates.includes(r)),
   );
-  assert.deepEqual(searchResources("  "), resources);
+  assert.deepEqual(searchResources("  "), listedResources);
   assert.deepEqual(searchResources("button"), searchResources("button"));
 });
 
@@ -80,7 +80,7 @@ test("Bilingual labels find the members of every visual, purpose and interaction
     ["interactions", "interactions"],
   ]) {
     for (const [id, labels] of Object.entries(taxonomy[facet])) {
-      const members = resources.filter((resource) =>
+      const members = listedResources.filter((resource) =>
         resource[field].includes(id),
       );
       for (const label of labels) {
@@ -93,7 +93,7 @@ test("Bilingual labels find the members of every visual, purpose and interaction
     }
   }
   assert.deepEqual(
-    searchResources("编辑式 card")
+    searchResources("编辑式 card", resources)
       .filter((r) => r.type === "component")
       .map((r) => r.id),
     ["folio-card", "folio-pricing"],

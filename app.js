@@ -24,7 +24,7 @@ import {
   findResource,
   resourcePreview,
   resourcePrompt,
-  resources,
+  listedResources,
   getCase,
 } from "./catalog.js";
 import { createLiveCards } from "./live-cards.js";
@@ -643,7 +643,7 @@ document.addEventListener("click", async (e) => {
         ? (() => {
             return filtered(parseHash(appState.originBrowse.hash));
           })()
-        : resources;
+        : listedResources;
     const i = list.findIndex(
       (r) => key(r) === key(appState.detailResource || appState.selected || r),
     );
