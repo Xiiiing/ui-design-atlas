@@ -29,7 +29,6 @@ const assets = [
   "preview.html",
   "component-preview.html",
   "styles.css",
-  "market.css",
   "components.css",
   "preview.css",
   "app.js",
@@ -67,7 +66,13 @@ await cp(path.join(root, "assets"), path.join(out, "assets"), {
   recursive: true,
 });
 const bundle = await build({
-  entryPoints: { "atlas-shell": path.join(root, "app.js") },
+  entryPoints: {
+    "atlas-shell": path.join(root, "app.js"),
+    market: path.join(root, "market.css"),
+  },
+  outbase: root,
+  assetNames: "[dir]/[name]",
+  loader: { ".woff2": "file", ".svg": "file" },
   bundle: true,
   charset: "utf8",
   format: "esm",

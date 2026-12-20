@@ -1,5 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import {
+  componentKinds,
+  componentKind,
+} from "../../atlas/library-classification.js";
 import { resources, searchResources } from "../../catalog.js";
 import {
   filterResources,
@@ -152,4 +156,36 @@ test("Each comparison contains one pattern across the four original cases", asyn
     for (const item of matches) compared.add(item);
   }
   assert.equal(compared.size, 32);
+});
+
+test("Concrete control types partition the public library and ignore their own selection in counts", () => {
+  const library = route("library");
+  const find = (values) =>
+    filterResources(resources, library, new Set(), values);
+  const grouped = Object.keys(componentKinds).flatMap((kind) => {
+    const items = find({ kind });
+    assert.ok(items.length, kind);
+    return items;
+  });
+  assert.deepEqual(
+    grouped.map((r) => r.id).sort(),
+    find({})
+      .map((r) => r.id)
+      .sort(),
+  );
+  for (const q of ["开关", "Switch", "toggle switch"])
+    assert.deepEqual(find({ q }), find({ kind: "switches" }));
+  assert.ok(find({ q: "按钮" }).every((r) => componentKind(r) === "buttons"));
+  const counts = facetCounts(
+    resources,
+    library,
+    new Set(),
+    { purpose: "input", kind: "switches" },
+    "kind",
+  );
+  assert.equal(
+    counts.get("buttons"),
+    find({ kind: "buttons", purpose: "input" }).length,
+  );
+  assert.equal(counts.get("all"), find({ purpose: "input" }).length);
 });

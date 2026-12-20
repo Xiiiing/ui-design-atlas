@@ -16,17 +16,17 @@ import { createMotionPreviews, hasMotionPreview } from "./component-motion.js";
 /** @typedef {import("./types").BaseDependencies & {saveButton:(resource:Resource)=>string}} Dependencies */
 
 const examples = [
-  "ui-moments-detent-dial",
-  "bencho-context-meter",
-  "cmdk-workspace-command",
-  "magicui-meteors",
   "effect-atlas-pixel-wipe-button",
-  "tabler-icon-browser",
-  "bencho-slide-confirm",
-  "magicui-marquee",
+  "bencho-context-meter",
+  "ui-moments-ink-switch",
+  "ui-moments-detent-dial",
   "beui-expandable-tabs",
+  "bencho-slide-confirm",
+  "cmdk-workspace-command",
+  "tabler-icon-browser",
   "antd-form",
-  "ui-moments-leaf-tabs",
+  "magicui-meteors",
+  "magicui-marquee",
   "magicui-border-beam",
   "antd-table",
   "shadcn-admin-trend-chart",
@@ -106,7 +106,7 @@ export function renderGallery(
   items,
   { purpose, searching, platform, demo, total, more },
 ) {
-  const { l, t } = dependencies;
+  const { l, t, href } = dependencies;
   const linked = demo && items.find((item) => item.id === demo);
   const focusLinked = !results.dataset.componentGallery && !history.state?.browse;
   results.dataset.componentGallery = "true";
@@ -136,6 +136,9 @@ export function renderGallery(
               <span class="component-try-label" data-try-open>${t("试用", "Try")}${icon("arrow-down")}</span>
               <span class="component-try-label" data-try-close>${t("收起", "Close")}${icon("x")}</span>
             </button>
+            <a class="component-source" data-open="${key(item)}" data-viewer-tab="code"
+              aria-label="${esc(t(`查看${l(item.name)}的源码`, `Source for ${l(item.name)}`))}"
+              href="${href(item.type, item.id, { tab: "code" })}">${icon("code-xml")}${t("源码", "Code")}</a>
             ${hasMotionPreview(item.id) ? `<div class="component-motion-preview" inert aria-hidden="true" hidden></div>
               <button type="button" class="component-motion-toggle icon-button" hidden></button>` : ""}
             <div class="component-trial" id="component-try-${item.id}" hidden></div>
@@ -189,6 +192,7 @@ export function renderGallery(
       });
     }
     trigger.setAttribute("aria-expanded", String(open));
+    element(".component-source", row).hidden = open;
     panel.hidden = !open;
     if (open) {
       if (!panel.firstElementChild) mountTrial(panel, dependencies, resource);

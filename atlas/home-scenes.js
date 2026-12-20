@@ -1,4 +1,5 @@
 // @ts-check
+import { componentKinds } from "./library-classification.js";
 import { icon } from "../icons.js";
 import { all, element, maybe } from "./dom.js";
 import { mountHomeCarousel, phonePosition } from "./home-carousel.js";
@@ -13,9 +14,9 @@ import { coverURL } from "./resource-views.js";
 const railOffsets = new Map();
 const responsiveCases = ["bloom", "folio"];
 
-/** @param {Screen} screen @param {import("./types").Theme} theme @param {boolean} [priority] */
-function screenshot(screen, theme, priority = false) {
-  return `<img data-cover="${esc(screen.cover)}" src="${esc(coverURL(screen.cover, theme))}" width="${screen.preview.width}" height="${screen.preview.height}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="" draggable="false">`;
+/** @param {Screen} screen @param {import("./types").Theme} theme @param {"high"|"lazy"|"deferred"} [priority] */
+function screenshot(screen, theme, priority = "deferred") {
+  return `<img data-cover="${esc(screen.cover)}" ${priority === "deferred" ? 'data-deferred' : `src="${esc(coverURL(screen.cover, theme))}"`} width="${screen.preview.width}" height="${screen.preview.height}" ${priority === "high" ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="" draggable="false">`;
 }
 
 /** @param {Screen} screen */
@@ -60,7 +61,7 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }, col
       data-caption="${esc(caption)}" data-case-title="${esc(title(system))}"
       ${caseLink(system, screen, "feature", responsive)} aria-label="${esc(label)}"
       ${selected ? "" : 'tabindex="-1" aria-hidden="true"'} draggable="false">
-      ${screenshot(screen, theme, selected)}
+      ${screenshot(screen, theme, selected ? "high" : "lazy")}
     </a>`;
   }
 
@@ -100,6 +101,9 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }, col
           <input type="search" name="q" aria-label="${t("搜索组件", "Search components")}" placeholder="${t("搜索组件、动效或组件库", "Search components")}">
           <button type="submit" aria-label="${t("搜索", "Search")}">${icon("arrow-right")}</button>
         </form>
+        <div class="home-kinds">${["buttons", "switches", "cards", "text"].map((kind) =>
+          `<a href="${href("library", "", { kind })}">${t(...componentKinds[kind])}</a>`
+        ).join("")}</div>
         <div class="home-hero-actions">
           <a href="${href("library")}">${t("浏览组件库", "Explore components")} ${icon("arrow-right")}</a>
           <button type="button" data-home-browse aria-label="${t("浏览精选案例", "Browse featured cases")}">${t("浏览精选案例", "Featured cases")} ${icon("arrow-down")}</button>
@@ -147,6 +151,18 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }, col
 
 /** @param {HTMLElement} main @param {MediaQueryList} canAnimate @param {AbortSignal} signal */
 export function mountHomeScenes(main, canAnimate, signal) {
+  // Native lazy loading fetches the next several chapters even on a phone.
+  const covers = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || !(target instanceof HTMLImageElement)) continue;
+      const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      target.src = coverURL(target.dataset.cover || "", theme);
+      target.removeAttribute("data-deferred");
+      covers.unobserve(target);
+    }
+  }, { rootMargin: "240px" });
+  for (const image of all("img[data-deferred]", main)) covers.observe(image);
+  signal.addEventListener("abort", () => covers.disconnect(), { once: true });
   const origin = history.state?.browse?.workflowFocus;
   const carousel = maybe(".home-hero-carousel", main);
   if (carousel) mountHomeCarousel(carousel, canAnimate, signal, origin);

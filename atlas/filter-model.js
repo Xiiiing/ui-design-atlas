@@ -1,6 +1,7 @@
 // @ts-check
 import {
   componentPurpose,
+  componentKind,
   designScope,
   resourcePlatforms,
 } from "./library-classification.js";
@@ -17,6 +18,7 @@ export const selections = (value) =>
   (value || "").split(",").filter((v) => v && v !== "all");
 /** @type {Record<string,(resource:Resource)=>readonly string[]>} */
 export const facetValues = {
+  kind: (r) => [componentKind(r)],
   purpose: (r) => [componentPurpose(r)],
   scope: (r) => [designScope(r)],
   platform: resourcePlatforms,
@@ -98,17 +100,32 @@ export function comparisonFor(route, values) {
   }
   return choice;
 }
-/** @param {Resource} item @param {Record<string,string>} values @param {string} [omit] */
-function matchesFacets(item, values, omit = "") {
-  return Object.entries(facetValues).every(([name, get]) => {
+/** @param {Record<string,string>} values @param {string} [omit] */
+function facetMatcher(values, omit = "") {
+  const checks = Object.entries(facetValues).flatMap(([name, get]) => {
     const selected = selections(values[name]);
-    return (
-      name === omit ||
-      !selected.length ||
-      selected.some((v) => get(item).includes(v))
-    );
+    if (name === omit || !selected.length) return [];
+    return [
+      (/** @type {Resource} */ item) => {
+        const tags = get(item);
+        return selected.some((v) => tags.includes(v));
+      },
+    ];
   });
+  return (/** @type {Resource} */ item) => checks.every((check) => check(item));
 }
+
+// Resolve exact control names before fuzzy matching descriptions or legacy tags.
+const controlNames = new Map([
+  ["按钮", "buttons"],
+  ["button", "buttons"],
+  ["buttons", "buttons"],
+  ["开关", "switches"],
+  ["switch", "switches"],
+  ["switches", "switches"],
+  ["toggle", "switches"],
+  ["toggle switch", "switches"],
+]);
 
 // An unlisted item can be opened via a saved trial URL, even when the public
 // query is empty. Keep it separate from ordinary results and their counts.
@@ -116,7 +133,7 @@ function matchesFacets(item, values, omit = "") {
 export function sharedTrial(values) {
   if (!values.demo) return;
   const item = findResource(values.demo, "component");
-  if (item && !isListed(item) && matchesFacets(item, values))
+  if (item && !isListed(item) && facetMatcher(values)(item))
     return searchResources(values.q || "", [item])[0];
 }
 
@@ -134,9 +151,15 @@ export function filterResources(
     collection = values.collection
       ? new Set(collectionResources(values.collection).map((r) => r.id))
       : null;
+  const matches = facetMatcher(values, omit);
+  const kind =
+    route.view === "library" && !compare
+      ? controlNames.get(values.q?.trim().toLowerCase() || "")
+      : undefined;
   return searchResources(
-    values.q || "",
+    kind ? "" : values.q || "",
     resources.filter((r) => {
+      if (kind && componentKind(r) !== kind) return false;
       if (route.view === "library" && designScope(r)) return false;
       if (route.view === "designs" && !designScope(r)) return false;
       if (compare) {
@@ -156,14 +179,21 @@ export function filterResources(
         (type === "motion" ? !r.motion : r.type !== type)
       )
         return false;
-      return matchesFacets(r, values, omit);
+      return matches(r);
     }),
   );
 }
 /** @param {Resource[]} resources @param {Route} route @param {ReadonlySet<string>} favorites @param {Record<string,string>} values @param {string} facet */
 export function facetCounts(resources, route, favorites, values, facet) {
-  const pool = filterResources(resources, route, favorites, values, facet),
-    counts = new Map([["all", pool.length]]);
+  return countFacet(
+    filterResources(resources, route, favorites, values, facet),
+    facet,
+  );
+}
+
+/** @param {Resource[]} pool @param {string} facet */
+export function countFacet(pool, facet) {
+  const counts = new Map([["all", pool.length]]);
   for (const r of pool)
     for (const value of facet === "type"
       ? [r.type, ...(r.motion ? ["motion"] : [])]

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" fill="none" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="ink">
+      <stop stop-color="#446aff" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#5e7cff" stop-opacity=".7"/>
+      <stop offset=".62" stop-color="#8acaff"/>
+      <stop offset="1" stop-color="#9a7dff" stop-opacity=".45"/>
+    </linearGradient>
+    <path id="curve" d="M0 300C400 600 398 -160 772 126S1100 355 1350 -30"/>
+    <g id="fan">
+      <use href="#curve"/>
+      <use href="#curve" transform="rotate(1 700 180)"/>
+      <use href="#curve" transform="rotate(2 700 180)"/>
+      <use href="#curve" transform="rotate(3 700 180)"/>
+      <use href="#curve" transform="rotate(4 700 180)"/>
+      <use href="#curve" transform="rotate(5 700 180)"/>
+    </g>
+  </defs>
+  <g stroke="url(#ink)" stroke-width="1.25">
+    <use href="#fan" transform="rotate(-18 700 180)"/>
+    <use href="#fan" transform="rotate(-12 700 180)"/>
+    <use href="#fan" transform="rotate(-6 700 180)"/>
+    <use href="#fan"/>
+    <use href="#fan" transform="rotate(6 700 180)"/>
+    <use href="#fan" transform="rotate(12 700 180)"/>
+    <use href="#fan" transform="rotate(18 700 180)"/>
+    <use href="#fan" transform="rotate(24 700 180)"/>
+  </g>
+</svg>

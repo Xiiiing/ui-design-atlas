@@ -108,14 +108,14 @@ export function mountHome(
       )
     : 0;
   /** @param {string[]} ids */
-  function componentCards(ids) {
+  function componentCards(ids, defer = false) {
     return ids.flatMap((id) => {
       const resource = library.find((item) => item.id === id);
       if (!resource) return [];
       const purpose = componentPurpose(resource);
       const source = resourceSource(resource).name;
       return `<li><a href="${href("library", "", { purpose, demo: id })}">
-        <img data-cover="${esc(resource.cover)}" src="${esc(coverURL(resource.cover, shellTheme()))}" width="${resource.preview.width}" height="${resource.preview.height}" alt="" loading="lazy" decoding="async">
+        <img data-cover="${esc(resource.cover)}" ${defer ? "data-deferred" : `src="${esc(coverURL(resource.cover, shellTheme()))}"`} width="${resource.preview.width}" height="${resource.preview.height}" alt="" loading="lazy" decoding="async">
         <span class="home-component-caption"><span><small>${esc(source)}</small><strong>${esc(l(resource.name))}</strong></span>${icon("arrow-up-right")}</span>
       </a></li>`;
     }).join("");
@@ -170,7 +170,7 @@ export function mountHome(
       <h2 id="home-components-title" tabindex="-1">${t("精选组件", "Featured components")}</h2>
       <a href="${href("library")}">${t("浏览组件库", "Browse components")} ${icon("arrow-up-right")}</a>
     </header>
-    <ul>${componentCards(featuredComponents)}</ul>
+    <ul>${componentCards(featuredComponents, true)}</ul>
   </section>`}`;
 
   const root = element(".exhibit", main);

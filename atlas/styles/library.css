@@ -537,3 +537,135 @@
     white-space: nowrap;
   }
 }
+
+/* The index stays available while scanning previews. */
+.kind-picker:not([hidden]) {
+  display: flex;
+  gap: 4px;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 3px;
+  margin: -3px -3px 12px;
+}
+.kind-picker button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  gap: 10px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted-text);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: start;
+}
+.kind-picker svg { width: 18px; height: 18px; flex: none; }
+.kind-picker span {
+  margin-left: auto;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.kind-picker button:disabled { opacity: .48; cursor: default; }
+.kind-picker button:enabled:hover { background: var(--panel); color: var(--atlas-blue); }
+.kind-picker button[aria-pressed="true"] {
+  background: var(--atlas-tint);
+  color: var(--atlas-blue);
+  font-weight: 600;
+}
+@media (min-width: 1060px) {
+  #collection:has(.kind-picker:not([hidden])) {
+    display: grid;
+    grid-template-columns: 202px minmax(0, 1fr);
+    column-gap: clamp(18px, 2vw, 32px);
+    align-items: start;
+  }
+  .kind-picker {
+    position: sticky;
+    top: 76px;
+    flex-direction: column;
+    max-height: calc(100dvh - 96px);
+  }
+  .kind-picker button:first-child { margin-bottom: 8px; }
+  #collection:has(.kind-picker) #filters { grid-column: 1 / -1; }
+}
+@media (max-width: 1059px) {
+  .kind-picker:not([hidden]) {
+    scrollbar-width: none;
+    overscroll-behavior-inline: contain;
+  }
+  .kind-picker button {
+    min-height: 44px;
+    gap: 6px;
+    background: var(--panel);
+  }
+}
+#main.atlas-gallery:has(#filters .library-intro) { padding-top: clamp(12px, 1.8vw, 28px); }
+.library-title h1, .gallery-heading > h1, .home-hero h1 {
+  display: inline-block;
+}
+.library-title h1::after, .gallery-heading > h1::after, .home-hero h1::after {
+  content: "";
+  display: inline-block;
+  width: .17em;
+  height: .17em;
+  border-radius: 50%;
+  margin-inline-start: .08em;
+  background: var(--atlas-blue);
+}
+.library-intro {
+  isolation: isolate;
+  position: relative;
+  padding: 22px 32px;
+  border-radius: 20px;
+  background: radial-gradient(ellipse 48% 170% at 58% 110%, #284ce1, transparent),
+    linear-gradient(112deg, #101321 18%, #152455 61%, #221c40);
+  color: white;
+}
+.library-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: url("../../assets/atlas-lines.svg") center / 100% 165% no-repeat;
+  opacity: .66;
+}
+.library-title a, .library-title a:hover, .library-search-suggestions button,
+.library-search-suggestions button:hover { color: #eef2ff; font-weight: 500; }
+.library-title h1::after, .home-hero h1::after { background: #7da9ff; }
+.library-intro :focus-visible { outline-color: #a9c7ff; }
+@media (max-width: 960px) {
+  .library-intro { padding: 12px 16px; }
+}
+@media (max-width: 630px) {
+  .library-intro { padding: 6px 10px 10px; border-radius: 16px; }
+  .library-title { padding-inline: 4px; }
+}
+.library-intro .market-search {
+  border-radius: 16px;
+  box-shadow: 0 3px 10px #00000006;
+}
+.library-intro .market-search:focus-within { outline: 2px solid var(--atlas-blue); }
+.library-intro .market-search button {
+  background: #164fe6;
+  color: white;
+  border-radius: 10px;
+}
+.library-intro .market-search button:hover { background: #103cb2; }
+@media (max-width: 630px) {
+  .library-intro { margin-bottom: 8px; }
+  .library-intro:not(:focus-within) .library-search-suggestions { display: none; }
+  .library-browse-tools { margin-bottom: 8px; }
+  .kind-picker:not([hidden]) { margin-bottom: 8px; }
+  .library-title h1:lang(en) { font-size: clamp(20px, 6vw, 24px); }
+  .library-intro .market-search input::placeholder { font-size: 14px; }
+}
+
+.kind-picker + #results { scroll-margin-top: 76px; }
+/* Reserve space before the gallery module arrives so the footer never flashes. */
+.kind-picker + #results[data-loading="true"]:has(> p[role="status"]) {
+  min-height: 100svh;
+}

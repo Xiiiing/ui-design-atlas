@@ -881,6 +881,7 @@ render();
 window.addEventListener("atlas:shell-theme", () => {
   liveCards.configure();
   all("img[data-cover]").forEach((img) => {
+    if (img.hasAttribute("data-deferred")) return;
     const url = coverURL(img.dataset.cover || "", shellTheme());
     const source = img.parentElement?.querySelector("source");
     if (source) source.srcset = coverSrcset(url);
