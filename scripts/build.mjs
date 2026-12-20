@@ -25,14 +25,9 @@ const out = path.join(root, "dist");
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 const assets = [
-  "preview.html",
-  "component-preview.html",
   "styles.css",
-  "components.css",
-  "preview.css",
   "app.js",
   "icons.js",
-  "data.js",
   "catalog.js",
   "guidance-catalog.js",
   "guidance-registry.js",
@@ -42,12 +37,6 @@ const assets = [
   "preview-covers.js",
   "resource-tags.js",
   "live-cards.js",
-  "components.js",
-  "preview.js",
-  "component-preview.js",
-  "legacy-i18n.js",
-  "legacy-theme.js",
-  "legacy-translations.js",
   "favicon.svg",
   "logo.svg",
   "logo-reverse.svg",

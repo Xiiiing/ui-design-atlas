@@ -11,7 +11,6 @@ import { observeCovers } from "./resource-views.js";
 /** @typedef {Pick<import("./types").BaseDependencies, "t" | "l" | "href">} HomeDependencies */
 /** @type {Map<string, number>} */
 const railOffsets = new Map();
-const responsiveCases = ["bloom", "folio"];
 
 /** @param {Screen} screen */
 function screenshot(screen) {
@@ -24,40 +23,27 @@ const isPortrait = ({ preview }) => preview.height > preview.width;
 /** @param {System[]} systems @param {(system:System)=>string} title @param {HomeDependencies} deps
  * @param {{total:number;trials:string}} collection */
 export function renderHomeScenes(systems, title, { t, l, href }, collection) {
-  const phones = systems.filter((system) => system.pages.some(isPortrait));
-  const phoneScreens = phones.flatMap((system) =>
+  const heroScreens = systems.flatMap((system) =>
     system.pages.filter(isPortrait).map((screen) => ({ system, screen, caption: l(screen.name) })),
   );
-  const heroScreens = [
-    ...phoneScreens.map((entry) => ({ ...entry, responsive: false })),
-    ...responsiveCases.flatMap((id) => {
-      const system = systems.find(({ resource }) => resource.id === id);
-      const home = system?.pages.find((page) => page.key === "home");
-      if (!system || !home) return [];
-      return [{
-        system,
-        screen: { ...home, cover: `./assets/home/${id}-phone.png`, preview: { width: 375, height: 812 } },
-        caption: l(home.name),
-        responsive: true,
-      }];
-    }),
-  ];
   const initial = Math.min(1, heroScreens.length - 1);
 
-  /** @param {System} system @param {Screen} screen @param {string} origin @param {boolean} [responsive] */
-  function caseLink(system, screen, origin, responsive = false) {
-    const id = system.resource.id;
-    return `href="${href("case", id, { page: screen.key, ...(responsive ? { size: "phone" } : {}) })}" data-open="case:${id}" data-case-page="${screen.key}" data-workflow-link="home-${origin}-${id}-${screen.key}"${responsive ? ' data-viewer-size="phone"' : ""}`;
+  /** @param {System} system @param {Screen} screen @param {string} origin */
+  function caseLink(system, screen, origin) {
+    const { id, type } = system.resource;
+    const page = type === "case" ? screen.key : "";
+    const url = href(type, id, page ? { page } : {});
+    return `href="${esc(url)}" data-open="${type}:${id}"${page ? ` data-case-page="${page}"` : ""} data-workflow-link="home-${origin}-${id}-${screen.key}"`;
   }
 
   /** @param {(typeof heroScreens)[number]} entry @param {number} index */
-  function heroSlide({ system, screen, caption, responsive }, index) {
+  function heroSlide({ system, screen, caption }, index) {
     const selected = index === initial;
     const position = phonePosition(index, initial, heroScreens.length);
-    const label = t("打开界面：", "Open screen: ") + (responsive ? `${title(system)} · ${caption}` : caption);
+    const label = t("打开界面：", "Open screen: ") + caption;
     return `<a class="home-hero-device home-phone-frame" data-hero-slide data-position="${position}"
       data-caption="${esc(caption)}" data-case-title="${esc(title(system))}"
-      ${caseLink(system, screen, "feature", responsive)} aria-label="${esc(label)}"
+      ${caseLink(system, screen, "feature")} aria-label="${esc(label)}"
       ${selected ? "" : 'tabindex="-1" aria-hidden="true"'} draggable="false">
       ${screenshot(screen)}
     </a>`;
@@ -76,7 +62,7 @@ export function renderHomeScenes(systems, title, { t, l, href }, collection) {
       </header>
       <ul class="home-rail-track" id="home-rail-track-${id}" role="list" tabindex="0" aria-labelledby="home-rail-title-${id}">
         ${entries.map(({ system, screen, caption }) => `<li><a ${caseLink(system, screen, `rail-${id}`)} draggable="false">
-          <span class="home-rail-media">${screenshot(screen)}</span>
+          <span class="home-rail-media"><span class="window-chrome" aria-hidden="true"></span>${screenshot(screen)}</span>
           <span class="home-rail-caption"><strong>${esc(caption)}</strong>${icon("arrow-up-right")}</span>
         </a></li>`).join("")}
       </ul>
@@ -131,7 +117,7 @@ export function renderHomeScenes(systems, title, { t, l, href }, collection) {
         </div>
       </section>` : ""}
     </div>
-    ${rail("wide", t("网页与桌面端", "Web and desktop"), t("从产品首页到管理后台", "From landing pages to admin dashboards"), systems.flatMap((system) => {
+    ${rail("wide", t("网页与桌面端", "Web and desktop"), t("从产品介绍到团队工作台", "From product pages to team dashboards"), systems.flatMap((system) => {
       const screen = system.pages.find((page) => !isPortrait(page));
       return screen ? [{ system, screen, caption: title(system) }] : [];
     }))}
@@ -150,6 +136,11 @@ export function mountHomeScenes(main, canAnimate, signal) {
     : undefined;
   const carousel = maybe(".home-hero-carousel", main);
   if (carousel) mountHomeCarousel(carousel, canAnimate, signal, origin);
+  const styles = element(".style-paths", main);
+  styles.addEventListener("focusin", (event) => {
+    if (styles.scrollWidth > styles.clientWidth && event.target instanceof HTMLAnchorElement)
+      event.target.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+  }, { signal });
   const cases = element("#home-cases-title", main);
   element("[data-home-browse]", main).addEventListener("click", () => {
     cases.focus({ preventScroll: true });

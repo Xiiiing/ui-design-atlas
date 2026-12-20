@@ -545,19 +545,5 @@
     "public/galaxy/upstream/Inputs/seyed-mohsen-mousavi_average-elephant-52.html",
     "public/galaxy/orbit-key/index.html",
     "public/galaxy/upstream/Buttons/MuhammadHasann_old-wombat-33.html"
-  ],
-  "original": [
-    "preview.html",
-    "preview.js",
-    "preview.css",
-    "component-preview.html",
-    "component-preview.js",
-    "components.js",
-    "components.css",
-    "data.js",
-    "legacy-i18n.js",
-    "legacy-translations.js",
-    "legacy-theme.js",
-    "favicon.svg"
   ]
 }

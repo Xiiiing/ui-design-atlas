@@ -35,7 +35,7 @@ test("Favorites retain UI keys, v1 atomic import and v2 mixed identity validatio
     favorites: [
       "guidance:animate",
       "tool:element-plus",
-      "component:folio-form",
+      "component:galaxy-username",
     ],
   };
   assert.deepEqual(
@@ -61,7 +61,7 @@ test("Favorites retain UI keys, v1 atomic import and v2 mixed identity validatio
     { ...v2, favorites: [...v2.favorites, "guidance:missing"] },
   ])
     assert.throws(() =>
-      importFavorites(JSON.stringify(value), new Set(["case:folio"])),
+      importFavorites(JSON.stringify(value), new Set(["case:screenbench-pureai"])),
     );
 });
 test("Draft parsing rejects stale selections without losing valid text and never creates unresolved placeholders", () => {
@@ -74,7 +74,7 @@ test("Draft parsing rejects stale selections without losing valid text and never
       design: "missing",
       skills: ["animate", "missing", "animate"],
       checks: ["responsive-review"],
-      reference: "case:folio:extra",
+      reference: "case:screenbench-pureai:extra",
     }),
   );
   assert.equal(d.requirements, "My site");
@@ -124,7 +124,7 @@ test("Composition preserves constraints/order and separates chat notes from full
   );
   assert.throws(() =>
     composePrompt(
-      { ...d, reference: "component:folio-form" },
+      { ...d, reference: "component:galaxy-username" },
       "en",
       details,
       undefined,

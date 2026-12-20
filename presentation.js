@@ -2,7 +2,6 @@
 import discovery from "./content/discovery.json?registry" with { type: "json" };
 // Capability overrides describe demo space, not the upstream component's type.
 const canvasComponents = new Set([
-  "folio-card",
   "fluent-dialog",
   "fluent-toast",
   "antd-form",
@@ -33,7 +32,7 @@ export function resourcePresentation(resource, context = "card") {
   const mode = experienceMode(resource);
   const canvasCard = context === "card" && mode === "canvas";
   const control = !wide && resource.category === "buttons";
-  const tallCard = resource.kind === "pricing" || resource.id === "folio-card";
+  const tallCard = resource.kind === "pricing";
   const compactCanvas = [
     "bencho-context-meter",
     "watermelon-frequency-selector",

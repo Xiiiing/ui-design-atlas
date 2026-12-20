@@ -189,6 +189,7 @@ test("Viewer theme defaults to shell, permits local changes and resynchronizes o
     /dark/,
   );
   await page.emulateMedia({ colorScheme: "light" });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.emulateMedia({ colorScheme: "dark" });
   await expect(frameTheme(page.frameLocator("#case-preview"))).toHaveClass(
     /dark/,

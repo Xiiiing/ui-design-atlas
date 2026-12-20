@@ -155,15 +155,15 @@ try {
   });
   const page = await context.newPage();
   const pause = () => page.waitForTimeout(550);
-  await page.goto(base + "#components?lang=en&category=buttons");
-  const card = page.locator('[data-resource="component:folio-button"]');
+  await page.goto(base + "#components?lang=en&category=buttons&compare=buttons");
+  const card = page.locator('[data-resource="component:galaxy-synthwave"]');
   await card.scrollIntoViewIfNeeded();
   await card.locator("[data-start-preview]").click();
   await expect(card).toHaveClass(/is-live/);
   await pause();
   await card
     .frameLocator("iframe")
-    .locator("[data-demo-action]")
+    .locator("button.container")
     .first()
     .click();
   await pause();
@@ -213,18 +213,13 @@ try {
     recordVideo: { dir: out, size: { width: 375, height: 1000 } },
   });
   const mobile = await touch.newPage();
-  await mobile.goto(base + "#components?lang=en&category=forms&q=folio");
-  const form = mobile.locator('[data-resource="component:folio-form"]');
+  await mobile.goto(base + "#components?lang=en&category=forms&q=username");
+  const form = mobile.locator('[data-resource="component:galaxy-username"]');
   await form.locator("[data-start-preview]").click();
   await expect(form).toHaveClass(/is-live/);
-  await form
-    .frameLocator("iframe")
-    .locator("input[type=email]")
-    .fill("demo@example.com");
-  await form.frameLocator("iframe").locator("button[type=submit]").tap();
-  await expect(
-    form.frameLocator("iframe").locator(".s-feedback"),
-  ).not.toBeEmpty();
+  const username = form.frameLocator("iframe").locator("#username");
+  await username.fill("demo@example.com");
+  await expect(username).toHaveValue("demo@example.com");
   await mobile.waitForTimeout(650);
   await form.locator(".asset-actions [data-details]").tap();
   await expect(mobile.locator("#inspector")).toBeVisible();

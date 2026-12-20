@@ -1,10 +1,11 @@
 // @ts-check
-import { findResource, getCase, listedResources, resourceSource } from "../catalog.js";
+import { findResource, listedResources, resourceSource } from "../catalog.js";
 import { setFieldValue } from "../shell/controls.tsx";
 import { icon } from "../icons.js";
 import { all, element } from "./dom.js";
 import { escapeHTML as esc } from "./html.js";
 import { mountWall, renderWall } from "./home-wall.js";
+import { styleArt } from "./style-art.js";
 import { promptArt } from "./prompt-art.js";
 import { guidance } from "../guidance-catalog.js";
 import { mountHomeScenes, renderHomeScenes } from "./home-scenes.js";
@@ -16,11 +17,11 @@ import { coverURL, key } from "./resource-views.js";
 
 const featuredSystems = [
   "shadcn-admin",
-  "orbit",
   "screenbench-pureai",
-  "bloom",
-  "forma",
-  "folio",
+  "shadcn-dashboard-01",
+  "atlas-product-page",
+  "atlas-file-workspace",
+  "atlas-onboarding-page",
 ];
 
 /** @param {import("./types").Resource} resource */
@@ -47,17 +48,11 @@ function exhibitItem(resource) {
 }
 const defaultSystem = "screenbench-pureai";
 const library = listedResources.filter((resource) => !designScope(resource));
-const styleSamples = {
-  natural: "galaxy-sky-switch",
-  technology: "galaxy-synthwave",
-  editorial: "galaxy-mosaic",
-  enterprise: "antd-table",
-  minimal: "magicui-ripple-button",
-};
+const featuredStyles = ["natural", "technology", "editorial", "enterprise", "minimal"];
 const featuredComponents = [
   "tabler-icon-browser",
   "ui-moments-detent-dial",
-  "bencho-context-meter",
+  "galaxy-saturn",
 ];
 
 /** @param {number} index @param {number} count */
@@ -80,7 +75,7 @@ export function mountHome(
   const systems = items
     ? items.map(exhibitItem)
     : featuredSystems.flatMap((id) => {
-        const resource = getCase(id);
+        const resource = findResource(id);
         return resource ? [exhibitItem(resource)] : [];
       });
   /** @param {{resource:import("./types").Resource}} system */
@@ -95,7 +90,7 @@ export function mountHome(
   const platform = items && params.get("platform");
   const preferred =
     platform === "web"
-      ? "bloom"
+      ? "shadcn-dashboard-01"
       : platform === "desktop"
         ? "shadcn-admin"
         : defaultSystem;
@@ -122,7 +117,7 @@ export function mountHome(
       const purpose = componentPurpose(resource);
       const source = resourceSource(resource).name;
       return `<li data-poster="${id}"><a href="${href("library", "", { purpose, demo: id })}">
-        <img data-cover="${esc(resource.cover)}" data-deferred width="${resource.preview.width}" height="${resource.preview.height}" alt="" loading="lazy" decoding="async">
+        <span class="home-sample"><img data-cover="${esc(resource.cover)}" data-deferred width="${resource.preview.width}" height="${resource.preview.height}" alt="" loading="lazy" decoding="async"></span>
         <span class="home-component-caption"><span><small>${esc(source)}</small><strong>${esc(l(resource.name))}</strong></span>${icon("arrow-up-right")}</span>
       </a></li>`;
     }).join("");
@@ -182,12 +177,10 @@ export function mountHome(
   </section>
   <section class="home-collection home-paths" data-home-panel="paths">
     <header><h2 tabindex="-1">${t("按风格探索","Explore by style")}</h2></header>
-    <div class="style-paths">${Object.entries(styleSamples).map(([visual,id]) => {
-      const item = library.find(r => r.id === id);
-      return item ? `<a href="${href("library","",{visual})}"><img data-cover="${esc(item.cover)}" data-deferred alt=""><strong>${t(...visualStyles[visual])}</strong></a>` : "";
-    }).join("")}</div>
+    <div class="style-paths">${featuredStyles.map((visual) =>
+      `<a href="${href("library", "", { visual })}" data-style-art="${visual}">${styleArt(visual)}<strong>${t(...visualStyles[visual])}${icon("arrow-up-right")}</strong></a>`).join("")}</div>
     <header><h2>${t("设计提示词","Design prompts")}</h2><a href="${href("compose")}">${t("组合提示词","Compose a prompt")}${icon("arrow-up-right")}</a></header>
-    <div class="prompt-paths">${guidance.filter(g=>g.kind==="prompt").map(g=>`<a href="${href("prompts",g.id)}">${promptArt(g.id)}<strong>${esc(l(g.name))}</strong></a>`).join("")}</div>
+    <div class="prompt-paths">${guidance.filter(g=>g.kind==="prompt").map(g=>`<a href="${href("prompts",g.id)}">${promptArt(g.id)}<strong>${esc(l(g.name))}</strong>${icon("arrow-up-right")}</a>`).join("")}</div>
   </section>`}`;
 
   const root = element(".exhibit", main);

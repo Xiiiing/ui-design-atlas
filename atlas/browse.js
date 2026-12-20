@@ -21,7 +21,6 @@ import {
   modeTypes,
   comparisonFor,
   comparisons,
-  comparisonStyles,
   sharedTrial,
 } from "./filter-model.js";
 import {
@@ -277,7 +276,7 @@ export function createBrowse({
     const legacyTypes = () => `<nav class="market-tabs" data-shell-group data-shell-key="market-types" aria-label="${t("资源类型", "Resource types")}">${Object.entries(viewModes).map(([v, labels]) => `<a href="${modeURL(v)}" data-market-mode="${v}" class="${activeMode() === v ? "active" : ""}" ${activeMode() === v ? 'aria-current="page"' : ""}>${t(...labels)}<span>${typeCount(typeCounts, v)}</span></a>`).join("")}</nav>`;
     const galleryFilters = () => `${library
       ? `<header class="gallery-heading library-intro"><div class="library-title"><h1></h1><a></a></div><div class="library-query">${search}<div class="library-search-suggestions"></div></div>${filter}</header>
-      <div class="library-browse-tools" id="library-browse-tools"><p class="compare-description">${t("比较同一组件在四个案例中的设计。", "Explore the same component in four design systems.")}</p><div class="gallery-toolbar">${galleryChoices()}</div>
+      <div class="library-browse-tools" id="library-browse-tools"><p class="compare-description">${t("并排试用不同作品，比较细节与交互。", "Try components side by side and compare their interactions.")}</p><div class="gallery-toolbar">${galleryChoices()}</div>
       <div class="gallery-topline">${platformChoices()}</div></div>`
       : `<header class="gallery-heading"><h1>${t("界面设计", "Interface design")}</h1><p>${t("按平台浏览单页界面和多屏流程。", "Browse individual screens and complete flows by platform.")}</p></header>
       <div class="gallery-topline">${platformChoices()}<div class="gallery-search-tools">${search}${filter}</div></div>
@@ -654,11 +653,6 @@ export function createBrowse({
         ...items.filter((item) => designScope(item) === "case"),
         ...items.filter((item) => designScope(item) !== "case"),
       ];
-    } else if (comparing && !values.q?.trim()) {
-      ordered = items.sort(
-        (a, b) =>
-          comparisonStyles.indexOf(a.styleId) - comparisonStyles.indexOf(b.styleId),
-      );
     }
     const searching = Boolean(values.q?.trim());
     if (layout === "library" && workbench && !searching)

@@ -74,22 +74,22 @@ test("Unchanged previews retain their document, input and frame across search an
   page.on("request", (req) => {
     if (
       req.isNavigationRequest() &&
-      req.url().includes("component-preview.html")
+      req.url().includes("galaxy/username/index.html")
     )
       docs.push(req.url());
   });
-  await page.goto("#components?lang=en&category=forms&compare=forms&q=folio");
-  const card = page.locator('[data-resource="component:folio-form"]');
+  await page.goto("#components?lang=en&category=forms&compare=forms&q=username");
+  const card = page.locator('[data-resource="component:galaxy-username"]');
   await card.locator("[data-start-preview]").click();
   await expect(card).toHaveAttribute("data-preview-state", "ready");
   const frame = card.frameLocator("iframe");
-  await frame.locator("input[type=email]").fill("retain@example.com");
+  await frame.locator("input#username").fill("retain@example.com");
   await card.locator("iframe").evaluate((el) => {
     window.retainedFrame = el;
     window.retainedDocument = el.contentDocument;
   });
   const before = docs.length;
-  for (const q of ["folio form", "FOLIO FORM", "folio"]) {
+  for (const q of ["bold username", "BOLD USERNAME", "username"]) {
     await page.locator("[name=q]").fill(q);
     await expect(page).toHaveURL(
       new RegExp("q=" + q.replaceAll(" ", "\\+"), "i"),
@@ -100,7 +100,7 @@ test("Unchanged previews retain their document, input and frame across search an
     );
   }
   await card.locator("[data-save]").click();
-  await expect(frame.locator("input[type=email]")).toHaveValue(
+  await expect(frame.locator("input#username")).toHaveValue(
     "retain@example.com",
   );
   expect(
@@ -126,8 +126,8 @@ test("Unchanged previews retain their document, input and frame across search an
   expect(await page.evaluate(() => window.retainedFrame.isConnected)).toBe(
     false,
   );
-  await page.locator("[name=q]").fill("folio");
+  await page.locator("[name=q]").fill("username");
   await card.locator("[data-start-preview]").click();
   await expect(card).toHaveAttribute("data-preview-state", "ready");
-  await expect(frame.locator("input[type=email]")).toHaveValue("");
+  await expect(frame.locator("input#username")).toHaveValue("");
 });

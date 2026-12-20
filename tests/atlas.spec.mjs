@@ -81,11 +81,11 @@ test("Market experience preserves filters, navigation context, prompt and source
   await expect(page.locator(".inspector-head h2")).toHaveText("任务管理");
   await page.reload();
   await expect(page.locator(".inspector-head h2")).toHaveText("任务管理");
-  await page.goto("#component/folio-button?lang=en");
+  await page.goto("#component/galaxy-synthwave?lang=en");
   await expect(
     page
       .frameLocator("#case-preview")
-      .getByRole("button", { name: /Start creating/ }),
+      .locator("button.container"),
   ).toBeVisible();
   await page.getByRole("tab", { name: "Code", exact: true }).click();
   await expect(page.locator("#code-text")).toContainText("<!doctype html>");
@@ -385,27 +385,8 @@ test("All eight isolated components load using the same actual page modules", as
   }
   expect(errors).toEqual([]);
 });
-test("Original examples still operate after translation and source download contains runnable files", async ({
-  page,
-}) => {
+test("Admin source download contains runnable files", async ({ page }) => {
   const errors = watch(page);
-  await page.goto("preview.html?style=orbit&page=work&lang=en");
-  await page.getByRole("button", { name: /Create project/ }).click();
-  await page
-    .getByRole("textbox", { name: "Project name", exact: true })
-    .fill("Legacy project");
-  await page
-    .getByRole("button", { name: "Create project", exact: true })
-    .click();
-  await expect(
-    page.getByRole("row").filter({ hasText: "Legacy project" }),
-  ).toHaveCount(1);
-  await page.goto("preview.html?style=bloom&lang=en");
-  await page.getByRole("button", { name: "All", exact: true }).click();
-  await page.getByRole("link", { name: "Curved ceramic vase" }).click();
-  await page.getByRole("button", { name: /Add to bag/ }).click();
-  await page.getByRole("link", { name: "Shopping bag", exact: true }).click();
-  await expect(page.locator(".cart-item")).toHaveCount(1);
   const response = await page.request.get("downloads/shadcn-admin.zip");
   expect(response.ok()).toBe(true);
   expect((await response.body()).subarray(0, 2).toString()).toBe("PK");
@@ -511,7 +492,7 @@ test("Favorites export/import retains legacy and page IDs", async ({
       JSON.stringify({
         format: "ui-design-atlas",
         version: 1,
-        favorites: ["case:folio", "component:orbit-table"],
+        favorites: ["case:screenbench-pureai", "component:antd-table"],
       }),
     ),
   });

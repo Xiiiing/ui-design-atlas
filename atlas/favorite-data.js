@@ -29,6 +29,14 @@ export function readFavorites(text) {
   }
 }
 
+// Only the exact historical keys are safe to skip during an otherwise atomic import.
+const removedKeys = new Set(["folio", "forma", "orbit", "bloom"].flatMap((family) => [
+  "case:" + family,
+  ...["home", "work", "about"].map((page) => "page:" + family + "-" + page),
+  ...["button", "card", "navigation", "form", "pricing", "stats", "table", "dialog"]
+    .map((kind) => "component:" + family + "-" + kind),
+]));
+
 /** @param {string} text @param {Set<string>} current @returns {Set<string>} */
 export function importFavorites(text, current) {
   const data = JSON.parse(text);
@@ -39,11 +47,11 @@ export function importFavorites(text, current) {
     !Array.isArray(data.favorites) ||
     !data.favorites.every(
       (/** @type {unknown} */ value) =>
-        validFavorite(value) &&
+        (validFavorite(value) || (typeof value === "string" && removedKeys.has(value))) &&
         (data.version === 2 || !/^(guidance|tool):/.test(value)),
     )
   ) {
     throw new Error("Invalid favorites backup");
   }
-  return new Set([...current, ...data.favorites]);
+  return new Set([...current, ...data.favorites.filter(validFavorite)]);
 }

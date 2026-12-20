@@ -379,7 +379,7 @@ async function loadCode(resource, scope) {
   try {
     sourceController ||= import("./atlas/source-code.js")
       .then(({ createSourceCode }) =>
-        createSourceCode({ appState, t, l, external }),
+        createSourceCode({ appState, t, external }),
       )
       .catch((error) => {
         sourceController = undefined;

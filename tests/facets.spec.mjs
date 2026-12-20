@@ -7,15 +7,15 @@ test("Style categories combine with type and purpose and persist in links", asyn
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("#components?lang=en&category=cards&compare=cards");
+  await page.goto("#components?lang=en&category=forms&compare=forms");
   await openClassification(page, "visual");
   const styles = page.getByRole("group", { name: "Style", exact: true });
   const editorial = styles.getByRole("button", { name: "Editorial 1" });
-  const natural = styles.getByRole("button", { name: "Natural 1" });
+  const technology = styles.getByRole("button", { name: "Technology 1" });
   const cards = page.locator("#results .asset-card");
   await expect(page.locator("#advanced-filters")).toBeHidden();
   await expect(
-    styles.getByRole("button", { name: "Enterprise 0" }),
+    styles.getByRole("button", { name: "Natural 0" }),
   ).toBeDisabled();
   await editorial.press("Space");
   await expect(editorial).toBeFocused();
@@ -23,11 +23,11 @@ test("Style categories combine with type and purpose and persist in links", asyn
   await expect(cards).toHaveCount(1);
   await expect(cards.first()).toHaveAttribute(
     "data-resource",
-    "component:folio-card",
+    "component:galaxy-username",
   );
-  await natural.click();
+  await technology.click();
   await expect(cards).toHaveCount(2);
-  await expect(page).toHaveURL(/category=cards.*visual=editorial%2Cnatural/);
+  await expect(page).toHaveURL(/category=forms.*visual=editorial%2Ctechnology/);
   await page.reload();
   await expect(page.locator("#advanced-filters")).toBeHidden();
   await openClassification(page, "visual");
@@ -36,12 +36,12 @@ test("Style categories combine with type and purpose and persist in links", asyn
   await page.locator("[data-market-mode=explore]").click();
   await page.goBack();
   await openClassification(page, "visual");
-  await expect(natural).toHaveAttribute("aria-pressed", "true");
+  await expect(technology).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Remove Style: Editorial" }).click();
   await expect(cards).toHaveCount(1);
   await expect(cards.first()).toHaveAttribute(
     "data-resource",
-    "component:bloom-card",
+    "component:galaxy-spectrum",
   );
   await page.getByRole("button", { name: "Clear all" }).click();
   await expect(
@@ -52,7 +52,7 @@ test("Style categories combine with type and purpose and persist in links", asyn
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
-  await page.goto("#components?lang=zh-CN&category=cards&compare=cards&visual=editorial");
+  await page.goto("#components?lang=zh-CN&category=forms&compare=forms&visual=editorial");
   await openClassification(page, "visual");
   await expect(
     page
@@ -73,7 +73,7 @@ test("Facet combinations, scoped counts, zero options and URL history are cohere
   await page.evaluate(() =>
     localStorage.setItem(
       "design-atlas-favorites",
-      JSON.stringify(["component:folio-form"]),
+      JSON.stringify(["component:galaxy-username"]),
     ),
   );
   await page.reload();
@@ -82,9 +82,9 @@ test("Facet combinations, scoped counts, zero options and URL history are cohere
   await expect(page.locator("[data-category=buttons]")).toBeDisabled();
   await page.locator("[data-advanced-filters]").click();
   await expect(page.locator("[name=library][value=antd]")).toBeDisabled();
-  await page.locator("[name=library][value=native]").check();
+  await page.locator("[name=library][value=galaxy]").check();
   await expect(page.locator("[data-remove-filter=library]")).toContainText(
-    "HTML",
+    "Galaxy",
   );
   await page.goto("#pages?lang=en&category=forms");
   const expected = filterResources(
@@ -96,8 +96,8 @@ test("Facet combinations, scoped counts, zero options and URL history are cohere
   await openClassification(page);
   await page.locator("[data-category=data]").click();
   await page.locator("[name=library][value=shadcn]").check();
-  await page.locator("[name=library][value=native]").check();
-  await expect(page).toHaveURL(/library=native%2Cshadcn/);
+  await page.locator("[name=library][value=screenbench]").check();
+  await expect(page).toHaveURL(/library=shadcn%2Cscreenbench/);
   const keys = await page
     .locator(".asset-card")
     .evaluateAll((els) => els.map((el) => el.dataset.resource));
@@ -113,16 +113,16 @@ test("Facet combinations, scoped counts, zero options and URL history are cohere
   await expect(page).toHaveURL(/#pages/);
   await expect(page.locator("[name=library]:checked")).toHaveCount(2);
   await page
-    .locator("[data-remove-filter=library][data-filter-value=native]")
+    .locator("[data-remove-filter=library][data-filter-value=screenbench]")
     .click();
-  await expect(page.locator("[name=library][value=native]")).not.toBeChecked();
+  await expect(page.locator("[name=library][value=screenbench]")).not.toBeChecked();
   await page.goto(
-    "#components?lang=en&category=buttons&compare=buttons&style=folio&source=original",
+    "#components?lang=en&category=buttons&compare=buttons&style=technology&source=source-available",
   );
   await expect(page.locator(".asset-card")).toHaveCount(1);
   await expect(page.locator(".asset-card")).toHaveAttribute(
     "data-resource",
-    "component:folio-button",
+    "component:galaxy-synthwave",
   );
 });
 
@@ -219,23 +219,23 @@ test("Entering and clearing search preserves a retained card across result group
   await page.evaluate(() =>
     localStorage.setItem(
       "design-atlas-favorites",
-      JSON.stringify(["component:folio-form"]),
+      JSON.stringify(["component:galaxy-username"]),
     ),
   );
   await page.reload();
-  const card = page.locator('[data-resource="component:folio-form"]');
+  const card = page.locator('[data-resource="component:galaxy-username"]');
   await card.locator("[data-start-preview]").click();
   await expect(card).toHaveAttribute("data-preview-state", "ready");
   await card
     .frameLocator("iframe")
-    .locator("input[type=email]")
+    .locator("input#username")
     .fill("retained@example.com");
   await card.locator("iframe").evaluate((frame) => {
     window.savedFrame = frame;
     window.savedDocument = frame.contentDocument;
   });
   const before = requests;
-  for (const query of ["form", ""]) {
+  for (const query of ["username", ""]) {
     await page.locator("[name=q]").fill(query);
     await expect(page.locator(".resource-group")).toHaveAttribute(
       "data-type",
@@ -252,7 +252,7 @@ test("Entering and clearing search preserves a retained card across result group
         ),
     ).toBe(true);
     await expect(
-      card.frameLocator("iframe").locator("input[type=email]"),
+      card.frameLocator("iframe").locator("input#username"),
     ).toHaveValue("retained@example.com");
   }
   expect(requests - before).toBe(0);

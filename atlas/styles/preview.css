@@ -17,6 +17,10 @@
   aspect-ratio: auto;
   height: var(--preview-unit);
 }
+/* Keep the comparison row aligned and the live login form fully visible. */
+.library-page .comparison-styles:has([data-resource="component:magicui-magic-card"]) .asset-preview {
+  min-height: 380px;
+}
 .library-page .asset-preview img {
   object-fit: contain;
 }

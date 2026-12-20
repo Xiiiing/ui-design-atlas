@@ -1,9 +1,9 @@
 import { test, expect } from "@playwright/test";
 const saved = [
   "component:magicui-border-beam",
-  "component:orbit-table",
+  "component:antd-table",
   "page:shadcn-admin-tasks",
-  "case:folio",
+  "case:shadcn-admin",
 ];
 const backup = (favorites) => ({
   name: "favorites.json",
@@ -31,10 +31,10 @@ test("Saved type/motion filters retain scope through search, refresh and detail 
   await expect(page).toHaveURL(/#favorites\?.*type=component/);
   await expect(page.locator(".asset-card")).toHaveCount(2);
   await expect(page.locator('[data-market-mode="pages"] span')).toHaveText("1");
-  await page.locator("[name=q]").fill("orbit");
+  await page.locator("[name=q]").fill("antd");
   await expect(page.locator(".asset-card")).toHaveCount(1);
   await page.reload();
-  await expect(page.locator("[name=q]")).toHaveValue("orbit");
+  await expect(page.locator("[name=q]")).toHaveValue("antd");
   await page.locator(".asset-caption [data-open]").click();
   await page.goBack();
   await expect(page).toHaveURL(/#favorites\?.*type=component/);
@@ -76,16 +76,16 @@ test("Import is keyboard accessible, repeatable, atomic and distinguishes storag
   await trigger.focus();
   const chooser = page.waitForEvent("filechooser");
   await page.keyboard.press("Space");
-  await (await chooser).setFiles(backup(["component:orbit-table:extra"]));
+  await (await chooser).setFiles(backup(["component:antd-table:extra"]));
   await expect(page.locator("#toast")).toHaveText(
     "Choose a valid favorites backup.",
   );
   await expect(page.locator(".asset-card")).toHaveCount(4);
   await expect(trigger).toBeFocused();
   const input = page.locator("#import-favorites");
-  await input.setInputFiles(backup(["component:folio-card"]));
+  await input.setInputFiles(backup(["component:galaxy-tilt-card"]));
   await expect(page.locator(".asset-card")).toHaveCount(5);
-  await input.setInputFiles(backup(["component:folio-card"]));
+  await input.setInputFiles(backup(["component:galaxy-tilt-card"]));
   await expect(page.locator(".asset-card")).toHaveCount(5);
   await expect(input).toHaveValue("");
   await page.evaluate(() => {
@@ -93,7 +93,7 @@ test("Import is keyboard accessible, repeatable, atomic and distinguishes storag
       throw new DOMException("Full", "QuotaExceededError");
     };
   });
-  await input.setInputFiles(backup(["component:forma-card"]));
+  await input.setInputFiles(backup(["component:magicui-magic-card"]));
   await expect(page.locator("#toast")).toContainText(
     "Could not save favorites",
   );
@@ -111,12 +111,12 @@ test("Other tabs update saved counts and removal focus without navigating", asyn
   await other.evaluate(() =>
     localStorage.setItem(
       "design-atlas-favorites",
-      JSON.stringify(["component:orbit-table"]),
+      JSON.stringify(["component:antd-table"]),
     ),
   );
   await expect(page.locator(".asset-card")).toHaveCount(1);
   await expect(
-    page.locator('[data-save="component:orbit-table"]'),
+    page.locator('[data-save="component:antd-table"]'),
   ).toBeFocused();
   await expect(page.locator("[data-favorite-count]")).toHaveText("1");
   await expect(page).toHaveURL(/#favorites/);

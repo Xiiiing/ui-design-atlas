@@ -1,12 +1,4 @@
 {
-  "original": {
-    "id": "original",
-    "name": "UI Design Atlas",
-    "author": "UI Design Atlas",
-    "repo": "https://github.com/Xiiiing/ui-design-atlas",
-    "license": "Atlas original",
-    "original": true
-  },
   "shadcn-admin": {
     "id": "shadcn-admin",
     "name": "Shadcn Admin",

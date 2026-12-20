@@ -1,4 +1,4 @@
-import { readdir, readFile, realpath, stat } from "node:fs/promises";
+import { readdir, realpath, stat } from "node:fs/promises";
 import path from "node:path";
 const rootFiles = new Set([
   "package.json",
@@ -88,29 +88,4 @@ export async function deliveryFiles(root, allowList) {
       .sort();
   }
   return result.sort();
-}
-export async function originalFiles(root) {
-  const names = JSON.parse(
-    await readFile(path.join(root, "content/delivery-files.json"), "utf8"),
-  ).original;
-  if (
-    !Array.isArray(names) ||
-    names.some(
-      (name) =>
-        typeof name !== "string" ||
-        name.includes("/") ||
-        name.includes("\\") ||
-        excluded(name),
-    )
-  )
-    throw Error("Invalid original delivery allowlist");
-  const boundary = await realpath(root);
-  const files = {};
-  for (const name of names) {
-    const file = await realpath(path.join(root, name));
-    if (path.dirname(file) !== boundary)
-      throw Error(`Original delivery path escapes project: ${name}`);
-    files[name] = await readFile(file, "utf8");
-  }
-  return files;
 }

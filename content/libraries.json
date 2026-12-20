@@ -1,15 +1,4 @@
 {
-  "native": {
-    "id": "native",
-    "name": "HTML / CSS / JavaScript",
-    "version": "Web standards",
-    "docs": "https://developer.mozilla.org/en-US/docs/Web",
-    "aliases": [
-      "原生",
-      "CSS",
-      "HTML"
-    ]
-  },
   "shadcn": {
     "id": "shadcn",
     "name": "shadcn/ui",

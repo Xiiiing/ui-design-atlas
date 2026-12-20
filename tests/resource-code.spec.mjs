@@ -8,7 +8,7 @@ const endpoint = `code/resources/${beam}.json`;
 test("All archived resources publish complete local dependency closures and downloadable file sets", async ({
   request,
 }) => {
-  for (const resource of resources.filter((r) => r.sourceId !== "original")) {
+  for (const resource of resources) {
     const slug = `${resource.type}-${resource.id}`;
     const response = await request.get(`code/resources/${slug}.json`);
     expect(response.ok(), slug).toBe(true);
