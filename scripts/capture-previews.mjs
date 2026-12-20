@@ -63,10 +63,12 @@ try {
   }
   if (!ready) throw Error("Preview server did not start");
   await mkdir("assets/previews", { recursive: true });
-  const posters = new Map();
+  const posters = { light: new Map(), dark: new Map() };
+  const wallOnly = process.argv[2] === "--wall";
   const jobs = resources.filter(
     (r) =>
       !process.argv[2] ||
+      (wallOnly && wallItems.has(r.id)) ||
       (process.argv[2] === "--gallery" &&
         (Object.hasOwn(galleryCovers, r.id) || r.sourceId === "ui-moments")) ||
       (process.argv[2] === "--canvas"
@@ -93,14 +95,31 @@ try {
           const action = cover?.button || referenceCoverActions[r.id];
           const { width, height } =
             cover || (referenceDemo(r) ? { width: 640, height: 426 } : framing);
-          await page.setViewportSize({ width, height });
           for (const theme of ["light", "dark"]) {
+            await page.setViewportSize({ width, height });
             await page.emulateMedia({ colorScheme: theme });
             const url = new URL(
               resourcePreview(r, "zh-CN", theme),
               `http://127.0.0.1:${port}/`,
             );
             const admin = r.sourceId === "shadcn-admin";
+            if (wallItems.has(r.id)) {
+              await page.setViewportSize({ width: 380, height: 244 });
+              const wallURL = new URL(url);
+              wallURL.searchParams.set("wall", "1");
+              wallURL.searchParams.set("thumb", "1");
+              wallURL.searchParams.set("lang", "en");
+              await page.goto(wallURL.href);
+              await page.evaluate(() => {
+                for (const anim of document.getAnimations()) {
+                  anim.pause();
+                  anim.currentTime = 720;
+                }
+              });
+              posters[theme].set(r.id, (await page.screenshot()).toString("base64"));
+              if (wallOnly) continue;
+              await page.setViewportSize({ width, height });
+            }
             url.searchParams.set(action && !admin ? "embed" : "thumb", "1");
             await page.goto(url.href, {
               waitUntil: "networkidle",
@@ -140,19 +159,6 @@ try {
               path: png,
               animations: "allow",
             });
-            if (theme === "dark" && wallItems.has(r.id)) {
-              await page.setViewportSize({ width: 380, height: 244 });
-              url.searchParams.set("wall", "1");
-              url.searchParams.set("lang", "en");
-              await page.goto(url.href);
-              await page.evaluate(() => {
-                for (const anim of document.getAnimations()) {
-                  anim.pause();
-                  anim.currentTime = 720;
-                }
-              });
-              posters.set(r.id, (await page.screenshot()).toString("base64"));
-            }
             if (responsiveCovers.has(r.cover)) {
               for (const width of coverWidths) {
                 const webp = await page.evaluate(
@@ -188,7 +194,8 @@ try {
     }),
   );
   // A single sheet keeps the first visit independent of the number of cards.
-  if (posters.size === wallItems.size) {
+  for (const [theme, tiles] of Object.entries(posters)) {
+    if (tiles.size !== wallItems.size) continue;
     const page = await browser.newPage();
     const sheet = await page.evaluate(async (rows) => {
       const canvas = document.createElement("canvas");
@@ -203,9 +210,10 @@ try {
         }
       }
       return canvas.toDataURL("image/webp", 0.91).split(",")[1];
-    }, wallRows.map((row) => row.map((slug) => posters.get("galaxy-" + slug))));
+    }, wallRows.map((row) => row.map((slug) => tiles.get("galaxy-" + slug))));
     await mkdir("assets/home", { recursive: true });
-    await writeFile("assets/home/galaxy.webp", Buffer.from(sheet, "base64"));
+    const filename = theme === "dark" ? "galaxy.webp" : "galaxy-light.webp";
+    await writeFile("assets/home/" + filename, Buffer.from(sheet, "base64"));
   }
 } finally {
   await browser.close();

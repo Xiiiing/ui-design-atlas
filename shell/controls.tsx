@@ -141,7 +141,7 @@ function SelectAdapter({ source }: { source: HTMLSelectElement }) {
   return (
     <MarketSelect
       {...attributes}
-      iconOnly={source.hasAttribute("data-locale")}
+      languagePicker={source.hasAttribute("data-locale")}
       id={id}
       name={source.name || undefined}
       data-shell-field={id}
@@ -278,67 +278,64 @@ export function replaceShellHTML(target: Element, html: string) {
   // native link focus without moving the document or the horizontal scroller.
   if (focused?.isConnected) focused.focus({ preventScroll: true });
 }
-let scheduled = false;
-export function refreshShellControls() {
-  if (scheduled) return;
-  scheduled = true;
-  queueMicrotask(() => {
-    scheduled = false;
-    for (const [host, record] of islands)
-      if (!host.isConnected) {
-        record.root.unmount();
-        islands.delete(host);
-      }
-    for (const el of document.querySelectorAll<HTMLSelectElement>(
-      "select[data-shell-control]",
-    )) {
-      if (el.closest("[data-shell-mounted]")) continue;
-      const { root } = island(el, "select");
-      flushSync(() => root.render(<SelectAdapter source={el} />));
-    }
-    for (const el of document.querySelectorAll<HTMLElement>(
-      "[data-shell-group]",
-    )) {
-      if (el.closest("[data-shell-mounted]")) continue;
-      const { root, record } = island(el, "selection");
-      record.update = (source) =>
-        flushSync(() => root.render(selection(source)));
-      record.update(el);
-    }
-    for (const el of document.querySelectorAll<HTMLElement>(
-      "[data-shell-appearance]",
-    )) {
-      if (el.closest("[data-shell-mounted]")) continue;
-      const { root } = island(el, "appearance");
-      flushSync(() =>
-        root.render(
-          <Appearance english={document.documentElement.lang === "en"} />,
-        ),
-      );
-    }
-    for (const el of document.querySelectorAll<HTMLElement>(
-      "[data-shell-card-menu]",
-    )) {
-      if (el.closest("[data-shell-mounted]")) continue;
-      const actions = Array.from(
-        el.parentElement!.querySelectorAll<HTMLElement>(
-          "[data-card-actions] > *",
-        ),
-      );
-      const { root } = island(el, "card-menu");
-      flushSync(() => root.render(<CardMenu actions={actions} />));
-    }
-    for (const el of document.querySelectorAll<HTMLElement>(
-      "[data-shell-navigation]",
-    )) {
-      if (el.closest("[data-shell-mounted]")) continue;
-      const links = Array.from(el.querySelectorAll<HTMLAnchorElement>("a"));
-      const { root } = island(el, "navigation");
-      flushSync(() => root.render(<MoreNavigation links={links} />));
-    }
-  });
+const controlSelector = [
+  "select[data-shell-control]",
+  "[data-shell-group]",
+  "[data-shell-appearance]",
+  "[data-shell-card-menu]",
+  "[data-shell-navigation]",
+].join(",");
+
+function mountControl(el: HTMLElement) {
+  if (!el.isConnected || el.closest("[data-shell-mounted]")) return;
+  if (el instanceof HTMLSelectElement) {
+    const { root } = island(el, "select");
+    flushSync(() => root.render(<SelectAdapter source={el} />));
+  } else if (el.hasAttribute("data-shell-group")) {
+    const { root, record } = island(el, "selection");
+    record.update = (source) => flushSync(() => root.render(selection(source)));
+    record.update(el);
+  } else if (el.hasAttribute("data-shell-appearance")) {
+    const { root } = island(el, "appearance");
+    flushSync(() =>
+      root.render(<Appearance english={document.documentElement.lang === "en"} />),
+    );
+  } else if (el.hasAttribute("data-shell-card-menu")) {
+    const actions = Array.from(
+      el.parentElement!.querySelectorAll<HTMLElement>("[data-card-actions] > *"),
+    );
+    const { root } = island(el, "card-menu");
+    flushSync(() => root.render(<CardMenu actions={actions} />));
+  } else if (el.hasAttribute("data-shell-navigation")) {
+    const links = Array.from(el.querySelectorAll<HTMLAnchorElement>("a"));
+    const { root } = island(el, "navigation");
+    flushSync(() => root.render(<MoreNavigation links={links} />));
+  }
 }
-const observer = new MutationObserver(refreshShellControls);
+
+// Mutation batches may move an existing island or add a whole subtree. Only
+// mount new placeholders, and let retained controls keep their focus and state.
+const observer = new MutationObserver((mutations) => {
+  const pending = new Set<HTMLElement>();
+  let removed = false;
+  for (const change of mutations) {
+    if (change.removedNodes.length) removed = true;
+    for (const node of change.addedNodes) {
+      if (!(node instanceof HTMLElement) || !node.isConnected ||
+          node.closest("[data-shell-mounted]")) continue;
+      if (node.matches(controlSelector)) pending.add(node);
+      for (const el of node.querySelectorAll<HTMLElement>(controlSelector)) pending.add(el);
+    }
+  }
+  if (removed) {
+    for (const [host, record] of islands) {
+      if (host.isConnected) continue;
+      record.root.unmount();
+      islands.delete(host);
+    }
+  }
+  for (const el of pending) mountControl(el);
+});
 observer.observe(document.body, { childList: true, subtree: true });
 const dialogLocks = new Map<HTMLDialogElement, () => void>();
 export function showShellDialog(dialog: HTMLDialogElement) {

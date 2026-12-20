@@ -12,9 +12,7 @@
   --on-primary: #fff;
 }
 
-html[data-theme="dark"],
-.home-hero,
-.home-rail-track {
+html[data-theme="dark"] {
   --canvas: #141414;
   --panel: #1e1e1e;
   --surface: #262626;
@@ -27,8 +25,7 @@ html[data-theme="dark"],
   --on-primary: #141414;
 }
 
-/* Recompute the derived colors when a dark exhibition is nested in light mode. */
-:where(:root, .home-hero, .home-rail-track) {
+:root {
   --stage: color-mix(in srgb, var(--canvas) 45%, var(--surface));
   --action-wash: color-mix(in srgb, var(--action) 10%, var(--panel));
   --focus: var(--action);

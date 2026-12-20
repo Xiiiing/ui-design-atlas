@@ -3,7 +3,39 @@ import { test, expect } from "@playwright/test";
 const appearance = (page) => page.locator("#topbar .appearance-trigger");
 const frameTheme = (frame) => frame.locator("html");
 
-test("Home keeps its dark stage and catalog navigation follows the selected theme", async ({ page }) => {
+async function expectHomeTheme(page, theme) {
+  await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+  const canvas = theme === "dark" ? "rgb(9, 9, 9)" : "rgb(246, 246, 250)";
+  for (const selector of [
+    "#topbar .market-header", ".home-hero", ".home-case-panel",
+    ".home-rail-wide", ".home-components", ".home-paths",
+  ]) {
+    await expect(page.locator(selector)).toHaveCSS("background-color", canvas);
+  }
+  await expect(page.locator(`#topbar .brand-${theme}`)).toBeVisible();
+}
+
+test("Home switches in place and remembers the manual theme across reloads", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.goto("#home?lang=en");
+  const input = page.locator(".home-search input");
+  await input.fill("Cut");
+  for (const mode of ["light", "dark"]) {
+    await appearance(page).click();
+    await expect(appearance(page)).toHaveAttribute("data-mode", mode);
+    await expectHomeTheme(page, mode);
+    await expect(input).toHaveValue("Cut");
+  }
+  await page.reload();
+  await expectHomeTheme(page, "dark");
+  await appearance(page).click();
+  await expect(appearance(page)).toHaveAttribute("data-mode", "system");
+  await expectHomeTheme(page, "light");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expectHomeTheme(page, "dark");
+});
+
+test("Home and catalog navigation follow the system theme on narrow screens", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const palettes = {
     light: { canvas: "rgb(245, 245, 245)", action: "rgb(60, 60, 60)", panel: "rgb(255, 255, 255)" },
@@ -14,14 +46,14 @@ test("Home keeps its dark stage and catalog navigation follows the selected them
     const { canvas, action, panel } = palettes[colorScheme];
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
     await page.goto("#home?lang=zh-CN");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", colorScheme);
-    await expect(page.locator(".home-hero")).toHaveCSS("background-color", "rgb(9, 9, 9)");
+    await expectHomeTheme(page, colorScheme);
+    const homeAction = colorScheme === "dark" ? "rgb(255, 255, 255)" : "rgb(32, 32, 51)";
     for (const view of ["home", "library", "designs", "prompts"]) {
       const link = page.locator(`.market-navigation [data-primary-view="${view}"]`);
       if (view !== "home") await link.click();
       await expect(link).toHaveAttribute("aria-current", "page");
-      await expect(link).toHaveCSS("color", view === "home" ? "rgb(255, 255, 255)" : action);
-      await expect(page.locator("#topbar .market-header")).toHaveCSS("background-color", view === "home" ? "rgb(9, 9, 9)" : canvas);
+      await expect(link).toHaveCSS("color", view === "home" ? homeAction : action);
+      if (view !== "home") await expect(page.locator("#topbar .market-header")).toHaveCSS("background-color", canvas);
       if (view === "library") {
         await expect(page.locator(".library-intro .market-search")).toHaveCSS("background-color", panel);
         await page.locator("[data-advanced-filters]").click();
@@ -101,7 +133,37 @@ test("Navigation stays readable and pinned without moving content", async ({
   ).toBeLessThan(0.001);
 });
 
-test("Language icon supports keyboard selection, focus restoration and persistence", async ({
+test("Language picker shows the locale and keeps the pending home search", async ({ page }) => {
+  for (const [width, colorScheme] of [[320, "dark"], [1440, "light"]]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.goto("#home?lang=zh-CN");
+    const input = page.locator(".home-search input");
+    const trigger = page.locator("#site-locale");
+    await input.fill("Cut Room");
+    await expect(trigger).toHaveText("中文");
+    await expect(trigger).toHaveAccessibleName(/语言.*中文/);
+    expect((await trigger.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    await trigger.click();
+    const popup = page.locator(".language-content");
+    await expect(popup).toBeVisible();
+    const box = await popup.boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+    await expect(popup.locator('[data-state="checked"]')).toHaveAccessibleName("中文");
+    await popup.getByRole("option", { name: "English", exact: true }).click();
+    await expect(trigger).toHaveText("EN");
+    await expect(trigger).toHaveAccessibleName(/Language.*English/);
+    await expect(trigger).toBeFocused();
+    await expect(input).toHaveValue("Cut Room");
+    await input.focus();
+    await expect(page.locator(".home-matches")).toContainText("Cut Room");
+    await input.press("Enter");
+    await expect(page).toHaveURL(/#component\/dawnui-shred-to-delete.*lang=en/);
+  }
+});
+
+test("Language picker supports keyboard selection, focus restoration and persistence", async ({
   page,
 }) => {
   await page.goto("#explore?lang=en&category=buttons");
@@ -223,16 +285,17 @@ test("A native demo theme choice remains usable after a same-color shell mode ch
 });
 
 test("Touch users can operate compact navigation and dismiss the language picker", async ({
-  browser,
+  browser, browserName, baseURL,
 }) => {
   const context = await browser.newContext({
+    baseURL,
     viewport: { width: 375, height: 900 },
     hasTouch: true,
-    isMobile: true,
+    isMobile: browserName !== "firefox",
     colorScheme: "dark",
   });
   const page = await context.newPage();
-  await page.goto("http://127.0.0.1:4173/ui-design-atlas/#explore?lang=zh-CN");
+  await page.goto("#explore?lang=zh-CN");
   await page.evaluate(() => scrollTo(0, 600));
   await expect(page.locator("#topbar")).toHaveClass("is-compact");
   await page.locator("#site-locale").tap();

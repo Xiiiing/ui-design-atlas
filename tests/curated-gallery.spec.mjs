@@ -13,8 +13,12 @@ test("Home search and quick trials open the right component on a phone", async (
   const search = page.getByRole("searchbox", { name: "搜索组件" });
   await search.fill("  流光边框  ");
   await search.press("Enter");
+  await expect(page).toHaveURL(/#component\/magicui-border-beam/);
+  await page.goBack();
+  await search.fill("  流光边  ");
+  await search.press("Enter");
   await expect(page).toHaveURL(/#library.*q=/);
-  await expect(search).toHaveValue("流光边框");
+  await expect(search).toHaveValue("流光边");
   await expect(page.locator(".component-row")).toHaveAttribute(
     "data-component-pick",
     "magicui-border-beam",

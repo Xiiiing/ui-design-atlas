@@ -20,7 +20,11 @@ DawnUI 使用固定版本的独立 HTML。每份 `registry/components/<id>.html`
 
 Galaxy 的原始片段位于 `examples/ui-market/public/galaxy/upstream/`。更新时先核对出处、许可和离线依赖，检查 HTML、SVG 和 CSS，更新来源锁及资源和交付清单，再运行 `node scripts/sync-galaxy.mjs` 生成静态页面。共享的 `preview.css` 和 `preview.js` 负责舞台尺寸、主题、语言和暂停。每个独立下载包只附对应的原稿、运行文件、许可和复用说明。检查脚本同时核对上游字节摘要和生成结果。
 
-首页三行各八件作品，顺序由 `atlas/wall-items.js` 指定。修改作品或顺序时，先运行 `npm run build -- --capture-previews`，再运行 `node scripts/capture-previews.mjs galaxy` 重拍明暗封面及整张 `assets/home/galaxy.webp`，正常构建后复测。单件重拍不会刷新整张图。静态图和悬停预览共用 380 × 244 的深色画布。只在鼠标停留后加载一个临时 iframe，离开或暂停时释放。触屏用原生横滑，减少动态效果时保留静态图。下方展台和作品墙独立处理可见性。
+首页三行各八件作品，顺序由 `atlas/wall-items.js` 指定。静态图和悬停演示使用同一套 380 × 244 明暗画布。浅色使用 `assets/home/galaxy-light.webp`，深色使用 `assets/home/galaxy.webp`。CSS 只请求当前主题的一张图。鼠标停留后只加载一个临时 iframe，主题变化通过 `atlas:preview-config` 同步，离开或暂停时释放。触屏用原生横滑，减少动态效果时保留静态图。下方展台和作品墙独立处理可见性。
+
+仅重拍作品墙时，先运行 `npm run build`，再运行 `node scripts/capture-previews.mjs --wall`。如果还要重拍整个 Galaxy 目录，使用 `npm run build -- --capture-previews` 和 `node scripts/capture-previews.mjs galaxy`。单件重拍不会刷新整张图。两种流程都要在重拍后重新构建再验证。
+
+首页联查和组件库复用同一份资源搜索索引。输入法组词期间暂停更新建议，确认后复用当前结果处理回车。只有名称唯一匹配的组件直达详情。全站控件监听器按批检查新增节点和子树，保留仍连接在页面中的控件，清理已移除的实例。
 
 精选案例由 `atlas/home-scenes.js` 渲染一次，`atlas/home-carousel.js` 管理手势、当前界面和播放状态。旧移动端横向列表的返回标识在恢复浏览位置时映射到同一手机界面。宽屏作品按真实资源类型打开完整案例、页面或区块。只有案例链接携带页面参数。风格入口由 `atlas/style-art.js` 绘制，不需要额外封面请求。
 

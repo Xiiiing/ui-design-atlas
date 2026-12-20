@@ -181,17 +181,17 @@ test("The wall loads one sheet, pauses under the pointer and exposes save and so
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.emulateMedia({ reducedMotion: "no-preference", colorScheme: "light" });
   const sheets = [];
   page.on("response", (res) => {
-    if (res.url().endsWith("/assets/home/galaxy.webp"))
-      sheets.push(res.status());
+    if (/\/assets\/home\/galaxy(-light)?\.webp$/.test(res.url()))
+      sheets.push([res.url().split("/").pop(), res.status()]);
   });
   await page.goto("#home?lang=en");
   const wall = page.locator(".home-trials");
   await expect(wall.locator(".wall-poster")).toHaveCount(24);
   await expect(wall.locator("iframe")).toHaveCount(0);
-  await expect.poll(() => sheets).toEqual([200]);
+  await expect.poll(() => sheets).toEqual([["galaxy-light.webp", 200]]);
   const card = wall.locator("[data-poster=galaxy-saturn]");
   const hover = await page.evaluate(() => matchMedia("(hover: hover)").matches);
   await expect(card).toHaveCSS("animation-name", hover ? "wall-drift" : "none");
@@ -201,6 +201,11 @@ test("The wall loads one sheet, pauses under the pointer and exposes save and so
   if (hover) await expect(card).toHaveCSS("animation-play-state", "paused");
   await expect(card.locator("iframe.ready")).toHaveCount(1);
   await expect(wall.locator("iframe")).toHaveCount(1);
+  const preview = card.frameLocator("iframe").locator("html");
+  await expect(preview).toHaveAttribute("data-theme", "light");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(preview).toHaveAttribute("data-theme", "dark");
+  await expect.poll(() => sheets).toEqual([["galaxy-light.webp", 200], ["galaxy.webp", 200]]);
   await expect(card.locator(".wall-tools")).toContainText("@Lakshay-art");
   const save = card.locator("[data-save]");
   await save.click();
@@ -218,6 +223,59 @@ test("The wall loads one sheet, pauses under the pointer and exposes save and so
   await expect(card).toHaveCSS("animation-name", "none");
   await card.locator(".wall-tools a").press("Enter");
   await expect(page.locator("#code-text")).toContainText("Lakshay-art");
+});
+
+test("Updating suggestions does not scan the document for shell controls", async ({ page }) => {
+  await page.goto("#home?lang=en");
+  const input = page.locator(".home-search input");
+  const scans = await input.evaluate(async (el) => {
+    const queryAll = document.querySelectorAll;
+    let count = 0;
+    document.querySelectorAll = function (selector) {
+      if (selector.includes("data-shell-")) count++;
+      return queryAll.call(this, selector);
+    };
+    try {
+      for (const query of ["Da", "Dawn", "DawnUI", "按钮", ""]) {
+        el.value = query;
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      }
+      return count;
+    } finally {
+      document.querySelectorAll = queryAll;
+    }
+  });
+  expect(scans).toBe(0);
+  await input.fill("DawnUI");
+  await expect(page.locator(".home-matches a").first()).toBeVisible();
+});
+
+test("Home waits for IME confirmation and opens only exact component names directly", async ({ page }) => {
+  await page.goto("#home?lang=zh-CN");
+  const input = page.locator(".home-search input");
+  const results = page.locator(".home-matches");
+  await input.fill("DawnUI");
+  await expect(results).toBeVisible();
+  await input.evaluate((el) => {
+    el.dispatchEvent(new CompositionEvent("compositionstart", { bubbles: true }));
+    el.value = "碎纸删除";
+    el.dispatchEvent(new InputEvent("input", { bubbles: true, isComposing: true }));
+    el.form.requestSubmit();
+  });
+  await expect(results).toBeHidden();
+  await expect(page).toHaveURL(/#home/);
+  await input.dispatchEvent("compositionend");
+  await expect(results).toContainText("碎纸删除");
+  for (const query of ["碎纸删除", "ＣＵＴ  room"]) {
+    await input.fill(query);
+    await input.press("Enter");
+    await expect(page).toHaveURL(/#component\/dawnui-shred-to-delete/);
+    await page.goBack();
+  }
+  await input.fill("DawnUI");
+  await input.press("Enter");
+  await expect(page).toHaveURL(/#library.*q=DawnUI/);
 });
 
 test("Home suggestions reach authors, designs, styles and prompt templates", async ({

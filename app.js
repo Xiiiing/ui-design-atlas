@@ -74,6 +74,9 @@ let savedContent;
 let savedLoad;
 function renderHome() {
   const serial = guidanceSerial;
+  // A language change remounts the home screen without leaving the page.
+  const input = main.querySelector(".home-search input");
+  const query = input instanceof HTMLInputElement ? input.value : "";
   appState.originBrowse = null;
   document.title = "UI Design Atlas";
   replaceShellHTML(main, "");
@@ -98,6 +101,10 @@ function renderHome() {
             location.href + JSON.stringify(history.state);
         },
       });
+      if (query) {
+        const next = main.querySelector(".home-search input");
+        if (next instanceof HTMLInputElement) next.value = query;
+      }
       const browse = history.state?.browse;
       if (browse) {
         scrollBrowseTo(browse.scroll);

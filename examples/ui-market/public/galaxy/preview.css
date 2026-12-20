@@ -135,8 +135,15 @@ button.card {
   }
 }
 
-/* The wall uses a fixed canvas for both the cover and the hover preview. */
+/* Match the Atlas sheet behind the interactive wall preview. */
 html[data-wall] body {
+  background: #fff;
+  color: #191922;
+}
+html[data-wall][data-theme="light"] [data-resource="galaxy-saturn"] button {
+  background: radial-gradient(ellipse at center, #68d8c533, transparent 66%);
+}
+html[data-wall][data-theme="dark"] body {
   background: #111;
   color: white;
 }

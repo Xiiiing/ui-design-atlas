@@ -93,7 +93,7 @@ export function resourcePreview(r, lang = "zh-CN", theme = "light") {
   return previewURL(c, r.type === "case" ? c.pages?.[0] || r : r, lang, theme);
 }
 /** @param {import("./atlas/types").Resource} r */
-export const resourceSearchFields = (r) => ({
+const resourceSearchFields = (r) => ({
   names: r.name,
   aliases: [
     r.aliases,
@@ -110,10 +110,10 @@ export const resourceSearchFields = (r) => ({
     r.styleIds.map((id) => visualStyles[id]),
   ],
 });
-const searchIndex = createSearchIndex(resources, resourceSearchFields);
+export const resourceSearchIndex = createSearchIndex(resources, resourceSearchFields);
 /** @param {string} query @param {import("./atlas/types").Resource[]} [items] */
 export const searchResources = (query, items = listedResources) =>
-  rankSearch(items, query, searchIndex);
+  rankSearch(items, query, resourceSearchIndex);
 
 // Editorial discovery modules reference existing resources; no duplicate records.
 export const discovery = discoveryContent;
