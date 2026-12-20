@@ -526,7 +526,6 @@ html:has(#main.atlas-home) {
 .home-intro {
   --intro-width: min(100% - 2 * var(--home-inset), 1216px);
   display: grid;
-  grid-template-rows: 1fr auto;
 }
 
 .home-hero {
@@ -544,37 +543,23 @@ html:has(#main.atlas-home) {
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 43% 82% at 69% 66%, #375afd, #192963 53%, transparent 98%),
-    linear-gradient(116deg, #0c0e17 24%, #141b36 72%, #26194c);
-}
-
-.home-hero-art::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("../../assets/atlas-lines.svg") center / 100% 100% no-repeat;
-  opacity: .64;
-  mask-image: linear-gradient(90deg, transparent 18%, black 55%);
-}
-
-.home-hero-art::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(#ffffff32 0.85px, transparent 1px);
-  background-size: 18px 18px;
-  mask-image: radial-gradient(ellipse 45% 75% at 73% 48%, black, transparent);
+  background: radial-gradient(#ffffff25 0.85px, transparent 1px) center / 19px 19px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
 }
 
 .home-hero-inner {
   display: grid;
-  grid-template-columns: 43% minmax(0, 1fr);
-  gap: 4%;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(16px, 3dvh, 38px);
   width: var(--intro-width);
   margin-inline: auto;
 }
 
 .home-hero-content {
+  display: grid;
+  justify-items: center;
+  text-align: center;
   position: relative;
   z-index: 1;
   min-width: 0;
@@ -586,7 +571,7 @@ html:has(#main.atlas-home) {
   align-items: center;
   gap: 10px;
   margin-bottom: clamp(14px, 2dvh, 24px);
-  color: #ccd7f5;
+  color: #d2d2d6;
   font-size: 14px;
   font-weight: 500;
 }
@@ -596,8 +581,8 @@ html:has(#main.atlas-home) {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #88aaff;
-  box-shadow: 0 0 0 4px #6992ff22;
+  background: #cbff63;
+  box-shadow: 0 0 0 4px #c4fa6c20;
 }
 
 .home-hero h1 {
@@ -613,22 +598,13 @@ html:has(#main.atlas-home) {
   letter-spacing: -0.055em;
 }
 
-.home-hero p {
-  max-width: 42ch;
-  margin: var(--space-4) 0 0;
-  color: #c0c3ce;
-  font-size: clamp(15px, 1.25vw, 18px);
-  line-height: 1.65;
-  text-wrap: pretty;
-}
-
 .home-search {
   min-width: 0;
   display: flex;
   align-items: center;
   gap: 12px;
-  width: min(100%, 460px);
-  margin-top: clamp(20px, 4dvh, 40px);
+  width: min(100%, 600px);
+  margin-top: clamp(16px, 3dvh, 32px);
   padding: 6px 6px 6px 18px;
   border-radius: 14px;
   background: white;
@@ -694,7 +670,7 @@ html:has(#main.atlas-home) {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 24px;
-  margin-top: 12px;
+  justify-content: center;
 }
 
 .home-hero-actions :is(a, button) {
@@ -941,28 +917,10 @@ html:has(#main.atlas-home) {
 }
 
 @media (max-width: 900px) {
-  .home-hero-inner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  .home-hero-content {
-    display: grid;
-    justify-items: center;
-    text-align: center;
-  }
-
-  .home-hero-art {
-    background: radial-gradient(ellipse 75% 46% at 50% 75%, #3459ee, #172759 60%, transparent 98%), #101321;
-  }
-  .home-hero-art::before {
-    inset: 38% -30% 0;
-    mask-image: linear-gradient(transparent, black 44%);
-  }
-  .home-hero-art::after { mask-image: radial-gradient(ellipse at 50% 70%, black, transparent 70%); }
+  .home-hero-inner { gap: 12px; }
   .home-hero h1 { font-size: clamp(34px, 7.2vw, 60px); }
   .home-hero h1:lang(zh) { font-size: clamp(38px, 10vw, 62px); }
-  .home-hero p { display: none; }
+
   .home-meta { font-size: 12px; margin-bottom: 10px; }
   .home-search { margin-top: 16px; padding: 3px 3px 3px 14px; gap: 8px; }
   .home-hero-actions { margin-top: 4px; justify-content: center; }
@@ -1527,7 +1485,7 @@ html:has(#main[data-home-chapters]) {
 [data-home-chapters] .home-hero-inner { min-height: 0; }
 @media (max-width: 900px) {
   [data-home-chapters] .home-hero-inner {
-    grid-template-rows: auto minmax(min-content, 1fr);
+    grid-template-rows: auto minmax(min-content, 1fr) auto;
   }
   [data-home-chapters] .home-hero { padding-block: 20px 6px; }
 }
@@ -1623,50 +1581,79 @@ html:has(#main[data-home-chapters]) {
   [data-home-chapters] .home-trials { padding-block: 6px; }
   [data-home-chapters] .home-components ul { gap: 6px; }
 }
-
-.home-trials {
-  width: var(--intro-width);
-  margin-inline: auto;
-  padding-block: clamp(18px, 3.4dvh, 42px);
+/* One row of exhibits below the search, with the larger device stage last. */
+.home-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 14px;
+  min-height: 0;
 }
-
 .home-trials ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 14px;
   padding: 0;
   margin: 0;
+  height: 100%;
   list-style: none;
 }
-
+.home-trials li { min-width: 0; }
 .home-trials a {
-  height: 100%;
+  position: relative;
   display: grid;
-  grid-template-columns: 42% minmax(0, 1fr);
-  align-items: center;
+  height: 100%;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--card-radius);
-  background: var(--panel);
-  color: var(--ink);
+  isolation: isolate;
+  border-radius: 20px;
   text-decoration: none;
+  color: #141414;
 }
-
-.home-trials a:hover { border-color: var(--line-strong); }
+.home-trials a:focus-visible { outline-color: white; }
+.home-trials .component-art {
+  position: absolute;
+  display: grid;
+  inset: 0;
+  align-items: center;
+  z-index: -1;
+}
 .home-trials img {
   width: 100%;
-  height: clamp(92px, 15dvh, 148px);
-  object-fit: contain;
+  height: auto;
+  scale: var(--zoom);
 }
-.home-trials svg { width: 18px; height: 18px; flex: none; }
-.home-trials small { font-size: 12px; }
-.home-trials strong { margin-top: 3px; font-size: clamp(14px, 1.25vw, 18px); }
+.home-trials .home-component-caption {
+  align-self: end;
+  padding: 18px;
+  color: inherit;
+}
+.home-trials svg { width: 20px; height: 20px; flex: none; }
+.home-trials strong { font-size: 16px; }
+.home-trials small { display: none; }
+.home-hero-carousel {
+  border-radius: 20px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 105%, #111739 4%, transparent 66%),
+    url("../../assets/atlas-lines.svg") center/cover, #3057e2;
+  padding-top: 14px;
+}
+.home-hero-screens { --phone-spread: min(7vw, 94px); }
+.home-hero-controls { width: min(94%, 340px); }
+.home-hero-controls button { background: #11162a66; border-color: #ffffff45; }
+.home-hero-pages button::before { background: #ffffff59; }
+.home-hero h1::after { background: #c6f56a; }
 @media (max-width: 900px) {
-  .home-trials { padding-block: 14px; }
+  .home-showcase {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: clamp(94px, 16dvh, 180px) auto;
+    gap: 10px;
+  }
   .home-trials ul { gap: 8px; }
-  .home-trials a { grid-template-columns: minmax(0, 1fr); text-align: center; }
-  .home-trials img { height: clamp(60px, 10dvh, 104px); }
-  .home-trials .home-component-caption { justify-content: center; padding: 6px 3px 10px; }
-  .home-trials svg, .home-trials small { display: none; }
-  .home-trials strong { font-size: clamp(11px, 3vw, 13px); line-height: 1.3; margin: 0; text-wrap: balance; }
+  .home-trials .home-component-caption { justify-content: center; padding: 6px 2px 10px; }
+  .home-trials .component-art { padding-bottom: 18px; }
+  .home-trials img { height: 100%; min-height: 0; object-fit: contain; }
+  .home-trials svg { display: none; }
+  .home-trials strong { font-size: clamp(11px, 3vw, 14px); text-align: center; }
+  .home-hero-screens { --phone-spread: min(24vw, 145px); }
+  .home-hero-carousel { padding-top: 6px; }
+  .home-hero-actions { margin-top: 0; }
 }

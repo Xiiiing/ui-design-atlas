@@ -272,13 +272,13 @@ export function createBrowse({
       : appState.route.view === "library"
         ? t("搜索组件", "Search components")
         : t("搜索界面", "Search interfaces");
-    const search = `<label class="market-search">${icon("search")}<input name="q" type="search" aria-label="${library || appState.route.view === "favorites" ? searchLabel : t("搜索 UI", "Search UI")}" placeholder="${library ? t("搜索名称、用途或组件库", "Search components") : searchLabel}" value="${esc(appState.route.params.get("q") || "")}"><button class="icon-button" type="submit" aria-label="${t("搜索", "Search")}">${icon("arrow-right")}</button></label>`;
-    const filter = `<div class="catalog-facets"><button type="button" class="button advanced-filters-toggle" data-advanced-filters aria-controls="advanced-filters" aria-expanded="${expanded}" aria-label="${t("更多筛选", "More filters")}">${icon("sliders-horizontal")}${t("筛选", "Filters")}</button></div>`;
+    const search = `<label class="market-search">${icon("search")}<input name="q" type="search" aria-label="${library || appState.route.view === "favorites" ? searchLabel : t("搜索 UI", "Search UI")}" placeholder="${library ? t("搜索组件", "Search UI") : searchLabel}" value="${esc(appState.route.params.get("q") || "")}"><button class="icon-button" type="submit" aria-label="${t("搜索", "Search")}">${icon("arrow-right")}</button></label>`;
+    const filter = `<div class="catalog-facets"><button type="button" class="button advanced-filters-toggle" data-advanced-filters aria-controls="${library ? "library-browse-tools " : ""}advanced-filters" aria-expanded="${expanded}" aria-label="${t("更多筛选", "More filters")}">${icon("sliders-horizontal")}${t("筛选", "Filters")}</button></div>`;
     const legacyTypes = () => `<nav class="market-tabs" data-shell-group data-shell-key="market-types" aria-label="${t("资源类型", "Resource types")}">${Object.entries(viewModes).map(([v, labels]) => `<a href="${modeURL(v)}" data-market-mode="${v}" class="${activeMode() === v ? "active" : ""}" ${activeMode() === v ? 'aria-current="page"' : ""}>${t(...labels)}<span>${typeCount(typeCounts, v)}</span></a>`).join("")}</nav>`;
     const galleryFilters = () => `${library
-      ? `<header class="gallery-heading library-intro"><div class="library-title"><h1></h1><a></a></div>${search}<div class="library-search-suggestions"></div></header>
-      <div class="library-browse-tools"><p class="compare-description">${t("比较同一组件在四个案例中的设计。", "Explore the same component in four design systems.")}</p><div class="gallery-toolbar">${galleryChoices()}</div>
-      <div class="gallery-topline">${platformChoices()}${filter}</div></div>`
+      ? `<header class="gallery-heading library-intro"><div class="library-title"><h1></h1><a></a></div><div class="library-query">${search}<div class="library-search-suggestions"></div></div>${filter}</header>
+      <div class="library-browse-tools" id="library-browse-tools"><p class="compare-description">${t("比较同一组件在四个案例中的设计。", "Explore the same component in four design systems.")}</p><div class="gallery-toolbar">${galleryChoices()}</div>
+      <div class="gallery-topline">${platformChoices()}</div></div>`
       : `<header class="gallery-heading"><h1>${t("界面设计", "Interface design")}</h1><p>${t("按平台浏览单页界面和多屏流程。", "Browse individual screens and complete flows by platform.")}</p></header>
       <div class="gallery-topline">${platformChoices()}<div class="gallery-search-tools">${search}${filter}</div></div>
       <div class="gallery-toolbar">${galleryChoices()}</div>`}`;
@@ -379,8 +379,8 @@ export function createBrowse({
       )
       .filter(
         ([name, v]) =>
-          !["domain", "compare", "purpose", "scope", "demo"].includes(name) &&
-          !(name === "platform" && isGallery(appState.route.view)) &&
+          !["domain", "compare", "scope", "demo"].includes(name) &&
+          !(name === "platform" && appState.route.view === "designs") &&
           !(name === "category" && form.dataset.comparing === "true") &&
           v && v !== "all",
       );
@@ -394,6 +394,8 @@ export function createBrowse({
               : undefined;
           const label = name === "kind" && Object.hasOwn(componentKinds, value)
             ? t(...componentKinds[value])
+            : name === "purpose" && Object.hasOwn(componentPurposes, value)
+            ? t(...componentPurposes[value])
             : classificationLabel
             ? t(...classificationLabel)
             : name === "platform" && Object.hasOwn(platforms, value)
@@ -559,6 +561,17 @@ export function createBrowse({
     }
   }
 
+  function emptyResults() {
+    if (appState.route.view === "favorites" && !appState.favorites.size)
+      return `<div class="market-empty saved-empty">
+        ${icon("bookmark")}
+        <h2 tabindex="-1">${t("还没有收藏", "No saved items yet")}</h2>
+        <p>${t("在组件、界面或提示词中点收藏，随时回来继续查看。", "Bookmark a component, interface or prompt to return to it here.")}</p>
+        <a class="button primary" href="${href("library")}">${t("浏览组件库", "Browse components")}${icon("arrow-right")}</a>
+      </div>`;
+    return `<div class="market-empty">${icon("search")}<h2 tabindex="-1">${t("调整搜索或筛选", "Adjust search or filters")}</h2><button class="button" data-reset-filters>${t("清空筛选", "Clear filters")}</button></div>`;
+  }
+
   function updateResults(updateURL = false) {
     if (!maybe("#results")) return;
     const values = currentValues();
@@ -572,7 +585,7 @@ export function createBrowse({
           ? t("风格对照", "Compare styles") : t("组件库", "Components");
         element('#filters input[name="q"]').setAttribute("placeholder", comparing
           ? t("在对照中搜索", "Search these styles")
-          : t("搜索名称、用途或组件库", "Search components"));
+          : t("搜索组件", "Search UI"));
         const link = element(".library-title a");
         link.setAttribute("href", comparing ? href("library") :
           href("library", "", { category: "cards", compare: "cards" }));
@@ -706,7 +719,7 @@ export function createBrowse({
     workbench?.stopMotionPreviews();
     reconcileResults(
       results,
-      `${resultsSummary(visible.length + extra.count, items.length + extra.count)}${comparing ? comparisonNav(values) : ""}${items.length + extra.count ? `${resultGroups(visible, layout)}${extra.html}${more}` : `<div class="market-empty">${icon("search")}<h2 tabindex="-1">${t("调整搜索或筛选", "Adjust search or filters")}</h2><button class="button" data-reset-filters>${t("清空筛选", "Clear filters")}</button></div>`}`,
+      `${resultsSummary(visible.length + extra.count, items.length + extra.count)}${comparing ? comparisonNav(values) : ""}${items.length + extra.count ? `${resultGroups(visible, layout)}${extra.html}${more}` : emptyResults()}`,
     );
     updateFilterChips();
     updateFacetCounts(layout === "library" ? items : undefined);

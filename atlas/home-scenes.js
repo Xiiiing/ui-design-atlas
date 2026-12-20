@@ -95,20 +95,19 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }, col
       <div class="home-hero-content">
         <div class="home-meta">${t(`${collection.sourceCount} 个来源 · ${collection.total} 个可试用组件`, `${collection.total} components from ${collection.sourceCount} sources`)}</div>
         <h1 tabindex="-1">${t("界面设计图鉴", "Interface Design Atlas")}</h1>
-        <p>${t("试用交互组件，浏览完整界面，查看源码与提示词。", "Try live components, explore complete interfaces and take the code and prompts with you.")}</p>
         <form class="home-search" role="search">
           ${icon("search")}
           <input type="search" name="q" aria-label="${t("搜索组件", "Search components")}" placeholder="${t("搜索组件、动效或组件库", "Search components")}">
           <button type="submit" aria-label="${t("搜索", "Search")}">${icon("arrow-right")}</button>
         </form>
-        <div class="home-kinds">${["buttons", "switches", "cards", "text"].map((kind) =>
+        <div class="home-kinds">${["buttons", "switches", "cards", "text", "effects"].map((kind) =>
           `<a href="${href("library", "", { kind })}">${t(...componentKinds[kind])}</a>`
         ).join("")}</div>
-        <div class="home-hero-actions">
-          <a href="${href("library")}">${t("浏览组件库", "Explore components")} ${icon("arrow-right")}</a>
-          <button type="button" data-home-browse aria-label="${t("浏览精选案例", "Browse featured cases")}">${t("浏览精选案例", "Featured cases")} ${icon("arrow-down")}</button>
-        </div>
       </div>
+      <div class="home-showcase">
+        <nav class="home-trials" aria-label="${t("快速试用", "Quick trials")}">
+          <ul>${collection.trials}</ul>
+        </nav>
       ${heroScreens.length ? `<section class="home-hero-carousel" aria-label="${t("精选手机界面", "Featured mobile screens")}" aria-roledescription="${t("轮播", "carousel")}">
         <div class="home-hero-controls" ${heroScreens.length > 1 ? "" : "data-single-screen"}>
           <button type="button" data-hero-rotation data-play-label="${t("播放轮播", "Play carousel")}" data-pause-label="${t("暂停轮播", "Pause carousel")}" aria-label="${t("播放轮播", "Play carousel")}" aria-controls="home-hero-screens">
@@ -128,11 +127,13 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }, col
           ${heroScreens.map(({ system, caption }, index) => `<button type="button" data-hero-index="${index}" aria-current="${index === initial}" aria-controls="home-hero-screens" aria-label="${esc(`${title(system)} · ${caption}`)}"></button>`).join("")}
         </div>
       </section>` : ""}
+      </div>
+        <div class="home-hero-actions">
+          <a href="${href("library")}">${t("浏览组件库", "Explore components")} ${icon("arrow-right")}</a>
+          <button type="button" data-home-browse aria-label="${t("浏览精选案例", "Browse featured cases")}">${t("浏览精选案例", "Featured cases")} ${icon("arrow-down")}</button>
+        </div>
     </div>
     </header>
-    <nav class="home-trials" aria-label="${t("快速试用", "Quick trials")}">
-      <ul>${collection.trials}</ul>
-    </nav>
   </div>
   <section class="home-case-index" aria-labelledby="home-cases-title">
     <div class="home-case-panel" data-home-panel="cases">

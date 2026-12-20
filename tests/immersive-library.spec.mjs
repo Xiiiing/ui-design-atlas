@@ -22,6 +22,7 @@ test("The public catalogue has one primary home per resource", async ({
   ]);
   await page.locator("[data-primary-view=library]").click();
   await page.locator("[name=q]").fill("流光边框");
+  await page.locator("[data-advanced-filters]").click();
   await page.locator("[data-gallery-choice=effects]").click();
   await expect(page.locator("#results .asset-card")).toHaveAttribute(
     "data-resource",
@@ -86,6 +87,8 @@ test("A mobile gallery retains two rows and the original preview interaction", a
   try {
     const page = await context.newPage();
     await page.goto("#library?lang=en");
+    const toggle = page.getByRole("button", { name: "More filters" });
+    await toggle.tap();
     const choices = page.locator(".gallery-choice-strip").getByRole("button");
     await expect(choices).toHaveCount(6);
     const rows = await choices.evaluateAll((buttons) =>
@@ -96,6 +99,7 @@ test("A mobile gallery retains two rows and the original preview interaction", a
     );
     expect(new Set(rows.map((button) => button.y)).size).toBe(2);
     expect(rows.every((button) => button.height >= 44)).toBe(true);
+    await toggle.tap();
     const previews = page.locator(".component-group .component-cover");
     await expect(previews).toHaveCount(12);
     await expect(previews.first()).toBeInViewport();
@@ -110,7 +114,9 @@ test("A mobile gallery retains two rows and the original preview interaction", a
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
+    await toggle.tap();
     await page.locator("[data-gallery-choice=input]").tap();
+    await toggle.tap();
     await page.locator("[name=q]").fill("validated form");
     const trigger = page.locator("[data-component-pick=antd-form]");
     await trigger.tap();
@@ -192,7 +198,7 @@ test("A single result stream loads more and restores independent trials and sour
   await expect(groups.locator("h2")).toHaveText("All components");
   const cards = groups.locator(".component-row");
   await expect(cards).toHaveCount(12);
-  await expect(page.locator(".component-trial iframe")).toHaveCount(0);
+  await expect(page.locator(".component-trial:not([data-direct]) iframe")).toHaveCount(0);
   await expect(
     groups.first().locator(".component-cover img").first(),
   ).toHaveAttribute("src", /assets\/previews\//);
@@ -200,6 +206,7 @@ test("A single result stream loads more and restores independent trials and sour
   await more.click();
   await expect(cards).toHaveCount(24);
   await expect(cards.nth(12)).toBeFocused();
+  await page.locator("[data-advanced-filters]").click();
   await page.locator("[data-gallery-choice=input]").click();
   await expect(groups.locator("h2")).toHaveText("Input");
   await expect(page.locator("[data-component-pick=antd-table]")).toHaveCount(0);
@@ -222,7 +229,7 @@ test("A single result stream loads more and restores independent trials and sour
   await bars.click();
   await expect(bars).toHaveAttribute("aria-pressed", "true");
   await expect(username).toHaveValue("Keep this input");
-  await expect(page.locator(".component-trial iframe")).toHaveCount(2);
+  await expect(page.locator(".component-trial:not([data-direct]) iframe")).toHaveCount(2);
 
   const slide = page.locator("[data-component-pick=bencho-slide-confirm]");
   await slide.scrollIntoViewIfNeeded();
@@ -290,7 +297,7 @@ test("Search suggestions and bilingual aliases find components in the existing r
   const result = page.locator(".component-group");
   const icons = result.locator("[data-component-pick=tabler-icon-browser]");
   const commandButton = result.locator("[data-component-pick=cmdk-workspace-command]");
-  await expect(result.locator(".component-trial iframe")).toHaveCount(0);
+  await expect(result.locator(".component-trial:not([data-direct]) iframe")).toHaveCount(0);
 
   await icons.click();
   const trial = result.locator("#component-try-tabler-icon-browser");
@@ -305,6 +312,7 @@ test("Search suggestions and bilingual aliases find components in the existing r
   await page.locator(".viewer-leading [data-close-viewer]").click();
   await expect(trial.getByRole("link", { name: "View source" })).toBeFocused();
 
+  await page.locator("#filters input[name=q]").focus();
   await page.getByRole("button", { name: "Validated form", exact: true }).click();
   await expect(page).toHaveURL(/q=Validated\+form/);
   await expect(result.locator("h2")).toHaveText("Search results");
@@ -316,6 +324,7 @@ test("Search suggestions and bilingual aliases find components in the existing r
     ["数据表格", "antd-table"],
     ["选项卡", "beui-expandable-tabs"],
   ]) {
+    await page.locator("#filters input[name=q]").fill("");
     await page.getByRole("button", { name: query, exact: true }).click();
     await expect(result.locator(".component-row").first()).toHaveAttribute("data-component-pick", match);
   }
@@ -326,6 +335,7 @@ test("Navigation and two-row purpose choices move the same spring marker", async
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("#library?lang=zh-CN");
+  await page.locator("[data-advanced-filters]").click();
   for (const [group, target, axis] of [
     [".gallery-choice-strip", "[data-gallery-choice=effects]", "y"],
     [".market-navigation", "[data-primary-view=designs]", "x"],

@@ -10,6 +10,9 @@ test("Phone gallery shows component cards and runs a trial within its preview", 
   await page.getByRole("searchbox", { name: "搜索组件" }).press("Enter");
   await expect(page.locator(".component-row")).toHaveCount(12);
   await page.evaluate(() => document.fonts.ready);
+  const filters = page.locator("[data-advanced-filters]");
+  await expect(page.locator(".gallery-choice-strip")).toBeHidden();
+  await filters.click();
   const choices = page.locator("[data-gallery-choice]");
   const sizes = await choices.evaluateAll((buttons) =>
     buttons.map((button) => {
@@ -26,20 +29,21 @@ test("Phone gallery shows component cards and runs a trial within its preview", 
       ({ left, right, height }) => left >= 0 && right <= 390 && height >= 44,
     ),
   ).toBe(true);
+  await filters.click();
   const first = page.locator(".component-row").first();
   await expect(first).toBeInViewport();
   await expect(page.locator(".component-row").nth(2)).toBeAttached();
-  await expect(page.locator(".component-trial iframe")).toHaveCount(0);
+  await expect(page.locator(".component-trial:not([data-direct]) iframe")).toHaveCount(0);
   const top = (await first.boundingBox()).y;
   const cover = await first.locator(".component-cover").boundingBox();
   await first.click();
   await expect(first).toHaveAttribute("aria-expanded", "true");
-  await expect(page.locator(".component-trial-stage")).toHaveAttribute(
+  await expect(page.locator(".component-trial:not([data-direct]) .component-trial-stage")).toHaveAttribute(
     "data-state",
     "ready",
   );
   expect(Math.abs((await first.boundingBox()).y - top)).toBeLessThan(2);
-  expect(await page.locator(".component-trial-stage").boundingBox()).toEqual(cover);
+  expect(await page.locator(".component-trial:not([data-direct]) .component-trial-stage").boundingBox()).toEqual(cover);
   await page.locator("[data-primary-view=designs]").click();
   await page.locator("[data-gallery-choice=page]").click();
   await expect(page).toHaveURL(/#designs.*scope=page/);

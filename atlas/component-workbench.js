@@ -16,15 +16,18 @@ import { createMotionPreviews, hasMotionPreview } from "./component-motion.js";
 /** @typedef {import("./types").BaseDependencies & {saveButton:(resource:Resource)=>string}} Dependencies */
 
 const examples = [
-  "effect-atlas-pixel-wipe-button",
-  "bencho-context-meter",
-  "ui-moments-ink-switch",
   "ui-moments-detent-dial",
-  "beui-expandable-tabs",
+  "ui-moments-bloom-toggle",
+  "ui-moments-flip-coin",
+  "bencho-context-meter",
+  "ui-moments-scrub-wave",
+  "effect-atlas-pixel-wipe-button",
   "bencho-slide-confirm",
   "cmdk-workspace-command",
   "tabler-icon-browser",
   "antd-form",
+  "ui-moments-ink-switch",
+  "beui-expandable-tabs",
   "magicui-meteors",
   "magicui-marquee",
   "magicui-border-beam",
@@ -33,16 +36,35 @@ const examples = [
   "libraries-thinking-orb",
   "magicui-word-rotate",
 ];
+// These small native demos have no forms, navigation or external effects.
+const directExamples = new Set([
+  "ui-moments-bloom-toggle",
+  "ui-moments-flip-coin",
+  "ui-moments-scrub-wave",
+]);
 const rank = new Map(examples.map((id, index) => [id, index]));
 /** @type {Set<string>} */
 const trials = new Set();
 /** @type {WeakMap<HTMLIFrameElement, {ready:()=>void;failed:()=>void}>} */
 const frames = new WeakMap();
 const motionPreviews = createMotionPreviews();
+/** @type {WeakMap<Element, () => void>} */
+const deferred = new WeakMap();
+const directObserver = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting || !target.isConnected) continue;
+    directObserver.unobserve(target);
+    deferred.get(target)?.();
+    deferred.delete(target);
+  }
+}, { rootMargin: "100px" });
 /** @type {Set<string>} */
 const pausedPreviews = new Set();
 
-export const stopMotionPreviews = () => motionPreviews.stop();
+export function stopMotionPreviews() {
+  directObserver.disconnect();
+  motionPreviews.stop();
+}
 
 /** @param {import("./types").Translate} t */
 export function mountSearchSuggestions(t) {
@@ -124,16 +146,17 @@ export function renderGallery(
         <ul class="comparison-grid component-rows" role="list">${items
           .map((item) => {
             const origin = resourceSource(item).name;
+            const direct = directExamples.has(item.id);
             const meta = [origin, t(...componentPurposes[componentPurpose(item)])];
             if (!isListed(item)) meta.unshift(t("旧链接", "Shared"));
-            return `<li class="asset-card" data-resource="${key(item)}">
+            return `<li class="asset-card" data-poster="${item.id}" data-resource="${key(item)}">
             <button class="component-row" type="button" data-component-pick="${item.id}" aria-expanded="false" aria-controls="component-try-${item.id}">
               <span class="component-cover">${exampleCover(item)}</span>
               <span class="component-caption">
                 <span class="component-name">${esc(l(item.name))}</span>
                 <span class="component-origin">${esc(meta.join(" · "))}</span>
               </span>
-              <span class="component-try-label" data-try-open>${t("试用", "Try")}${icon("arrow-down")}</span>
+              <span class="component-try-label" data-try-open>${direct ? t("展开", "More") : t("试用", "Try")}${icon("arrow-down")}</span>
               <span class="component-try-label" data-try-close>${t("收起", "Close")}${icon("x")}</span>
             </button>
             <a class="component-source" data-open="${key(item)}" data-viewer-tab="code"
@@ -141,12 +164,13 @@ export function renderGallery(
               href="${href(item.type, item.id, { tab: "code" })}">${icon("code-xml")}${t("源码", "Code")}</a>
             ${hasMotionPreview(item.id) ? `<div class="component-motion-preview" inert aria-hidden="true" hidden></div>
               <button type="button" class="component-motion-toggle icon-button" hidden></button>` : ""}
-            <div class="component-trial" id="component-try-${item.id}" hidden></div>
+            <div class="component-trial"${direct ? " data-direct" : ""} id="component-try-${item.id}" hidden></div>
           </li>`;
           })
           .join("")}</ul>
         ${more}
       </section>`;
+  directObserver.disconnect();
   reconcileResults(results, html);
 
   /** @type {Parameters<typeof motionPreviews.observe>[0]} */
@@ -193,9 +217,18 @@ export function renderGallery(
     }
     trigger.setAttribute("aria-expanded", String(open));
     element(".component-source", row).hidden = open;
-    panel.hidden = !open;
-    if (open) {
+    const direct = panel.hasAttribute("data-direct");
+    panel.hidden = !open && !direct;
+    if (open || direct) {
       if (!panel.firstElementChild) mountTrial(panel, dependencies, resource);
+      const tools = element(".component-trial-tools", panel);
+      tools.hidden = !open;
+      if (direct) {
+        tools.id = panel.id + "-tools";
+        trigger.setAttribute("aria-controls", tools.id);
+        const stage = element(".component-trial-stage", panel);
+        if (deferred.has(stage)) directObserver.observe(stage);
+      }
       const context = element("[data-trial-context]", panel);
       context.hidden = !platform;
       context.setAttribute(
@@ -274,6 +307,7 @@ function mountTrial(panel, { appState, l, href, t, saveButton }, resource, autom
     location.href,
   );
   if (automatic) url.searchParams.set("motion-preview", "1");
+  if (panel.hasAttribute("data-direct")) url.searchParams.set("poster", "1");
   const waitsForDemo = url.searchParams.has("item");
   const tools = automatic ? "" : `<div class="component-trial-tools">
     <div class="component-trial-actions">
@@ -329,5 +363,6 @@ function mountTrial(panel, { appState, l, href, t, saveButton }, resource, autom
     frame.src = url.href;
   };
   retry.addEventListener("click", start);
-  start();
+  if (panel.hasAttribute("data-direct")) deferred.set(stage, start);
+  else start();
 }

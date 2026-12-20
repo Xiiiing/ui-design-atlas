@@ -76,7 +76,8 @@ export function createFilterActions({ appState, updateResults, cancelInput }) {
       const name = b.dataset.removeFilter;
       const field = element(`#filters [name="${name}"]`);
       if (name === "q") field.value = "";
-      else if (name === "kind") field.value = "all";
+      else if (name === "kind" || name === "purpose" || (name === "platform" && appState.route.view === "library"))
+        field.value = "all";
       else if (name === "collection" || name === "style" || name === "audience" || name === "platform")
         field.remove();
       else if (name === "category" || name === "visual")

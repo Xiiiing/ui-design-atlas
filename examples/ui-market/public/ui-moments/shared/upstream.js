@@ -216,6 +216,9 @@
           true,
         );
       }
+      // Match the open flower in the gallery cover without simulating a click.
+      if (root.hasAttribute("data-poster") && resourceId === "ui-moments-bloom-toggle")
+        document.querySelector(".bloom").setAttribute("aria-checked", "true");
       document.querySelector("#pause").addEventListener("click", (event) => {
         paused = !paused;
         event.currentTarget.setAttribute("aria-pressed", String(paused));
@@ -238,6 +241,7 @@
     "data-compact",
     params.has("inline") || params.has("thumb"),
   );
+  root.toggleAttribute("data-poster", params.has("poster") && params.has("inline"));
   root.dataset.theme = params.get("theme") === "dark" ? "dark" : "light";
   root.lang = locale;
   root.dataset.galleryActive = "true";

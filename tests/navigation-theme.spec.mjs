@@ -24,6 +24,7 @@ test("Home and the catalog share the navigation and selection palette in both th
       await expect(page.locator("#topbar .market-header")).toHaveCSS("background-color", canvas);
       if (view === "library") {
         await expect(page.locator(".library-intro .market-search")).toHaveCSS("background-color", panel);
+        await page.locator("[data-advanced-filters]").click();
         await expect(page.locator('.gallery-choice-strip [aria-pressed="true"]')).toHaveCSS("color", action);
       }
       if (view === "designs") await expect(page.locator(".exhibit-gallery")).toHaveCSS("background-color", panel);
