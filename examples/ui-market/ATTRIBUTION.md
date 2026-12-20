@@ -118,3 +118,48 @@ were written by UI Design Atlas. They use these upstream packages:
 
 The corresponding licenses are included in `licenses/`. npm package
 versions and integrity hashes are recorded in `package-lock.json`.
+
+## Uiverse Galaxy
+
+[Galaxy snapshot adbd2ad](https://github.com/uiverse-io/galaxy/tree/adbd2adde0a299a3956ea288fb444ec01891ca41) · Copyright (c) 2023 Uiverse.io · [MIT](licenses/galaxy-LICENSE)
+
+| Atlas demo | Original contributor and work |
+| --- | --- |
+| Day & Night | [rishichawda](https://uiverse.io/rishichawda/fluffy-robin-48) |
+| Synthwave | [StealthWorm](https://uiverse.io/StealthWorm/polite-mole-15) |
+| Typewriter | [Nawsome](https://uiverse.io/Nawsome/kind-mole-87) |
+| Bold Username | [0xnihilism](https://uiverse.io/0xnihilism/wise-lizard-57) |
+| Tilt Card | [htwarriors108](https://uiverse.io/htwarriors108/proud-fish-6) |
+| Cube Pulse | [gsperandio](https://uiverse.io/gsperandio/shaggy-kangaroo-12) |
+| Amber Beacon | [Juanes200122](https://uiverse.io/Juanes200122/great-starfish-26) |
+| Mosaic Tiles | [csemszepp](https://uiverse.io/csemszepp/old-hound-37) |
+| Generate | [AlimurtuzaCodes](https://uiverse.io/AlimurtuzaCodes/average-liger-0) |
+| Launch | [nhfiz](https://uiverse.io/nhfiz/unlucky-pug-80) |
+| Play Key | [elijahgummer](https://uiverse.io/elijahgummer/proud-goat-69) |
+| Tilt Arrow | [Wasim-Rana](https://uiverse.io/Wasim-Rana/lazy-fish-83) |
+| Explore Saturn | [Lakshay-art](https://uiverse.io/Lakshay-art/chilly-goat-78) |
+| Shortcut Key | [SelfMadeSystem](https://uiverse.io/SelfMadeSystem/tough-fireant-47) |
+| Next Arrow | [Li-Deheng](https://uiverse.io/Li-Deheng/shy-moth-10) |
+| Download Key | [guilhermeyohan](https://uiverse.io/guilhermeyohan/wet-pug-5) |
+| Document Folder | [vinodjangid07](https://uiverse.io/vinodjangid07/evil-chicken-13) |
+| Candy Key | [Madflows](https://uiverse.io/Madflows/terrible-catfish-72) |
+| Mode Key | [Praashoo7](https://uiverse.io/Praashoo7/cuddly-bat-26) |
+| Raised Menu | [Jack17432](https://uiverse.io/Jack17432/shaggy-earwig-15) |
+| Playback Ring | [mobinkakei](https://uiverse.io/mobinkakei/tender-badger-3) |
+| Lever Switch | [njesenberger](https://uiverse.io/njesenberger/brave-firefox-90) |
+| Ivory Switch | [vikramsinghnegi](https://uiverse.io/vikramsinghnegi/sharp-cheetah-12) |
+| Spectrum Slider | [PriyanshuGupta28](https://uiverse.io/PriyanshuGupta28/bright-swan-54) |
+| Ribbon Loader | [SelfMadeSystem](https://uiverse.io/SelfMadeSystem/pretty-treefrog-77) |
+| Rainbow Arcs | [vk-uiux](https://uiverse.io/vk-uiux/light-vampirebat-28) |
+| Glass Search | [seyed-mohsen-mousavi](https://uiverse.io/seyed-mohsen-mousavi/average-elephant-52) |
+| Orbit Button | [MuhammadHasann](https://uiverse.io/MuhammadHasann/old-wombat-33) |
+
+The original HTML and CSS snippets, including the design inspiration note on Day & Night, are preserved in `public/galaxy/upstream/`. Atlas wraps them for standalone use and adds responsive sizing, keyboard controls, localized labels, motion controls and theme support. Each component ZIP includes the original snippet and license.
+
+## DawnUI
+
+Required Notice: Copyright 2026 清晨方白晓 (Fang Baixiao in the morning)
+
+[DawnUI at 2b27e01](https://github.com/csuyincs-creator/dawnui/tree/2b27e01584b688fb4bef31a63a028d6524c5a272/registry/components) · [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/). Noncommercial use only. Contact the author for permission before commercial use.
+
+Atlas displays twelve standalone demos and captures of their original interfaces. Each upstream HTML file is stored unchanged under `public/dawnui/<id>/index.html`, with its embedded copyright and third-party notices intact. The individual resource ZIPs include the HTML, reuse notes and a copy of the terms. The general UI Market project download excludes these demos. See `sources.lock.json` for exact upstream paths and checksums.

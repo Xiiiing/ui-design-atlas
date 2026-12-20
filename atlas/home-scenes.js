@@ -3,71 +3,56 @@ import { icon } from "../icons.js";
 import { all, element, maybe } from "./dom.js";
 import { mountHomeCarousel, phonePosition } from "./home-carousel.js";
 import { escapeHTML as esc } from "./html.js";
-import { coverURL } from "./resource-views.js";
+import { observeCovers } from "./resource-views.js";
 
 /** @typedef {import("./types").Resource} Resource */
 /** @typedef {Pick<Resource, "name" | "cover" | "preview"> & {key:string}} Screen */
 /** @typedef {{resource:Resource; pages:Screen[]}} System */
-/** @typedef {Pick<import("./types").BaseDependencies, "t" | "l" | "href"> & {shellTheme:()=>import("./types").Theme}} HomeDependencies */
+/** @typedef {Pick<import("./types").BaseDependencies, "t" | "l" | "href">} HomeDependencies */
 /** @type {Map<string, number>} */
 const railOffsets = new Map();
-const responsiveCases = ["bloom", "folio"];
 
-/** @param {Screen} screen @param {import("./types").Theme} theme @param {boolean} [priority] */
-function screenshot(screen, theme, priority = false) {
-  return `<img data-cover="${esc(screen.cover)}" src="${esc(coverURL(screen.cover, theme))}" width="${screen.preview.width}" height="${screen.preview.height}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="" draggable="false">`;
+/** @param {Screen} screen */
+function screenshot(screen) {
+  return `<img data-cover="${esc(screen.cover)}" data-deferred width="${screen.preview.width}" height="${screen.preview.height}" loading="lazy" decoding="async" alt="" draggable="false">`;
 }
 
 /** @param {Screen} screen */
 const isPortrait = ({ preview }) => preview.height > preview.width;
 
 /** @param {System[]} systems @param {(system:System)=>string} title @param {HomeDependencies} deps
- * @param {{total:number;sourceCount:number;trials:string}} collection */
-export function renderHomeScenes(systems, title, { t, l, href, shellTheme }, collection) {
-  const theme = shellTheme();
-  const phones = systems.filter((system) => system.pages.some(isPortrait));
-  const phoneScreens = phones.flatMap((system) =>
+ * @param {{total:number;trials:string}} collection */
+export function renderHomeScenes(systems, title, { t, l, href }, collection) {
+  const heroScreens = systems.flatMap((system) =>
     system.pages.filter(isPortrait).map((screen) => ({ system, screen, caption: l(screen.name) })),
   );
-  const heroScreens = [
-    ...phoneScreens.map((entry) => ({ ...entry, responsive: false })),
-    ...responsiveCases.flatMap((id) => {
-      const system = systems.find(({ resource }) => resource.id === id);
-      const home = system?.pages.find((page) => page.key === "home");
-      if (!system || !home) return [];
-      return [{
-        system,
-        screen: { ...home, cover: `./assets/home/${id}-phone.png`, preview: { width: 375, height: 812 } },
-        caption: l(home.name),
-        responsive: true,
-      }];
-    }),
-  ];
   const initial = Math.min(1, heroScreens.length - 1);
 
-  /** @param {System} system @param {Screen} screen @param {string} origin @param {boolean} [responsive] */
-  function caseLink(system, screen, origin, responsive = false) {
-    const id = system.resource.id;
-    return `href="${href("case", id, { page: screen.key, ...(responsive ? { size: "phone" } : {}) })}" data-open="case:${id}" data-case-page="${screen.key}" data-workflow-link="home-${origin}-${id}-${screen.key}"${responsive ? ' data-viewer-size="phone"' : ""}`;
+  /** @param {System} system @param {Screen} screen @param {string} origin */
+  function caseLink(system, screen, origin) {
+    const { id, type } = system.resource;
+    const page = type === "case" ? screen.key : "";
+    const url = href(type, id, page ? { page } : {});
+    return `href="${esc(url)}" data-open="${type}:${id}"${page ? ` data-case-page="${page}"` : ""} data-workflow-link="home-${origin}-${id}-${screen.key}"`;
   }
 
   /** @param {(typeof heroScreens)[number]} entry @param {number} index */
-  function heroSlide({ system, screen, caption, responsive }, index) {
+  function heroSlide({ system, screen, caption }, index) {
     const selected = index === initial;
     const position = phonePosition(index, initial, heroScreens.length);
-    const label = t("打开界面：", "Open screen: ") + (responsive ? `${title(system)} · ${caption}` : caption);
+    const label = t("打开界面：", "Open screen: ") + caption;
     return `<a class="home-hero-device home-phone-frame" data-hero-slide data-position="${position}"
       data-caption="${esc(caption)}" data-case-title="${esc(title(system))}"
-      ${caseLink(system, screen, "feature", responsive)} aria-label="${esc(label)}"
+      ${caseLink(system, screen, "feature")} aria-label="${esc(label)}"
       ${selected ? "" : 'tabindex="-1" aria-hidden="true"'} draggable="false">
-      ${screenshot(screen, theme, selected)}
+      ${screenshot(screen)}
     </a>`;
   }
 
   /** @param {string} id @param {string} name @param {string} context @param {{system:System; screen:Screen; caption:string}[]} entries */
   function rail(id, name, context, entries) {
     if (!entries.length) return "";
-    return `<section class="home-rail home-rail-${id}" data-home-rail="${id}"${id === "wide" ? ' data-home-panel="wide"' : ""} aria-labelledby="home-rail-title-${id}">
+    return `<section class="home-rail home-rail-${id}" data-home-rail="${id}" data-home-panel="${id}" aria-labelledby="home-rail-title-${id}">
       <header class="home-rail-heading">
         <div><h3 id="home-rail-title-${id}" tabindex="-1">${name}</h3><p>${esc(context)}</p></div>
         <div class="home-rail-controls">
@@ -77,9 +62,7 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }, col
       </header>
       <ul class="home-rail-track" id="home-rail-track-${id}" role="list" tabindex="0" aria-labelledby="home-rail-title-${id}">
         ${entries.map(({ system, screen, caption }) => `<li><a ${caseLink(system, screen, `rail-${id}`)} draggable="false">
-          <span class="home-rail-media">${id === "phone"
-            ? `<span class="home-phone-frame">${screenshot(screen, theme)}</span>`
-            : screenshot(screen, theme)}</span>
+          <span class="home-rail-media"><span class="window-chrome" aria-hidden="true"></span>${screenshot(screen)}</span>
           <span class="home-rail-caption"><strong>${esc(caption)}</strong>${icon("arrow-up-right")}</span>
         </a></li>`).join("")}
       </ul>
@@ -89,56 +72,52 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }, col
 
   return `<div class="home-intro" data-home-panel="intro">
     <header class="home-hero">
-    <div class="home-hero-art" aria-hidden="true"></div>
-    <div class="home-hero-inner">
       <div class="home-hero-content">
-        <div class="home-meta">${t(`${collection.sourceCount} 个来源 · ${collection.total} 个可试用组件`, `${collection.total} components from ${collection.sourceCount} sources`)}</div>
-        <h1 tabindex="-1">${t("界面设计图鉴", "Interface Design Atlas")}</h1>
-        <p>${t("试用交互组件，浏览完整界面，查看源码与提示词。", "Try live components, explore complete interfaces and take the code and prompts with you.")}</p>
+        <h1 tabindex="-1">${t("发现设计灵感<br>构建出色的界面", "Discover design ideas<br>for better interfaces")}</h1>
+        <p>${t("探索精选组件、完整界面和设计提示词。<br>在线试用，复制源码，带进你的项目。","Explore UI components, complete screens and design prompts.<br>Try them live and take the code into your project.")}</p>
         <form class="home-search" role="search">
           ${icon("search")}
-          <input type="search" name="q" aria-label="${t("搜索组件", "Search components")}" placeholder="${t("搜索组件、动效或组件库", "Search components")}">
-          <button type="submit" aria-label="${t("搜索", "Search")}">${icon("arrow-right")}</button>
+          <input type="search" name="q" autocomplete="off" aria-label="${t("搜索组件","Search components")}" placeholder="${t("组件、风格、作者或提示词…","Search components, styles, creators…")}">
+          <button type="submit">${t("搜索","Search")}</button>
+          <div class="home-matches" hidden></div>
         </form>
-        <div class="home-hero-actions">
-          <a href="${href("library")}">${t("浏览组件库", "Explore components")} ${icon("arrow-right")}</a>
-          <button type="button" data-home-browse aria-label="${t("浏览精选案例", "Browse featured cases")}">${t("浏览精选案例", "Featured cases")} ${icon("arrow-down")}</button>
-        </div>
       </div>
+      <nav class="home-trials" aria-label="${t("快速试用", "Quick trials")}">${collection.trials}</nav>
+      <div class="home-hero-actions">
+        <a class="home-galaxy" href="${href("library", "", {library:"galaxy"})}">${t("Galaxy 精选","Galaxy picks")}</a>
+        <a class="wall-all" href="${href("library")}">${t("全部组件","Browse all")} ${collection.total} ${icon("arrow-right")}</a>
+        <button type="button" data-home-browse aria-label="${t("浏览精选案例","Browse featured cases")}">${t("精选案例","Cases")} ${icon("arrow-down")}</button>
+        <button type="button" data-wall-toggle aria-label="${t("暂停组件墙","Pause gallery")}"></button>
+      </div>
+    </header>
+  </div>
+  <section class="home-case-index" aria-labelledby="home-cases-title">
+    <div class="home-case-panel" data-home-panel="cases">
+      <header class="home-cases-heading">
+        <h2 id="home-cases-title" tabindex="-1">${t("精选案例", "Featured cases")}</h2>
+        <a class="case-browse" href="${href("designs")}">${t("浏览全部界面", "View all interfaces")} ${icon("arrow-up-right")}</a>
+      </header>
       ${heroScreens.length ? `<section class="home-hero-carousel" aria-label="${t("精选手机界面", "Featured mobile screens")}" aria-roledescription="${t("轮播", "carousel")}">
+        <div class="home-hero-caption" aria-live="off" aria-atomic="true">
+          <span data-hero-case></span>
+          <strong data-hero-caption></strong>
+        </div>
         <div class="home-hero-controls" ${heroScreens.length > 1 ? "" : "data-single-screen"}>
           <button type="button" data-hero-rotation data-play-label="${t("播放轮播", "Play carousel")}" data-pause-label="${t("暂停轮播", "Pause carousel")}" aria-label="${t("播放轮播", "Play carousel")}" aria-controls="home-hero-screens">
             <span class="home-hero-pause" aria-hidden="true"></span><span class="home-hero-play" aria-hidden="true">${icon("play")}</span>
           </button>
           <button type="button" data-hero-step="-1" aria-controls="home-hero-screens" aria-label="${t("上一个手机界面", "Previous mobile screen")}">${icon("chevron-left")}</button>
-          <div class="home-hero-caption" aria-live="off" aria-atomic="true">
-            <strong data-hero-caption>${esc(heroScreens[initial].caption)}</strong>
-            <span data-hero-case>${esc(title(heroScreens[initial].system))}</span>
+          <div class="home-hero-pages" role="group" aria-label="${t("选择手机界面", "Choose a mobile screen")}">
+            ${heroScreens.map(({ system, caption }, index) => `<button type="button" data-hero-index="${index}" aria-current="${index === initial}" aria-controls="home-hero-screens" aria-label="${esc(`${title(system)} · ${caption}`)}"></button>`).join("")}
           </div>
           <button type="button" data-hero-step="1" aria-controls="home-hero-screens" aria-label="${t("下一个手机界面", "Next mobile screen")}">${icon("chevron-right")}</button>
         </div>
         <div id="home-hero-screens" class="home-hero-screens">
           ${heroScreens.map(heroSlide).join("")}
         </div>
-        <div class="home-hero-pages" role="group" aria-label="${t("选择手机界面", "Choose a mobile screen")}">
-          ${heroScreens.map(({ system, caption }, index) => `<button type="button" data-hero-index="${index}" aria-current="${index === initial}" aria-controls="home-hero-screens" aria-label="${esc(`${title(system)} · ${caption}`)}"></button>`).join("")}
-        </div>
       </section>` : ""}
     </div>
-    </header>
-    <nav class="home-trials" aria-label="${t("快速试用", "Quick trials")}">
-      <ul>${collection.trials}</ul>
-    </nav>
-  </div>
-  <section class="home-case-index" aria-labelledby="home-cases-title">
-    <div class="home-case-panel" data-home-panel="cases">
-    <header class="home-cases-heading">
-      <h2 id="home-cases-title" tabindex="-1">${t("精选案例", "Featured cases")}</h2>
-      <a href="${href("designs")}">${t("浏览全部界面", "View all interfaces")} ${icon("arrow-up-right")}</a>
-    </header>
-    ${rail("phone", t("移动端", "Mobile"), phones.map(title).join(" · "), phoneScreens)}
-    </div>
-    ${rail("wide", t("网页与桌面端", "Web and desktop"), t("从产品首页到管理后台", "From landing pages to admin dashboards"), systems.flatMap((system) => {
+    ${rail("wide", t("网页与桌面端", "Web and desktop"), t("从产品介绍到团队工作台", "From product pages to team dashboards"), systems.flatMap((system) => {
       const screen = system.pages.find((page) => !isPortrait(page));
       return screen ? [{ system, screen, caption: title(system) }] : [];
     }))}
@@ -147,9 +126,21 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }, col
 
 /** @param {HTMLElement} main @param {MediaQueryList} canAnimate @param {AbortSignal} signal */
 export function mountHomeScenes(main, canAnimate, signal) {
-  const origin = history.state?.browse?.workflowFocus;
+  // Keep the second chapter off the initial network path, even on phones.
+  const covers = observeCovers(main, "64px 240px");
+  signal.addEventListener("abort", () => covers.disconnect(), { once: true });
+  // Restore entries saved before the two mobile galleries were combined.
+  const previousFocus = history.state?.browse?.workflowFocus;
+  const origin = typeof previousFocus === "string"
+    ? previousFocus.replace(/^home-rail-phone-/, "home-feature-")
+    : undefined;
   const carousel = maybe(".home-hero-carousel", main);
   if (carousel) mountHomeCarousel(carousel, canAnimate, signal, origin);
+  const styles = element(".style-paths", main);
+  styles.addEventListener("focusin", (event) => {
+    if (styles.scrollWidth > styles.clientWidth && event.target instanceof HTMLAnchorElement)
+      event.target.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+  }, { signal });
   const cases = element("#home-cases-title", main);
   element("[data-home-browse]", main).addEventListener("click", () => {
     cases.focus({ preventScroll: true });

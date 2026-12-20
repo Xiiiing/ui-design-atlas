@@ -6,10 +6,8 @@
   background: var(--canvas);
   border-bottom: 1px solid transparent;
 }
-#topbar.is-compact .market-header {
-  box-shadow: 0 1px 0 var(--line);
-}
 #topbar .market-header {
+  box-shadow: 0 1px 0 var(--line);
   position: fixed;
   top: 0;
   left: 50%;
@@ -40,7 +38,7 @@
   font-weight: 600;
 }
 .market-navigation.selection-group {
-  --selection-stroke: var(--action);
+  --selection-stroke: var(--atlas-blue);
 }
 .market-header-actions [data-shell-mounted="select"] {
   width: 44px;
@@ -162,4 +160,8 @@
   .market-header-actions {
     gap: 0;
   }
+}
+
+.market-header-actions :is(button, a):hover {
+  color: var(--atlas-blue);
 }

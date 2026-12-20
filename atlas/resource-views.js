@@ -28,6 +28,22 @@ export const types = {
 export const coverURL = (cover, theme) =>
   theme === "dark" ? cover.replace(/\.png$/, "-dark.png") : cover;
 
+/** @param {HTMLElement} container */
+export function observeCovers(container, rootMargin = "240px") {
+  // Native lazy loading fetches the next several screens even on a phone.
+  const covers = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || !target.isConnected || !(target instanceof HTMLImageElement)) continue;
+      const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      target.src = coverURL(target.dataset.cover || "", theme);
+      target.removeAttribute("data-deferred");
+      covers.unobserve(target);
+    }
+  }, { rootMargin });
+  for (const image of all("img[data-deferred]", container)) covers.observe(image);
+  return covers;
+}
+
 export { validFavorite } from "./favorite-data.js";
 
 /** @param {import("./types").BaseDependencies & {syncNavigation:()=>void;shellTheme:()=>import("./types").Theme}} dependencies */
@@ -94,9 +110,9 @@ export function createResourceViews({
   const external = (url, label) =>
     `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${icon("arrow-up-right")}</a>`;
 
-  /** @param {import("./types").Resource} r */
-  function saveButton(r) {
-    return `<button class="icon-button asset-save ${appState.favorites.has(key(r)) ? "saved" : ""}" data-save="${key(r)}" aria-pressed="${appState.favorites.has(key(r))}" aria-label="${t("收藏", "Save")} ${esc(l(r.name))}">${icon("bookmark")}</button>`;
+  /** @param {import("./types").Resource} r @param {boolean} [showLabel] */
+  function saveButton(r, showLabel = false) {
+    return `<button class="icon-button asset-save ${appState.favorites.has(key(r)) ? "saved" : ""}" data-save="${key(r)}" aria-pressed="${appState.favorites.has(key(r))}" aria-label="${t("收藏", "Save")} ${esc(l(r.name))}">${icon("bookmark")}${showLabel ? t("收藏", "Save") : ""}</button>`;
   }
 
   function language(viewer = false) {

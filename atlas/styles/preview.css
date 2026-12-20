@@ -17,6 +17,24 @@
   aspect-ratio: auto;
   height: var(--preview-unit);
 }
+/* DawnUI's orbit has a minimum layout height. The metrics deck switches
+   to four rows when its inner width reaches 255px. Allow 32px for padding and 2px for the preview border. */
+.asset-card.is-live[data-resource="component:dawnui-acrylic-orbit"] .asset-preview {
+  min-height: 332px;
+}
+.asset-card.is-live[data-resource="component:dawnui-glass-metrics"] {
+  container: metrics-card / inline-size;
+}
+.asset-card.is-live[data-resource="component:dawnui-glass-metrics"] .asset-preview {
+  height: 100cqw;
+}
+@container metrics-card (max-width: 289px) {
+  .asset-preview { min-height: 454px; }
+}
+/* Keep the comparison row aligned and the live login form fully visible. */
+.library-page .comparison-styles:has([data-resource="component:magicui-magic-card"]) .asset-preview {
+  min-height: 380px;
+}
 .library-page .asset-preview img {
   object-fit: contain;
 }

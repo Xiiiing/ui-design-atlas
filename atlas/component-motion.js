@@ -3,6 +3,11 @@
 // These demos are useful to watch without operating their controls. A demo with
 // a form, a setting, or a click that changes content needs an explicit trial.
 const motionPreviews = new Set([
+  "galaxy-typewriter",
+  "galaxy-cubes",
+  "galaxy-ribbon",
+  "galaxy-rainbow",
+  "galaxy-beacon",
   "magicui-animated-list",
   "magicui-blur-fade",
   "magicui-marquee",

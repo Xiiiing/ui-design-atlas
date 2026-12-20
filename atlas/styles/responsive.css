@@ -38,9 +38,7 @@
   min-height: 32px;
   cursor: pointer;
 }
-.facet-group input {
-  accent-color: var(--action);
-}
+
 .facet-group [data-facet-count] {
   margin-left: auto;
   color: var(--muted-text);

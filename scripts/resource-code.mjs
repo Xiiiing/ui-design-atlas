@@ -57,7 +57,12 @@ export function resourceCode(resource, allFiles, project, binaryFiles = {}) {
         throw Error(`Missing static resource file: ${resource.id} -> ${file}`);
       files[file] = allFiles[file];
     }
-    const instructions = resource.preview.fixedAppearance
+    const instructions = resource.sourceId === "dawnui"
+      ? {
+          "zh-CN": [`解压后直接打开 ${entryFiles[0]}。保留原作语言和配色。清晨方白晓的 DawnUI 仅限非商业使用，商用需另获作者授权。保留 Required Notice 及随附的 PolyForm Noncommercial 1.0.0 许可。`],
+          en: [`Extract and open ${entryFiles[0]} offline. The original language and colors are fixed. DawnUI by 清晨方白晓 is for noncommercial use only. Commercial use requires separate permission. Keep the Required Notice and PolyForm Noncommercial 1.0.0 license.`],
+        }
+      : resource.preview.fixedAppearance
       ? {
           "zh-CN": [`解压后直接打开 ${entryFiles[0]}。通过页内导航体验各屏。使用 tokens.css 调整界面样式，保留相对目录与随附许可。`],
           en: [`Extract and open ${entryFiles[0]} directly. Use the in-demo navigation to switch screens. Edit tokens.css to adapt the visuals and preserve relative paths and the included license.`],

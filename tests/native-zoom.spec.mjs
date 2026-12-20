@@ -7,7 +7,7 @@ import {
 
 for (const [width, height, resource] of [
   [1910, 873, "block/magicui-bento-grid"],
-  [1440, 655, "component/folio-form"],
+  [1440, 655, "component/galaxy-username"],
   [900, 900, "block/magicui-bento-grid"],
 ]) {
   test(`Native zoom and real scrollbars keep ${resource} stable at ${width}×${height}`, async ({

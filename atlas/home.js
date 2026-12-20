@@ -1,21 +1,27 @@
 // @ts-check
-import { findResource, getCase, listedResources, resourceSource } from "../catalog.js";
+import { findResource, listedResources, resourceSource } from "../catalog.js";
+import { setFieldValue } from "../shell/controls.tsx";
 import { icon } from "../icons.js";
 import { all, element } from "./dom.js";
 import { escapeHTML as esc } from "./html.js";
+import { mountWall, renderWall } from "./home-wall.js";
+import { styleArt } from "./style-art.js";
+import { promptArt } from "./prompt-art.js";
+import { guidance } from "../guidance-catalog.js";
 import { mountHomeScenes, renderHomeScenes } from "./home-scenes.js";
 import { mountHomeMotion } from "./home-motion.js";
 import { mountHomeChapters } from "./home-chapters.js";
-import { componentPurpose, designScope } from "./library-classification.js";
+import { visualStyles } from "../resource-tags.js";
+import { componentKinds, componentPurpose, designScope } from "./library-classification.js";
 import { coverURL, key } from "./resource-views.js";
 
 const featuredSystems = [
   "shadcn-admin",
-  "orbit",
   "screenbench-pureai",
-  "bloom",
-  "forma",
-  "folio",
+  "shadcn-dashboard-01",
+  "atlas-product-page",
+  "atlas-file-workspace",
+  "atlas-onboarding-page",
 ];
 
 /** @param {import("./types").Resource} resource */
@@ -42,16 +48,11 @@ function exhibitItem(resource) {
 }
 const defaultSystem = "screenbench-pureai";
 const library = listedResources.filter((resource) => !designScope(resource));
-const sourceCount = new Set(library.map((resource) => resource.sourceId)).size;
-const quickTrials = [
-  "ui-moments-leaf-tabs",
-  "magicui-dock",
-  "effect-atlas-pixel-wipe-button",
-];
+const featuredStyles = ["natural", "technology", "editorial", "enterprise", "minimal"];
 const featuredComponents = [
   "tabler-icon-browser",
   "ui-moments-detent-dial",
-  "bencho-context-meter",
+  "galaxy-saturn",
 ];
 
 /** @param {number} index @param {number} count */
@@ -60,6 +61,7 @@ const wrap = (index, count) => ((index % count) + count) % count;
 /**
  * @param {HTMLElement} main
  * @param {Pick<import("./types").BaseDependencies, "t"|"l"|"href"> & {
+ *   favorites?:Set<string>;
  *   shellTheme:()=>import("./types").Theme;
  *   params:URLSearchParams;
  *   updateLocation:(params:URLSearchParams)=>void;
@@ -68,12 +70,12 @@ const wrap = (index, count) => ((index % count) + count) % count;
  */
 export function mountHome(
   main,
-  { t, l, href, shellTheme, params, updateLocation, items },
+  { t, l, href, shellTheme, params, updateLocation, items, favorites = new Set() },
 ) {
   const systems = items
     ? items.map(exhibitItem)
     : featuredSystems.flatMap((id) => {
-        const resource = getCase(id);
+        const resource = findResource(id);
         return resource ? [exhibitItem(resource)] : [];
       });
   /** @param {{resource:import("./types").Resource}} system */
@@ -88,7 +90,7 @@ export function mountHome(
   const platform = items && params.get("platform");
   const preferred =
     platform === "web"
-      ? "bloom"
+      ? "shadcn-dashboard-01"
       : platform === "desktop"
         ? "shadcn-admin"
         : defaultSystem;
@@ -114,18 +116,17 @@ export function mountHome(
       if (!resource) return [];
       const purpose = componentPurpose(resource);
       const source = resourceSource(resource).name;
-      return `<li><a href="${href("library", "", { purpose, demo: id })}">
-        <img data-cover="${esc(resource.cover)}" src="${esc(coverURL(resource.cover, shellTheme()))}" width="${resource.preview.width}" height="${resource.preview.height}" alt="" loading="lazy" decoding="async">
+      return `<li data-poster="${id}"><a href="${href("library", "", { purpose, demo: id })}">
+        <span class="home-sample"><img data-cover="${esc(resource.cover)}" data-deferred width="${resource.preview.width}" height="${resource.preview.height}" alt="" loading="lazy" decoding="async"></span>
         <span class="home-component-caption"><span><small>${esc(source)}</small><strong>${esc(l(resource.name))}</strong></span>${icon("arrow-up-right")}</span>
       </a></li>`;
     }).join("");
   }
   const introduction = items
     ? ""
-    : renderHomeScenes(systems, title, { t, l, href, shellTheme }, {
+    : renderHomeScenes(systems, title, { t, l, href }, {
         total: library.length,
-        sourceCount,
-        trials: componentCards(quickTrials),
+        trials: renderWall({ t, l, href }, favorites),
       });
   main.innerHTML = `${introduction}<section class="exhibit${items ? " exhibit-designs" : ""}" data-exhibit-resources="${systems.map(({ resource }) => key(resource)).join(" ")}" aria-label="${t("界面展台", "Interface exhibition")}"${!items && requested < 0 ? " hidden" : ""}>
     <div class="exhibit-gallery">
@@ -171,6 +172,15 @@ export function mountHome(
       <a href="${href("library")}">${t("浏览组件库", "Browse components")} ${icon("arrow-up-right")}</a>
     </header>
     <ul>${componentCards(featuredComponents)}</ul>
+    <div class="home-kinds">${["buttons", "switches", "cards", "text", "effects"].map((kind) =>
+      `<a href="${href("library", "", { kind })}">${t(...componentKinds[kind])}</a>`).join("")}</div>
+  </section>
+  <section class="home-collection home-paths" data-home-panel="paths">
+    <header><h2 tabindex="-1">${t("按风格探索","Explore by style")}</h2></header>
+    <div class="style-paths">${featuredStyles.map((visual) =>
+      `<a href="${href("library", "", { visual })}" data-style-art="${visual}">${styleArt(visual)}<strong>${t(...visualStyles[visual])}${icon("arrow-up-right")}</strong></a>`).join("")}</div>
+    <header><h2>${t("设计提示词","Design prompts")}</h2><a href="${href("compose")}">${t("组合提示词","Compose a prompt")}${icon("arrow-up-right")}</a></header>
+    <div class="prompt-paths">${guidance.filter(g=>g.kind==="prompt").map(g=>`<a href="${href("prompts",g.id)}">${promptArt(g.id)}<strong>${esc(l(g.name))}</strong>${icon("arrow-up-right")}</a>`).join("")}</div>
   </section>`}`;
 
   const root = element(".exhibit", main);
@@ -255,7 +265,7 @@ export function mountHome(
       options.dataset.group = choiceGroup;
       options.innerHTML =
         choices.length > 6
-          ? `<select data-exhibit-index aria-label="${t("选择界面", "Select interface")}">${choices.map((label, index) => `<option value="${index}">${esc(label)}</option>`).join("")}</select>`
+          ? `<select id="exhibit-index" data-shell-control data-exhibit-index aria-label="${t("选择界面", "Select interface")}">${choices.map((label, index) => `<option value="${index}">${esc(label)}</option>`).join("")}</select>`
           : choices
               .map(
                 (label, index) =>
@@ -265,7 +275,8 @@ export function mountHome(
     }
     options.hidden = choices.length === 1;
     const indexSelect = options.querySelector("select");
-    if (indexSelect) indexSelect.value = String(selection);
+    if (indexSelect?.dataset.shellField) setFieldValue("exhibit-index", String(selection));
+    else if (indexSelect) indexSelect.value = String(selection);
     for (const button of all("button[data-exhibit-option]", options))
       button.setAttribute(
         "aria-pressed",
@@ -398,7 +409,7 @@ export function mountHome(
   });
 
   root.addEventListener("keydown", (event) => {
-    if (event.target instanceof HTMLSelectElement) return;
+    if (event.target instanceof Element && event.target.closest("select, [role=combobox]")) return;
     if (event.key === "Escape" && inspected) {
       event.preventDefault();
       back.click();
@@ -502,12 +513,7 @@ export function mountHome(
     const lifecycle = new AbortController();
     const canAnimate = matchMedia("(prefers-reduced-motion: no-preference)");
     if (requested < 0) mountHomeChapters(main, canAnimate, lifecycle.signal);
-    const search = element("form.home-search", main);
-    search.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const q = element("input", search).value.trim();
-      location.hash = href("library", "", q ? { q } : {});
-    });
+    mountWall(main, canAnimate, lifecycle.signal, {t,l,href});
     mountHomeScenes(main, canAnimate, lifecycle.signal);
     if (requested >= 0 && !history.state?.browse) {
       root.scrollIntoView({ block: "start" });

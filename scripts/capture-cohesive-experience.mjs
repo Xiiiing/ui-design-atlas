@@ -82,15 +82,15 @@ try {
   });
   const page = await context.newPage();
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto(base + "#page/folio-home?lang=zh-CN");
+  await page.goto(base + "#page/shadcn-admin-dashboard?lang=zh-CN");
   await expect(
     page.frameLocator("#case-preview").locator("html"),
-  ).toHaveAttribute("data-theme", "dark");
-  await shot(page, "after-original-dark");
+  ).toHaveClass(/dark/);
+  await shot(page, "after-dashboard-dark");
   await page.locator("[data-preview-theme]").click();
   await expect(
     page.frameLocator("#case-preview").locator("html"),
-  ).toHaveAttribute("data-theme", "light");
+  ).not.toHaveClass(/dark/);
   await shot(page, "local-light-override");
   await page.goto(base + "#explore?lang=zh-CN");
   await page.evaluate(() => scrollTo(0, 650));
@@ -120,7 +120,7 @@ try {
   await rename(await video.path(), new URL("interaction.webm", out));
   expect(errors).toEqual([]);
   const hashes = {};
-  for (const file of ["app.js", "market.css", "legacy-theme.js"])
+  for (const file of ["app.js", "market.css", "atlas/home-scenes.js"])
     hashes[file] = createHash("sha256")
       .update(await readFile(new URL("../dist/" + file, import.meta.url)))
       .digest("hex");

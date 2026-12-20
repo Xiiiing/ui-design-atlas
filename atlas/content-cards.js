@@ -1,4 +1,5 @@
 // @ts-check
+import { promptArt } from "./prompt-art.js";
 import { guidanceKinds, toolKinds } from "../guidance-catalog.js";
 import { escapeHTML as esc } from "./html.js";
 import { icon } from "../icons.js";
@@ -16,6 +17,6 @@ export function contentCard(item, { appState, t, l, href }) {
   const heading = `<h2><a href="${itemURL}">${esc(l(item.name))}${isPromptGallery ? icon("arrow-up-right") : ""}</a></h2>`;
   const description = `<p>${esc(l(item.description))}</p>`;
   if (isPromptGallery)
-    return `<article class="asset-card guidance-card" data-resource="${key}"><div class="guidance-card-heading">${heading}${save}</div>${description}</article>`;
+    return `<article class="asset-card guidance-card" data-resource="${key}"><div class="guidance-card-heading">${heading}${save}</div>${description}${promptArt(item.id)}</article>`;
   return `<article class="asset-card guidance-card" data-resource="${key}"><div class="guidance-card-heading"><span class="guidance-kind">${icon(isTool ? "code-xml" : "layers")}${label}</span>${save}</div>${heading}${description}${!isTool && item.kind === "design" ? `<div class="guidance-palette" aria-label="${t("参考色板", "Reference palette")}">${item.palette.map((c) => `<span style="--swatch:${c}" title="${c}"></span>`).join("")}</div>` : ""}<div class="guidance-card-footer"><small>${isTool ? item.technologies.map(esc).join(" · ") : t("效果尚未验证", "Outcome unverified")}</small><a class="text-link" href="${itemURL}">${t("查看内容", "Read")}${icon("arrow-up-right")}</a></div></article>`;
 }

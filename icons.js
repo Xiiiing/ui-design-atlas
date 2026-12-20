@@ -1,6 +1,18 @@
 // Lucide UI icons, ISC licensed. See vendor/lucide/LICENSE.
 // GitHub brand mark below is separately owned by GitHub, Inc.
 const nodes = {
+  // Atlas category symbols, drawn on the same 24px grid.
+  "kind-buttons": [["path", { d: "M10 17H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v4M12 11l3 10 2-4 4-2z" }]],
+  "kind-switches": [["rect", { x: 2, y: 6, width: 20, height: 12, rx: 6 }], ["circle",{cx:16,cy:12,r:2.5}]],
+  "kind-forms": [["path", { d: "M10 4h4m-2 0v16m-2 0h4M8 7H2v10h6m8-10h6v10h-6" }]],
+  "kind-navigation": [["path", { d: "M3 12 21 3l-8 18-2-8z" }]],
+  "kind-cards": [["path", { d: "M3 7h18v13H3zM6 3h12M7 12h5" }]],
+  "kind-data": [["path", { d: "M4 4v16h17M9 15v-5m5 5V4m5 11v-3" }]],
+  "kind-feedback": [["path", { d: "M3 4h18v13H9l-6 4zM7 9h10M7 12h5" }]],
+  "kind-loading": [["path", { d: "M12 3a9 9 0 1 1-9 9M4 8l.2-.4M7 4.5l.4-.2" }]],
+  "kind-backgrounds": [["path", { d: "M3 3h18v18H3zM4 10l6-6M4 17 17 4M7 21 21 7M14 21l7-7" }]],
+  "kind-text": [["path", { d: "M4 8V5h16v3m-8-3v15m-4 0h8" }]],
+  "kind-effects": [["path", { d: "M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9M19 2v6m-3-3h6" }]],
   "layout-template": [
     [
       "rect",

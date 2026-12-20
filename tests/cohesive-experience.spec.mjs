@@ -2,46 +2,6 @@ import { test, expect } from "@playwright/test";
 import { activatePrimary, copyCardPrompt } from "./navigation.mjs";
 import { isListed, resources, resourcePrompt } from "../catalog.js";
 
-test("Original pages and components follow the shell, retain local overrides and keep themed links", async ({
-  page,
-}) => {
-  await page.emulateMedia({ colorScheme: "dark" });
-  for (const path of [
-    "page/folio-home",
-    "page/orbit-home",
-    "page/forma-home",
-    "page/bloom-home",
-    "component/folio-button",
-  ]) {
-    await page.goto("#" + path + "?lang=en");
-    const html = page.frameLocator("#case-preview").locator("html");
-    await expect(html).toHaveAttribute("data-theme", "dark");
-    await page.locator("[data-preview-theme]").click();
-    await expect(html).toHaveAttribute("data-theme", "light");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await page.locator("#topbar .appearance-trigger").click();
-    await expect(html).toHaveAttribute("data-theme", "light");
-    await page.locator("#topbar .appearance-trigger").click();
-    await expect(html).toHaveAttribute("data-theme", "dark");
-    if (path.startsWith("page/")) {
-      const links = await page
-        .frameLocator("#case-preview")
-        .locator('.p-header a[href*="preview.html"]')
-        .evaluateAll((els) =>
-          els.map((e) => new URL(e.href).searchParams.get("theme")),
-        );
-      expect(links.length).toBeGreaterThan(0);
-      expect(links.every((v) => v === "dark")).toBe(true);
-    }
-    // Return the persisted shell to system, with a dark OS for the next resource.
-    await page.locator("#topbar .appearance-trigger").click();
-  }
-  await page.goto("component-preview.html?id=orbit-button&lang=en");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page.emulateMedia({ colorScheme: "light" });
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-});
-
 test("Primary navigation keeps current scroll and restores each section and history", async ({
   page,
 }) => {

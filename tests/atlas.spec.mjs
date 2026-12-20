@@ -81,11 +81,11 @@ test("Market experience preserves filters, navigation context, prompt and source
   await expect(page.locator(".inspector-head h2")).toHaveText("任务管理");
   await page.reload();
   await expect(page.locator(".inspector-head h2")).toHaveText("任务管理");
-  await page.goto("#component/folio-button?lang=en");
+  await page.goto("#component/galaxy-synthwave?lang=en");
   await expect(
     page
       .frameLocator("#case-preview")
-      .getByRole("button", { name: /Start creating/ }),
+      .locator("button.container"),
   ).toBeVisible();
   await page.getByRole("tab", { name: "Code", exact: true }).click();
   await expect(page.locator("#code-text")).toContainText("<!doctype html>");
@@ -385,27 +385,8 @@ test("All eight isolated components load using the same actual page modules", as
   }
   expect(errors).toEqual([]);
 });
-test("Original examples still operate after translation and source download contains runnable files", async ({
-  page,
-}) => {
+test("Admin source download contains runnable files", async ({ page }) => {
   const errors = watch(page);
-  await page.goto("preview.html?style=orbit&page=work&lang=en");
-  await page.getByRole("button", { name: /Create project/ }).click();
-  await page
-    .getByRole("textbox", { name: "Project name", exact: true })
-    .fill("Legacy project");
-  await page
-    .getByRole("button", { name: "Create project", exact: true })
-    .click();
-  await expect(
-    page.getByRole("row").filter({ hasText: "Legacy project" }),
-  ).toHaveCount(1);
-  await page.goto("preview.html?style=bloom&lang=en");
-  await page.getByRole("button", { name: "All", exact: true }).click();
-  await page.getByRole("link", { name: "Curved ceramic vase" }).click();
-  await page.getByRole("button", { name: /Add to bag/ }).click();
-  await page.getByRole("link", { name: "Shopping bag", exact: true }).click();
-  await expect(page.locator(".cart-item")).toHaveCount(1);
   const response = await page.request.get("downloads/shadcn-admin.zip");
   expect(response.ok()).toBe(true);
   expect((await response.body()).subarray(0, 2).toString()).toBe("PK");
@@ -511,7 +492,7 @@ test("Favorites export/import retains legacy and page IDs", async ({
       JSON.stringify({
         format: "ui-design-atlas",
         version: 1,
-        favorites: ["case:folio", "component:orbit-table"],
+        favorites: ["case:screenbench-pureai", "component:antd-table"],
       }),
     ),
   });
@@ -573,6 +554,13 @@ test("Responsive page canvases, browser history, keyboard search and preview lim
   expect(errors).toEqual([]);
 });
 
+async function expectDawnDemo(page) {
+  await expect(page.locator("#slot")).toBeVisible();
+  await expect(page.locator("#slot").locator("button, canvas, svg, [role=img]").first()).toBeAttached();
+  await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
+  await noOverflow(page);
+}
+
 test("Independent upstream resources load locally with source, prompts and reduced motion", async ({
   page,
   context,
@@ -586,6 +574,10 @@ test("Independent upstream resources load locally with source, prompts and reduc
   );
   for (const r of independent) {
     await page.goto(resourcePreview(r, "en"));
+    if (r.sourceId === "dawnui") {
+      await expectDawnDemo(page);
+      continue;
+    }
     if (r.codeFormat === "static") {
       await expect(page.locator("#stage")).toBeVisible();
       await expect
@@ -698,6 +690,7 @@ for (const lang of ["en", "zh-CN"])
     async function check(r, width, theme) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(resourcePreview(r, lang, theme));
+      if (r.sourceId === "dawnui") return expectDawnDemo(page);
       if (r.preview.fixedAppearance) {
         await expect(page.locator("#preview-root")).toBeVisible();
         await expect(page.locator("html")).toHaveCSS("background-color", "rgb(246, 246, 245)");

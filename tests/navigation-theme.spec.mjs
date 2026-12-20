@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 const appearance = (page) => page.locator("#topbar .appearance-trigger");
 const frameTheme = (frame) => frame.locator("html");
 
-test("Home and the catalog share the navigation and selection palette in both themes", async ({ page }) => {
+test("Home keeps its dark stage and catalog navigation follows the selected theme", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const palettes = {
     light: { canvas: "rgb(245, 245, 245)", action: "rgb(60, 60, 60)", panel: "rgb(255, 255, 255)" },
@@ -15,15 +15,16 @@ test("Home and the catalog share the navigation and selection palette in both th
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
     await page.goto("#home?lang=zh-CN");
     await expect(page.locator("html")).toHaveAttribute("data-theme", colorScheme);
-    await expect(page.locator(".home-hero")).toHaveCSS("background-color", palettes.dark.canvas);
+    await expect(page.locator(".home-hero")).toHaveCSS("background-color", "rgb(9, 9, 9)");
     for (const view of ["home", "library", "designs", "prompts"]) {
       const link = page.locator(`.market-navigation [data-primary-view="${view}"]`);
       if (view !== "home") await link.click();
       await expect(link).toHaveAttribute("aria-current", "page");
-      await expect(link).toHaveCSS("color", action);
-      await expect(page.locator("#topbar .market-header")).toHaveCSS("background-color", canvas);
+      await expect(link).toHaveCSS("color", view === "home" ? "rgb(255, 255, 255)" : action);
+      await expect(page.locator("#topbar .market-header")).toHaveCSS("background-color", view === "home" ? "rgb(9, 9, 9)" : canvas);
       if (view === "library") {
         await expect(page.locator(".library-intro .market-search")).toHaveCSS("background-color", panel);
+        await page.locator("[data-advanced-filters]").click();
         await expect(page.locator('.gallery-choice-strip [aria-pressed="true"]')).toHaveCSS("color", action);
       }
       if (view === "designs") await expect(page.locator(".exhibit-gallery")).toHaveCSS("background-color", panel);
@@ -188,6 +189,7 @@ test("Viewer theme defaults to shell, permits local changes and resynchronizes o
     /dark/,
   );
   await page.emulateMedia({ colorScheme: "light" });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.emulateMedia({ colorScheme: "dark" });
   await expect(frameTheme(page.frameLocator("#case-preview"))).toHaveClass(
     /dark/,

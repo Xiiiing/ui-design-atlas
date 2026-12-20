@@ -1,6 +1,6 @@
 // @ts-check
 import { element } from "./atlas/dom.js";
-import { inlinePreviewURL } from "./presentation.js";
+import { dawnPreviewReady, inlinePreviewURL } from "./presentation.js";
 
 // Only frames owned by this controller may report readiness. The detail viewer
 // has its own channel; card messages never change its resource, locale or theme.
@@ -58,6 +58,16 @@ export function createLiveCards({
     release(card);
     setState(card, "error");
   }
+  /** @param {HTMLElement} card @param {Entry} entry */
+  function ready(card, entry) {
+    clearTimeout(entry.timeout);
+    const moveFocus =
+      document.activeElement === element("[data-start-preview]", card);
+    setState(card, "ready");
+    card.classList.add("is-live");
+    if (moveFocus) entry.frame.focus();
+    configure(entry);
+  }
   /** @param {HTMLElement} card */
   function mount(card) {
     if (frames.has(card)) return;
@@ -78,7 +88,10 @@ export function createLiveCards({
       if (frames.get(card) !== entry) return;
       try {
         // HTTP errors can emit load instead of error. A real archive has a root.
-        if (!frame.contentDocument?.querySelector("#root")) fail(card, entry);
+        if (r.sourceId === "dawnui") {
+          if (dawnPreviewReady(frame.contentDocument)) ready(card, entry);
+          else fail(card, entry);
+        } else if (!frame.contentDocument?.querySelector("#root")) fail(card, entry);
         else configure(entry);
       } catch {
         fail(card, entry);
@@ -107,15 +120,8 @@ export function createLiveCards({
         event.data?.resourceId !== entry.id
       )
         continue;
-      if (event.data.type === "atlas:inline-ready") {
-        clearTimeout(entry.timeout);
-        const moveFocus =
-          document.activeElement === element("[data-start-preview]", card);
-        setState(card, "ready");
-        card.classList.add("is-live");
-        if (moveFocus) entry.frame.focus();
-        configure(entry);
-      } else if (event.data.type === "atlas:inline-error") fail(card, entry);
+      if (event.data.type === "atlas:inline-ready") ready(card, entry);
+      else if (event.data.type === "atlas:inline-error") fail(card, entry);
       break;
     }
   });

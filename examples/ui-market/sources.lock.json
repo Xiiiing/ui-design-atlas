@@ -855,6 +855,232 @@
           "sha256": "e22a1124096905b1071e6a32f7008b5ae68e9245dc3aaceef93b11eaedf216a7"
         }
       ]
+    },
+    "galaxy": {
+      "repo": "https://github.com/uiverse-io/galaxy",
+      "commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+      "license": "MIT",
+      "sourceRoot": ".",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/galaxy-LICENSE",
+          "sha256": "7feadcd7a611d37a4546c99f63a162bdf65656137828ebcba92e57dccfa368a4"
+        },
+        {
+          "upstream": "Toggle-switches/rishichawda_fluffy-robin-48.html",
+          "original": "public/galaxy/upstream/Toggle-switches/rishichawda_fluffy-robin-48.html",
+          "sha256": "a5fcd1ec35de07188cfe955df0444a4685eed794b5245940e656495f43401fab"
+        },
+        {
+          "upstream": "Buttons/StealthWorm_polite-mole-15.html",
+          "original": "public/galaxy/upstream/Buttons/StealthWorm_polite-mole-15.html",
+          "sha256": "812c560fa967855a18cbc2d7fce55e6fa52213f41faecae9d9550f22ed1d90fa"
+        },
+        {
+          "upstream": "loaders/Nawsome_kind-mole-87.html",
+          "original": "public/galaxy/upstream/loaders/Nawsome_kind-mole-87.html",
+          "sha256": "0238e54cffdbd023bb68d2a90bce67d82b3b1ffd6f15087a6da0cb01d52e413c"
+        },
+        {
+          "upstream": "Inputs/0xnihilism_wise-lizard-57.html",
+          "original": "public/galaxy/upstream/Inputs/0xnihilism_wise-lizard-57.html",
+          "sha256": "01f0425f3d6dfa2481cbe00ae63ae74004862c08530708f93ff26cf40775468d"
+        },
+        {
+          "upstream": "Cards/htwarriors108_proud-fish-6.html",
+          "original": "public/galaxy/upstream/Cards/htwarriors108_proud-fish-6.html",
+          "sha256": "de96eccd92aad3ea48831ae8cb8d22ce7f130414c98596ec740fd83709b8621e"
+        },
+        {
+          "upstream": "loaders/gsperandio_shaggy-kangaroo-12.html",
+          "original": "public/galaxy/upstream/loaders/gsperandio_shaggy-kangaroo-12.html",
+          "sha256": "932262de967a6a1824dd22197b9a31c768c9bf60baaa95d62988a6ab9c452718"
+        },
+        {
+          "upstream": "loaders/Juanes200122_great-starfish-26.html",
+          "original": "public/galaxy/upstream/loaders/Juanes200122_great-starfish-26.html",
+          "sha256": "d4dec4ca3df0ddda83febd308dfe6cb6eb0087552d598a687b16ee60b295a2af"
+        },
+        {
+          "upstream": "Patterns/csemszepp_old-hound-37.html",
+          "original": "public/galaxy/upstream/Patterns/csemszepp_old-hound-37.html",
+          "sha256": "0c37f3a0da99d508c329db5c778d0405f8b37dcb03575e5bc528f0a806611c10"
+        },
+        {
+          "upstream": "Buttons/AlimurtuzaCodes_average-liger-0.html",
+          "original": "public/galaxy/upstream/Buttons/AlimurtuzaCodes_average-liger-0.html",
+          "sha256": "fb45f5b95c2b6c4a3719f9df9ebdf75e0800faa652ca1e22c71286f030d3479b"
+        },
+        {
+          "upstream": "Buttons/nhfiz_unlucky-pug-80.html",
+          "original": "public/galaxy/upstream/Buttons/nhfiz_unlucky-pug-80.html",
+          "sha256": "d7363c3f6e45b4f44f328e38a66282331da19b56050695986afd0cc62c76a85a"
+        },
+        {
+          "upstream": "Buttons/elijahgummer_proud-goat-69.html",
+          "original": "public/galaxy/upstream/Buttons/elijahgummer_proud-goat-69.html",
+          "sha256": "edd010989a0064a2fdbd2889c8463513aa437fa8108ec31f38b1a2cd7fd7ee9e"
+        },
+        {
+          "upstream": "Buttons/Wasim-Rana_lazy-fish-83.html",
+          "original": "public/galaxy/upstream/Buttons/Wasim-Rana_lazy-fish-83.html",
+          "sha256": "31078463dba1bc5590cfbb7a45e8b1eb43d3626afac56d0788ed93a2bc432f64"
+        },
+        {
+          "upstream": "Buttons/Lakshay-art_chilly-goat-78.html",
+          "original": "public/galaxy/upstream/Buttons/Lakshay-art_chilly-goat-78.html",
+          "sha256": "710d9661466ada1279e7c2143c3db7d99630cd5b14393eca1cfbeddffbf54576"
+        },
+        {
+          "upstream": "Buttons/SelfMadeSystem_tough-fireant-47.html",
+          "original": "public/galaxy/upstream/Buttons/SelfMadeSystem_tough-fireant-47.html",
+          "sha256": "a166dddef516ca75fe565cca63b74ae8fdacffa7b2372722d1c08cc16c47f006"
+        },
+        {
+          "upstream": "Buttons/Li-Deheng_shy-moth-10.html",
+          "original": "public/galaxy/upstream/Buttons/Li-Deheng_shy-moth-10.html",
+          "sha256": "ca664edaafaba516ad009563ad5bb16a3ee3ce8436a5990d45cfd849e4217bbe"
+        },
+        {
+          "upstream": "Buttons/guilhermeyohan_wet-pug-5.html",
+          "original": "public/galaxy/upstream/Buttons/guilhermeyohan_wet-pug-5.html",
+          "sha256": "07f00f90199440ee20fc8bff34afed9bdd3175437e8726a3337b38364c6d8c8f"
+        },
+        {
+          "upstream": "Buttons/vinodjangid07_evil-chicken-13.html",
+          "original": "public/galaxy/upstream/Buttons/vinodjangid07_evil-chicken-13.html",
+          "sha256": "53a494e330bfa3d4dee05d0efeb5f05f47bbe74ed322107dc6589c29598224bb"
+        },
+        {
+          "upstream": "Buttons/Madflows_terrible-catfish-72.html",
+          "original": "public/galaxy/upstream/Buttons/Madflows_terrible-catfish-72.html",
+          "sha256": "a9e961ed6479d60186722f9e0f80eb1da11a6a9ae22175b09653250a5a52b464"
+        },
+        {
+          "upstream": "Checkboxes/Praashoo7_cuddly-bat-26.html",
+          "original": "public/galaxy/upstream/Checkboxes/Praashoo7_cuddly-bat-26.html",
+          "sha256": "4f29898e352846a2942fd8612fbabb3a14efd5134ccb7c03f8ce1ccf419dd81a"
+        },
+        {
+          "upstream": "Checkboxes/Jack17432_shaggy-earwig-15.html",
+          "original": "public/galaxy/upstream/Checkboxes/Jack17432_shaggy-earwig-15.html",
+          "sha256": "a79cf0cfc0d3f097cbfd6bb9742e3f24f1c1b0981303ab19da3770d7972b08dd"
+        },
+        {
+          "upstream": "Checkboxes/mobinkakei_tender-badger-3.html",
+          "original": "public/galaxy/upstream/Checkboxes/mobinkakei_tender-badger-3.html",
+          "sha256": "bd295d2f7dd672d8c19b458dcc679788c820563f8d50dab81b72eb03ef7bdfc7"
+        },
+        {
+          "upstream": "Toggle-switches/njesenberger_brave-firefox-90.html",
+          "original": "public/galaxy/upstream/Toggle-switches/njesenberger_brave-firefox-90.html",
+          "sha256": "2675d6b2bf6472ca183ff01db0567f92e1df8f43d57905631145d5decd4e916c"
+        },
+        {
+          "upstream": "Toggle-switches/vikramsinghnegi_sharp-cheetah-12.html",
+          "original": "public/galaxy/upstream/Toggle-switches/vikramsinghnegi_sharp-cheetah-12.html",
+          "sha256": "da25f9fd7d3396a83473e444084d3aab69f9519cf610454aba9bd3e46edb0b2d"
+        },
+        {
+          "upstream": "Inputs/PriyanshuGupta28_bright-swan-54.html",
+          "original": "public/galaxy/upstream/Inputs/PriyanshuGupta28_bright-swan-54.html",
+          "sha256": "e75b9cb0fe50744d0e0a88b8bf9006275bf2e3524dc43987a3749e6ec49a1c27"
+        },
+        {
+          "upstream": "loaders/SelfMadeSystem_pretty-treefrog-77.html",
+          "original": "public/galaxy/upstream/loaders/SelfMadeSystem_pretty-treefrog-77.html",
+          "sha256": "742c6f329780da6b666ae5a783d088a94218ba8211aef836a3c8de438bb9a70f"
+        },
+        {
+          "upstream": "loaders/vk-uiux_light-vampirebat-28.html",
+          "original": "public/galaxy/upstream/loaders/vk-uiux_light-vampirebat-28.html",
+          "sha256": "3df7bbf27ad099a0fa734d22031c483e9e76f2eb19df21cab34f3a2ecf2139bb"
+        },
+        {
+          "upstream": "Inputs/seyed-mohsen-mousavi_average-elephant-52.html",
+          "original": "public/galaxy/upstream/Inputs/seyed-mohsen-mousavi_average-elephant-52.html",
+          "sha256": "ea59c10e7da2bccbcff4da603ba25d100116ff462890c5890053b1d79be55fa2"
+        },
+        {
+          "upstream": "Buttons/MuhammadHasann_old-wombat-33.html",
+          "original": "public/galaxy/upstream/Buttons/MuhammadHasann_old-wombat-33.html",
+          "sha256": "f2bfc8ae563c3c258191b4ff29d154af4929104a8aaa96494461f388c936dbb6"
+        }
+      ]
+    },
+    "dawnui": {
+      "repo": "https://github.com/csuyincs-creator/dawnui",
+      "commit": "2b27e01584b688fb4bef31a63a028d6524c5a272",
+      "license": "PolyForm Noncommercial 1.0.0",
+      "sourceRoot": "registry/components",
+      "files": [
+        {
+          "upstream": "LICENSE.md",
+          "original": "licenses/dawnui-LICENSE",
+          "sha256": "4bb4e395f61f4bf8871259e79ce25596a7bb89ace6c616e260d2e32bbf2d565d"
+        },
+        {
+          "upstream": "registry/components/tear-pass.html",
+          "original": "public/dawnui/tear-pass/index.html",
+          "sha256": "213a5069f42368013531227163fa9b80d891a5fabbddd8a95e85e758daeeca6a"
+        },
+        {
+          "upstream": "registry/components/liquid-glass.html",
+          "original": "public/dawnui/liquid-glass/index.html",
+          "sha256": "ca76f41e12438b4b52573179b630fa5cd7bcbdf87d8ebedf9fa41a851bbaa9af"
+        },
+        {
+          "upstream": "registry/components/swatch-fan.html",
+          "original": "public/dawnui/swatch-fan/index.html",
+          "sha256": "cb53034b4e165c5bb85bfc90d711494a9af63bda86a6aeb59d4168bbeb25d7bc"
+        },
+        {
+          "upstream": "registry/components/pull-cord.html",
+          "original": "public/dawnui/pull-cord/index.html",
+          "sha256": "0f50302707ba8b87d20bc90333ba6d3cfc18aca2cb480368ccaac78caa4dfc4b"
+        },
+        {
+          "upstream": "registry/components/shred-to-delete.html",
+          "original": "public/dawnui/shred-to-delete/index.html",
+          "sha256": "a55e570781c6c591d3e1ddb1d71a73cb2d1612fa3f70356c121f193652524ec4"
+        },
+        {
+          "upstream": "registry/components/glass-metrics.html",
+          "original": "public/dawnui/glass-metrics/index.html",
+          "sha256": "8efb64c2a17d22d22700d448cb77c58f4bf29b7b867934fa51c919bedf47e98e"
+        },
+        {
+          "upstream": "registry/components/iris-lock.html",
+          "original": "public/dawnui/iris-lock/index.html",
+          "sha256": "bc406045cb3ffed09559e377169450653d774137c1769feaaeb4d16eec31d9c1"
+        },
+        {
+          "upstream": "registry/components/tracking-wheel.html",
+          "original": "public/dawnui/tracking-wheel/index.html",
+          "sha256": "5bfecc71429c1efd47c6e65e38e45df7f4258e8d81af35fc7e2a3d8f6ec9f337"
+        },
+        {
+          "upstream": "registry/components/constellation-rating.html",
+          "original": "public/dawnui/constellation-rating/index.html",
+          "sha256": "2d90a9d756d0a5593794ba1829154a570c97a23feed42887e28265d6760de088"
+        },
+        {
+          "upstream": "registry/components/squash-zip.html",
+          "original": "public/dawnui/squash-zip/index.html",
+          "sha256": "d390cc85bda9ae9bd6cd266ca5dd2dad4ab77c2d55cb3096e186ebca77a8b2d5"
+        },
+        {
+          "upstream": "registry/components/acrylic-orbit.html",
+          "original": "public/dawnui/acrylic-orbit/index.html",
+          "sha256": "775fd79edf5b5b5c70dd651cf98ebcbe3a24012caf5e18f3448f10bbdb786777"
+        },
+        {
+          "upstream": "registry/components/morph-island.html",
+          "original": "public/dawnui/morph-island/index.html",
+          "sha256": "9868eff3c346d7d519cc91f6823fe3f0d4ead395ed9a725196c5afca24ec4ec7"
+        }
+      ]
     }
   },
   "foundation": {

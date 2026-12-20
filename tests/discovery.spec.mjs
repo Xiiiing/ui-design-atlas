@@ -13,10 +13,11 @@ test("The home exhibition links to components and their existing collections", a
   await page.locator('.collection-shortcuts a[href*="micro-interactions"]').click();
   const collectionCount = collectionResources("micro-interactions").length;
   await expect(page.locator("#results .asset-card")).toHaveCount(Math.min(24, collectionCount));
-  if (collectionCount > 24) {
+  for (let shown = 24; shown < collectionCount; shown += 24) {
     await page.locator("[data-more]").click();
-    await expect(page.locator("#results .asset-card")).toHaveCount(collectionCount);
+    await expect(page.locator("#results .asset-card")).toHaveCount(Math.min(shown + 24, collectionCount));
   }
+  await expect(page.locator("[data-more]")).toHaveCount(0);
   await expect(page.locator("[data-remove-filter=collection]")).toBeVisible();
   await page.locator("[data-remove-filter=collection]").click();
   await expect(page).toHaveURL(/#explore/);

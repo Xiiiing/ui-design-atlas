@@ -16,8 +16,7 @@ test("The design exhibition updates with platform, scope and technology", async 
   const open = exhibit.locator("[data-exhibit-open]");
 
   await choose("web");
-  await expect(exhibit.locator("[data-exhibit-title]")).toHaveText("Bloom");
-  await expect(exhibit.locator("[data-exhibit-option]")).toHaveCount(3);
+  await expect(open).toHaveAttribute("href", /#block\/shadcn-dashboard-01/);
   await choose("desktop");
   await expect(exhibit.locator("[data-exhibit-title]")).toHaveText(
     "Shadcn Admin",

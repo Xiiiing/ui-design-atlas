@@ -80,13 +80,11 @@ test("Tall demos use a compact overview and remain fully usable in the responsiv
 }) => {
   await page.setViewportSize({ width: 375, height: 1000 });
   for (const id of [
-    "folio-card",
-    "folio-pricing",
     "shadcn-admin-trend-chart",
     "fluent-dialog",
   ]) {
     await page.goto(
-      `#components?lang=en&${id.startsWith("folio-") ? "category=cards&compare=" + (id === "folio-pricing" ? "pricing" : "cards") + "&" : ""}q=${encodeURIComponent(findResource(id).name.en)}`,
+      `#components?lang=en&q=${encodeURIComponent(findResource(id).name.en)}`,
     );
     const card = page.locator(`[data-resource="component:${id}"]`);
     await expect(card).toHaveAttribute("data-layout", "compact");
@@ -101,9 +99,6 @@ test("Tall demos use a compact overview and remain fully usable in the responsiv
         .click();
       await expect(demo.getByRole("dialog")).toBeVisible();
       await demo.getByRole("button", { name: "Close", exact: true }).click();
-    } else if (id === "folio-pricing" || id === "folio-card") {
-      await demo.locator("[data-demo-action]").click();
-      await expect(demo.locator("#feedback")).toBeVisible();
     } else
       await expect(
         demo.locator(".recharts-responsive-container"),

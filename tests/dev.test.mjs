@@ -251,13 +251,7 @@ test(
           break;
         }
       assert.equal(found, true);
-      const raw = await (
-        await page.request.get(base + "components.js?atlas-source")
-      ).text();
-      assert.equal(
-        raw,
-        await readFile(path.join(directory, "components.js"), "utf8"),
-      );
+      assert.equal((await page.request.get(base + "components.js?atlas-source")).status(), 404);
 
       // Guidance metadata, bodies and downloads use the same fresh development catalog.
       const guidancePage = await browser.newPage();

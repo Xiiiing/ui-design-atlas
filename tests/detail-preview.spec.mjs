@@ -31,7 +31,7 @@ test("Component details use native pixels and retain their document when notes t
   page.on("request", (r) => {
     if (r.isNavigationRequest() && r.frame() !== page.mainFrame()) requests++;
   });
-  for (const id of ["folio-button", "folio-card", "folio-form", "antd-form"]) {
+  for (const id of ["galaxy-synthwave", "galaxy-tilt-card", "galaxy-username", "antd-form"]) {
     await page.goto(`#component/${id}?lang=en`);
     await expect(page.locator(".viewer-load-state")).toBeHidden();
     const initial = await metrics(page);
@@ -45,10 +45,10 @@ test("Component details use native pixels and retain their document when notes t
       window.originalFrame = frame;
       window.originalDoc = frame.contentDocument;
     });
-    if (id === "folio-form")
+    if (id === "galaxy-username")
       await page
         .frameLocator("#case-preview")
-        .locator("input[type=email]")
+        .locator("input#username")
         .fill("detail@example.com");
     const before = requests;
     for (const open of [true, false]) {
@@ -90,9 +90,9 @@ test("Component details use native pixels and retain their document when notes t
         ).toBe(true);
       }
     }
-    if (id === "folio-form")
+    if (id === "galaxy-username")
       await expect(
-        page.frameLocator("#case-preview").locator("input[type=email]"),
+        page.frameLocator("#case-preview").locator("input#username"),
       ).toHaveValue("detail@example.com");
     expect(requests - before).toBe(0);
   }
@@ -154,7 +154,7 @@ test("Component detail screenshots cover narrow, wide and short windows in both 
     ]) {
       await page.setViewportSize({ width, height });
       await page.emulateMedia({ colorScheme: theme });
-      await page.goto(`#component/folio-card?lang=${lang}&theme=${theme}`);
+      await page.goto(`#component/galaxy-tilt-card?lang=${lang}&theme=${theme}`);
       await expect(page.locator(".viewer-load-state")).toBeHidden();
       await expectViewerContained(page);
       await expectCanvasContained(page);

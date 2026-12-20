@@ -17,8 +17,6 @@ import {
   resourcePreview,
   resourcePrompt,
 } from "../catalog.js";
-import { components as originals } from "../data.js";
-import { componentMarkup } from "../components.js";
 import { readCatalog } from "./catalog-data.mjs";
 import { readGuidance } from "./guidance-data.mjs";
 await readGuidance(fileURLToPath(new URL("../", import.meta.url)));
@@ -70,28 +68,15 @@ for (const c of components) {
     for (const file of c.files)
       await access(new URL("examples/shadcn-admin/" + file, base));
 }
-for (const item of originals)
-  assert.ok(componentMarkup(item, true).length > 100);
 const files = [
   ...(await readdir(new URL("atlas/", base)))
     .filter((file) => file.endsWith(".js"))
     .map((file) => `atlas/${file}`),
   "index.html",
-  "preview.html",
-  "component-preview.html",
   "styles.css",
-  "components.css",
-  "preview.css",
   "app.js",
   "icons.js",
-  "data.js",
   "catalog.js",
-  "components.js",
-  "preview.js",
-  "component-preview.js",
-  "legacy-i18n.js",
-  "legacy-theme.js",
-  "legacy-translations.js",
   "favicon.svg",
   "logo.svg",
   "logo-reverse.svg",
@@ -207,13 +192,15 @@ for (const [id, source] of Object.entries(sourceLock.sources)) {
   }
 }
 console.log("Verified pinned upstream snapshots and SHA-256 checksums.");
-const momentsEntries = spawnSync(
-  process.execPath,
-  [fileURLToPath(new URL("scripts/sync-ui-moments.mjs", base)), "--check"],
-  { encoding: "utf8" },
-);
-assert.equal(momentsEntries.status, 0, momentsEntries.stderr);
-console.log(momentsEntries.stdout.trim());
+for (const script of ["sync-ui-moments.mjs", "sync-galaxy.mjs"]) {
+  const entries = spawnSync(
+    process.execPath,
+    [fileURLToPath(new URL("scripts/" + script, base)), "--check"],
+    { encoding: "utf8" },
+  );
+  assert.equal(entries.status, 0, entries.stderr);
+  if (entries.stdout.trim()) console.log(entries.stdout.trim());
+}
 
 const shellSources = JSON.parse(
   await readFile(new URL("vendor/yingxu-ui/sources.lock.json", base), "utf8"),

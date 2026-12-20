@@ -30,9 +30,9 @@ test("Home search and quick trials open the right component on a phone", async (
 
   const links = page
     .getByRole("navigation", { name: "快速试用" })
-    .getByRole("link");
-  await expect(links).toHaveCount(3);
-  for (const link of await links.all()) {
+    .locator(".wall-demo");
+  await expect(links).toHaveCount(24);
+  for (const link of [links.nth(0), links.nth(8), links.nth(16)]) {
     await expect(link).toBeInViewport({ ratio: 0.95 });
     const id = new URLSearchParams(
       (await link.getAttribute("href")).split("?")[1],
@@ -49,7 +49,7 @@ test("Home search and quick trials open the right component on a phone", async (
   }
 });
 
-test("All public entries load once, and only style comparisons expose the case variants", async ({
+test("All public entries load once, and style comparisons reuse public entries", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -79,7 +79,7 @@ test("All public entries load once, and only style comparisons expose the case v
     .getByRole("link", { name: "Compare styles" })
     .click();
   const compare = page.getByRole("navigation", { name: "Compare patterns" });
-  await expect(compare.getByRole("link")).toHaveCount(8);
+  await expect(compare.getByRole("link")).toHaveCount(7);
   const variants = page.locator(".comparison-styles .asset-card");
   await expect(variants).toHaveCount(4);
   const rows = await variants.evaluateAll((nodes) =>
@@ -91,16 +91,16 @@ test("All public entries load once, and only style comparisons expose the case v
   await compare.getByRole("link", { name: "Tables" }).click();
   await expect(page).toHaveURL(/compare=table/);
   await page.reload();
-  await expect(variants).toHaveCount(4);
+  await expect(variants).toHaveCount(3);
   await expect(
     page.locator('.comparison-styles [data-resource$="-table"]'),
-  ).toHaveCount(4);
+  ).toHaveCount(2);
   await variants.first().locator(".asset-caption a").first().click();
-  await expect(page).toHaveURL(/#component\/folio-table/);
+  await expect(page).toHaveURL(/#component\/antd-table/);
   await page.locator('.viewer-resource-nav [data-neighbor="1"]').click();
-  await expect(page).toHaveURL(/#component\/forma-table/);
+  await expect(page).toHaveURL(/#component\/fluent-data-grid/);
   await page.locator(".viewer-leading [data-close-viewer]").click();
-  await expect(variants).toHaveCount(4);
+  await expect(variants).toHaveCount(3);
   await page
     .locator(".library-title")
     .getByRole("link", { name: "All components" })

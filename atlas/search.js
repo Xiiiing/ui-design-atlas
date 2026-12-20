@@ -2,6 +2,7 @@
 import { element, maybe, all } from "./dom.js";
 import { isComposing } from "./input.js";
 import { showShellDialog } from "../shell/controls.tsx";
+import { componentKind, designScope } from "./library-classification.js";
 import { searchContent } from "./content-search.js";
 import { guidanceKinds, toolKinds } from "../guidance-catalog.js";
 import { icon } from "../icons.js";
@@ -33,7 +34,11 @@ export function createSearch({ href, l, labelType, t }) {
                         guidanceKinds[item.kind]
                       ),
                     );
-            return `<a href="${href(r.view, r.id)}" ${r.domain === "ui" ? `data-open="${r.key}"` : ""}><span class="search-result-icon">${icon("layers")}</span><span><strong>${esc(l(r.name))}</strong><small>${esc(label)}</small></span>${icon("arrow-up-right")}</a>`;
+            const kind = "preview" in item && !designScope(item) ? componentKind(item) : "";
+            const glyph = kind ? (kind === "search" ? "search" : "kind-" + kind)
+              : "preview" in item ? "grid-2x2"
+              : "technologies" in item ? "code-xml" : "layers";
+            return `<a href="${href(r.view, r.id)}" ${r.domain === "ui" ? `data-open="${r.key}"` : ""}><span class="search-result-icon">${icon(glyph)}</span><span><strong>${esc(l(r.name))}</strong><small>${esc(label)}</small></span>${icon("arrow-up-right")}</a>`;
           })
           .join("")
       : `<p>${t("没有匹配的资源", "No matching resources")}</p>`;

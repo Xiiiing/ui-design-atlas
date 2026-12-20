@@ -6,10 +6,13 @@ test("Phone gallery shows component cards and runs a trial within its preview", 
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("#home?lang=zh-CN");
-  await expect(page.locator(".home-trials a")).toHaveCount(3);
+  await expect(page.locator(".home-trials .wall-demo")).toHaveCount(24);
   await page.getByRole("searchbox", { name: "搜索组件" }).press("Enter");
   await expect(page.locator(".component-row")).toHaveCount(12);
   await page.evaluate(() => document.fonts.ready);
+  const filters = page.locator("[data-advanced-filters]");
+  await expect(page.locator(".gallery-choice-strip")).toBeHidden();
+  await filters.click();
   const choices = page.locator("[data-gallery-choice]");
   const sizes = await choices.evaluateAll((buttons) =>
     buttons.map((button) => {
@@ -26,20 +29,21 @@ test("Phone gallery shows component cards and runs a trial within its preview", 
       ({ left, right, height }) => left >= 0 && right <= 390 && height >= 44,
     ),
   ).toBe(true);
+  await filters.click();
   const first = page.locator(".component-row").first();
   await expect(first).toBeInViewport();
   await expect(page.locator(".component-row").nth(2)).toBeAttached();
-  await expect(page.locator(".component-trial iframe")).toHaveCount(0);
+  await expect(page.locator(".component-trial:not([data-direct]) iframe")).toHaveCount(0);
   const top = (await first.boundingBox()).y;
   const cover = await first.locator(".component-cover").boundingBox();
   await first.click();
   await expect(first).toHaveAttribute("aria-expanded", "true");
-  await expect(page.locator(".component-trial-stage")).toHaveAttribute(
+  await expect(page.locator(".component-trial:not([data-direct]) .component-trial-stage")).toHaveAttribute(
     "data-state",
     "ready",
   );
   expect(Math.abs((await first.boundingBox()).y - top)).toBeLessThan(2);
-  expect(await page.locator(".component-trial-stage").boundingBox()).toEqual(cover);
+  expect(await page.locator(".component-trial:not([data-direct]) .component-trial-stage").boundingBox()).toEqual(cover);
   await page.locator("[data-primary-view=designs]").click();
   await page.locator("[data-gallery-choice=page]").click();
   await expect(page).toHaveURL(/#designs.*scope=page/);
@@ -59,7 +63,7 @@ test("Phone gallery shows component cards and runs a trial within its preview", 
   ).toHaveCount(0);
 });
 
-test("Card comparison opens four distinct styles, respects filters and restores from its URL", async ({
+test("Card comparison opens four live examples, respects filters and restores from its URL", async ({
   page,
 }) => {
   await page.goto("#explore?lang=en");
@@ -73,28 +77,29 @@ test("Card comparison opens four distinct styles, respects filters and restores 
   await expect(page).toHaveURL(/compare=cards/);
   const comparison = page.locator(".comparison-styles");
   await expect(comparison.locator(".asset-style")).toHaveText([
-    "Editorial",
-    "Swiss",
     "Technology",
-    "Natural",
+    "Neutral minimal",
+    "Neutral minimal",
+    "Neutral minimal",
   ]);
   await page.reload();
   await expect(comparison.locator(".asset-card")).toHaveCount(4);
   await openClassification(page, "visual");
-  await page.locator("[data-visual=editorial]").click();
+  await page.locator("[data-visual=technology]").click();
   await expect(comparison.locator(".asset-card")).toHaveAttribute(
     "data-resource",
-    "component:folio-card",
+    "component:galaxy-tilt-card",
   );
   await comparison.locator(".asset-caption [data-details]").click();
-  await expect(page).toHaveURL(/component\/folio-card/);
+  await expect(page).toHaveURL(/component\/galaxy-tilt-card/);
   await page.goBack();
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   await expect(comparison.locator(".asset-card")).toHaveCount(1);
   await toggle.click();
   await expect(page).not.toHaveURL(/compare=/);
   await expect(page.locator("[data-remove-filter=visual]")).toBeVisible();
-  await expect(page.locator("#results .asset-card")).not.toHaveCount(1);
+  await expect(comparison).toHaveCount(0);
+  await expect(page.locator("#results .asset-card")).toHaveAttribute("data-resource", "component:galaxy-tilt-card");
   await toggle.click();
   await page.locator("[data-remove-filter=category]").click();
   await expect(toggle).toBeHidden();
@@ -106,13 +111,13 @@ test("Core filter, navigation, saved state, source and preview workflow", async 
 }) => {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("#components?lang=en&category=forms&compare=forms&q=folio");
-  const card = page.locator('[data-resource="component:folio-form"]');
+  await page.goto("#components?lang=en&category=forms&compare=forms&q=username");
+  const card = page.locator('[data-resource="component:galaxy-username"]');
   await card.locator("[data-start-preview]").click();
   await expect(card).toHaveAttribute("data-preview-state", "ready");
   await card
     .frameLocator("iframe")
-    .locator("input[type=email]")
+    .locator("input#username")
     .fill("engine@example.com");
   await card.locator("[data-save]").click();
   await expect(page.locator("[data-favorite-count]").first()).toHaveText("1");
@@ -121,7 +126,7 @@ test("Core filter, navigation, saved state, source and preview workflow", async 
   await page.locator("[data-tab=code]").click();
   await expect(page.locator("#code-text")).toContainText("<!doctype html>");
   await page.goBack();
-  await expect(page.locator("[name=q]")).toHaveValue("folio");
+  await expect(page.locator("[name=q]")).toHaveValue("username");
   await page.goto("#favorites?lang=en&type=component");
   await expect(page.locator(".asset-card")).toHaveCount(1);
   await page.locator("[data-save]").click();
@@ -151,7 +156,7 @@ test("Lazy source loading recovers from a failed module request", async ({
       await route.abort();
     } else await route.continue();
   });
-  await page.goto("#component/folio-form?lang=en&tab=code");
+  await page.goto("#component/galaxy-username?lang=en&tab=code");
   await expect(page.locator("#full-code [role=alert]")).toBeVisible();
   await page.locator("#full-code [data-reload-source]").click();
   await expect(page.locator("#code-text")).toContainText("<!doctype html>");
@@ -171,12 +176,12 @@ test("A delayed source module cannot overwrite a newer navigation", async ({
     await ready;
     await route.continue();
   });
-  await page.goto("#component/folio-form?lang=en");
+  await page.goto("#component/galaxy-username?lang=en");
   try {
     await page.locator("[data-tab=code]").click();
     await expect.poll(() => requested).toBe(true);
     await page.evaluate(() => {
-      location.hash = "#component/orbit-button?lang=en";
+      location.hash = "#component/magicui-ripple-button?lang=en";
     });
     await expect(page.locator("[data-tab=notes]")).toHaveAttribute(
       "aria-selected",
@@ -188,8 +193,8 @@ test("A delayed source module cannot overwrite a newer navigation", async ({
   await expect(page.locator("#case-preview")).toBeVisible();
   await expect(page.locator("#full-code")).toBeEmpty();
   await page.locator("[data-tab=code]").click();
-  await expect(page.locator("#code-text")).toContainText("Orbit");
-  await expect(page.locator("#code-text")).not.toContainText("Folio");
+  await expect(page.locator("#code-text")).toContainText("RippleButton");
+  await expect(page.locator("#code-text")).not.toContainText("Bold Username");
 });
 
 test("Viewer fit contains the canvas and controls within short desktop and phone windows", async ({

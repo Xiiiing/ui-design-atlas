@@ -17,7 +17,7 @@
     "magicui-marquee",
     "magicui-dock",
     "magicui-magic-card",
-    "folio-home"
+    "screenbench-pureai-chat"
   ],
   "categories": [
     "buttons",
@@ -181,8 +181,7 @@
   ],
   "cases": [
     "shadcn-admin",
-    "folio",
-    "bloom"
+    "screenbench-pureai"
   ],
   "gallery": [
     "watermelon-frequency-selector",
@@ -194,8 +193,6 @@
     "shadcn-dashboard-01",
     "magicui-blur-fade",
     "magicui-border-beam",
-    "forma-home",
-    "bloom-home",
     "shadcn-admin-dashboard",
     "antd-table",
     "fluent-data-grid",

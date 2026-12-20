@@ -20,6 +20,12 @@
   font: var(--display-weight) clamp(17px, 1.6vw, 22px) / 1.15 var(--display-font);
 }
 
+.component-order { margin-left: auto; min-width: 0; }
+@media (max-width: 480px) {
+  .component-group-header { gap: 6px; flex-wrap: wrap; }
+  .component-order .atlas-select-trigger { min-height: 40px; font-size: 12px; gap: 4px; padding-inline: 8px; }
+}
+
 .component-results-count {
   color: var(--muted-text);
   font-size: 13px;
@@ -43,15 +49,15 @@
   display: block;
   min-width: 0;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--card-radius);
-  background: var(--panel);
-  box-shadow: var(--shadow-sm);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   transform: none;
 }
 
 .library-page.atlas-gallery .component-rows > li:is(:hover, :focus-within) {
-  border-color: var(--line-strong);
+  box-shadow: none;
 }
 
 .component-row {
@@ -79,16 +85,7 @@
 
 [data-theme="dark"] .component-cover { background: #0a0a0a; }
 .component-cover, .component-trial-stage, .component-motion-preview {
-  border-radius: calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px) 0 0;
-}
-
-.component-row::after {
-  content: "";
-  position: absolute;
-  top: var(--component-stage);
-  inset-inline: 0;
-  height: 1px;
-  background: var(--line);
+  border-radius: 18px;
 }
 
 .component-cover img {
@@ -136,7 +133,7 @@
 
 .component-caption {
   min-width: 0;
-  padding: 14px 6px 14px var(--space-4);
+  padding: 12px 6px 6px 3px;
 }
 
 .component-name {
@@ -150,7 +147,7 @@
 .component-origin {
   display: block;
   overflow: hidden;
-  margin-top: 4px;
+  margin-top: 2px;
   color: var(--muted-text);
   font-size: 12px;
   line-height: 1.4;
@@ -163,9 +160,9 @@
   align-items: center;
   justify-content: center;
   min-height: 36px;
-  margin-right: 12px;
+  margin-right: 10px;
   padding: 4px 10px;
-  background: var(--stage);
+  background: transparent;
   border-radius: var(--control-radius);
   gap: 4px;
   color: var(--action);
@@ -174,8 +171,14 @@
 }
 
 .component-row:is(:hover, :focus-visible, [aria-expanded="true"]) .component-try-label {
-  background: var(--action);
-  color: var(--on-primary);
+  color: var(--atlas-blue);
+  background: color-mix(in srgb, var(--atlas-blue) 10%, var(--panel));
+}
+/* Indicate focus on the visible action, even when a live iframe covers the row. */
+.component-row:focus-visible { outline: none; }
+.component-row:focus-visible .component-try-label {
+  outline: 2px solid var(--atlas-blue);
+  outline-offset: -2px;
 }
 
 .component-try-label svg,
@@ -191,26 +194,46 @@
 }
 
 .component-trial-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 7px;
-  padding: var(--space-2);
-  border-top: 1px solid var(--line);
-  background: var(--stage);
-  border-radius: 0 0 var(--card-radius) var(--card-radius);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(max-content, 1fr));
+  padding: 4px;
+  gap: 2px;
+  margin-top: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
 }
-
-.component-trial-actions .asset-save {
+.component-trial-actions :is(button, a) {
   position: static;
-  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  min-height: 52px;
+  padding: 4px 0;
+  gap: 5px;
   opacity: 1;
+  line-height: 1.3;
+  font-weight: 500;
+  font-size: 11px;
+  background: transparent;
+  color: var(--muted-text);
+  border: 0;
+  border-radius: 10px;
 }
-
-.component-trial-actions .text-link {
-  padding: 6px 2px;
+.component-trial-actions :is(button, a):is(:hover, :focus-visible, .saved) {
+  color: var(--atlas-blue);
+  background: color-mix(in srgb, var(--atlas-blue) 9%, transparent);
+}
+.component-trial-actions .saved svg { fill: currentColor; }
+.component-trial-actions :is(button, a) svg { width: 17px; height: 17px; }
+.component-trial-tools [data-trial-context] {
+  margin: 8px;
   font-size: 13px;
 }
+.component-trial-tools [data-trial-context] svg { width: 14px; height: 14px; }
 
 .component-trial-stage {
   position: absolute;
@@ -262,7 +285,7 @@
 }
 
 @media (max-width: 630px) {
-  .component-group-header { margin-bottom: 12px; }
+  .component-group-header { margin-bottom: 6px; }
   .library-page.atlas-gallery .component-rows > li { scroll-margin-top: 36px; }
   .component-rows {
     gap: 16px;
@@ -270,3 +293,97 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.component-source:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  position: absolute;
+  inset: calc(var(--component-stage) + 32px) 0 auto auto;
+  transform: translateY(-50%);
+  z-index: 2;
+  padding: 8px;
+  border-radius: var(--control-radius);
+  background: var(--panel);
+  color: var(--ink);
+  font: 550 13px/1.4 Geist, sans-serif;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.component-source svg { width: 16px; height: 16px; }
+.component-rows .component-source:is(:hover, :focus-visible) {
+  background: #164fe6;
+  color: white;
+}
+.component-row[aria-expanded="false"] .component-try-label { margin-right: 72px; }
+@media (min-width: 631px) and (max-width: 1190px), (max-width: 375px) {
+  .component-row[aria-expanded="false"] .component-try-label { margin-right: 44px; }
+  .component-source:not([hidden]) { font-size: 0; gap: 0; width: 44px; }
+}
+@media (pointer: coarse) {
+  .component-source:not([hidden]) { min-height: 44px; }
+}
+@media (min-width: 1060px) {
+  .component-rows { --cover-height: clamp(208px, 16.5vw, 250px); }
+}
+
+/* A few curated stages share the same paper between home and the live gallery. */
+[data-poster="ui-moments-bloom-toggle"] {
+  --paper: #c6f56a;
+  --pattern: radial-gradient(#17200425 1px, transparent 1.4px) center / 16px 16px;
+  --zoom: 1.9;
+}
+[data-poster="ui-moments-scrub-wave"] {
+  --paper: #bca9ff;
+  --pattern: linear-gradient(148deg, #ffffff40, transparent 60%, #5434ba38);
+  --zoom: 1.4;
+}
+[data-poster="ui-moments-flip-coin"] {
+  --paper: #ffd3ac;
+  --pattern: repeating-radial-gradient(circle at center, transparent 0 18px, #af470f22 18px 19px);
+  --zoom: 2;
+}
+[data-poster="ui-moments-detent-dial"] { --paper: #aadada; }
+[data-poster="ui-moments-ink-switch"] { --paper: #ffc9da; }
+[data-poster="ui-moments-leaf-tabs"] { --paper: #ffde83; }
+[data-poster="ui-moments-paper-plane"] { --paper: #c1d7ff; }
+[data-poster="ui-moments-jelly-pad"] { --paper: #ffbd73; }
+[data-poster="ui-moments-tide-progress"] { --paper: #a2caff; }
+[data-poster="ui-moments-download-ring"] { --paper: #e1e1fe; }
+[data-poster="ui-moments-bell-toggle"] { --paper: #f1dc98; }
+[data-poster^="ui-moments-"] :is(.component-cover, .component-art),
+.component-trial[data-direct] .component-trial-stage {
+  background: var(--pattern, none), var(--paper, #f2f2f3);
+  isolation: isolate;
+}
+[data-poster^="ui-moments-"] :is(.component-cover, .component-art) img {
+  filter: contrast(1.18);
+  mix-blend-mode: multiply;
+}
+[data-theme="dark"] [data-poster^="ui-moments-"] :is(.component-cover, .component-art),
+[data-theme="dark"] .component-trial[data-direct] .component-trial-stage {
+  background: var(--pattern, none), color-mix(in srgb, var(--paper, #454547) 31%, #070710);
+}
+[data-theme="dark"] [data-poster^="ui-moments-"] :is(.component-cover, .component-art) img {
+  mix-blend-mode: screen;
+}
+[data-theme="dark"] [data-poster="ui-moments-flip-coin"] {
+  --pattern: repeating-radial-gradient(circle, transparent 0 18px, #ffcf9026 18px 19px);
+}
+[data-theme="dark"] [data-poster="ui-moments-bloom-toggle"] {
+  --pattern: radial-gradient(#cbff7033 1px, transparent 1.4px) center / 16px 16px;
+}
+.component-trial[data-direct] .component-trial-stage[data-state="loading"] {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .component-cover img {
+    transition: scale 350ms cubic-bezier(.2,.7,.3,1);
+  }
+  .component-row:is(:hover,:focus-visible) img { scale: 1.08; }
+}
+[data-poster^="dawnui-"] .component-cover { background: #111; }
+[data-poster="dawnui-glass-metrics"] .component-cover { background: #fafafa; }
+[data-poster="dawnui-acrylic-orbit"] .component-cover { background: #0b0b0d; }
+[data-poster^="galaxy-"] .component-cover img { object-fit: cover; }

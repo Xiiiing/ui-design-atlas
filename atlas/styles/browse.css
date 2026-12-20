@@ -402,3 +402,23 @@
   color: var(--on-primary);
   background: var(--action);
 }
+
+.saved-empty {
+  margin: 24px auto;
+  max-width: 620px;
+  border-radius: 22px;
+  background: var(--panel);
+}
+.saved-empty > svg {
+  box-sizing: content-box;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--atlas-tint);
+  color: var(--atlas-blue);
+  rotate: -10deg;
+}
+#search-results > a:is(:hover, :focus) .search-result-icon {
+  color: var(--atlas-blue);
+  background: var(--atlas-tint);
+  border-color: transparent;
+}

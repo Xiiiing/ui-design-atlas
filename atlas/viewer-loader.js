@@ -101,12 +101,12 @@ export function createLazyViewer(dependencies) {
 
   /** @param {string} [tab] @param {string} [page] */
   function entrySelector(tab, page) {
-    if (tab === "code") return "[data-viewer-tab]";
+    if (tab === "code") return "[data-viewer-tab]:not([hidden])";
     if (page) return `[data-case-page="${CSS.escape(page)}"]`;
     const entry = document.activeElement;
     if (entry?.closest(".asset-actions")) return ".card-menu-trigger";
     if (entry?.closest(".asset-caption")) return ".asset-caption [data-open]";
-    return "[data-open]";
+    return "[data-open]:not([hidden])";
   }
 
   function closeViewer() {

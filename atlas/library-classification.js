@@ -9,6 +9,58 @@ export const componentPurposes = {
   effects: ["视觉效果", "Effects"],
 };
 
+// Concrete controls are independent of the broad purpose and legacy category.
+/** @type {Record<string, [string, string]>} */
+export const componentKinds = {
+  buttons: ["按钮", "Buttons"],
+  switches: ["开关", "Switches"],
+  forms: ["表单与输入", "Forms & inputs"],
+  search: ["搜索", "Search"],
+  navigation: ["导航与菜单", "Navigation"],
+  cards: ["卡片与布局", "Cards & layouts"],
+  data: ["图表与表格", "Charts & tables"],
+  feedback: ["通知与弹窗", "Alerts & dialogs"],
+  loading: ["加载与进度", "Loading & progress"],
+  backgrounds: ["背景", "Backgrounds"],
+  text: ["文字", "Text"],
+  effects: ["交互动效", "Interactions"],
+};
+
+/** @type {Record<string, string>} */
+const kindOverrides = {
+  "dawnui-pull-cord": "switches",
+  "galaxy-mode": "switches",
+  "galaxy-lever": "switches",
+  "galaxy-ivory": "switches",
+  "galaxy-sky-switch": "switches",
+  "ui-moments-bloom-toggle": "switches",
+  "ui-moments-bell-toggle": "switches",
+  "ui-moments-ink-switch": "switches",
+  "ui-moments-rocker-switch": "switches",
+  "antd-search": "search",
+  "tabler-icon-browser": "search",
+  "shadcn-admin-filter-toolbar": "search",
+  "daisyui-theme-switcher": "cards",
+  "mantine-list-density": "forms",
+  "bencho-context-meter": "loading",
+  "ui-moments-tide-progress": "loading",
+  "ui-moments-download-ring": "loading",
+  "ui-moments-elastic-string": "effects",
+  "ui-moments-ripple-pad": "effects",
+  "ui-moments-domino-row": "effects",
+  "ui-moments-jelly-pad": "effects",
+  "ui-moments-flip-coin": "effects",
+  "effect-atlas-crosshair-image-reveal": "effects",
+  "effect-atlas-shared-element-transition": "effects",
+  "magicui-number-ticker": "text",
+  "vaul-sort-sheet": "feedback",
+};
+
+/** @param {import("./types").Resource} resource */
+export function componentKind(resource) {
+  return kindOverrides[resource.id] || (resource.category === "layout" ? "cards" : resource.category);
+}
+
 /** @type {Record<string, [string, string]>} */
 export const designScopes = {
   page: ["页面", "Pages"],
@@ -66,6 +118,7 @@ const purposesByCategory = {
 
 /** Where a demo's original category describes its sample rather than its purpose. */
 const purposeExceptions = {
+  "dawnui-tracking-wheel": "input",
   "magicui-bento-grid": "content",
   "magicui-border-beam": "effects",
   "magicui-magic-card": "effects",
@@ -75,10 +128,6 @@ const purposeExceptions = {
   "fluent-dialog": "input",
   "shadcn-admin-task-drawer": "input",
   "shadcn-admin-user-dialog": "input",
-  "folio-dialog": "input",
-  "orbit-dialog": "input",
-  "forma-dialog": "input",
-  "bloom-dialog": "input",
   "bencho-context-meter": "feedback",
   "ui-moments-tide-progress": "feedback",
   "ui-moments-scrub-wave": "input",

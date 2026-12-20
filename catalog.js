@@ -17,7 +17,7 @@ export const resources = resolveCasePages(
   ),
 );
 // An explicit selection keeps new submissions from inheriting a project's
-// previous editorial decision. Case variants belong with their system.
+// previous editorial decision.
 const retired = new Set([
   "atlas-upload",
   "atlas-steps",
@@ -28,9 +28,7 @@ const retired = new Set([
   "atlas-pattern-gradient",
 ]);
 /** @param {import("./atlas/types").Resource} resource */
-export const isListed = ({ type, sourceId, caseId, id }) =>
-  type !== "component" ||
-  (!retired.has(id) && !(sourceId === "original" && caseId));
+export const isListed = ({ type, id }) => type !== "component" || !retired.has(id);
 export const listedResources = resources.filter(isListed);
 
 /** @type {Record<string,import("./atlas/types").Source>} */
@@ -83,7 +81,7 @@ export function previewURL(c, item, locale = "zh-CN", theme = "light") {
       "pageIds" in item && item.pageIds ? getPage(item.pageIds[0]) : item;
     return `./examples/shadcn-admin/index.html?lang=${locale}&theme=${theme}${"pageIds" in item && item.pageIds ? "&component=" + item.key : ""}#${page?.path || "/"}`;
   }
-  return `./preview.html?style=${c.id}&page=${item?.key && !("pageIds" in item && item.pageIds) ? item.key : "home"}&lang=${locale}&theme=${theme}`;
+  throw new Error("Missing preview URL for " + c.id);
 }
 /** @param {import("./atlas/types").Resource|null} r @param {string} [lang] @param {string} [theme] */
 export function resourcePreview(r, lang = "zh-CN", theme = "light") {
@@ -92,8 +90,6 @@ export function resourcePreview(r, lang = "zh-CN", theme = "light") {
     return `${r.preview.url}${r.preview.url.includes("?") ? "&" : "?"}lang=${lang}&theme=${theme}`;
   const c = getCase(r.type === "case" ? r.id : r.caseId);
   if (!c) throw new Error(`Missing case for ${r.id}`);
-  if (r.type === "component" && c.source === "original")
-    return `./component-preview.html?id=${r.id}&lang=${lang}&theme=${theme}`;
   return previewURL(c, r.type === "case" ? c.pages?.[0] || r : r, lang, theme);
 }
 /** @param {import("./atlas/types").Resource} r */

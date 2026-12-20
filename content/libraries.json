@@ -1,15 +1,4 @@
 {
-  "native": {
-    "id": "native",
-    "name": "HTML / CSS / JavaScript",
-    "version": "Web standards",
-    "docs": "https://developer.mozilla.org/en-US/docs/Web",
-    "aliases": [
-      "原生",
-      "CSS",
-      "HTML"
-    ]
-  },
   "shadcn": {
     "id": "shadcn",
     "name": "shadcn/ui",
@@ -239,5 +228,28 @@
     "name": "ScreenBench",
     "version": "22bcf57",
     "docs": "https://github.com/xintu1314/screenbench"
+  },
+  "galaxy": {
+    "id": "galaxy",
+    "name": "Uiverse Galaxy",
+    "version": "adbd2ad",
+    "docs": "https://uiverse.io",
+    "aliases": [
+      "Uiverse",
+      "Galaxy",
+      "UIverse.io",
+      "银河"
+    ]
+  },
+  "dawnui": {
+    "id": "dawnui",
+    "name": "DawnUI",
+    "version": "2b27e01",
+    "docs": "https://github.com/csuyincs-creator/dawnui",
+    "aliases": [
+      "Dawn UI",
+      "清晨方白晓",
+      "Fang Baixiao"
+    ]
   }
 }

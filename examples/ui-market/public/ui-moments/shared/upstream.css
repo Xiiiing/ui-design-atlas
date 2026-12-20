@@ -86,3 +86,15 @@ html[data-gallery-active="false"] *::after {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* The gallery paints the backing paper. Keep standalone exports unchanged. */
+html[data-poster],
+html[data-poster] body {
+  background: transparent;
+}
+html[data-poster] #root {
+  grid-template-rows: minmax(0, 1fr);
+}
+html[data-poster] #root > footer {
+  display: none;
+}

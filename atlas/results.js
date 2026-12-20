@@ -43,7 +43,7 @@ function reconcileChildren(target, source, resources, cleanup) {
       (next.hasAttribute("data-resource")
         ? resources.get(identity(next))
         : undefined);
-    const container = next.matches(".resource-group, .comparison-grid");
+    const container = next.matches(".resource-group, .comparison-grid, .component-group-header");
     const node =
       retained ||
       (container ? /** @type {Element} */ (next.cloneNode(false)) : next);
@@ -64,6 +64,8 @@ function reconcileChildren(target, source, resources, cleanup) {
     else if (
       retained &&
       !retained.hasAttribute("data-resource") &&
+      // The mounted picker owns its DOM and restores focus after selection.
+      !retained.matches(".component-order:has([data-shell-mounted])") &&
       retained.innerHTML !== next.innerHTML
     )
       retained.innerHTML = next.innerHTML;

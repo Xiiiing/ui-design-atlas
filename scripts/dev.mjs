@@ -132,7 +132,7 @@ try {
     root,
     base,
     configFile: false,
-    optimizeDeps: { entries: ["app.js", "preview.js", "component-preview.js"] },
+    optimizeDeps: { entries: ["app.js"] },
     // The shell's React islands use automatic JSX without accepting HMR boundaries.
     oxc: { jsx: { runtime: "automatic" } },
     server: {
@@ -215,25 +215,11 @@ try {
                 /^examples\/(?:ui-market|shadcn-admin)\/THIRD_PARTY_NOTICES\.md$/.test(
                   relative,
                 );
-              if (!isDelivery && !url.searchParams.has("atlas-source"))
+              if (!isDelivery) {
+                if (url.searchParams.has("atlas-source")) return res.writeHead(404).end();
                 return next();
-              // Raw source requests are restricted to public original-demo files.
-              if (
-                !isDelivery &&
-                ![
-                  "preview.js",
-                  "preview.css",
-                  "legacy-theme.js",
-                  "components.js",
-                  "components.css",
-                ].includes(relative)
-              ) {
-                res.writeHead(404).end();
-                return;
               }
-              const content = isDelivery
-                ? await readDelivery(relative)
-                : await readFile(path.join(root, relative));
+              const content = await readDelivery(relative);
               res.writeHead(200, {
                 "Content-Type": relative.endsWith(".zip")
                   ? "application/zip"

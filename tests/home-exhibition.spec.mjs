@@ -3,11 +3,11 @@ import { expect, test } from "@playwright/test";
 test("Phone previews keep an even rim and the original screen proportions", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("#home?lang=zh-CN");
-  for (const [width, height, visible] of [[1440, 900, 5], [390, 844, 3], [320, 680, 3]]) {
+  for (const [width, height, visible] of [[1440, 900, 3], [390, 844, 3], [320, 680, 3]]) {
     await page.setViewportSize({ width, height });
     const hero = page.locator(".home-hero-device:visible");
     await expect(hero).toHaveCount(visible);
-    const frames = page.locator(".home-hero-device:visible, .home-rail-phone .home-phone-frame");
+    const frames = page.locator(".home-hero-device:visible");
     const geometry = await frames.evaluateAll((devices) => devices.map((device) => {
       const image = device.querySelector("img");
       const outerStyle = getComputedStyle(device);
@@ -27,7 +27,7 @@ test("Phone previews keep an even rim and the original screen proportions", asyn
         ),
       };
     }));
-    expect(geometry).toHaveLength(visible + 4);
+    expect(geometry).toHaveLength(visible);
     for (const frame of geometry) {
       expect(frame.rim).toBeGreaterThanOrEqual(3);
       expect(frame.rimDifference).toBeLessThan(0.1);
@@ -49,7 +49,7 @@ test("Home sections enter with the scroll and retain focus and reduced-motion be
   await page.evaluate(() => { document.documentElement.style.scrollSnapType = "none"; });
   await page.evaluate(() => document.fonts.ready);
   const hero = page.locator('[data-home-panel="intro"]');
-  const carousel = hero.locator(".home-hero-carousel");
+  const carousel = hero.locator(".home-trials");
   const heading = page.locator(".home-cases-heading");
   const featured = page.locator(".home-components li").first();
   const opacity = (node) =>
@@ -148,7 +148,7 @@ test("A vertical touch swipe settles on the full featured case chapter", async (
       Math.abs(el.getBoundingClientRect().top - document.querySelector("#topbar").getBoundingClientRect().bottom),
     )).toBeLessThan(2);
     await expect(cases.getByRole("heading", { name: "精选案例" })).toBeInViewport();
-    await expect(cases.getByRole("list")).toBeInViewport({ ratio: 0.98 });
+    await expect(cases.locator(".home-hero-screens")).toBeInViewport({ ratio: 0.98 });
   } finally {
     await context.close();
   }
@@ -159,10 +159,10 @@ test("The home index selects a case and featured components open ready to try", 
 }, info) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("#home?lang=en");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Interface Design Atlas");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Discover design ideas\s*for better interfaces/);
   const hero = page.getByRole("region", { name: "Featured mobile screens" });
-  await expect(hero.locator("img:visible")).toHaveCount(5);
-  await expect(hero.locator("[data-hero-slide]")).toHaveCount(6);
+  await expect(hero.locator("img:visible")).toHaveCount(3);
+  await expect(hero.locator("[data-hero-slide]")).toHaveCount(4);
   await expect(hero.getByRole("link", { name: "Open screen: Agent conversation" })).toBeVisible();
   const next = hero.getByRole("button", { name: "Next mobile screen" });
   await next.press("ArrowRight");
@@ -173,34 +173,33 @@ test("The home index selects a case and featured components open ready to try", 
   await page.reload();
   await page.locator(".viewer-leading [data-close-viewer]").click();
   await expect(review).toBeFocused();
-  const choice = hero.getByRole("button", { name: "Bloom · Store home", exact: true });
+  const choice = hero.getByRole("button", { name: "Pure AI Native · Plan upgrade", exact: true });
   await choice.click();
   await expect(choice).toHaveAttribute("aria-current", "true");
-  const responsive = hero.getByRole("link", { name: "Open screen: Bloom · Store home" });
-  await responsive.click();
-  await expect(page).toHaveURL(/#case\/bloom.*page=home&size=phone/);
-  await expect(page.locator("#case-preview")).toHaveCSS("width", "375px");
+  const upgrade = hero.getByRole("link", { name: "Open screen: Plan upgrade" });
+  await upgrade.click();
+  await expect(page).toHaveURL(/#case\/screenbench-pureai.*page=upgrade/);
+  await expect(page.locator("#case-preview")).toHaveAttribute("src", /pureai\/upgrade\/index\.html/);
   await page.reload();
-  await expect(page.locator('[data-device="375"]')).toHaveAttribute("aria-pressed", "true");
   await page.locator(".viewer-leading [data-close-viewer]").click();
-  await expect(responsive).toBeFocused();
+  await expect(upgrade).toBeFocused();
   const cases = page.getByRole("region", { name: "Featured cases", exact: true });
   await expect(page.locator(".exhibit")).toBeHidden();
   await page.getByRole("button", { name: "Browse featured cases" }).click();
   await expect(cases.getByRole("heading", { level: 2 })).toBeFocused();
-  const mobile = cases.getByRole("region", { name: "Mobile", exact: true });
+  const mobile = cases.getByRole("region", { name: "Featured mobile screens" });
   const wide = cases.getByRole("region", { name: "Web and desktop" });
-  await expect(mobile.getByRole("listitem")).toHaveCount(4);
+  await expect(mobile.locator("[data-hero-slide]")).toHaveCount(4);
   await expect(wide.getByRole("listitem")).toHaveCount(5);
   const track = wide.getByRole("list");
   await wide.getByRole("button", { name: "Next preview" }).click();
   await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
-  const bloom = wide.getByRole("link", { name: "Bloom", exact: true });
-  await bloom.click();
-  await expect(page).toHaveURL(/#case\/bloom.*page=home/);
-  await expect(page.locator("#case-preview")).toHaveAttribute("src", /style=bloom/);
+  const dashboard = wide.getByRole("link", { name: "Dashboard 01", exact: true });
+  await dashboard.click();
+  await expect(page).toHaveURL(/#block\/shadcn-dashboard-01/);
+  await expect(page.locator("#case-preview")).toHaveAttribute("src", /item=shadcn-dashboard-01/);
   await page.locator(".viewer-leading [data-close-viewer]").click();
-  await expect(bloom).toBeFocused();
+  await expect(dashboard).toBeFocused();
   await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
 
   const featured = page.getByRole("region", { name: "Featured components" });
@@ -233,6 +232,10 @@ test("The phone carousel rotates, pauses on hover and hands control to the keybo
   await page.goto("#home?lang=en");
   const hero = page.getByRole("region", { name: "Featured mobile screens" });
   const active = hero.locator('[data-position="current"]');
+  await page.locator('[data-home-panel="cases"]').evaluate((el) =>
+    el.scrollIntoView({ behavior: "instant", block: "start" }),
+  );
+  await expect(hero).toBeInViewport({ ratio: 0.8 });
   await expect(hero.getByRole("button", { name: "Pause carousel" })).toBeVisible();
   await expect(active).toHaveAttribute("data-case-page", "chat");
   await page.clock.runFor(6501);
@@ -250,13 +253,13 @@ test("The phone carousel rotates, pauses on hover and hands control to the keybo
   await expect(active).toHaveAttribute("data-case-page", "upgrade");
   await hero.getByRole("button", { name: "Play carousel" }).press("Enter");
   await page.clock.runFor(6501);
-  await expect(active).toHaveAttribute("data-open", "case:bloom");
+  await expect(active).toHaveAttribute("data-case-page", "workspaces");
   await page.keyboard.press("Tab");
   await expect(hero.getByRole("button", { name: "Play carousel" })).toBeVisible();
   await page.clock.runFor(7000);
-  await expect(active).toHaveAttribute("data-open", "case:bloom");
+  await expect(active).toHaveAttribute("data-case-page", "workspaces");
   await hero.locator('[data-position="next"]').click();
-  await expect(active).toHaveAttribute("data-open", "case:folio");
+  await expect(active).toHaveAttribute("data-case-page", "chat");
   await expect(page).toHaveURL(/#home/);
 });
 
@@ -268,14 +271,13 @@ test("The carousel resumes autoplay when its stage returns to the viewport", asy
   const active = hero.locator('[data-position="current"]');
   await expect(active).toHaveAttribute("data-case-page", "chat");
 
-  await page.locator('[data-home-panel="cases"]').evaluate((el) =>
-    el.scrollIntoView({ behavior: "instant", block: "start" }),
-  );
   await expect(hero).not.toBeInViewport({ ratio: 0.15 });
   await page.clock.runFor(14000);
   await expect(active).toHaveAttribute("data-case-page", "chat");
 
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await page.locator('[data-home-panel="cases"]').evaluate((el) =>
+    el.scrollIntoView({ behavior: "instant", block: "start" }),
+  );
   await expect(hero).toBeInViewport({ ratio: 0.8 });
   await page.clock.runFor(6800);
   await expect(active).toHaveAttribute("data-case-page", "review");
@@ -291,8 +293,9 @@ test("Swiping the phone carousel at 320px changes screens without opening a case
     const hero = page.getByRole("region", { name: "精选手机界面" });
     const active = hero.locator('[data-position="current"]');
     await expect(hero.locator("img:visible")).toHaveCount(3);
-    await expect(hero.locator("button[data-hero-index]")).toHaveCount(6);
+    await expect(hero.locator("button[data-hero-index]")).toHaveCount(4);
     await expect(hero.getByRole("button", { name: "播放轮播" })).toBeVisible();
+    await active.scrollIntoViewIfNeeded();
     const box = await active.boundingBox();
     const x = box.x + box.width * 0.7;
     const y = box.y + box.height * 0.4;
@@ -312,41 +315,41 @@ test("Swiping the phone carousel at 320px changes screens without opening a case
   }
 });
 
-test("The mobile and wide galleries scroll independently and open their selected screens", async ({
-  page,
-}) => {
+test("The phone stage supports dragging, keyboard navigation and restoring a screen independently of the wide gallery", async ({ page }) => {
   await page.setViewportSize({ width: 800, height: 850 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("#home?lang=en");
-  const mobile = page.getByRole("region", { name: "Mobile", exact: true });
-  const track = mobile.getByRole("list");
-  await track.scrollIntoViewIfNeeded();
+  const mobile = page.getByRole("region", { name: "Featured mobile screens" });
+  await mobile.scrollIntoViewIfNeeded();
+  const track = mobile.locator(".home-hero-screens");
   const box = await track.boundingBox();
-  const x = box.x + box.width * 0.68;
-  const y = box.y + box.height * 0.4;
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
   await page.mouse.move(x, y);
   await page.mouse.down();
-  await page.mouse.move(x - 284, y, { steps: 8 });
+  await page.mouse.move(x - 164, y, { steps: 8 });
   await page.mouse.up();
-  await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(120);
   await expect(page).toHaveURL(/#home/);
-  await expect(page.getByRole("region", { name: "Web and desktop" }).getByRole("list")).toHaveJSProperty("scrollLeft", 0);
-  await track.focus();
+  const changeReview = mobile.getByRole("link", { name: "Open screen: Change review" });
+  await expect(changeReview).toBeInViewport({ ratio: 0.98 });
+  await changeReview.press("ArrowLeft");
+  await expect(mobile.getByRole("link", { name: /Agent conversation/ })).toBeFocused();
   await page.keyboard.press("ArrowRight");
-  const changeReview = mobile.getByRole("link", { name: "Change review" });
-  await changeReview.click();
-  await expect(page).toHaveURL(/#case\/screenbench-pureai.*page=review/);
-  await expect(page.locator("#case-preview")).toHaveAttribute("src", /pureai\/review\/index\.html/);
-  await page.locator(".viewer-leading [data-close-viewer]").click();
   await expect(changeReview).toBeFocused();
-  await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(120);
-
-  await changeReview.click();
-  await expect(page.locator("#case-preview")).toHaveAttribute("src", /pureai\/review\/index\.html/);
-  await page.reload();
-  await page.locator(".viewer-leading [data-close-viewer]").click();
-  await expect(changeReview).toBeFocused();
-  await expect(changeReview).toBeInViewport({ ratio: 0.9 });
+  await expect(page.getByRole("region", { name: "Web and desktop" }).getByRole("list")).toHaveJSProperty("scrollLeft", 0);
+  for (const reload of [false, true]) {
+    await changeReview.click();
+    await expect(page).toHaveURL(/#case\/screenbench-pureai.*page=review/);
+    await expect(page.locator("#case-preview")).toHaveAttribute("src", /pureai\/review\/index\.html/);
+    if (reload) {
+      // A protocol reload can insert an about:blank entry in Firefox and lose history.state.
+      await Promise.all([page.waitForEvent("load"), page.evaluate(() => location.reload())]);
+      expect(await page.evaluate(() => performance.getEntriesByType("navigation")[0].type)).toBe("reload");
+    }
+    await page.locator(".viewer-leading [data-close-viewer]").click();
+    await expect(changeReview).toBeFocused();
+    await expect(changeReview).toBeInViewport({ ratio: 0.9 });
+  }
 });
 
 test("Drag across systems, inspect a screen and return from the interactive case", async ({
@@ -374,9 +377,9 @@ test("Drag across systems, inspect a screen and return from the interactive case
   await page.mouse.move(x - box.width * 0.2, y, { steps: 10 });
   await expect(stage).toHaveClass(/is-dragging/);
   await page.mouse.up();
-  await expect(active).toHaveAccessibleName("查看 Bloom");
+  await expect(active).toHaveAccessibleName("查看 数据看板区块");
   await expect(exhibit).toHaveAttribute("data-mode", "lineup");
-  await expect(page).toHaveURL(/system=bloom/);
+  await expect(page).toHaveURL(/system=shadcn-dashboard-01/);
 
   await active.focus();
   await page.keyboard.press("ArrowLeft");
@@ -408,10 +411,10 @@ test("Drag across systems, inspect a screen and return from the interactive case
     page.frameLocator("#case-preview").getByText("PR #142 审核"),
   ).toBeVisible();
   await page.locator('.viewer-resource-nav [data-neighbor="1"]').click();
-  await expect(page).toHaveURL(/#case\/bloom/);
+  await expect(page).toHaveURL(/#block\/shadcn-dashboard-01/);
   await expect(page.locator("#case-preview")).toHaveAttribute(
     "src",
-    /style=bloom/,
+    /item=shadcn-dashboard-01/,
   );
   await page.locator(".viewer-leading [data-close-viewer]").click();
   await expect(exhibit.locator("[data-exhibit-screen-name]")).toHaveText(
@@ -474,22 +477,49 @@ test("Touch swipe moves the devices in place and the lineup fits a narrow phone"
       type: "touchEnd",
       touchPoints: [],
     });
-    await expect(active).toHaveAccessibleName("Inspect Bloom");
+    await expect(active).toHaveAccessibleName("Inspect Dashboard 01");
     await expect(exhibit).toHaveAttribute("data-mode", "lineup");
     await expect(exhibit.locator("[data-exhibit-open]")).toHaveAttribute(
       "href",
-      /#case\/bloom\?.*page=home/,
+      /#block\/shadcn-dashboard-01/,
     );
     const index = exhibit.getByRole("group", { name: "Select system" });
-    await index.getByRole("button", { name: "Bloom", exact: true }).focus();
+    await index.getByRole("button", { name: "Dashboard 01", exact: true }).focus();
     await page.keyboard.press("ArrowRight");
     await page.keyboard.press("ArrowRight");
-    const morrow = index.getByRole("button", { name: "Morrow", exact: true });
-    await expect(morrow).toBeFocused();
-    await expect(morrow).toHaveAttribute("aria-pressed", "true");
-    const [strip, button] = await Promise.all([index.boundingBox(), morrow.boundingBox()]);
+    const workspace = index.getByRole("button", { name: "Team file workspace", exact: true });
+    await expect(workspace).toBeFocused();
+    await expect(workspace).toHaveAttribute("aria-pressed", "true");
+    const [strip, button] = await Promise.all([index.boundingBox(), workspace.boundingBox()]);
     expect(button.x + button.width).toBeLessThanOrEqual(strip.x + strip.width + 1);
   } finally {
     await context.close();
   }
+});
+
+test("Later home chapters use real screens and reachable style and prompt links on phones", async ({ page }) => {
+  await page.setViewportSize({width: 320, height: 680});
+  await page.emulateMedia({reducedMotion: "reduce", colorScheme: "light"});
+  await page.goto("#home?lang=zh-CN");
+  const chapters = page.locator("[data-home-panel]");
+  await expect(chapters).toHaveCount(5);
+  for (const chapter of (await chapters.all()).slice(1)) {
+    await chapter.evaluate((el) => el.scrollIntoView({block: "start"}));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await expect(chapter).toBeInViewport({ratio: 0.98});
+  }
+  const styles = page.locator(".style-paths a");
+  await expect(styles).toHaveCount(5);
+  await expect(page.locator(".style-paths a > svg")).toHaveCount(5);
+  await expect(page.locator(".prompt-paths a")).toHaveCount(4);
+  await styles.first().focus();
+  for (let i = 1; i < 5; i++) await page.keyboard.press("Tab");
+  await expect(styles.last()).toBeFocused();
+  await expect(styles.last()).toBeInViewport({ratio: 0.98});
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#library.*visual=minimal/);
+  await expect(page.locator(".component-row").first()).toBeVisible();
+  await page.goBack();
+  await page.locator(".prompt-paths a").first().click();
+  await expect(page).toHaveURL(/#prompts\/visual-quality/);
 });

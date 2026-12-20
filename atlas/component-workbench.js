@@ -1,48 +1,80 @@
 // @ts-check
 import { isListed, resourcePreview, resourceSource } from "../catalog.js";
-import { embeddedPreviewURL, inlinePreviewURL } from "../presentation.js";
+import { dawnPreviewReady, embeddedPreviewURL, inlinePreviewURL } from "../presentation.js";
 import { icon } from "../icons.js";
 import { escapeHTML as esc } from "./html.js";
 import {
   componentPurpose,
   componentPurposes,
 } from "./library-classification.js";
-import { coverURL, key } from "./resource-views.js";
+import { coverURL, key, observeCovers } from "./resource-views.js";
 import { reconcileResults } from "./results.js";
 import { element, maybe, all } from "./dom.js";
 import { createMotionPreviews, hasMotionPreview } from "./component-motion.js";
 
 /** @typedef {import("./types").Resource} Resource */
-/** @typedef {import("./types").BaseDependencies & {saveButton:(resource:Resource)=>string}} Dependencies */
+/** @typedef {import("./types").BaseDependencies & {saveButton:(resource:Resource,showLabel?:boolean)=>string}} Dependencies */
 
 const examples = [
   "ui-moments-detent-dial",
+  "ui-moments-bloom-toggle",
+  "galaxy-synthwave",
   "bencho-context-meter",
-  "cmdk-workspace-command",
-  "magicui-meteors",
-  "effect-atlas-pixel-wipe-button",
-  "tabler-icon-browser",
+  "ui-moments-scrub-wave",
+  "galaxy-sky-switch",
   "bencho-slide-confirm",
-  "magicui-marquee",
-  "beui-expandable-tabs",
+  "cmdk-workspace-command",
+  "tabler-icon-browser",
   "antd-form",
-  "ui-moments-leaf-tabs",
+  "galaxy-typewriter",
+  "beui-expandable-tabs",
+  "ui-moments-flip-coin",
+  "dawnui-tear-pass",
+  "effect-atlas-pixel-wipe-button",
+  "dawnui-liquid-glass",
+  "ui-moments-ink-switch",
+  "magicui-meteors",
+  "magicui-marquee",
   "magicui-border-beam",
   "antd-table",
   "shadcn-admin-trend-chart",
   "libraries-thinking-orb",
   "magicui-word-rotate",
 ];
+// These small native demos have no forms, navigation or external effects.
+const directExamples = new Set([
+  "galaxy-sky-switch",
+  "galaxy-synthwave",
+  "ui-moments-bloom-toggle",
+  "ui-moments-flip-coin",
+  "ui-moments-scrub-wave",
+]);
 const rank = new Map(examples.map((id, index) => [id, index]));
 /** @type {Set<string>} */
 const trials = new Set();
 /** @type {WeakMap<HTMLIFrameElement, {ready:()=>void;failed:()=>void}>} */
 const frames = new WeakMap();
 const motionPreviews = createMotionPreviews();
+/** @type {IntersectionObserver | undefined} */
+let covers;
+/** @type {WeakMap<Element, () => void>} */
+const deferred = new WeakMap();
+const directObserver = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting || !target.isConnected) continue;
+    directObserver.unobserve(target);
+    deferred.get(target)?.();
+    deferred.delete(target);
+  }
+}, { rootMargin: "100px" });
 /** @type {Set<string>} */
 const pausedPreviews = new Set();
 
-export const stopMotionPreviews = () => motionPreviews.stop();
+export function stopMotionPreviews() {
+  covers?.disconnect();
+  directObserver.disconnect();
+  motionPreviews.stop();
+}
 
 /** @param {import("./types").Translate} t */
 export function mountSearchSuggestions(t) {
@@ -55,6 +87,7 @@ export function mountSearchSuggestions(t) {
     t("数据表格", "Data table"),
     t("选项卡", "Tabs"),
     t("动效", "Motion"),
+    "DawnUI",
   ];
   suggestions.innerHTML = queries.map((query) =>
     `<button type="button" value="${esc(query)}">${esc(query)}</button>`
@@ -67,10 +100,30 @@ export function mountSearchSuggestions(t) {
   });
 }
 
-/** @param {Resource[]} items */
-export function orderExamples(items) {
+// Only explicit trials in this tab count. Freeze the order while the user
+// interacts with a card, so opening a preview never moves it under the pointer.
+/** @type {Map<string, {last:number, count:number}>} */
+const usage = new Map();
+let sequence = 0;
+let order = "featured";
+let snapshot = new Map(usage);
+/** @param {string} id */
+function recordTrial(id) {
+  usage.set(id, { last: ++sequence, count: (usage.get(id)?.count ?? 0) + 1 });
+}
+
+/** @param {Resource[]} items @param {Set<string>} favorites */
+export function orderExamples(items, favorites) {
+  /** @param {Resource} item */
+  function score(item) {
+    if (order === "saved") return Number(favorites.has(key(item)));
+    if (order === "recent") return snapshot.get(item.id)?.last ?? 0;
+    if (order === "frequent") return snapshot.get(item.id)?.count ?? 0;
+    return 0;
+  }
   return [...items].sort(
-    (a, b) => (rank.get(a.id) ?? rank.size) - (rank.get(b.id) ?? rank.size),
+    (a, b) => score(b) - score(a) ||
+      (rank.get(a.id) ?? rank.size) - (rank.get(b.id) ?? rank.size),
   );
 }
 
@@ -83,7 +136,10 @@ export function activate(button, update) {
     maybe(`#results [data-component-pick="${CSS.escape(resourceId)}"]`);
   const field = element("#filters input[name=demo]");
   if (!(field instanceof HTMLInputElement)) return;
-  if (!trials.delete(id)) trials.add(id);
+  if (!trials.delete(id)) {
+    trials.add(id);
+    recordTrial(id);
+  }
   // Returning to another list must not revive a shared or filtered-out trial.
   field.value = [...trials].reverse().find(triggerFor) || "";
   update(true);
@@ -91,26 +147,29 @@ export function activate(button, update) {
   target?.focus({ preventScroll: true });
 }
 
-/** @param {Resource} resource */
-function exampleCover(resource) {
+/** @param {Resource} resource @param {number} index */
+function exampleCover(resource, index) {
   const theme =
     document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-  const url = coverURL(resource.cover, theme);
-  return `<img data-cover="${esc(resource.cover)}" src="${esc(url)}" alt="" loading="lazy" decoding="async" width="${resource.preview.width}" height="${resource.preview.height}">`;
+  const src = index < 3 ? `src="${esc(coverURL(resource.cover, theme))}"` : "data-deferred";
+  return `<img data-cover="${esc(resource.cover)}" ${src} alt="" loading="lazy" decoding="async" width="${resource.preview.width}" height="${resource.preview.height}">`;
 }
 
-/** @param {HTMLElement} results @param {Dependencies} dependencies @param {Resource[]} items @param {{purpose:string;searching:boolean;platform:string;demo:string;total:number;more:string}} options */
+/** @param {HTMLElement} results @param {Dependencies} dependencies @param {Resource[]} items @param {{purpose:string;searching:boolean;platform:string;demo:string;total:number;more:string;updateResults:()=>void}} options */
 export function renderGallery(
   results,
   dependencies,
   items,
-  { purpose, searching, platform, demo, total, more },
+  { purpose, searching, platform, demo, total, more, updateResults },
 ) {
-  const { l, t } = dependencies;
+  const { l, t, href } = dependencies;
   const linked = demo && items.find((item) => item.id === demo);
   const focusLinked = !results.dataset.componentGallery && !history.state?.browse;
   results.dataset.componentGallery = "true";
-  if (linked) trials.add(linked.id);
+  if (linked) {
+    trials.add(linked.id);
+    if (focusLinked) recordTrial(linked.id);
+  }
   const category = Object.entries(componentPurposes).find(([id]) => id === purpose)?.[1];
   const title = !total && linked ? t("分享的组件", "Shared component")
     : searching ? t("搜索结果", "Search results")
@@ -120,31 +179,57 @@ export function renderGallery(
         <header class="component-group-header">
           <h2 id="component-results-title">${title}</h2>
           ${total ? `<span class="component-results-count">${t(`${total} 个组件`, `${total} components`)}</span>` : ""}
+          ${!searching && total > 1 ? `<span class="component-order"><select id="component-order" data-shell-control aria-label="${t("组件排序", "Sort components")}">
+            <option value="featured">${t("精选优先", "Featured")}</option>
+            <option value="recent">${t("最近试用", "Recent trials")}</option>
+            <option value="frequent">${t("常用优先", "Most tried")}</option>
+            <option value="saved">${t("收藏优先", "Saved first")}</option>
+          </select></span>` : ""}
         </header>
         <ul class="comparison-grid component-rows" role="list">${items
-          .map((item) => {
+          .map((item, index) => {
             const origin = resourceSource(item).name;
-            const meta = [origin, t(...componentPurposes[componentPurpose(item)])];
+            const direct = directExamples.has(item.id);
+            const meta = [origin, item.sourceId === "dawnui"
+              ? t("仅限非商业使用", "Noncommercial")
+              : t(...componentPurposes[componentPurpose(item)])];
             if (!isListed(item)) meta.unshift(t("旧链接", "Shared"));
-            return `<li class="asset-card" data-resource="${key(item)}">
+            return `<li class="asset-card" data-poster="${item.id}" data-resource="${key(item)}">
             <button class="component-row" type="button" data-component-pick="${item.id}" aria-expanded="false" aria-controls="component-try-${item.id}">
-              <span class="component-cover">${exampleCover(item)}</span>
+              <span class="component-cover">${exampleCover(item, index)}</span>
               <span class="component-caption">
                 <span class="component-name">${esc(l(item.name))}</span>
                 <span class="component-origin">${esc(meta.join(" · "))}</span>
               </span>
-              <span class="component-try-label" data-try-open>${t("试用", "Try")}${icon("arrow-down")}</span>
+              <span class="component-try-label" data-try-open>${direct ? t("展开", "More") : t("试用", "Try")}${icon("arrow-down")}</span>
               <span class="component-try-label" data-try-close>${t("收起", "Close")}${icon("x")}</span>
             </button>
+            <a class="component-source" data-open="${key(item)}" data-viewer-tab="code"
+              aria-label="${esc(t(`查看${l(item.name)}的源码`, `Source for ${l(item.name)}`))}"
+              href="${href(item.type, item.id, { tab: "code" })}">${icon("code-xml")}${t("源码", "Code")}</a>
             ${hasMotionPreview(item.id) ? `<div class="component-motion-preview" inert aria-hidden="true" hidden></div>
               <button type="button" class="component-motion-toggle icon-button" hidden></button>` : ""}
-            <div class="component-trial" id="component-try-${item.id}" hidden></div>
+            <div class="component-trial"${direct ? " data-direct" : ""} id="component-try-${item.id}" hidden></div>
           </li>`;
           })
           .join("")}</ul>
         ${more}
       </section>`;
+  directObserver.disconnect();
+  covers?.disconnect();
   reconcileResults(results, html);
+  const sort = maybe(".component-order", results);
+  if (sort) {
+    const field = sort.querySelector("select");
+    if (field) field.value = order;
+    sort.onchange = (event) => {
+      if (!(event.target instanceof HTMLSelectElement)) return;
+      order = event.target.value;
+      snapshot = new Map(usage);
+      updateResults();
+    };
+  }
+  covers = observeCovers(results);
 
   /** @type {Parameters<typeof motionPreviews.observe>[0]} */
   const previews = [];
@@ -189,9 +274,19 @@ export function renderGallery(
       });
     }
     trigger.setAttribute("aria-expanded", String(open));
-    panel.hidden = !open;
-    if (open) {
+    element(".component-source", row).hidden = open;
+    const direct = panel.hasAttribute("data-direct");
+    panel.hidden = !open && !direct;
+    if (open || direct) {
       if (!panel.firstElementChild) mountTrial(panel, dependencies, resource);
+      const tools = element(".component-trial-tools", panel);
+      tools.hidden = !open;
+      if (direct) {
+        tools.id = panel.id + "-tools";
+        trigger.setAttribute("aria-controls", tools.id);
+        const stage = element(".component-trial-stage", panel);
+        if (deferred.has(stage)) directObserver.observe(stage);
+      }
       const context = element("[data-trial-context]", panel);
       context.hidden = !platform;
       context.setAttribute(
@@ -256,7 +351,7 @@ window.addEventListener("message", (event) => {
 function mountTrial(panel, { appState, l, href, t, saveButton }, resource, automatic = false) {
   const name = esc(l(resource.name));
   // Compact hosts hide duplicate headings and fit fixed-height motion stages.
-  const compact = resource.sourceId === "ui-moments" ||
+  const compact = resource.sourceId === "galaxy" || resource.sourceId === "ui-moments" ||
     resource.sourceId === "effect-atlas" || hasMotionPreview(resource.id);
   const preview = compact ? inlinePreviewURL : embeddedPreviewURL;
   const url = new URL(
@@ -270,14 +365,18 @@ function mountTrial(panel, { appState, l, href, t, saveButton }, resource, autom
     location.href,
   );
   if (automatic) url.searchParams.set("motion-preview", "1");
+  if (panel.hasAttribute("data-direct")) url.searchParams.set("poster", "1");
   const waitsForDemo = url.searchParams.has("item");
   const tools = automatic ? "" : `<div class="component-trial-tools">
-    <div class="component-trial-actions">
-      <a class="button" data-open="${key(resource)}" href="${href(resource.type, resource.id)}">${t("打开大画布", "Open full preview")}${icon("arrow-up-right")}</a>
-      <a class="button" data-open="${key(resource)}" data-viewer-tab="code" href="${href(resource.type, resource.id, { tab: "code" })}">${t("查看源码", "View source")}</a>
-      ${saveButton(resource)}
-      <a class="text-link" data-trial-context hidden>${t("同场景案例", "Designs for this platform")}</a>
-    </div></div>`;
+    <div class="component-trial-actions" role="group" aria-label="${t("组件操作", "Component actions")}">
+      <a data-open="${key(resource)}" href="${href(resource.type, resource.id)}" aria-label="${t("打开大画布", "Open full preview")}">${icon("maximize")}${t("大画布", "Open")}</a>
+      <a data-open="${key(resource)}" data-viewer-tab="code" href="${href(resource.type, resource.id, { tab: "code" })}" aria-label="${t("查看源码", "View source")}">${icon("code-xml")}${t("源码", "Code")}</a>
+      ${saveButton(resource, true)}
+      <button type="button" data-card-prompt="${key(resource)}" aria-label="${t("复制提示词", "Copy prompt")}" title="${t("复制提示词", "Copy prompt")}">${icon("copy")}${t("复制提示词", "Copy")}</button>
+      <a href="${href("compose", "", { reference: key(resource) })}" aria-label="${t("组合提示词", "Use in a prompt")}">${icon("layers")}${t("组合", "Compose")}</a>
+    </div>
+    <a class="text-link" data-trial-context hidden>${t("同场景案例", "Designs for this platform")}${icon("arrow-up-right")}</a>
+  </div>`;
   panel.innerHTML = `${tools}<div class="component-trial-stage" data-state="loading">
       <div class="component-trial-status"><p role="status">${t("正在加载演示…", "Loading demo…")}</p>
         <button type="button" class="button" hidden>${t("重试", "Retry")}</button>
@@ -313,6 +412,11 @@ function mountTrial(panel, { appState, l, href, t, saveButton }, resource, autom
   frame.addEventListener("load", () => {
     const preview = frame.contentDocument;
     if (preview?.URL === "about:blank") return;
+    if (resource.sourceId === "dawnui") {
+      if (dawnPreviewReady(preview)) ready();
+      else failed();
+      return;
+    }
     if (!preview?.querySelector("#root, #preview-root")) failed();
     else if (!waitsForDemo) ready();
   });
@@ -325,5 +429,6 @@ function mountTrial(panel, { appState, l, href, t, saveButton }, resource, autom
     frame.src = url.href;
   };
   retry.addEventListener("click", start);
-  start();
+  if (panel.hasAttribute("data-direct")) deferred.set(stage, start);
+  else start();
 }

@@ -4,7 +4,7 @@ import { createWriteStream } from "node:fs";
 import path from "node:path";
 import archiver from "archiver";
 import { upstream, resources } from "../catalog.js";
-import { deliveryFiles, originalFiles } from "./delivery-files.mjs";
+import { deliveryFiles } from "./delivery-files.mjs";
 import { writeDetails } from "./catalog-data.mjs";
 import { generateGuidance } from "./guidance-data.mjs";
 import { resourceCode } from "./resource-code.mjs";
@@ -130,10 +130,17 @@ export async function generateDelivery(root, out) {
     "Built Atlas, local React demo, source manifest, license notices and standalone project ZIP in dist/.",
   );
 
+  // Keep the noncommercial demos in their individual archives, out of the
+  // general project download, project source and unrelated resource bundles.
+  const dawnFiles = {};
   const marketFiles = {};
   const marketBinaryFiles = {};
   for (const file of marketDelivery) {
     const rel = path.relative(market, file).split(path.sep).join("/");
+    if (rel.startsWith("public/dawnui/") || rel === "licenses/dawnui-LICENSE") {
+      dawnFiles[rel] = await readFile(file, "utf8");
+      continue;
+    }
     if (
       /\.(tsx?|js|css|json|md|txt|html|svg)$/.test(rel) ||
       /(^|\/)LICENSE$/.test(rel) ||
@@ -185,7 +192,7 @@ export async function generateDelivery(root, out) {
   marketZip.pipe(marketStream);
   for (const file of marketDelivery) {
     const rel = path.relative(market, file).split(path.sep).join("/");
-    if (!rel.endsWith(".tsbuildinfo"))
+    if (!Object.hasOwn(dawnFiles, rel) && !rel.endsWith(".tsbuildinfo"))
       marketZip.file(file, { name: "ui-market/" + rel });
   }
   marketZip.append(marketFiles["atlas-catalog.json"], {
@@ -207,12 +214,14 @@ export async function generateDelivery(root, out) {
   // Per-resource source files are loaded independently; full manifests remain opt-in.
   await mkdir(path.join(out, "code/resources"), { recursive: true });
   await mkdir(path.join(out, "downloads/resources"), { recursive: true });
-  for (const resource of resources.filter((r) => r.sourceId !== "original")) {
+  for (const resource of resources) {
     const project =
       resource.sourceId === "shadcn-admin" ? "shadcn-admin" : "ui-market";
     const manifest = resourceCode(
       resource,
-      project === "shadcn-admin" ? files : marketFiles,
+      resource.sourceId === "dawnui"
+        ? dawnFiles
+        : project === "shadcn-admin" ? files : marketFiles,
       project,
       project === "ui-market" ? marketBinaryFiles : {},
     );
@@ -242,62 +251,6 @@ export async function generateDelivery(root, out) {
       );
     await zip.finalize();
     await finished;
-  }
-  const nativeFiles = await originalFiles(root);
-  for (const r of resources.filter((r) => r.sourceId === "original")) {
-    const slug = `${r.type}-${r.id}`;
-    const target =
-      r.type === "component"
-        ? `component-preview.html?id=${r.id}`
-        : `preview.html?style=${r.caseId || r.id}&page=${r.key || "home"}`;
-    const instructions = {
-      "zh-CN": [
-        "这是自包含静态文件包。解压后使用任意静态 HTTP 服务器打开 index.html；不需要 npm ci 或 React。语言和主题可通过入口中的 lang、theme 参数选择。",
-      ],
-      en: [
-        "This is a self-contained static project. Serve the extracted directory with any static HTTP server and open index.html; npm ci and React are not needed. Use lang and theme URL parameters to select language and appearance.",
-      ],
-    };
-    const files = {
-      ...nativeFiles,
-      "index.html": `<!doctype html><html><meta charset="utf-8"><title>Atlas preview</title><script>const p=new URLSearchParams(location.search);const u=new URL(${JSON.stringify(target)},location.href);u.searchParams.set('lang',p.get('lang')==='en'?'en':'zh-CN');u.searchParams.set('theme',p.get('theme')==='dark'?'dark':'light');location.replace(u);</script></html>`,
-      "ATLAS-REUSE.md":
-        instructions["zh-CN"][0] +
-        "\n\n" +
-        instructions.en[0] +
-        "\n\nSource: UI Design Atlas — https://github.com/Xiiiing/ui-design-atlas\nLicense label: Atlas original. Existing source and third-party terms remain unchanged.\n",
-    };
-    // The archive's footer returns to the local package entry, not a missing catalog.
-    files["preview.js"] = files["preview.js"].replace(
-      'href="./index.html#case/${style.id}"',
-      'href="./index.html"',
-    );
-    const manifest = {
-      resourceId: r.id,
-      project: "original",
-      entryFiles: ["index.html"],
-      files,
-      instructions,
-      install: "",
-    };
-    await writeFile(
-      path.join(out, `code/resources/${slug}.json`),
-      JSON.stringify(manifest),
-    );
-    const zip = archiver("zip", { zlib: { level: 6 } }),
-      stream = createWriteStream(
-        path.join(out, `downloads/resources/${slug}.zip`),
-      );
-    const done = new Promise((resolve, reject) => {
-      stream.on("close", resolve);
-      stream.on("error", reject);
-      zip.on("error", reject);
-    });
-    zip.pipe(stream);
-    for (const [name, content] of Object.entries(files))
-      zip.append(content, { name: `${slug}/${name}` });
-    await zip.finalize();
-    await done;
   }
   console.log(
     "Built resource source manifests and file-set ZIPs with dependency closure and reuse notes.",

@@ -162,7 +162,7 @@ test("Mixed favorites preserve domain scope, focus, tab synchronization and v2 b
       localStorage.setItem(
         "design-atlas-favorites",
         JSON.stringify([
-          "component:folio-form",
+          "component:galaxy-username",
           "guidance:animate",
           "tool:element-plus",
         ]),
@@ -196,7 +196,7 @@ test("Mixed favorites preserve domain scope, focus, tab synchronization and v2 b
   await other.evaluate(() =>
     localStorage.setItem(
       "design-atlas-favorites",
-      JSON.stringify(["component:folio-form", "tool:element-plus"]),
+      JSON.stringify(["component:galaxy-username", "tool:element-plus"]),
     ),
   );
   await expect(page.locator(".asset-card")).toHaveCount(0);

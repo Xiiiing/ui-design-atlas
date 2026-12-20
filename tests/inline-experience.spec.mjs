@@ -8,23 +8,23 @@ test("Visible cards operate directly and expose prompt, details and filter tags"
 }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("#components?lang=en&category=buttons&compare=buttons");
-  const card = page.locator('[data-resource="component:folio-button"]');
+  const card = page.locator('[data-resource="component:galaxy-synthwave"]');
   await card.locator("[data-start-preview]").click();
   await expect(card).toHaveAttribute("data-preview-state", "ready");
   const url = page.url();
   await card
     .frameLocator("iframe")
-    .locator("[data-demo-action]")
+    .locator("button.container")
     .first()
     .click();
-  await expect(card.frameLocator("iframe").locator("#feedback")).toBeVisible();
+  await expect(card.frameLocator("iframe").locator("button.container")).toBeFocused();
   expect(page.url()).toBe(url);
   await copyCardPrompt(page, card);
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
-    .toBe(resourcePrompt(findResource("folio-button"), "en"));
+    .toBe(resourcePrompt(findResource("galaxy-synthwave"), "en"));
   await card.locator("[data-resource-tag=style]").click();
-  await expect(page).toHaveURL(/category=buttons.*style=folio/);
+  await expect(page).toHaveURL(/category=buttons.*style=technology/);
   await expect(page.locator(".asset-card")).toHaveCount(1);
   await page.goBack();
   await expect(page.locator(".comparison-styles .asset-card")).toHaveCount(4);
@@ -40,15 +40,14 @@ test("Inline forms accept input on touch devices without opening a viewer", asyn
   });
   const page = await context.newPage();
   await page.goto(
-    "http://127.0.0.1:4173/ui-design-atlas/#components?lang=en&q=folio&category=forms&compare=forms",
+    "http://127.0.0.1:4173/ui-design-atlas/#components?lang=en&q=username&category=forms&compare=forms",
   );
-  const card = page.locator('[data-resource="component:folio-form"]');
+  const card = page.locator('[data-resource="component:galaxy-username"]');
   await card.locator("[data-start-preview]").tap();
   await expect(card).toHaveAttribute("data-preview-state", "ready");
   const form = card.frameLocator("iframe");
-  await form.locator("input[type=email]").fill("demo@example.com");
-  await form.locator("button[type=submit]").tap();
-  await expect(form.locator(".s-feedback")).not.toBeEmpty();
+  await form.locator("input#username").fill("demo@example.com");
+  await expect(form.locator("#username")).toHaveValue("demo@example.com");
   await expect(page).toHaveURL(/#components/);
   expect(
     await page.evaluate(
@@ -61,15 +60,15 @@ test("Inline forms accept input on touch devices without opening a viewer", asyn
 test("Failed card loads retry in place and scrolling never starts other previews", async ({
   page,
 }) => {
-  await page.route("**/component-preview.html?**", (r) =>
+  await page.route("**/galaxy/synthwave/index.html?**", (r) =>
     r.fulfill({ status: 503, contentType: "text/html", body: "Unavailable" }),
   );
   await page.goto("#components?lang=en&category=buttons&compare=buttons");
-  const card = page.locator('[data-resource="component:folio-button"]');
+  const card = page.locator('[data-resource="component:galaxy-synthwave"]');
   await card.locator("[data-start-preview]").click();
   await expect(card).toHaveAttribute("data-preview-state", "error");
   const before = await card.boundingBox();
-  await page.unroute("**/component-preview.html?**");
+  await page.unroute("**/galaxy/synthwave/index.html?**");
   await card.getByRole("button", { name: /Retry preview/ }).click();
   await expect(card).toHaveAttribute("data-preview-state", "ready");
   expect(await card.boundingBox()).toEqual(before);
@@ -138,13 +137,13 @@ test("Card copy fallback preserves the exact selected resource and language with
   );
   for (const lang of ["en", "zh-CN"]) {
     await page.goto(`#components?lang=${lang}&category=buttons&compare=buttons`);
-    const card = page.locator('[data-resource="component:folio-button"]');
+    const card = page.locator('[data-resource="component:galaxy-synthwave"]');
     await card.scrollIntoViewIfNeeded();
     const before = await card.boundingBox();
     await copyCardPrompt(page, card);
     await expect(page.locator("#copy-fallback")).toBeVisible();
     await expect(page.locator("#fallback-text")).toHaveValue(
-      resourcePrompt(findResource("folio-button"), lang),
+      resourcePrompt(findResource("galaxy-synthwave"), lang),
     );
     expect(await card.boundingBox()).toEqual(before);
     await page.locator("#fallback-close").click();
@@ -157,15 +156,15 @@ test("Tag URLs combine filters, survive reload and history, and remove one condi
   page,
   context,
 }) => {
-  await page.goto("#components?lang=en&category=buttons&compare=buttons&source=original");
+  await page.goto("#components?lang=en&category=buttons&compare=buttons&source=source-available");
   const tag = page.locator(
-    '[data-resource="component:folio-button"] [data-resource-tag=style]',
+    '[data-resource="component:galaxy-synthwave"] [data-resource-tag=style]',
   );
   const url = await tag.getAttribute("href");
-  expect(url).toContain("source=original");
+  expect(url).toContain("source=source-available");
   expect(url).toContain("category=buttons");
   await tag.click();
-  await expect(page).toHaveURL(/style=folio/);
+  await expect(page).toHaveURL(/style=technology/);
   await page.reload();
   const other = await context.newPage();
   await other.goto(page.url());
@@ -175,7 +174,7 @@ test("Tag URLs combine filters, survive reload and history, and remove one condi
   await other.close();
   await page.locator("[data-remove-filter=style]").click();
   await expect(page).not.toHaveURL(/style=/);
-  await expect(page).toHaveURL(/source=original/);
+  await expect(page).toHaveURL(/source=source-available/);
   await page.goBack();
   // Removing a chip updates the current search; Back returns the prior card-tag navigation.
   await expect(page).toHaveURL(/category=buttons/);
@@ -188,9 +187,9 @@ test("Adjusted compact previews fit phone cards without truncation", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 1000 });
-  for (const id of ["magicui-dock", "orbit-card"]) {
+  for (const id of ["magicui-dock", "magicui-magic-card"]) {
     await page.goto(
-      `#components?lang=en&${id === "orbit-card" ? "category=cards&compare=cards&" : ""}q=${encodeURIComponent(findResource(id).name.en)}`,
+      `#components?lang=en&${id === "magicui-magic-card" ? "category=cards&compare=cards&" : ""}q=${encodeURIComponent(findResource(id).name.en)}`,
     );
     const card = page.locator(`[data-resource="component:${id}"]`);
     await card.locator("[data-start-preview]").click();
@@ -227,7 +226,7 @@ test("A touch swipe starting inside a compact iframe scrolls the resource list",
     await page.goto(
       "http://127.0.0.1:4173/ui-design-atlas/#components?lang=en&category=buttons&compare=buttons",
     );
-    const card = page.locator('[data-resource="component:folio-button"]');
+    const card = page.locator('[data-resource="component:galaxy-synthwave"]');
     await card.locator("[data-start-preview]").click();
     await expect(card).toHaveClass(/is-live/);
     const box = await card.locator("iframe").boundingBox(),

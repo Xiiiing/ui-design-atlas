@@ -103,6 +103,17 @@ test("Startup budget measures every main-document script and records iframe scri
   const main = records.filter((r) => r.main),
     iframe = records.filter((r) => !r.main);
   expect(main.some((r) => /source-code|components-/.test(r.url))).toBe(false);
+  const { startup } = await (await page.request.get("script-budget.json")).json();
+  const preloadURLs = await page.locator('link[rel="modulepreload"]').evaluateAll(
+    (links) => links.map((link) => new URL(link.href).pathname),
+  );
+  expect(preloadURLs).toEqual(
+    startup
+      .filter(({ file }) => file !== "atlas-shell.js")
+      .map(({ file }) => new URL(file, page.url()).pathname),
+  );
+  for (const url of preloadURLs)
+    expect(main.filter((record) => record.url === url)).toHaveLength(1);
   const startupGzip = main.reduce((sum, r) => sum + r.gzip, 0);
   expect(startupGzip).toBeLessThanOrEqual(190000);
   await info.attach("network-budget.json", {

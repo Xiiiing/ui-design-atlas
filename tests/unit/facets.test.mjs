@@ -1,5 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import {
+  componentKinds,
+  componentKind,
+} from "../../atlas/library-classification.js";
 import { resources, searchResources } from "../../catalog.js";
 import {
   filterResources,
@@ -36,7 +40,7 @@ test("Facets combine OR within, AND across and count without their own selection
         r.interactions.includes("input"),
     ).length,
   );
-  const favorite = resources.find((r) => r.id === "folio-form");
+  const favorite = resources.find((r) => r.id === "galaxy-username");
   const saved = new Set([`${favorite.type}:${favorite.id}`]);
   assert.equal(
     facetCounts(resources, route("favorites"), saved, {}, "category").get(
@@ -49,7 +53,7 @@ test("Facets combine OR within, AND across and count without their own selection
       resources,
       route("pages", "category=forms"),
       new Set(),
-    ).some((r) => r.id === "folio-about"),
+    ).some((r) => r.id === "atlas-onboarding-page"),
     true,
   );
   assert.equal(
@@ -57,11 +61,10 @@ test("Facets combine OR within, AND across and count without their own selection
     0,
   );
 });
-test("Whole words outrank Forma noise and legacy filters keep matching identities", () => {
+test("Form searches and combined filters match the actual controls", () => {
   const ranked = searchResources("form", resources);
   assert.ok(
-    ranked.findIndex((r) => r.id === "antd-form") <
-      ranked.findIndex((r) => r.id === "forma-button"),
+    ranked[0].id === "antd-form",
   );
   assert.ok(searchResources("表单").length);
   assert.deepEqual(
@@ -69,11 +72,11 @@ test("Whole words outrank Forma noise and legacy filters keep matching identitie
       resources,
       route(
         "components",
-        "category=buttons&compare=buttons&style=folio&source=original",
+        "category=buttons&compare=buttons&style=technology&source=source-available",
       ),
       new Set(),
     ).map((r) => r.id),
-    ["folio-button"],
+    ["galaxy-synthwave"],
   );
   const original = route("pages", "category=forms");
   const before = original.params.toString();
@@ -92,7 +95,7 @@ test("Public results, facet totals and quick search share the curated catalogue"
     await import("../../catalog.js");
   const { searchContent } = await import("../../atlas/content-search.js");
   const hidden = resources.filter((r) => !listedResources.includes(r));
-  assert.equal(hidden.filter((r) => r.sourceId === "original").length, 32);
+  assert.equal(hidden.filter((r) => r.sourceId === "original").length, 0);
   assert.equal(
     hidden.filter((r) => r.sourceId === "atlas-compositions").length,
     7,
@@ -135,21 +138,48 @@ test("Public results, facet totals and quick search share the curated catalogue"
   }
 });
 
-test("Each comparison contains one pattern across the four original cases", async () => {
+test("Comparisons only contain distinct live catalogue entries in their category", async () => {
   const { comparisons } = await import("../../atlas/filter-model.js");
-  const compared = new Set();
-  for (const { id, category, key } of comparisons) {
+  for (const { id, category, ids } of comparisons) {
     const matches = filterResources(
       resources,
       route("library", `category=${category}&compare=${id}`),
       new Set(),
     );
-    assert.deepEqual(
-      new Set(matches.map((r) => r.caseId)),
-      new Set(["folio", "forma", "orbit", "bloom"]),
-    );
-    assert.ok(matches.every((r) => r.key === key));
-    for (const item of matches) compared.add(item);
+    assert.ok(ids.length >= 3 && new Set(ids).size === ids.length);
+    assert.deepEqual(matches.map((r) => r.id), ids);
+    assert.ok(matches.every((r) => r.type === "component" && r.categories.includes(category)));
   }
-  assert.equal(compared.size, 32);
+});
+
+test("Concrete control types partition the public library and ignore their own selection in counts", () => {
+  const library = route("library");
+  const find = (values) =>
+    filterResources(resources, library, new Set(), values);
+  const grouped = Object.keys(componentKinds).flatMap((kind) => {
+    const items = find({ kind });
+    assert.ok(items.length, kind);
+    return items;
+  });
+  assert.deepEqual(
+    grouped.map((r) => r.id).sort(),
+    find({})
+      .map((r) => r.id)
+      .sort(),
+  );
+  for (const q of ["开关", "Switch", "toggle switch"])
+    assert.deepEqual(find({ q }), find({ kind: "switches" }));
+  assert.ok(find({ q: "按钮" }).every((r) => componentKind(r) === "buttons"));
+  const counts = facetCounts(
+    resources,
+    library,
+    new Set(),
+    { purpose: "input", kind: "switches" },
+    "kind",
+  );
+  assert.equal(
+    counts.get("buttons"),
+    find({ kind: "buttons", purpose: "input" }).length,
+  );
+  assert.equal(counts.get("all"), find({ purpose: "input" }).length);
 });

@@ -12,7 +12,7 @@ test("List and keyboard search rank exact names first and preserve filters and h
     "微软",
     "编辑式",
     "科技感",
-    "瑞士风格",
+    "中性极简",
     "数据展示",
     "Drag",
   ]) {

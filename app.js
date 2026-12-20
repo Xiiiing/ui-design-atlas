@@ -81,6 +81,7 @@ function renderHome() {
     .then(({ mountHome }) => {
       if (serial !== guidanceSerial) return;
       disposeHome = mountHome(main, {
+        favorites: appState.favorites,
         href,
         l,
         t,
@@ -378,7 +379,7 @@ async function loadCode(resource, scope) {
   try {
     sourceController ||= import("./atlas/source-code.js")
       .then(({ createSourceCode }) =>
-        createSourceCode({ appState, t, l, external }),
+        createSourceCode({ appState, t, external }),
       )
       .catch((error) => {
         sourceController = undefined;
@@ -881,6 +882,7 @@ render();
 window.addEventListener("atlas:shell-theme", () => {
   liveCards.configure();
   all("img[data-cover]").forEach((img) => {
+    if (img.hasAttribute("data-deferred")) return;
     const url = coverURL(img.dataset.cover || "", shellTheme());
     const source = img.parentElement?.querySelector("source");
     if (source) source.srcset = coverSrcset(url);
