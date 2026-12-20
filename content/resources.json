@@ -11621,5 +11621,1151 @@
     "originalUrl": "https://uiverse.io/MuhammadHasann/old-wombat-33",
     "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/MuhammadHasann_old-wombat-33.html",
     "author": "MuhammadHasann"
+  },
+  {
+    "id": "dawnui-tear-pass",
+    "type": "component",
+    "sourceId": "dawnui",
+    "libraryIds": [
+      "dawnui"
+    ],
+    "category": "cards",
+    "categories": [
+      "cards"
+    ],
+    "interactions": [
+      "drag",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "editorial",
+    "style": {
+      "zh-CN": "编辑式",
+      "en": "Editorial"
+    },
+    "styleIds": [
+      "editorial"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "撕票核销",
+      "en": "Tear Pass"
+    },
+    "description": {
+      "zh-CN": "撕开带齿的票根，入场印章随即落在纸面上。",
+      "en": "Tear off the stub to stamp a paper ticket."
+    },
+    "useCases": {
+      "zh-CN": "适用于入场验票。",
+      "en": "Use for event check-in."
+    },
+    "principle": {
+      "zh-CN": "撕开带齿的票根，入场印章随即落在纸面上。",
+      "en": "Tear off the stub to stamp a paper ticket."
+    },
+    "rules": {
+      "zh-CN": [
+        "拖动票根时让纸张沿齿孔分离，完成后保留核销印章。"
+      ],
+      "en": [
+        "Follow the perforation as the stub moves and keep the stamp visible after check-in."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "在入场验票场景中使用清晨方白晓的 DawnUI「撕票核销」。撕开带齿的票根，入场印章随即落在纸面上。拖动票根时让纸张沿齿孔分离，完成后保留核销印章。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use DawnUI’s Tear Pass by 清晨方白晓 for event check-in. Tear off the stub to stamp a paper ticket. Follow the perforation as the stub moves and keep the stamp visible after check-in. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考 DawnUI「撕票核销」的细节。拖动票根时让纸张沿齿孔分离，完成后保留核销印章。保留现有业务行为和键盘操作，提供减少动态效果的状态。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use the visual details of DawnUI’s Tear Pass. Follow the perforation as the stub moves and keep the stamp visible after check-in. Keep existing behavior and keyboard controls, and support reduced motion. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "tags": {
+      "zh-CN": [
+        "门票",
+        "票据",
+        "ticket",
+        "stub",
+        "stamp"
+      ],
+      "en": [
+        "ticket",
+        "stub",
+        "stamp",
+        "tear-pass"
+      ]
+    },
+    "cover": "./assets/previews/component-dawnui-tear-pass.png",
+    "preview": {
+      "width": 384,
+      "height": 296,
+      "mode": "inline",
+      "fixedAppearance": true,
+      "url": "./examples/ui-market/dawnui/tear-pass/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/dawnui/tear-pass/index.html"
+    ],
+    "supportFiles": [
+      "licenses/dawnui-LICENSE"
+    ],
+    "originalUrl": "https://dawnui.csuyincs.dpdns.org/components/?set=14&q=Tear%20Pass",
+    "sourceUrl": "https://github.com/csuyincs-creator/dawnui/blob/2b27e01584b688fb4bef31a63a028d6524c5a272/registry/components/tear-pass.html",
+    "author": "清晨方白晓"
+  },
+  {
+    "id": "dawnui-liquid-glass",
+    "type": "component",
+    "sourceId": "dawnui",
+    "libraryIds": [
+      "dawnui"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation"
+    ],
+    "interactions": [
+      "drag",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "液态导航",
+      "en": "Prism Dock"
+    },
+    "description": {
+      "zh-CN": "滑动玻璃透镜放大导航图标，松手后自动吸附。",
+      "en": "A glass lens magnifies icons as it slides along a dock."
+    },
+    "useCases": {
+      "zh-CN": "适用于移动端底部导航。",
+      "en": "Use for mobile tab bars."
+    },
+    "principle": {
+      "zh-CN": "滑动玻璃透镜放大导航图标，松手后自动吸附。",
+      "en": "A glass lens magnifies icons as it slides along a dock."
+    },
+    "rules": {
+      "zh-CN": [
+        "让透镜跟随手指，松开时对齐最近的图标。"
+      ],
+      "en": [
+        "Keep the lens under the pointer and snap to the nearest icon on release."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "在移动端底部导航场景中使用清晨方白晓的 DawnUI「液态导航」。滑动玻璃透镜放大导航图标，松手后自动吸附。让透镜跟随手指，松开时对齐最近的图标。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use DawnUI’s Prism Dock by 清晨方白晓 for mobile tab bars. A glass lens magnifies icons as it slides along a dock. Keep the lens under the pointer and snap to the nearest icon on release. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考 DawnUI「液态导航」的细节。让透镜跟随手指，松开时对齐最近的图标。保留现有业务行为和键盘操作，提供减少动态效果的状态。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use the visual details of DawnUI’s Prism Dock. Keep the lens under the pointer and snap to the nearest icon on release. Keep existing behavior and keyboard controls, and support reduced motion. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "tags": {
+      "zh-CN": [
+        "玻璃",
+        "导航栏",
+        "底栏",
+        "dock",
+        "tabs",
+        "lens"
+      ],
+      "en": [
+        "dock",
+        "tabs",
+        "lens",
+        "liquid-glass"
+      ]
+    },
+    "cover": "./assets/previews/component-dawnui-liquid-glass.png",
+    "preview": {
+      "width": 384,
+      "height": 296,
+      "mode": "inline",
+      "fixedAppearance": true,
+      "url": "./examples/ui-market/dawnui/liquid-glass/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/dawnui/liquid-glass/index.html"
+    ],
+    "supportFiles": [
+      "licenses/dawnui-LICENSE"
+    ],
+    "originalUrl": "https://dawnui.csuyincs.dpdns.org/components/?set=14&q=Prism%20Dock",
+    "sourceUrl": "https://github.com/csuyincs-creator/dawnui/blob/2b27e01584b688fb4bef31a63a028d6524c5a272/registry/components/liquid-glass.html",
+    "author": "清晨方白晓"
+  },
+  {
+    "id": "dawnui-swatch-fan",
+    "type": "component",
+    "sourceId": "dawnui",
+    "libraryIds": [
+      "dawnui"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "natural",
+    "style": {
+      "zh-CN": "自然柔和",
+      "en": "Natural"
+    },
+    "styleIds": [
+      "natural"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "折扇色卡",
+      "en": "Swatch Fan"
+    },
+    "description": {
+      "zh-CN": "扇形展开的色卡，选中色片后可复制十六进制色值。",
+      "en": "A folding fan of paint samples with copyable hex colors."
+    },
+    "useCases": {
+      "zh-CN": "适用于品牌色选择。",
+      "en": "Use for brand color selection."
+    },
+    "principle": {
+      "zh-CN": "扇形展开的色卡，选中色片后可复制十六进制色值。",
+      "en": "A folding fan of paint samples with copyable hex colors."
+    },
+    "rules": {
+      "zh-CN": [
+        "色卡绕同一轴心展开，保持当前色值和复制入口可见。"
+      ],
+      "en": [
+        "Pivot the swatches around one pin and keep the current hex value beside the copy control."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "在品牌色选择场景中使用清晨方白晓的 DawnUI「折扇色卡」。扇形展开的色卡，选中色片后可复制十六进制色值。色卡绕同一轴心展开，保持当前色值和复制入口可见。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use DawnUI’s Swatch Fan by 清晨方白晓 for brand color selection. A folding fan of paint samples with copyable hex colors. Pivot the swatches around one pin and keep the current hex value beside the copy control. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考 DawnUI「折扇色卡」的细节。色卡绕同一轴心展开，保持当前色值和复制入口可见。保留现有业务行为和键盘操作，提供减少动态效果的状态。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use the visual details of DawnUI’s Swatch Fan. Pivot the swatches around one pin and keep the current hex value beside the copy control. Keep existing behavior and keyboard controls, and support reduced motion. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "tags": {
+      "zh-CN": [
+        "取色器",
+        "配色",
+        "调色板",
+        "palette",
+        "picker",
+        "hex"
+      ],
+      "en": [
+        "palette",
+        "picker",
+        "hex",
+        "swatch-fan"
+      ]
+    },
+    "cover": "./assets/previews/component-dawnui-swatch-fan.png",
+    "preview": {
+      "width": 384,
+      "height": 296,
+      "mode": "inline",
+      "fixedAppearance": true,
+      "url": "./examples/ui-market/dawnui/swatch-fan/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/dawnui/swatch-fan/index.html"
+    ],
+    "supportFiles": [
+      "licenses/dawnui-LICENSE"
+    ],
+    "originalUrl": "https://dawnui.csuyincs.dpdns.org/components/?set=14&q=Swatch%20Fan",
+    "sourceUrl": "https://github.com/csuyincs-creator/dawnui/blob/2b27e01584b688fb4bef31a63a028d6524c5a272/registry/components/swatch-fan.html",
+    "author": "清晨方白晓"
+  },
+  {
+    "id": "dawnui-pull-cord",
+    "type": "component",
+    "sourceId": "dawnui",
+    "libraryIds": [
+      "dawnui"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "drag",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "natural",
+    "style": {
+      "zh-CN": "自然柔和",
+      "en": "Natural"
+    },
+    "styleIds": [
+      "natural"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "拉绳吊灯",
+      "en": "After Hours"
+    },
+    "description": {
+      "zh-CN": "吊灯的拉绳随手指摆动，释放后灯光渐亮或熄灭。",
+      "en": "A swinging cord turns a pendant lamp on and off."
+    },
+    "useCases": {
+      "zh-CN": "适用于智能灯光控制。",
+      "en": "Use for smart lighting."
+    },
+    "principle": {
+      "zh-CN": "吊灯的拉绳随手指摆动，释放后灯光渐亮或熄灭。",
+      "en": "A swinging cord turns a pendant lamp on and off."
+    },
+    "rules": {
+      "zh-CN": [
+        "拉绳回弹时同步更新光晕和灯罩明暗。"
+      ],
+      "en": [
+        "Coordinate the cord recoil with the light cone and the shade brightness."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "在智能灯光控制场景中使用清晨方白晓的 DawnUI「拉绳吊灯」。吊灯的拉绳随手指摆动，释放后灯光渐亮或熄灭。拉绳回弹时同步更新光晕和灯罩明暗。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use DawnUI’s After Hours by 清晨方白晓 for smart lighting. A swinging cord turns a pendant lamp on and off. Coordinate the cord recoil with the light cone and the shade brightness. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考 DawnUI「拉绳吊灯」的细节。拉绳回弹时同步更新光晕和灯罩明暗。保留现有业务行为和键盘操作，提供减少动态效果的状态。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use the visual details of DawnUI’s After Hours. Coordinate the cord recoil with the light cone and the shade brightness. Keep existing behavior and keyboard controls, and support reduced motion. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "tags": {
+      "zh-CN": [
+        "开关",
+        "灯绳",
+        "台灯",
+        "lamp",
+        "toggle",
+        "light"
+      ],
+      "en": [
+        "lamp",
+        "toggle",
+        "light",
+        "pull-cord"
+      ]
+    },
+    "cover": "./assets/previews/component-dawnui-pull-cord.png",
+    "preview": {
+      "width": 384,
+      "height": 296,
+      "mode": "inline",
+      "fixedAppearance": true,
+      "url": "./examples/ui-market/dawnui/pull-cord/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/dawnui/pull-cord/index.html"
+    ],
+    "supportFiles": [
+      "licenses/dawnui-LICENSE"
+    ],
+    "originalUrl": "https://dawnui.csuyincs.dpdns.org/components/?set=14&q=After%20Hours",
+    "sourceUrl": "https://github.com/csuyincs-creator/dawnui/blob/2b27e01584b688fb4bef31a63a028d6524c5a272/registry/components/pull-cord.html",
+    "author": "清晨方白晓"
+  },
+  {
+    "id": "dawnui-shred-to-delete",
+    "type": "component",
+    "sourceId": "dawnui",
+    "libraryIds": [
+      "dawnui"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "minimal",
+    "style": {
+      "zh-CN": "中性极简",
+      "en": "Neutral minimal"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "碎纸删除",
+      "en": "Cut Room"
+    },
+    "description": {
+      "zh-CN": "按住删除时纸面逐渐切成细条，中途松手就回卷。",
+      "en": "A file feeds through a shredder as long as you hold the button."
+    },
+    "useCases": {
+      "zh-CN": "适用于防误删确认。",
+      "en": "Use for confirming file deletion."
+    },
+    "principle": {
+      "zh-CN": "按住删除时纸面逐渐切成细条，中途松手就回卷。",
+      "en": "A file feeds through a shredder as long as you hold the button."
+    },
+    "rules": {
+      "zh-CN": [
+        "用纸张剩余长度指示按压进度，提前松开时撤销操作。"
+      ],
+      "en": [
+        "Use the remaining page length to show hold progress and cancel on early release."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "在防误删确认场景中使用清晨方白晓的 DawnUI「碎纸删除」。按住删除时纸面逐渐切成细条，中途松手就回卷。用纸张剩余长度指示按压进度，提前松开时撤销操作。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use DawnUI’s Cut Room by 清晨方白晓 for confirming file deletion. A file feeds through a shredder as long as you hold the button. Use the remaining page length to show hold progress and cancel on early release. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考 DawnUI「碎纸删除」的细节。用纸张剩余长度指示按压进度，提前松开时撤销操作。保留现有业务行为和键盘操作，提供减少动态效果的状态。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use the visual details of DawnUI’s Cut Room. Use the remaining page length to show hold progress and cancel on early release. Keep existing behavior and keyboard controls, and support reduced motion. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "tags": {
+      "zh-CN": [
+        "长按",
+        "删除",
+        "碎纸机",
+        "撤销",
+        "hold",
+        "delete",
+        "cancel"
+      ],
+      "en": [
+        "hold",
+        "delete",
+        "cancel",
+        "shred-to-delete"
+      ]
+    },
+    "cover": "./assets/previews/component-dawnui-shred-to-delete.png",
+    "preview": {
+      "width": 384,
+      "height": 296,
+      "mode": "inline",
+      "fixedAppearance": true,
+      "url": "./examples/ui-market/dawnui/shred-to-delete/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/dawnui/shred-to-delete/index.html"
+    ],
+    "supportFiles": [
+      "licenses/dawnui-LICENSE"
+    ],
+    "originalUrl": "https://dawnui.csuyincs.dpdns.org/components/?set=14&q=Cut%20Room",
+    "sourceUrl": "https://github.com/csuyincs-creator/dawnui/blob/2b27e01584b688fb4bef31a63a028d6524c5a272/registry/components/shred-to-delete.html",
+    "author": "清晨方白晓"
+  },
+  {
+    "id": "dawnui-glass-metrics",
+    "type": "component",
+    "sourceId": "dawnui",
+    "libraryIds": [
+      "dawnui"
+    ],
+    "category": "data",
+    "categories": [
+      "data"
+    ],
+    "interactions": [
+      "hover"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "流体玻璃卡片",
+      "en": "Glass Metrics"
+    },
+    "description": {
+      "zh-CN": "四张流体玻璃卡片，每张都有独立的配色、流动轨迹和指针响应。",
+      "en": "Four fluid glass cards with independent WebGL motion and pointer response."
+    },
+    "useCases": {
+      "zh-CN": "适用于指标看板。",
+      "en": "Use for metric dashboards."
+    },
+    "principle": {
+      "zh-CN": "四张流体玻璃卡片，每张都有独立的配色、流动轨迹和指针响应。",
+      "en": "Four fluid glass cards with independent WebGL motion and pointer response."
+    },
+    "rules": {
+      "zh-CN": [
+        "使用独立的渐变轨迹，保持数字和单位清晰，低性能设备使用静态背景。"
+      ],
+      "en": [
+        "Vary the gradients independently while keeping values and units legible. Provide a static fallback."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "在指标看板场景中使用清晨方白晓的 DawnUI「流体玻璃卡片」。四张流体玻璃卡片，每张都有独立的配色、流动轨迹和指针响应。使用独立的渐变轨迹，保持数字和单位清晰，低性能设备使用静态背景。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use DawnUI’s Glass Metrics by 清晨方白晓 for metric dashboards. Four fluid glass cards with independent WebGL motion and pointer response. Vary the gradients independently while keeping values and units legible. Provide a static fallback. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考 DawnUI「流体玻璃卡片」的细节。使用独立的渐变轨迹，保持数字和单位清晰，低性能设备使用静态背景。保留现有业务行为和键盘操作，提供减少动态效果的状态。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use the visual details of DawnUI’s Glass Metrics. Vary the gradients independently while keeping values and units legible. Provide a static fallback. Keep existing behavior and keyboard controls, and support reduced motion. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "tags": {
+      "zh-CN": [
+        "指标卡",
+        "图表",
+        "渐变",
+        "毛玻璃",
+        "WebGL",
+        "dashboard",
+        "data"
+      ],
+      "en": [
+        "WebGL",
+        "dashboard",
+        "data",
+        "glass-metrics"
+      ]
+    },
+    "cover": "./assets/previews/component-dawnui-glass-metrics.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "fixedAppearance": true,
+      "url": "./examples/ui-market/dawnui/glass-metrics/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/dawnui/glass-metrics/index.html"
+    ],
+    "supportFiles": [
+      "licenses/dawnui-LICENSE"
+    ],
+    "originalUrl": "https://dawnui.csuyincs.dpdns.org/components/?set=09&q=Glass%20Metrics",
+    "sourceUrl": "https://github.com/csuyincs-creator/dawnui/blob/2b27e01584b688fb4bef31a63a028d6524c5a272/registry/components/glass-metrics.html",
+    "author": "清晨方白晓"
+  },
+  {
+    "id": "dawnui-iris-lock",
+    "type": "component",
+    "sourceId": "dawnui",
+    "libraryIds": [
+      "dawnui"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "光圈密匣",
+      "en": "Iris Lock"
+    },
+    "description": {
+      "zh-CN": "按住时光圈叶片旋开，松手就遮住示例密钥。",
+      "en": "A mechanical iris that reveals a sample code while held."
+    },
+    "useCases": {
+      "zh-CN": "适用于敏感字段临时查看。",
+      "en": "Use for temporary inspection of private fields."
+    },
+    "principle": {
+      "zh-CN": "按住时光圈叶片旋开，松手就遮住示例密钥。",
+      "en": "A mechanical iris that reveals a sample code while held."
+    },
+    "rules": {
+      "zh-CN": [
+        "按住才展示示例值，松开立即遮挡。演示中不要放入真实密钥。"
+      ],
+      "en": [
+        "Reveal the sample only while pressed and cover it on release. Never embed real credentials in this demo."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "在敏感字段临时查看场景中使用清晨方白晓的 DawnUI「光圈密匣」。按住时光圈叶片旋开，松手就遮住示例密钥。按住才展示示例值，松开立即遮挡。演示中不要放入真实密钥。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use DawnUI’s Iris Lock by 清晨方白晓 for temporary inspection of private fields. A mechanical iris that reveals a sample code while held. Reveal the sample only while pressed and cover it on release. Never embed real credentials in this demo. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考 DawnUI「光圈密匣」的细节。按住才展示示例值，松开立即遮挡。演示中不要放入真实密钥。保留现有业务行为和键盘操作，提供减少动态效果的状态。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use the visual details of DawnUI’s Iris Lock. Reveal the sample only while pressed and cover it on release. Never embed real credentials in this demo. Keep existing behavior and keyboard controls, and support reduced motion. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "tags": {
+      "zh-CN": [
+        "安全",
+        "隐私",
+        "密码",
+        "可见",
+        "privacy",
+        "reveal",
+        "password"
+      ],
+      "en": [
+        "privacy",
+        "reveal",
+        "password",
+        "iris-lock"
+      ]
+    },
+    "cover": "./assets/previews/component-dawnui-iris-lock.png",
+    "preview": {
+      "width": 384,
+      "height": 296,
+      "mode": "inline",
+      "fixedAppearance": true,
+      "url": "./examples/ui-market/dawnui/iris-lock/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/dawnui/iris-lock/index.html"
+    ],
+    "supportFiles": [
+      "licenses/dawnui-LICENSE"
+    ],
+    "originalUrl": "https://dawnui.csuyincs.dpdns.org/components/?set=14&q=Iris%20Lock",
+    "sourceUrl": "https://github.com/csuyincs-creator/dawnui/blob/2b27e01584b688fb4bef31a63a028d6524c5a272/registry/components/iris-lock.html",
+    "author": "清晨方白晓"
+  },
+  {
+    "id": "dawnui-tracking-wheel",
+    "type": "component",
+    "sourceId": "dawnui",
+    "libraryIds": [
+      "dawnui"
+    ],
+    "category": "text",
+    "categories": [
+      "text"
+    ],
+    "interactions": [
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "editorial",
+    "style": {
+      "zh-CN": "编辑式",
+      "en": "Editorial"
+    },
+    "styleIds": [
+      "editorial"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "字距滚尺",
+      "en": "Type Wheel"
+    },
+    "description": {
+      "zh-CN": "带惯性的刻度尺实时改变字母间距。",
+      "en": "A ruler with momentum adjusts the spacing between letters."
+    },
+    "useCases": {
+      "zh-CN": "适用于标题排版调节。",
+      "en": "Use for heading typography."
+    },
+    "principle": {
+      "zh-CN": "带惯性的刻度尺实时改变字母间距。",
+      "en": "A ruler with momentum adjusts the spacing between letters."
+    },
+    "rules": {
+      "zh-CN": [
+        "让中央指针保持不动，实时同步刻度、数值和预览文字。"
+      ],
+      "en": [
+        "Keep the cursor centered and update the ruler, numeric value and sample text together."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "在标题排版调节场景中使用清晨方白晓的 DawnUI「字距滚尺」。带惯性的刻度尺实时改变字母间距。让中央指针保持不动，实时同步刻度、数值和预览文字。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use DawnUI’s Type Wheel by 清晨方白晓 for heading typography. A ruler with momentum adjusts the spacing between letters. Keep the cursor centered and update the ruler, numeric value and sample text together. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考 DawnUI「字距滚尺」的细节。让中央指针保持不动，实时同步刻度、数值和预览文字。保留现有业务行为和键盘操作，提供减少动态效果的状态。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use the visual details of DawnUI’s Type Wheel. Keep the cursor centered and update the ruler, numeric value and sample text together. Keep existing behavior and keyboard controls, and support reduced motion. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "tags": {
+      "zh-CN": [
+        "字体",
+        "排版",
+        "字间距",
+        "滑尺",
+        "typography",
+        "spacing",
+        "ruler"
+      ],
+      "en": [
+        "typography",
+        "spacing",
+        "ruler",
+        "tracking-wheel"
+      ]
+    },
+    "cover": "./assets/previews/component-dawnui-tracking-wheel.png",
+    "preview": {
+      "width": 384,
+      "height": 296,
+      "mode": "inline",
+      "fixedAppearance": true,
+      "url": "./examples/ui-market/dawnui/tracking-wheel/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/dawnui/tracking-wheel/index.html"
+    ],
+    "supportFiles": [
+      "licenses/dawnui-LICENSE"
+    ],
+    "originalUrl": "https://dawnui.csuyincs.dpdns.org/components/?set=14&q=Type%20Wheel",
+    "sourceUrl": "https://github.com/csuyincs-creator/dawnui/blob/2b27e01584b688fb4bef31a63a028d6524c5a272/registry/components/tracking-wheel.html",
+    "author": "清晨方白晓"
+  },
+  {
+    "id": "dawnui-constellation-rating",
+    "type": "component",
+    "sourceId": "dawnui",
+    "libraryIds": [
+      "dawnui"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "drag",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "natural",
+    "style": {
+      "zh-CN": "自然柔和",
+      "en": "Natural"
+    },
+    "styleIds": [
+      "natural"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "星砂评分",
+      "en": "Star Dust"
+    },
+    "description": {
+      "zh-CN": "选中半星或整星，松手时星光从指尖散开。",
+      "en": "Half-star ratings with a burst of sparks on release."
+    },
+    "useCases": {
+      "zh-CN": "适用于半星评分。",
+      "en": "Use for half-star reviews."
+    },
+    "principle": {
+      "zh-CN": "选中半星或整星，松手时星光从指尖散开。",
+      "en": "Half-star ratings with a burst of sparks on release."
+    },
+    "rules": {
+      "zh-CN": [
+        "以半星为最小步长，同时显示数字，避免只靠颜色传递评分。"
+      ],
+      "en": [
+        "Snap to half stars and show the numeric score alongside the color change."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "在半星评分场景中使用清晨方白晓的 DawnUI「星砂评分」。选中半星或整星，松手时星光从指尖散开。以半星为最小步长，同时显示数字，避免只靠颜色传递评分。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use DawnUI’s Star Dust by 清晨方白晓 for half-star reviews. Half-star ratings with a burst of sparks on release. Snap to half stars and show the numeric score alongside the color change. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考 DawnUI「星砂评分」的细节。以半星为最小步长，同时显示数字，避免只靠颜色传递评分。保留现有业务行为和键盘操作，提供减少动态效果的状态。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use the visual details of DawnUI’s Star Dust. Snap to half stars and show the numeric score alongside the color change. Keep existing behavior and keyboard controls, and support reduced motion. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "tags": {
+      "zh-CN": [
+        "评价",
+        "打分",
+        "星级",
+        "stars",
+        "review",
+        "rating"
+      ],
+      "en": [
+        "stars",
+        "review",
+        "rating",
+        "constellation-rating"
+      ]
+    },
+    "cover": "./assets/previews/component-dawnui-constellation-rating.png",
+    "preview": {
+      "width": 384,
+      "height": 296,
+      "mode": "inline",
+      "fixedAppearance": true,
+      "url": "./examples/ui-market/dawnui/constellation-rating/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/dawnui/constellation-rating/index.html"
+    ],
+    "supportFiles": [
+      "licenses/dawnui-LICENSE"
+    ],
+    "originalUrl": "https://dawnui.csuyincs.dpdns.org/components/?set=14&q=Star%20Dust",
+    "sourceUrl": "https://github.com/csuyincs-creator/dawnui/blob/2b27e01584b688fb4bef31a63a028d6524c5a272/registry/components/constellation-rating.html",
+    "author": "清晨方白晓"
+  },
+  {
+    "id": "dawnui-squash-zip",
+    "type": "component",
+    "sourceId": "dawnui",
+    "libraryIds": [
+      "dawnui"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "minimal",
+    "style": {
+      "zh-CN": "中性极简",
+      "en": "Neutral minimal"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "打包素材",
+      "en": "Rushes"
+    },
+    "description": {
+      "zh-CN": "一摞素材卡片折叠成压缩包，展开时恢复堆叠。",
+      "en": "A stack of production files folds into a zip archive."
+    },
+    "useCases": {
+      "zh-CN": "适用于文件打包反馈。",
+      "en": "Use for archive creation feedback."
+    },
+    "principle": {
+      "zh-CN": "一摞素材卡片折叠成压缩包，展开时恢复堆叠。",
+      "en": "A stack of production files folds into a zip archive."
+    },
+    "rules": {
+      "zh-CN": [
+        "用同一叠卡片的折叠和展开连接打包前后两个状态。"
+      ],
+      "en": [
+        "Carry the same file stack through the fold and unfold states to preserve context."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "在文件打包反馈场景中使用清晨方白晓的 DawnUI「打包素材」。一摞素材卡片折叠成压缩包，展开时恢复堆叠。用同一叠卡片的折叠和展开连接打包前后两个状态。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use DawnUI’s Rushes by 清晨方白晓 for archive creation feedback. A stack of production files folds into a zip archive. Carry the same file stack through the fold and unfold states to preserve context. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考 DawnUI「打包素材」的细节。用同一叠卡片的折叠和展开连接打包前后两个状态。保留现有业务行为和键盘操作，提供减少动态效果的状态。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use the visual details of DawnUI’s Rushes. Carry the same file stack through the fold and unfold states to preserve context. Keep existing behavior and keyboard controls, and support reduced motion. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "tags": {
+      "zh-CN": [
+        "压缩",
+        "文件夹",
+        "ZIP",
+        "archive",
+        "files"
+      ],
+      "en": [
+        "ZIP",
+        "archive",
+        "files",
+        "squash-zip"
+      ]
+    },
+    "cover": "./assets/previews/component-dawnui-squash-zip.png",
+    "preview": {
+      "width": 384,
+      "height": 296,
+      "mode": "inline",
+      "fixedAppearance": true,
+      "url": "./examples/ui-market/dawnui/squash-zip/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/dawnui/squash-zip/index.html"
+    ],
+    "supportFiles": [
+      "licenses/dawnui-LICENSE"
+    ],
+    "originalUrl": "https://dawnui.csuyincs.dpdns.org/components/?set=14&q=Rushes",
+    "sourceUrl": "https://github.com/csuyincs-creator/dawnui/blob/2b27e01584b688fb4bef31a63a028d6524c5a272/registry/components/squash-zip.html",
+    "author": "清晨方白晓"
+  },
+  {
+    "id": "dawnui-acrylic-orbit",
+    "type": "component",
+    "sourceId": "dawnui",
+    "libraryIds": [
+      "dawnui"
+    ],
+    "category": "cards",
+    "categories": [
+      "cards"
+    ],
+    "interactions": [
+      "drag",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "minimal",
+    "style": {
+      "zh-CN": "中性极简",
+      "en": "Neutral minimal"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "亚克力环形卡片",
+      "en": "Acrylic Orbit"
+    },
+    "description": {
+      "zh-CN": "十二张半透明的亚克力卡片环绕排列，选中一张，查看对应的阅读进度。",
+      "en": "Twelve translucent folders orbit a reading collection. Select one to bring it forward and check its progress."
+    },
+    "useCases": {
+      "zh-CN": "适用于阅读资料浏览。",
+      "en": "Use for browsing a reading collection."
+    },
+    "principle": {
+      "zh-CN": "十二张半透明的亚克力卡片环绕排列，选中一张，查看对应的阅读进度。",
+      "en": "Twelve translucent folders orbit a reading collection. Select one to bring it forward and check its progress."
+    },
+    "rules": {
+      "zh-CN": [
+        "让选中项移到最前方，并同步更新阅读进度。"
+      ],
+      "en": [
+        "Bring the active folder forward and update its progress indicator in sync."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "在阅读资料浏览场景中使用清晨方白晓的 DawnUI「亚克力环形卡片」。十二张半透明的亚克力卡片环绕排列，选中一张，查看对应的阅读进度。让选中项移到最前方，并同步更新阅读进度。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use DawnUI’s Acrylic Orbit by 清晨方白晓 for browsing a reading collection. Twelve translucent folders orbit a reading collection. Select one to bring it forward and check its progress. Bring the active folder forward and update its progress indicator in sync. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考 DawnUI「亚克力环形卡片」的细节。让选中项移到最前方，并同步更新阅读进度。保留现有业务行为和键盘操作，提供减少动态效果的状态。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use the visual details of DawnUI’s Acrylic Orbit. Bring the active folder forward and update its progress indicator in sync. Keep existing behavior and keyboard controls, and support reduced motion. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "tags": {
+      "zh-CN": [
+        "阅读进度",
+        "资料夹",
+        "轮播",
+        "carousel",
+        "folders"
+      ],
+      "en": [
+        "carousel",
+        "folders",
+        "acrylic-orbit"
+      ]
+    },
+    "cover": "./assets/previews/component-dawnui-acrylic-orbit.png",
+    "preview": {
+      "width": 540,
+      "height": 390,
+      "mode": "inline",
+      "fixedAppearance": true,
+      "url": "./examples/ui-market/dawnui/acrylic-orbit/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/dawnui/acrylic-orbit/index.html"
+    ],
+    "supportFiles": [
+      "licenses/dawnui-LICENSE"
+    ],
+    "originalUrl": "https://dawnui.csuyincs.dpdns.org/components/?set=09&q=Acrylic%20Orbit",
+    "sourceUrl": "https://github.com/csuyincs-creator/dawnui/blob/2b27e01584b688fb4bef31a63a028d6524c5a272/registry/components/acrylic-orbit.html",
+    "author": "清晨方白晓"
+  },
+  {
+    "id": "dawnui-morph-island",
+    "type": "component",
+    "sourceId": "dawnui",
+    "libraryIds": [
+      "dawnui"
+    ],
+    "category": "feedback",
+    "categories": [
+      "feedback"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "片场监视器",
+      "en": "Live Monitor"
+    },
+    "description": {
+      "zh-CN": "同一块状态栏在计时、来电等片场状态间切换。",
+      "en": "A compact monitor expands to show changing live activities."
+    },
+    "useCases": {
+      "zh-CN": "适用于计时与通话状态。",
+      "en": "Use for timer and call status."
+    },
+    "principle": {
+      "zh-CN": "同一块状态栏在计时、来电等片场状态间切换。",
+      "en": "A compact monitor expands to show changing live activities."
+    },
+    "rules": {
+      "zh-CN": [
+        "切换状态时保留同一容器的中心位置，每次只显示相关的快捷操作。"
+      ],
+      "en": [
+        "Keep the island centered between states and display only the actions for the current activity."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "在计时与通话状态场景中使用清晨方白晓的 DawnUI「片场监视器」。同一块状态栏在计时、来电等片场状态间切换。切换状态时保留同一容器的中心位置，每次只显示相关的快捷操作。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use DawnUI’s Live Monitor by 清晨方白晓 for timer and call status. A compact monitor expands to show changing live activities. Keep the island centered between states and display only the actions for the current activity. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考 DawnUI「片场监视器」的细节。切换状态时保留同一容器的中心位置，每次只显示相关的快捷操作。保留现有业务行为和键盘操作，提供减少动态效果的状态。遵守 PolyForm Noncommercial 1.0.0，仅限非商业使用，商用需另获作者授权。保留原始署名、许可及 Required Notice。",
+      "en": "Use the visual details of DawnUI’s Live Monitor. Keep the island centered between states and display only the actions for the current activity. Keep existing behavior and keyboard controls, and support reduced motion. Use only for noncommercial purposes under PolyForm Noncommercial 1.0.0. Commercial use requires separate permission. Preserve all credits, license terms and the Required Notice."
+    },
+    "tags": {
+      "zh-CN": [
+        "灵动岛",
+        "状态栏",
+        "计时器",
+        "通话",
+        "timer",
+        "island",
+        "status"
+      ],
+      "en": [
+        "timer",
+        "island",
+        "status",
+        "morph-island"
+      ]
+    },
+    "cover": "./assets/previews/component-dawnui-morph-island.png",
+    "preview": {
+      "width": 384,
+      "height": 296,
+      "mode": "inline",
+      "fixedAppearance": true,
+      "url": "./examples/ui-market/dawnui/morph-island/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/dawnui/morph-island/index.html"
+    ],
+    "supportFiles": [
+      "licenses/dawnui-LICENSE"
+    ],
+    "originalUrl": "https://dawnui.csuyincs.dpdns.org/components/?set=14&q=Live%20Monitor",
+    "sourceUrl": "https://github.com/csuyincs-creator/dawnui/blob/2b27e01584b688fb4bef31a63a028d6524c5a272/registry/components/morph-island.html",
+    "author": "清晨方白晓"
   }
 ]

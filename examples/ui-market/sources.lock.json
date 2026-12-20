@@ -1008,6 +1008,79 @@
           "sha256": "f2bfc8ae563c3c258191b4ff29d154af4929104a8aaa96494461f388c936dbb6"
         }
       ]
+    },
+    "dawnui": {
+      "repo": "https://github.com/csuyincs-creator/dawnui",
+      "commit": "2b27e01584b688fb4bef31a63a028d6524c5a272",
+      "license": "PolyForm Noncommercial 1.0.0",
+      "sourceRoot": "registry/components",
+      "files": [
+        {
+          "upstream": "LICENSE.md",
+          "original": "licenses/dawnui-LICENSE",
+          "sha256": "4bb4e395f61f4bf8871259e79ce25596a7bb89ace6c616e260d2e32bbf2d565d"
+        },
+        {
+          "upstream": "registry/components/tear-pass.html",
+          "original": "public/dawnui/tear-pass/index.html",
+          "sha256": "213a5069f42368013531227163fa9b80d891a5fabbddd8a95e85e758daeeca6a"
+        },
+        {
+          "upstream": "registry/components/liquid-glass.html",
+          "original": "public/dawnui/liquid-glass/index.html",
+          "sha256": "ca76f41e12438b4b52573179b630fa5cd7bcbdf87d8ebedf9fa41a851bbaa9af"
+        },
+        {
+          "upstream": "registry/components/swatch-fan.html",
+          "original": "public/dawnui/swatch-fan/index.html",
+          "sha256": "cb53034b4e165c5bb85bfc90d711494a9af63bda86a6aeb59d4168bbeb25d7bc"
+        },
+        {
+          "upstream": "registry/components/pull-cord.html",
+          "original": "public/dawnui/pull-cord/index.html",
+          "sha256": "0f50302707ba8b87d20bc90333ba6d3cfc18aca2cb480368ccaac78caa4dfc4b"
+        },
+        {
+          "upstream": "registry/components/shred-to-delete.html",
+          "original": "public/dawnui/shred-to-delete/index.html",
+          "sha256": "a55e570781c6c591d3e1ddb1d71a73cb2d1612fa3f70356c121f193652524ec4"
+        },
+        {
+          "upstream": "registry/components/glass-metrics.html",
+          "original": "public/dawnui/glass-metrics/index.html",
+          "sha256": "8efb64c2a17d22d22700d448cb77c58f4bf29b7b867934fa51c919bedf47e98e"
+        },
+        {
+          "upstream": "registry/components/iris-lock.html",
+          "original": "public/dawnui/iris-lock/index.html",
+          "sha256": "bc406045cb3ffed09559e377169450653d774137c1769feaaeb4d16eec31d9c1"
+        },
+        {
+          "upstream": "registry/components/tracking-wheel.html",
+          "original": "public/dawnui/tracking-wheel/index.html",
+          "sha256": "5bfecc71429c1efd47c6e65e38e45df7f4258e8d81af35fc7e2a3d8f6ec9f337"
+        },
+        {
+          "upstream": "registry/components/constellation-rating.html",
+          "original": "public/dawnui/constellation-rating/index.html",
+          "sha256": "2d90a9d756d0a5593794ba1829154a570c97a23feed42887e28265d6760de088"
+        },
+        {
+          "upstream": "registry/components/squash-zip.html",
+          "original": "public/dawnui/squash-zip/index.html",
+          "sha256": "d390cc85bda9ae9bd6cd266ca5dd2dad4ab77c2d55cb3096e186ebca77a8b2d5"
+        },
+        {
+          "upstream": "registry/components/acrylic-orbit.html",
+          "original": "public/dawnui/acrylic-orbit/index.html",
+          "sha256": "775fd79edf5b5b5c70dd651cf98ebcbe3a24012caf5e18f3448f10bbdb786777"
+        },
+        {
+          "upstream": "registry/components/morph-island.html",
+          "original": "public/dawnui/morph-island/index.html",
+          "sha256": "9868eff3c346d7d519cc91f6823fe3f0d4ead395ed9a725196c5afca24ec4ec7"
+        }
+      ]
     }
   },
   "foundation": {

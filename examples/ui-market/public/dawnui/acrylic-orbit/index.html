@@ -1,0 +1,386 @@
+<!doctype html>
+<!--
+Required Notice: Copyright 2026 清晨方白晓 (Fang Baixiao in the morning)
+
+DawnUI is licensed under the PolyForm Noncommercial License 1.0.0, below. Any commercial use needs the
+author's permission first: contact 清晨方白晓 for a commercial license.
+
+
+
+# PolyForm Noncommercial License 1.0.0
+
+<https://polyformproject.org/licenses/noncommercial/1.0.0>
+
+## Acceptance
+
+In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
+
+## Copyright License
+
+The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose.  However, you may only distribute the software according to [Distribution License](#distribution-license) and make changes or new works based on the software according to [Changes and New Works License](#changes-and-new-works-license).
+
+## Distribution License
+
+The licensor grants you an additional copyright license to distribute copies of the software.  Your license to distribute covers distributing the software with changes and new works permitted by [Changes and New Works License](#changes-and-new-works-license).
+
+## Notices
+
+You must ensure that anyone who gets a copy of any part of the software from you also gets a copy of these terms or the URL for them above, as well as copies of any plain-text lines beginning with `Required Notice:` that the licensor provided with the software.  For example:
+
+> Required Notice: Copyright Yoyodyne, Inc. (http://example.com)
+
+## Changes and New Works License
+
+The licensor grants you an additional copyright license to make changes and new works based on the software for any permitted purpose.
+
+## Patent License
+
+The licensor grants you a patent license for the software that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the software.
+
+## Noncommercial Purposes
+
+Any noncommercial purpose is a permitted purpose.
+
+## Personal Uses
+
+Personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, amateur pursuits, or religious observance, without any anticipated commercial application, is use for a permitted purpose.
+
+## Noncommercial Organizations
+
+Use by any charitable organization, educational institution, public research organization, public safety or health organization, environmental protection organization, or government institution is use for a permitted purpose regardless of the source of funding or obligations resulting from the funding.
+
+## Fair Use
+
+You may have "fair use" rights for the software under the law. These terms do not limit them.
+
+## No Other Rights
+
+These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else.  These terms do not imply any other licenses.
+
+## Patent Defense
+
+If you make any written claim that the software infringes or contributes to infringement of any patent, your patent license for the software granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.
+
+## Violations
+
+The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice.  Otherwise, all your licenses end immediately.
+
+## No Liability
+
+***As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.***
+
+## Definitions
+
+The **licensor** is the individual or entity offering these terms, and the **software** is the software the licensor makes available under these terms.
+
+**You** refers to the individual or entity agreeing to these terms.
+
+**Your company** is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization.  **Control** means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise.  Control can be direct or indirect.
+
+**Your licenses** are all the licenses granted to you for the software under these terms.
+
+**Use** means anything you do with the software requiring one of your licenses.
+
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DawnUI · Acrylic Orbit</title>
+<!-- Adapted from https://github.com/csuyincs-creator/3D-card-acrylic -->
+<style>
+body{margin:0;display:grid;place-items:center;min-height:100svh;background:#0b0b0d}
+#slot{width:min(100%,820px);height:min(92svh,540px);min-height:330px}
+
+/* Acrylic layers adapted from https://github.com/csuyincs-creator/3D-card-acrylic */
+.w11-orbit {
+  --font-sans:"PingFang SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --card-accent:#ffffff;--card-accent-hi:#ffffff;--card-accent-shadow:#787e89;--card-idle-edge:#f2f2f3;
+  --card-look-brightness:1;--card-look-saturation:1;--acrylic-alpha:.16;--frost-strength:1;--rim-strength:.72;
+  --card-code-fs:8px;--card-name-fs:11px;--card-meta-fs:8px;
+  --folder-card-width:134;--folder-card-height:190;--orbit-glow:0;--orbit-bg:#0b0b0d;
+  --highlight-duration:420ms;--breath-amount:1;
+  position:relative;isolation:isolate;width:100%;height:100%;color:#fafafa;overflow:hidden;
+  font:500 13px/1.3 var(--font-sans);font-variant-numeric:tabular-nums;letter-spacing:normal;
+  background:radial-gradient(ellipse at 50% 49%,color-mix(in srgb,var(--card-accent) calc(9% * var(--orbit-glow)),transparent),transparent 62%),var(--orbit-bg);
+  user-select:none;-webkit-user-select:none;container-type:inline-size;
+}
+.w11-orbit *{box-sizing:border-box}
+.w11-orbit .folder-stage{position:absolute;inset:56px 0 64px;cursor:grab;touch-action:pan-y;outline-offset:-3px}
+.w11-orbit .folder-stage.is-dragging,.w11-orbit .is-dragging .folder-card{cursor:grabbing}
+.w11-orbit .ao-plane{position:absolute;left:50%;top:50%;width:544px;height:270px;perspective:1380px;perspective-origin:50% 46%;pointer-events:none}
+.w11-orbit .stack-ambient{position:absolute;inset:6% 12%;background:radial-gradient(ellipse,color-mix(in srgb,var(--card-accent) calc(25% * var(--orbit-glow)),transparent),transparent 70%);filter:blur(30px)}
+.w11-orbit .folder-card{pointer-events:auto}
+.w11-orbit .ao-head,.w11-orbit .ao-controls{position:absolute;display:flex;align-items:center;left:6%;right:6%;gap:12px;z-index:3}
+.w11-orbit .ao-head{top:24px}
+.w11-orbit .ao-label{font-weight:600;font-size:16px}
+.w11-orbit .ao-count,.w11-orbit .ao-number{font-size:12px;color:#a5a5aa}
+.w11-orbit .ao-progress{margin-left:auto;display:flex;gap:9px;align-items:center;color:#fafafa}
+.w11-orbit .ao-progress:before{content:"";height:3px;width:64px;background:linear-gradient(90deg,var(--card-accent) var(--pct),#ffffff20 var(--pct));border-radius:2px}
+.w11-orbit .ao-controls{bottom:19px;gap:6px}
+.w11-orbit .ao-number{margin-left:6px;font-family:ui-monospace,monospace}
+.w11-orbit button{display:grid;place-items:center;width:36px;height:36px;border:1px solid #ffffff20;background:#ffffff08;color:#ebebed;border-radius:50%;cursor:pointer;padding:0}
+.w11-orbit button:hover{background:#ffffff1c}
+.w11-orbit button:active{transform:scale(.95)}
+.w11-orbit button[data-action=reset]{margin-left:auto}
+.w11-orbit button[data-action=play]{background:#f5f5f7;color:#181819}
+.w11-orbit button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.w11-orbit.ao-sleep *,.w11-orbit.ao-sleep *::after,.w11-orbit.ao-sleep *::before{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+  .w11-orbit *,.w11-orbit *::after,.w11-orbit *::before{animation:none!important;transition:none!important}
+}
+@container(max-width:365px){
+  .w11-orbit .ao-head{gap:8px}
+  .w11-orbit .ao-progress:before{width:34px}
+}
+@container(max-width:205px){
+  .w11-orbit .ao-head,.w11-orbit .ao-controls{display:none}
+  .w11-orbit .folder-stage{inset:0}
+}
+.w11-orbit .folder-deck{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform;transition:transform .12s ease}
+.w11-orbit .folder-card{position:absolute;left:0;top:0;width:calc(var(--folder-card-width)*1px);height:calc(var(--folder-card-height)*1px);margin-left:calc(var(--folder-card-width)*-.5px);margin-top:calc(var(--folder-card-height)*-.5px);transform-style:preserve-3d;transform-origin:50% 54%;will-change:transform;cursor:pointer;transition:opacity .12s linear,filter var(--highlight-duration) ease;filter:none}
+.w11-orbit .folder-card:hover .folder-card-art{transform:translate(-50%,-50%) scale(1.01)}
+.w11-orbit .folder-card.active .folder-card-art{filter:var(--material-filter)!important}
+.w11-orbit .folder-card-art{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%);transform-origin:center;transform-style:preserve-3d;filter:var(--material-filter,brightness(var(--card-look-brightness)) saturate(var(--card-look-saturation)));opacity:var(--material-opacity,1);pointer-events:none;transition:transform .18s ease,opacity .12s linear}
+.w11-orbit .folder-text-layer{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%) translateZ(14px);transform-origin:center;transform-style:preserve-3d;opacity:var(--vector-text-opacity,1);pointer-events:none;filter:none!important;backdrop-filter:none!important;mix-blend-mode:normal!important;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.w11-orbit .folder-text-layer,.w11-orbit .folder-text-layer *{filter:none!important;backdrop-filter:none!important;mix-blend-mode:normal!important}
+.w11-orbit .acrylic-shell{position:absolute;inset:0;overflow:hidden;border-radius:15px;border:1px solid color-mix(in srgb,var(--card-idle-edge) 88%,transparent);background:linear-gradient(104deg,rgba(255,255,255,calc(var(--acrylic-alpha)*.18)),rgba(255,255,255,calc(var(--acrylic-alpha)*1.35)) 15%,rgba(255,255,255,calc(var(--acrylic-alpha)*.28)) 45%,rgba(255,255,255,calc(var(--acrylic-alpha)*1.52)) 82%,rgba(255,255,255,calc(var(--acrylic-alpha)*.22))),linear-gradient(180deg,rgba(237,237,239,calc(var(--acrylic-alpha)*.30)),rgba(21,21,24,calc(var(--acrylic-alpha)*.42)));backdrop-filter:blur(18px) saturate(1.42);box-shadow:inset 1px 0 0 rgba(255,255,255,.96),inset -1px 0 0 color-mix(in srgb,var(--card-accent) 42%,transparent),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(250,250,255,.22),0 0 14px color-mix(in srgb,var(--card-accent) calc(22% * var(--orbit-glow)),transparent),0 18px 34px rgba(0,0,0,.26);transition:border-color var(--highlight-duration) ease,background var(--highlight-duration) ease,box-shadow var(--highlight-duration) ease,filter var(--highlight-duration) ease}
+.w11-orbit .acrylic-shell::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.88),transparent 7%,transparent 82%,rgba(255,255,255,.48)),linear-gradient(125deg,transparent 0 36%,rgba(255,255,255,.42) 47%,transparent 58%),linear-gradient(180deg,rgba(255,255,255,.68),transparent 14% 78%,rgba(248,248,252,.16));opacity:.92;mix-blend-mode:screen;animation:ao-acrylicSheen 7s ease-in-out infinite}
+.w11-orbit .acrylic-shell::after{content:"";position:absolute;inset:1px;border-radius:14px;pointer-events:none;background:radial-gradient(ellipse 45% 28% at 22% 8%,rgba(255,255,255,.52),transparent 72%),radial-gradient(ellipse 55% 36% at 82% 84%,color-mix(in srgb,var(--card-accent) 24%,transparent),transparent 75%),linear-gradient(121deg,transparent 0 28%,rgba(255,255,255,.28) 43%,transparent 56%);opacity:.96;mix-blend-mode:screen;animation:ao-acrylicGlow 5.4s ease-in-out infinite alternate}
+@keyframes ao-acrylicSheen{0%,100%{transform:translateX(-8%);opacity:.60}50%{transform:translateX(8%);opacity:1}}
+@keyframes ao-acrylicGlow{0%{transform:translate3d(-3%,-2%,0) scale(.96);opacity:.54}100%{transform:translate3d(4%,5%,0) scale(1.08);opacity:.92}}
+.w11-orbit .card-side{position:absolute;top:8px;bottom:8px;width:8px;border:1px solid rgba(255,255,255,.42);background:linear-gradient(180deg,rgba(255,255,255,.27),rgba(255,255,255,.025));opacity:.70;filter:blur(.12px);pointer-events:none}
+.w11-orbit .card-side.left{left:-4px;border-radius:9px 0 0 9px;transform:rotateY(77deg);transform-origin:right}
+.w11-orbit .card-side.right{right:-4px;border-radius:0 9px 9px 0;transform:rotateY(77deg);transform-origin:left}
+.w11-orbit .card-top-edge{position:absolute;left:8px;right:8px;top:-3px;height:7px;border-radius:8px;border:1px solid rgba(255,255,255,.32);background:linear-gradient(90deg,rgba(255,255,255,.17),rgba(255,255,255,.42),rgba(255,255,255,.08));transform:rotateX(76deg);transform-origin:bottom;opacity:.72}
+.w11-orbit .folder-core{position:absolute;left:9px;right:8px;top:23.53%;height:64.7%;clip-path:polygon(0 21%,29% 21%,39% 1%,100% 1%,100% 100%,0 100%);border-radius:9px 10px 13px 13px;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.89) 34%,rgba(240,240,242,.92) 61%,rgba(119,119,124,.81));filter:blur(.28px) saturate(.55);box-shadow:0 8px 17px rgba(0,0,0,.17),inset 0 1px 0 rgba(255,255,255,.99),0 0 12px rgba(255,255,255,.10);overflow:hidden;opacity:var(--frost-strength);transition:background var(--highlight-duration) ease,box-shadow var(--highlight-duration) ease,filter var(--highlight-duration) ease,opacity var(--highlight-duration) ease}
+.w11-orbit .folder-core::before{content:"";position:absolute;left:13px;right:12px;top:26.5%;height:37%;background:linear-gradient(90deg,rgba(60,60,64,.11),transparent 58%),repeating-linear-gradient(180deg,rgba(40,40,45,.18) 0 3px,transparent 3px 10px);opacity:.48;filter:blur(.55px)}
+.w11-orbit .folder-core::after{content:"";position:absolute;left:0;right:0;bottom:0;height:49%;background:linear-gradient(180deg,transparent,rgba(37,37,41,.42));mix-blend-mode:multiply}
+.w11-orbit .folder-paper{position:absolute;left:24px;right:18px;top:30.88%;height:35.3%;clip-path:polygon(0 10%,22% 10%,29% 0,100% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(255,255,255,.63),rgba(255,255,255,.22));opacity:.48;filter:blur(.35px)}
+.w11-orbit .folder-code{position:absolute;left:12px;right:10px;top:15px;display:flex;justify-content:space-between;align-items:center;color:rgba(241,241,244,.92);font-family:var(--font-sans);font-size:var(--card-code-fs);font-weight:600;letter-spacing:.035em;z-index:4;text-shadow:0 1px 2px rgba(0,0,0,.86),0 0 1px rgba(0,0,0,.9)}
+.w11-orbit .folder-name{position:absolute;left:8px;right:8px;bottom:11px;color:#fff;font-size:var(--card-name-fs);font-weight:650;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:5;text-shadow:0 1px 3px #000,0 0 6px #0008}
+.w11-orbit .folder-meta{position:absolute;left:10px;right:10px;bottom:28px;display:flex;justify-content:center;gap:5px;color:#fafafa;font-size:var(--card-meta-fs);font-weight:550;z-index:5;text-shadow:0 1px 2px #000}
+.w11-orbit .folder-rim{position:absolute;inset:-1px;border-radius:16px;border:1px solid rgba(255,255,255,.50);box-shadow:0 0 6px rgba(255,255,255,.27),inset 0 0 5px rgba(255,255,255,.09);opacity:var(--rim-strength)}
+.w11-orbit .folder-card.active .acrylic-shell{border-color:color-mix(in srgb,var(--card-accent) 92%,white);background:linear-gradient(103deg,color-mix(in srgb,var(--card-accent) 12%,transparent),color-mix(in srgb,var(--card-accent) 56%,transparent) 35%,color-mix(in srgb,var(--card-accent-shadow) 74%,transparent) 72%,color-mix(in srgb,var(--card-accent) 10%,transparent)),linear-gradient(180deg,color-mix(in srgb,var(--card-accent) 20%,transparent),color-mix(in srgb,var(--card-accent-shadow) 18%,transparent));box-shadow:inset 1px 0 0 color-mix(in srgb,var(--card-accent-hi) 96%,white),inset -1px 0 0 color-mix(in srgb,var(--card-accent) 72%,transparent),inset 0 1px 0 rgba(255,255,255,1),0 0 22px color-mix(in srgb,var(--card-accent) calc(66% * var(--orbit-glow)),transparent),0 0 52px color-mix(in srgb,var(--card-accent) calc(40% * var(--orbit-glow)),transparent),0 24px 40px rgba(0,0,0,.42);animation:ao-activeBreath var(--active-breath-duration,3.6s) ease-in-out infinite}
+@keyframes ao-activeBreath{0%,100%{filter:saturate(1.08) brightness(.98);transform:translateZ(0) scale(1)}50%{filter:saturate(calc(1.08 + .34 * var(--breath-amount,1))) brightness(calc(.98 + .14 * var(--breath-amount,1)));transform:translateZ(calc(5px * var(--breath-amount,1))) scale(calc(1 + .025 * var(--breath-amount,1)))}}
+.w11-orbit .folder-stage[data-active-breath="gentle"] .folder-card.active .acrylic-shell{animation-name:ao-activeBreath}
+.w11-orbit .folder-card.active .folder-core{background:linear-gradient(180deg,color-mix(in srgb,var(--card-accent-hi) 80%,transparent),color-mix(in srgb,var(--card-accent) 82%,transparent) 46%,color-mix(in srgb,var(--card-accent-shadow) 92%,transparent));filter:blur(.22px) saturate(1.08)}
+.w11-orbit .folder-card.active .folder-paper{background:linear-gradient(180deg,color-mix(in srgb,var(--card-accent-hi) 72%,transparent),color-mix(in srgb,var(--card-accent-shadow) 20%,transparent));opacity:.67}
+.w11-orbit .folder-card.active .folder-name{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.62)}
+.w11-orbit .folder-card.active .folder-meta,.w11-orbit .folder-card.active .folder-code{color:rgba(255,255,255,.96);text-shadow:0 1px 2px rgba(0,0,0,.66),0 0 1px rgba(0,0,0,.72)}
+.w11-orbit .folder-card.active .folder-rim{border-color:color-mix(in srgb,var(--card-accent) 78%,white);box-shadow:0 0 10px color-mix(in srgb,var(--card-accent) calc(48% * var(--orbit-glow)),transparent),inset 0 0 8px color-mix(in srgb,var(--card-accent-hi) 18%,transparent)}
+
+.w11-orbit .is-dragging .folder-deck{transition:none}
+.w11-orbit .folder-text-layer::before{content:"";position:absolute;inset:auto 1px 1px;height:62px;border-radius:0 0 14px 14px;background:linear-gradient(transparent,#111115b8);z-index:1}
+
+</style>
+</head>
+<body>
+<main id="slot"></main>
+<script>(function mountOrbit(stage) {
+    // Adapted from https://github.com/csuyincs-creator/3D-card-acrylic
+    const params = {
+      color:'#ffffff', shadow:'#787e89', background:'#0b0b0d',
+      width:134, height:190, radius:341, depth:151, scale:61,
+      opacity:82, frost:100, glow:0, speed:0.18
+    };
+    const notes = [
+      ['收件箱','Inbox',186,12], ['工作项目','Projects',76,56], ['领域知识','Knowledge',142,12],
+      ['内容工坊','Studio',63,56], ['阅读管理','Reading',826,56], ['日记复盘','Journal',38,100],
+      ['资源素材','Assets',92,12], ['待审处理','Review',41,56], ['归档','Archive',74,100],
+      ['系统','System',28,100], ['长期未读','Backlog',43,12], ['待沉淀','Ideas',86,12]
+    ];
+    const root = document.createElement('div');
+    root.className = 'w11-orbit';
+    const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+    root.innerHTML = `
+      <div class="ao-head"><span class="ao-label"></span><span class="ao-count"></span><span class="ao-progress"></span></div>
+      <div class="folder-stage" tabindex="0" role="group">
+        <div class="ao-plane"><div class="stack-ambient"></div><div class="folder-deck"></div></div>
+      </div>
+      <div class="ao-controls">
+        <button type="button" data-action="prev">${icon('M15 5l-7 7 7 7')}</button>
+        <button type="button" data-action="play"></button>
+        <button type="button" data-action="next">${icon('M9 5l7 7-7 7')}</button>
+        <span class="ao-number"></span>
+        <button type="button" data-action="reset">${icon('M4 4v6h6M4 10a8 8 0 1 1 1 7')}</button>
+      </div>`;
+    stage.append(root);
+    const $ = q => root.querySelector(q);
+    const surface = $('.folder-stage'), deck = $('.folder-deck'), plane = $('.ao-plane');
+    const play = $('[data-action="play"]'), prev = $('[data-action="prev"]');
+    const next = $('[data-action="next"]'), reset = $('[data-action="reset"]');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const clamp = (v,lo,hi) => Math.min(hi,Math.max(lo,v));
+    const step = Math.PI*2 / notes.length;
+    const wrap = n => (n%notes.length+notes.length)%notes.length;
+    const pad = n => String(n).padStart(2,'0');
+    let index=4, angle=-index*step, speed=0, zoom=1, tiltX=0, tiltY=0;
+    let playing=!reduced.matches, glide=null, drag=null, last=0, frame=0, visible=false;
+    const cards=notes.map((note,i)=>{
+      const card=document.createElement('div');
+      card.className='folder-card';
+      card.dataset.index=i;
+      card.setAttribute('aria-hidden','true');
+      card.innerHTML=`<div class="folder-card-art"><div class="card-side left"></div><div class="card-side right"></div><div class="card-top-edge"></div><div class="acrylic-shell"><div class="folder-core"></div><div class="folder-paper"></div></div><div class="folder-rim"></div></div>
+        <div class="folder-text-layer"><div class="folder-code">MD · ${pad(i+1)}</div>
+        <div class="folder-meta"></div><div class="folder-name"></div></div>`;
+      deck.append(card);
+      return card;
+    });
+    const zh=()=>document.documentElement.lang.startsWith('zh');
+    const title=(el,s)=>{el.title=s; el.setAttribute('aria-label',s)};
+    function syncPlay(){
+      play.innerHTML=playing ? icon('M8 5v14M16 5v14') : icon('M7 4l12 8-12 8z');
+      title(play,playing?(zh()?'暂停巡航':'Pause rotation'):(zh()?'自动巡航':'Play rotation'));
+    }
+    function select(i){
+      index=wrap(i);
+      const [cn,en,count,pct]=notes[index];
+      cards.forEach((card,j)=>card.classList.toggle('active',j===index));
+      $('.ao-label').textContent=zh()?cn:en;
+      $('.ao-count').textContent=zh()?count+' 篇笔记':count+' notes';
+      $('.ao-progress').textContent=pct+'%';
+      $('.ao-progress').style.setProperty('--pct',pct+'%');
+      $('.ao-number').textContent=pad(index+1)+' / '+notes.length;
+      surface.setAttribute('aria-label',(zh()?'阅读进度 '+cn:'Reading progress '+en)+' '+pct+'%');
+    }
+    function language(){
+      cards.forEach((card,i)=>{
+        const [cn,en,count,pct]=notes[i];
+        card.querySelector('.folder-name').textContent=zh()?cn:en;
+        card.querySelector('.folder-meta').textContent=zh()?count+' 篇 · '+(pct===100?'已读':pct===56?'在读':'未读'):count+' notes · '+pct+'%';
+      });
+      title(prev,zh()?'上一张':'Previous card');title(next,zh()?'下一张':'Next card');
+      title(reset,zh()?'复位视角':'Reset view');
+      syncPlay();select(index);
+    }
+    language();
+    document.addEventListener('langchange',language);
+    function resize(){
+      plane.style.transform=`translate(-50%,-50%) scale(${Math.min(surface.clientWidth/544,surface.clientHeight/254)})`;
+    }
+    new ResizeObserver(resize).observe(surface);
+    resize();
+    function draw(now){
+      const breath=reduced.matches?0:(1+Math.sin(now/6800*Math.PI*2))/2;
+      deck.style.transform=`translateY(${-4*breath}px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(${params.scale/100*zoom*(1+.008*breath)})`;
+      cards.forEach((card,i)=>{
+        const a=angle+i*step, sin=Math.sin(a), cos=Math.cos(a), depth=(1+cos)/2;
+        const front=i===index;
+        const x=params.radius*sin, y=Math.sin(2*a)*9+(1-depth)*8-4-(front?1.5*breath:0);
+        const z=params.depth*cos+(front?4*breath:0);
+        const scale=(.70+.30*depth)*(front?1.04*(1+.018*breath):1);
+        const st=card.style;
+        st.transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,${z.toFixed(2)}px) rotateY(${-sin*19}deg) rotateZ(${-sin*2.2}deg) scale(${scale})`;
+        st.zIndex=100+Math.round(depth*300)+(front?3:0);
+        st.setProperty('--material-opacity',((.25+depth*.75)*params.opacity/100).toFixed(3));
+        st.setProperty('--vector-text-opacity',clamp((depth-.54)/.33,0,1).toFixed(3));
+        st.setProperty('--material-filter',`brightness(${(.61+depth*.49+(front ? .045 : 0)).toFixed(3)}) blur(${front?0:((1-depth)*1.55).toFixed(2)}px) drop-shadow(0 24px 28px #000a)`);
+      });
+    }
+    function stop(){
+      if(playing){playing=false;syncPlay()}
+      speed=0;glide=null;
+    }
+    function center(i,duration=520){
+      stop();
+      const to=angle+Math.atan2(Math.sin(-i*step-angle),Math.cos(-i*step-angle));
+      select(i);
+      if(reduced.matches)angle=to;
+      else glide={from:angle,to,start:performance.now(),duration};
+      draw(performance.now());wake();
+    }
+    function wake(){if(visible&&!frame&&!document.hidden)frame=requestAnimationFrame(tick)}
+    function tick(now){
+      frame=0;
+      const dt=Math.min(.05,Math.max(0,(now-last)/1000));
+      last=now;
+      if(!visible||document.hidden||drag)return;
+      if(glide){
+        const t=clamp((now-glide.start)/glide.duration,0,1);
+        angle=glide.from+(glide.to-glide.from)*t*t*(3-2*t);
+        if(t===1)glide=null;
+      }else if(playing||speed){
+        angle+=(playing ? params.speed : speed)*dt;
+        const nearest=Math.round(-angle/step);
+        if(wrap(nearest)!==index)select(nearest);
+        if(speed){
+          speed*=Math.pow(.94,dt*60);
+          if(Math.abs(speed)<.26)center(nearest,360);
+        }
+      }
+      draw(now);
+      if(playing||glide||speed||!reduced.matches)wake();
+    }
+    new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting;
+      root.classList.toggle('ao-sleep',!visible);
+      wake();
+    }).observe(root);
+    document.addEventListener('visibilitychange',wake);
+    reduced.addEventListener('change',()=>{if(reduced.matches)center(index);else wake()});
+    prev.onclick=()=>center(index-1);
+    next.onclick=()=>center(index+1);
+    play.onclick=()=>{
+      if(playing)center(index,360);
+      else{stop();playing=true;syncPlay();wake()}
+    };
+    reset.onclick=()=>{zoom=1;tiltX=tiltY=0;center(4)};
+    root.onkeydown=e=>{
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        e.preventDefault();center(index+(e.key==='ArrowRight'?1:-1));
+      }else if(e.target===surface&&(e.key===' '||e.key==='Enter')){
+        e.preventDefault();play.click();
+      }
+    };
+    surface.onpointerdown=e=>{
+      if(e.button!==0||drag)return;
+      stop();
+      drag={id:e.pointerId,x:e.clientX,start:e.clientX,t:performance.now(),moved:false,card:e.target.closest('.folder-card')};
+      surface.setPointerCapture(e.pointerId);
+      surface.classList.add('is-dragging');
+    };
+    surface.onpointermove=e=>{
+      const r=surface.getBoundingClientRect();
+      if(drag){
+        if(e.pointerId!==drag.id)return;
+        drag.moved ||= Math.abs(e.clientX-drag.start)>4;
+        const now=performance.now(),delta=(e.clientX-drag.x)*3.6/r.width;
+        speed=clamp(speed*.52+delta*.48/Math.max(.008,(now-drag.t)/1000),-5,5);
+        angle+=delta;drag.x=e.clientX;drag.t=now;
+        const front=wrap(Math.round(-angle/step));
+        if(front!==index)select(front);
+      }else if(!reduced.matches){
+        tiltX=(.5-(e.clientY-r.top)/r.height)*2.1;
+        tiltY=((e.clientX-r.left)/r.width-.5)*2.72;
+      }
+      draw(performance.now());
+    };
+    function release(e){
+      if(!drag||e.pointerId!==drag.id)return;
+      const d=drag; drag=null;
+      surface.classList.remove('is-dragging');
+      if(!d.moved&&d.card&&e.type==='pointerup')center(+d.card.dataset.index);
+      else if(!d.moved||reduced.matches||performance.now()-d.t>90||Math.abs(speed)<.26||e.type!=='pointerup')center(index,360);
+      else wake();
+    }
+    surface.onpointerup=surface.onpointercancel=surface.onlostpointercapture=release;
+    surface.onpointerleave=()=>{tiltX=tiltY=0};
+    surface.addEventListener('wheel',e=>{
+      if(e.ctrlKey||e.metaKey)return;
+      e.preventDefault();
+      zoom=clamp(zoom*Math.exp(-e.deltaY*.0012),.72,1.24);
+      draw(performance.now());
+    },{passive:false});
+    const vars = {
+      'card-accent':params.color, 'card-accent-shadow':params.shadow,
+      'orbit-bg':params.background, 'orbit-glow':params.glow/100,
+      'folder-card-width':params.width, 'folder-card-height':params.height,
+      'frost-strength':params.frost/100
+    };
+    for(const [k,v] of Object.entries(vars))root.style.setProperty('--'+k,v);
+    draw(performance.now());
+  })(document.getElementById('slot'));</script>
+</body>
+</html>

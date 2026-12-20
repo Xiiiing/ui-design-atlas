@@ -554,6 +554,13 @@ test("Responsive page canvases, browser history, keyboard search and preview lim
   expect(errors).toEqual([]);
 });
 
+async function expectDawnDemo(page) {
+  await expect(page.locator("#slot")).toBeVisible();
+  await expect(page.locator("#slot").locator("button, canvas, svg, [role=img]").first()).toBeAttached();
+  await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
+  await noOverflow(page);
+}
+
 test("Independent upstream resources load locally with source, prompts and reduced motion", async ({
   page,
   context,
@@ -567,6 +574,10 @@ test("Independent upstream resources load locally with source, prompts and reduc
   );
   for (const r of independent) {
     await page.goto(resourcePreview(r, "en"));
+    if (r.sourceId === "dawnui") {
+      await expectDawnDemo(page);
+      continue;
+    }
     if (r.codeFormat === "static") {
       await expect(page.locator("#stage")).toBeVisible();
       await expect
@@ -679,6 +690,7 @@ for (const lang of ["en", "zh-CN"])
     async function check(r, width, theme) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(resourcePreview(r, lang, theme));
+      if (r.sourceId === "dawnui") return expectDawnDemo(page);
       if (r.preview.fixedAppearance) {
         await expect(page.locator("#preview-root")).toBeVisible();
         await expect(page.locator("html")).toHaveCSS("background-color", "rgb(246, 246, 245)");

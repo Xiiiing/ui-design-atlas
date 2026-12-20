@@ -155,3 +155,11 @@ versions and integrity hashes are recorded in `package-lock.json`.
 | Orbit Button | [MuhammadHasann](https://uiverse.io/MuhammadHasann/old-wombat-33) |
 
 The original HTML and CSS snippets, including the design inspiration note on Day & Night, are preserved in `public/galaxy/upstream/`. Atlas wraps them for standalone use and adds responsive sizing, keyboard controls, localized labels, motion controls and theme support. Each component ZIP includes the original snippet and license.
+
+## DawnUI
+
+Required Notice: Copyright 2026 清晨方白晓 (Fang Baixiao in the morning)
+
+[DawnUI at 2b27e01](https://github.com/csuyincs-creator/dawnui/tree/2b27e01584b688fb4bef31a63a028d6524c5a272/registry/components) · [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/). Noncommercial use only. Contact the author for permission before commercial use.
+
+Atlas displays twelve standalone demos and captures of their original interfaces. Each upstream HTML file is stored unchanged under `public/dawnui/<id>/index.html`, with its embedded copyright and third-party notices intact. The individual resource ZIPs include the HTML, reuse notes and a copy of the terms. The general UI Market project download excludes these demos. See `sources.lock.json` for exact upstream paths and checksums.

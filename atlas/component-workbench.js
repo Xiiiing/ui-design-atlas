@@ -1,6 +1,6 @@
 // @ts-check
 import { isListed, resourcePreview, resourceSource } from "../catalog.js";
-import { embeddedPreviewURL, inlinePreviewURL } from "../presentation.js";
+import { dawnPreviewReady, embeddedPreviewURL, inlinePreviewURL } from "../presentation.js";
 import { icon } from "../icons.js";
 import { escapeHTML as esc } from "./html.js";
 import {
@@ -29,7 +29,9 @@ const examples = [
   "galaxy-typewriter",
   "beui-expandable-tabs",
   "ui-moments-flip-coin",
+  "dawnui-tear-pass",
   "effect-atlas-pixel-wipe-button",
+  "dawnui-liquid-glass",
   "ui-moments-ink-switch",
   "magicui-meteors",
   "magicui-marquee",
@@ -85,6 +87,7 @@ export function mountSearchSuggestions(t) {
     t("数据表格", "Data table"),
     t("选项卡", "Tabs"),
     t("动效", "Motion"),
+    "DawnUI",
   ];
   suggestions.innerHTML = queries.map((query) =>
     `<button type="button" value="${esc(query)}">${esc(query)}</button>`
@@ -187,7 +190,9 @@ export function renderGallery(
           .map((item, index) => {
             const origin = resourceSource(item).name;
             const direct = directExamples.has(item.id);
-            const meta = [origin, t(...componentPurposes[componentPurpose(item)])];
+            const meta = [origin, item.sourceId === "dawnui"
+              ? t("仅限非商业使用", "Noncommercial")
+              : t(...componentPurposes[componentPurpose(item)])];
             if (!isListed(item)) meta.unshift(t("旧链接", "Shared"));
             return `<li class="asset-card" data-poster="${item.id}" data-resource="${key(item)}">
             <button class="component-row" type="button" data-component-pick="${item.id}" aria-expanded="false" aria-controls="component-try-${item.id}">
@@ -407,6 +412,11 @@ function mountTrial(panel, { appState, l, href, t, saveButton }, resource, autom
   frame.addEventListener("load", () => {
     const preview = frame.contentDocument;
     if (preview?.URL === "about:blank") return;
+    if (resource.sourceId === "dawnui") {
+      if (dawnPreviewReady(preview)) ready();
+      else failed();
+      return;
+    }
     if (!preview?.querySelector("#root, #preview-root")) failed();
     else if (!waitsForDemo) ready();
   });

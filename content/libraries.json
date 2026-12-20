@@ -240,5 +240,16 @@
       "UIverse.io",
       "银河"
     ]
+  },
+  "dawnui": {
+    "id": "dawnui",
+    "name": "DawnUI",
+    "version": "2b27e01",
+    "docs": "https://github.com/csuyincs-creator/dawnui",
+    "aliases": [
+      "Dawn UI",
+      "清晨方白晓",
+      "Fang Baixiao"
+    ]
   }
 }

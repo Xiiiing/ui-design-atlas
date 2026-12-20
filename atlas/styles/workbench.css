@@ -383,4 +383,7 @@
   }
   .component-row:is(:hover,:focus-visible) img { scale: 1.08; }
 }
+[data-poster^="dawnui-"] .component-cover { background: #111; }
+[data-poster="dawnui-glass-metrics"] .component-cover { background: #fafafa; }
+[data-poster="dawnui-acrylic-orbit"] .component-cover { background: #0b0b0d; }
 [data-poster^="galaxy-"] .component-cover img { object-fit: cover; }

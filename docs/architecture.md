@@ -16,6 +16,8 @@
 
 `atlas/component-workbench.js` 将直接操作限定在五个无外部副作用的原生示例。预览舞台距视口 100 像素时开始加载实际页面，保留原有主题和语言通信。展开只控制工具栏，收起后不移除预览。UI Moments 的集成层仅在 `inline` 与 `poster` 同时存在时透出展示背景，独立演示与下载包默认行为不变。自动播放的动效仍由 `atlas/component-motion.js` 管理。
 
+DawnUI 使用固定版本的独立 HTML。每份 `registry/components/<id>.html` 原样保存到 `examples/ui-market/public/dawnui/<id>/index.html`，与 `sources.lock.json` 的 SHA-256 核对。更新时保留文件内的 Required Notice 和第三方声明，同步许可、目录、交付白名单及署名。先运行 `node scripts/build.mjs --capture-previews`，再用 `node scripts/capture-previews.mjs dawnui` 生成双主题封面。上游同步挂载到 `#slot`，有些示例使用开放的 Shadow DOM。试用和大画布检查挂载内容，不等待 Atlas 的就绪消息。下载按单件分发，通用项目源码与 ZIP 排除 DawnUI 的示例文件。
+
 Galaxy 的原始片段位于 `examples/ui-market/public/galaxy/upstream/`。更新时先核对出处、许可和离线依赖，检查 HTML、SVG 和 CSS，更新来源锁及资源和交付清单，再运行 `node scripts/sync-galaxy.mjs` 生成静态页面。共享的 `preview.css` 和 `preview.js` 负责舞台尺寸、主题、语言和暂停。每个独立下载包只附对应的原稿、运行文件、许可和复用说明。检查脚本同时核对上游字节摘要和生成结果。
 
 首页三行各八件作品，顺序由 `atlas/wall-items.js` 指定。修改作品或顺序时，先运行 `npm run build -- --capture-previews`，再运行 `node scripts/capture-previews.mjs galaxy` 重拍明暗封面及整张 `assets/home/galaxy.webp`，正常构建后复测。单件重拍不会刷新整张图。静态图和悬停预览共用 380 × 244 的深色画布。只在鼠标停留后加载一个临时 iframe，离开或暂停时释放。触屏用原生横滑，减少动态效果时保留静态图。下方展台和作品墙独立处理可见性。

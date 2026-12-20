@@ -28,6 +28,7 @@ export const componentKinds = {
 
 /** @type {Record<string, string>} */
 const kindOverrides = {
+  "dawnui-pull-cord": "switches",
   "galaxy-mode": "switches",
   "galaxy-lever": "switches",
   "galaxy-ivory": "switches",
@@ -117,6 +118,7 @@ const purposesByCategory = {
 
 /** Where a demo's original category describes its sample rather than its purpose. */
 const purposeExceptions = {
+  "dawnui-tracking-wheel": "input",
   "magicui-bento-grid": "content",
   "magicui-border-beam": "effects",
   "magicui-magic-card": "effects",

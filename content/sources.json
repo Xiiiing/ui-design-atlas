@@ -268,5 +268,19 @@
     "commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
     "license": "MIT",
     "licenseFile": "./examples/ui-market/licenses/galaxy-LICENSE"
+  },
+  "dawnui": {
+    "id": "dawnui",
+    "name": "DawnUI",
+    "author": "清晨方白晓",
+    "repo": "https://github.com/csuyincs-creator/dawnui",
+    "docs": "https://github.com/csuyincs-creator/dawnui",
+    "commit": "2b27e01584b688fb4bef31a63a028d6524c5a272",
+    "license": "PolyForm Noncommercial 1.0.0",
+    "licenseFile": "./examples/ui-market/licenses/dawnui-LICENSE",
+    "notice": {
+      "zh-CN": "仅限非商业使用，商用需另获作者授权。独立 HTML 保留原作语言、配色及署名。",
+      "en": "Noncommercial use only. Commercial use requires separate permission from the author. Each standalone HTML file retains the original language, colors and credits."
+    }
   }
 }

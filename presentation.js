@@ -1,5 +1,12 @@
 // @ts-check
 import discovery from "./content/discovery.json?registry" with { type: "json" };
+// Upstream standalone documents mount synchronously, without the Atlas message bridge.
+/** @param {Document | null} doc */
+export function dawnPreviewReady(doc) {
+  const slot = doc?.getElementById("slot");
+  return Boolean(slot && (slot.shadowRoot || slot).querySelector(":not(style, script)"));
+}
+
 // Capability overrides describe demo space, not the upstream component's type.
 const canvasComponents = new Set([
   "fluent-dialog",

@@ -130,10 +130,17 @@ export async function generateDelivery(root, out) {
     "Built Atlas, local React demo, source manifest, license notices and standalone project ZIP in dist/.",
   );
 
+  // Keep the noncommercial demos in their individual archives, out of the
+  // general project download, project source and unrelated resource bundles.
+  const dawnFiles = {};
   const marketFiles = {};
   const marketBinaryFiles = {};
   for (const file of marketDelivery) {
     const rel = path.relative(market, file).split(path.sep).join("/");
+    if (rel.startsWith("public/dawnui/") || rel === "licenses/dawnui-LICENSE") {
+      dawnFiles[rel] = await readFile(file, "utf8");
+      continue;
+    }
     if (
       /\.(tsx?|js|css|json|md|txt|html|svg)$/.test(rel) ||
       /(^|\/)LICENSE$/.test(rel) ||
@@ -185,7 +192,7 @@ export async function generateDelivery(root, out) {
   marketZip.pipe(marketStream);
   for (const file of marketDelivery) {
     const rel = path.relative(market, file).split(path.sep).join("/");
-    if (!rel.endsWith(".tsbuildinfo"))
+    if (!Object.hasOwn(dawnFiles, rel) && !rel.endsWith(".tsbuildinfo"))
       marketZip.file(file, { name: "ui-market/" + rel });
   }
   marketZip.append(marketFiles["atlas-catalog.json"], {
@@ -212,7 +219,9 @@ export async function generateDelivery(root, out) {
       resource.sourceId === "shadcn-admin" ? "shadcn-admin" : "ui-market";
     const manifest = resourceCode(
       resource,
-      project === "shadcn-admin" ? files : marketFiles,
+      resource.sourceId === "dawnui"
+        ? dawnFiles
+        : project === "shadcn-admin" ? files : marketFiles,
       project,
       project === "ui-market" ? marketBinaryFiles : {},
     );

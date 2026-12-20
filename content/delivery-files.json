@@ -544,6 +544,19 @@
     "public/galaxy/glass-search/index.html",
     "public/galaxy/upstream/Inputs/seyed-mohsen-mousavi_average-elephant-52.html",
     "public/galaxy/orbit-key/index.html",
-    "public/galaxy/upstream/Buttons/MuhammadHasann_old-wombat-33.html"
+    "public/galaxy/upstream/Buttons/MuhammadHasann_old-wombat-33.html",
+    "licenses/dawnui-LICENSE",
+    "public/dawnui/tear-pass/index.html",
+    "public/dawnui/liquid-glass/index.html",
+    "public/dawnui/swatch-fan/index.html",
+    "public/dawnui/pull-cord/index.html",
+    "public/dawnui/shred-to-delete/index.html",
+    "public/dawnui/glass-metrics/index.html",
+    "public/dawnui/iris-lock/index.html",
+    "public/dawnui/tracking-wheel/index.html",
+    "public/dawnui/constellation-rating/index.html",
+    "public/dawnui/squash-zip/index.html",
+    "public/dawnui/acrylic-orbit/index.html",
+    "public/dawnui/morph-island/index.html"
   ]
 }

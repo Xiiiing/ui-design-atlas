@@ -19,7 +19,7 @@ import {
   resourceSource,
   resourcePreview,
 } from "../catalog.js";
-import { resourcePresentation, embeddedPreviewURL } from "../presentation.js";
+import { dawnPreviewReady, resourcePresentation, embeddedPreviewURL } from "../presentation.js";
 import { key } from "./resource-views.js";
 import { parse } from "./navigation.js";
 
@@ -199,7 +199,9 @@ export function createViewer({
     appState.viewerThemeTarget = appState.theme;
     beginPreviewLoad();
     frame.addEventListener("load", () => {
-      if (!frame.contentDocument?.querySelector("#root, #preview-root"))
+      if (appState.selected?.sourceId === "dawnui")
+        previewLoadState(dawnPreviewReady(frame.contentDocument) ? "ready" : "error");
+      else if (!frame.contentDocument?.querySelector("#root, #preview-root"))
         previewLoadState("error");
     });
     frame.addEventListener("error", () => previewLoadState("error"));
