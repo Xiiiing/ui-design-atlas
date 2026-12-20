@@ -1,7 +1,7 @@
 import "./check.mjs";
 import { scriptBudget } from "./script-budget.mjs";
 import { build } from "esbuild";
-import { mkdir, cp, rm } from "node:fs/promises";
+import { mkdir, cp, rm, readFile, writeFile } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -25,7 +25,6 @@ const out = path.join(root, "dist");
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 const assets = [
-  "index.html",
   "preview.html",
   "component-preview.html",
   "styles.css",
@@ -87,7 +86,18 @@ const bundle = await build({
   legalComments: "linked",
   plugins: [catalogEsbuildPlugin(root)],
 });
-await scriptBudget(bundle.metafile, root, out);
+// Let the browser start static dependencies before parsing the entry module.
+// Keep viewer, code, and other route-specific imports on demand.
+const { startup } = await scriptBudget(bundle.metafile, root, out);
+const preloads = startup
+  .filter(({ file }) => file !== "atlas-shell.js")
+  .map(({ file }) => `    <link rel="modulepreload" href="./${file}" />`)
+  .join("\n");
+const index = await readFile(path.join(root, "index.html"), "utf8");
+await writeFile(
+  path.join(out, "index.html"),
+  index.replace("  </head>", `${preloads}\n  </head>`),
+);
 await cp(path.join(root, "vendor"), path.join(out, "vendor"), {
   recursive: true,
 });
