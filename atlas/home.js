@@ -513,7 +513,7 @@ export function mountHome(
     const lifecycle = new AbortController();
     const canAnimate = matchMedia("(prefers-reduced-motion: no-preference)");
     if (requested < 0) mountHomeChapters(main, canAnimate, lifecycle.signal);
-    mountWall(main, canAnimate, lifecycle.signal, {t,l,href});
+    mountWall(main, canAnimate, lifecycle.signal, {t,l,href,shellTheme});
     mountHomeScenes(main, canAnimate, lifecycle.signal);
     if (requested >= 0 && !history.state?.browse) {
       root.scrollIntoView({ block: "start" });

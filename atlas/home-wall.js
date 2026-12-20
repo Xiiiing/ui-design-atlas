@@ -1,9 +1,11 @@
 // @ts-check
 import { findResource } from "../catalog.js";
+import { normalize } from "../search.js";
 import { icon } from "../icons.js";
 import { element, all } from "./dom.js";
 import { escapeHTML as esc } from "./html.js";
 import { searchContent } from "./content-search.js";
+import { isComposing } from "./input.js";
 import { wallRows } from "./wall-items.js";
 
 /** @typedef {Pick<import("./types").BaseDependencies, "l"|"t"|"href">} Options */
@@ -35,8 +37,8 @@ export function renderWall({ l, t, href }, favorites) {
     .join("");
 }
 
-/** @param {HTMLElement} main @param {MediaQueryList} motion @param {AbortSignal} signal @param {Options} options */
-export function mountWall(main, motion, signal, { t, l, href }) {
+/** @param {HTMLElement} main @param {MediaQueryList} motion @param {AbortSignal} signal @param {Options & {shellTheme:()=>import("./types").Theme}} options */
+export function mountWall(main, motion, signal, { t, l, href, shellTheme }) {
   const wall = element(".home-trials", main);
   const toggle = element("[data-wall-toggle]", main);
   let visible = false;
@@ -49,6 +51,13 @@ export function mountWall(main, motion, signal, { t, l, href }) {
     preview?.remove();
     preview = undefined;
   }
+  function syncPreview() {
+    preview?.contentWindow?.postMessage(
+      { type: "atlas:preview-config", theme: shellTheme(), locale: "en" },
+      location.origin,
+    );
+  }
+  window.addEventListener("atlas:shell-theme", syncPreview, { signal });
   function update() {
     const running = visible && !document.hidden && motion.matches && !paused;
     wall.toggleAttribute("data-running", running);
@@ -102,8 +111,12 @@ export function mountWall(main, motion, signal, { t, l, href }) {
           "--fit",
           String(Math.min(demo.clientWidth / 380, demo.clientHeight / 244)),
         );
-        frame.onload = () => frame.classList.add("ready");
-        frame.src = item.preview.url + "?lang=en&theme=dark&wall=1";
+        frame.onload = () => {
+          if (preview !== frame) return;
+          syncPreview();
+          frame.classList.add("ready");
+        };
+        frame.src = item.preview.url + "?lang=en&wall=1&theme=" + shellTheme();
         demo.append(frame);
       }, 180);
     });
@@ -123,10 +136,20 @@ export function mountWall(main, motion, signal, { t, l, href }) {
 
   const input = element(".home-search input", main);
   const results = element(".home-matches", main);
+  if (!(input instanceof HTMLInputElement)) return;
+  let lastQuery = "";
+  /** @type {ReturnType<typeof searchContent>} */
+  let matches = [];
   function suggest() {
     if (!(input instanceof HTMLInputElement)) return;
     const query = input.value.trim();
-    const hits = query ? searchContent(query).slice(0, 5) : [];
+    if (query === lastQuery) {
+      results.hidden = !matches.length;
+      return;
+    }
+    lastQuery = query;
+    matches = query ? searchContent(query) : [];
+    const hits = matches.slice(0, 5);
     results.hidden = !hits.length;
     results.innerHTML = hits
       .map((hit) => {
@@ -144,17 +167,30 @@ export function mountWall(main, motion, signal, { t, l, href }) {
       })
       .join("");
   }
-  input.addEventListener("input", suggest);
+  input.addEventListener("input", (event) => {
+    if (!isComposing(event)) suggest();
+  });
+  input.addEventListener("compositionstart", () => {
+    results.hidden = true;
+  });
+  input.addEventListener("compositionend", suggest);
   input.addEventListener("focus", suggest);
   const form = element(".home-search", main);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (!(input instanceof HTMLInputElement)) return;
-    const q = input.value.trim();
-    const hits = q ? searchContent(q) : [];
-    const first = hits[0];
+    if (isComposing({ target: input })) return;
+    suggest();
+    const q = lastQuery;
+    const first = matches[0];
+    const phrase = normalize(q);
+    /** @param {typeof first} hit */
+    const exact = (hit) =>
+      Object.values(hit.name).some((name) => normalize(name) === phrase);
+    // Full names rank first. Keep ambiguous names in the library.
+    const exactComponent =
+      first?.view === "component" && exact(first) && !(matches[1] && exact(matches[1]));
     location.hash =
-      first && !hits.some((hit) => hit.view === "component")
+      first && (exactComponent || !matches.some((hit) => hit.view === "component"))
         ? href(first.view, first.id)
         : href("library", "", q ? { q } : {});
   });
@@ -163,7 +199,7 @@ export function mountWall(main, motion, signal, { t, l, href }) {
       results.hidden = true;
   });
   form.addEventListener("keydown", (e) => {
-    if (e.isComposing || results.hidden) return;
+    if (isComposing(e) || results.hidden) return;
     if (e.key === "Escape") {
       input.focus();
       results.hidden = true;

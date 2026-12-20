@@ -16,34 +16,6 @@
     U+9988, U+ff0c;
 }
 @font-face {
-  font-family: Inter;
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("../../assets/fonts/inter-400.woff2") format("woff2");
-}
-@font-face {
-  font-family: Inter;
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../../assets/fonts/inter-500.woff2") format("woff2");
-}
-@font-face {
-  font-family: Inter;
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("../../assets/fonts/inter-600.woff2") format("woff2");
-}
-@font-face {
-  font-family: Inter;
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../../assets/fonts/inter-700.woff2") format("woff2");
-}
-@font-face {
   font-family: Geist;
   font-style: normal;
   font-weight: 400;
@@ -89,7 +61,6 @@ body {
   margin: 0;
   font:
     14px/1.5 Geist,
-    Inter,
     "PingFang SC",
     "Microsoft YaHei",
     system-ui,

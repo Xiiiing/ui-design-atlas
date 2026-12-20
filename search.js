@@ -1,7 +1,7 @@
 // @ts-check
 // Build once from bilingual catalog fields; queries never stringify resources.
 /** @param {unknown} value */
-const normalize = (value) =>
+export const normalize = (value) =>
   String(value).normalize("NFKC").toLowerCase().trim().replace(/\s+/g, " ");
 /** @param {unknown} value @returns {string[]} */
 const strings = (value) =>
@@ -24,6 +24,21 @@ export function createSearchIndex(items, fields) {
   );
 }
 
+// English whole tokens outrank prefixes and partial matches. For CJK,
+// a contiguous match already has the highest strength.
+/** @param {string} word @param {string[]} values */
+function strength(word, values) {
+  let best = 0;
+  for (const value of values) {
+    if (!value.includes(word)) continue;
+    if (!/^[a-z0-9-]+$/.test(word)) return 3;
+    const tokens = value.split(/[^a-z0-9-]+/);
+    if (tokens.includes(word)) return 3;
+    if (best < 2) best = tokens.some((token) => token.startsWith(word)) ? 2 : 1;
+  }
+  return best;
+}
+
 /** @template T @param {T[]} items @param {string} query @param {Map<T,{groups:string[][];text:string}>} index @returns {T[]} */
 export function rankSearch(items, query, index) {
   const phrase = normalize(query || "");
@@ -39,33 +54,24 @@ export function rankSearch(items, query, index) {
       /** @param {string[]} values */
       const contains = (values) =>
         values.some((value) => value.includes(phrase));
-      // English whole tokens outrank prefixes; incidental substrings are last.
-      // Chinese keeps contiguous phrases (no whitespace token boundary needed).
-      /** @param {string} word @param {string[]} values */
-      const strength = (word, values) =>
-        Math.max(
-          0,
-          ...values.map((value) => {
-            if (!value.includes(word)) return 0;
-            if (!/^[a-z0-9-]+$/.test(word)) return 3;
-            const tokens = value.split(/[^a-z0-9-]+/);
-            return tokens.includes(word)
-              ? 3
-              : tokens.some((token) => token.startsWith(word))
-                ? 2
-                : 1;
-          }),
-        );
-      const quality = Math.min(
-        ...words.map((word) => strength(word, [...names, ...aliases])),
-      );
+      let quality = 3;
+      let descriptionMatch = true;
+      let wordScore = 0;
+      for (const word of words) {
+        const name = strength(word, names);
+        const alias = strength(word, aliases);
+        const description = strength(word, descriptions);
+        quality = Math.min(quality, Math.max(name, alias));
+        descriptionMatch &&= description === 3;
+        wordScore += name * 4 + alias * 3 + description * 2;
+      }
       const tier = names.includes(phrase)
         ? 9
         : quality === 3
           ? 8
           : labels.includes(phrase)
             ? 7.5
-            : words.every((word) => strength(word, descriptions) === 3)
+            : descriptionMatch
               ? 7
               : quality === 2
                 ? 6
@@ -76,14 +82,6 @@ export function rankSearch(items, query, index) {
                     : contains(descriptions)
                       ? 2
                       : 1;
-      const wordScore = words.reduce(
-        (sum, word) =>
-          sum +
-          strength(word, names) * 4 +
-          strength(word, aliases) * 3 +
-          strength(word, descriptions) * 2,
-        0,
-      );
       return { item, tier, wordScore, order };
     })
     .filter((entry) => entry !== null)

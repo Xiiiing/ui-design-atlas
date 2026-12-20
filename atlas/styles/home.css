@@ -539,7 +539,7 @@ html:has(#main.atlas-home) {
   border: clamp(3px, calc(var(--phone-shell-width) * 0.034), 7px) solid #252525;
   border-block-start-color: #3d3d3d;
   border-radius: inherit;
-  box-shadow: 0 0 0 1px var(--phone-edge), 0 15px 35px #000a;
+  box-shadow: 0 0 0 1px var(--phone-edge), 0 15px 35px light-dark(#28244636, #000a);
   pointer-events: none;
 }
 
@@ -777,14 +777,8 @@ html:has(#main.atlas-home) {
   }
 }
 
-/* Keep the showcase continuous across themes. The previews retain their own colour schemes. */
+/* The exhibition follows the shell. Art inside a preview keeps its own palette. */
 .home-case-index, .home-collection {
-  --canvas: #090909;
-  --ink: #f5f5f7;
-  --muted-text: #b8b7c3;
-  --line: #ffffff24;
-  --action: #c3baff;
-  --panel: #17171a;
   color: var(--ink);
   background: var(--canvas);
 }
@@ -815,20 +809,20 @@ html:has(#main.atlas-home) {
   justify-self: end;
   padding-inline: 18px;
   border-radius: 32px;
-  background: #ffffff0a;
+  background: var(--home-control);
   border: 1px solid var(--line);
-  color: #f1efff;
+  color: var(--ink);
   white-space: nowrap;
 }
 .home-collection > header a:hover, .home-cases-heading > a:hover {
-  background: #ffffff18;
+  background: var(--home-hover);
   text-decoration: none;
 }
 .home-rail {
   --rail-slide: min(64vw, max(380px, 87dvh), 1060px);
   --rail-gap: clamp(20px, 3vw, 64px);
   --rail-inset: calc((100% - var(--rail-slide)) / 2);
-  background: radial-gradient(ellipse 70% 60% at 50% 52%, #283c60, transparent 90%), #090909;
+  background: radial-gradient(ellipse 70% 60% at 50% 52%, light-dark(#c7ddff, #283c60), transparent 90%), var(--canvas);
 }
 .home-rail-heading p {
   margin: 10px 0 0;
@@ -845,9 +839,9 @@ html:has(#main.atlas-home) {
   border: 1px solid var(--line);
   border-radius: 50%;
   color: var(--ink);
-  background: #ffffff0c;
+  background: var(--home-control);
 }
-.home-rail-controls button:not(:disabled):hover { background: #6255ed; }
+.home-rail-controls button:not(:disabled):hover { background: #6255ed; color: #fff; }
 .home-rail-controls button:disabled { opacity: .35; }
 
 .home-rail-track {
@@ -880,10 +874,10 @@ html:has(#main.atlas-home) {
 .home-rail-track a { display: block; text-decoration: none; color: var(--ink); }
 .home-rail-media {
   display: block;
-  border: 1px solid #ffffff35;
+  border: 1px solid var(--line);
   padding: 0 5px 5px;
-  background: linear-gradient(#353843, #1a1c23);
-  box-shadow: 0 16px 35px #0005;
+  background: light-dark(#e2e5f0, #272933);
+  box-shadow: 0 16px 35px light-dark(#293f6926, #0005);
   border-radius: 16px;
 }
 .window-chrome {
@@ -929,13 +923,13 @@ html:has(#main.atlas-home) {
   position: absolute;
   inset: 0 auto 0 0;
   width: 25%;
-  background: #b0a3fa;
+  background: var(--action);
   border-radius: inherit;
   transform: translateX(calc(var(--rail-progress, 0) * 300%));
 }
 
 .home-components {
-  background: radial-gradient(ellipse 65% 55% at 50% 48%, #271c3c, transparent), #090909;
+  background: radial-gradient(ellipse 65% 55% at 50% 48%, light-dark(#e5dbff, #271c3c), transparent), var(--canvas);
 }
 .home-components ul {
   display: grid;
@@ -1097,25 +1091,27 @@ html:has(#main[data-home-chapters]) {
 
 
 /* Feature the controls on quiet, edge-to-edge surfaces. */
-html:has(#main.atlas-home) #topbar {
-  --canvas: #090909;
-  --surface: #222;
-  --ink: #fafafa;
-  --action: #fff;
-  --muted-text: #ccc;
-  --line: transparent;
-  --atlas-blue: #a99bff;
+html:has(#main.atlas-home) #topbar,
+#main.atlas-home {
+  --canvas: light-dark(#f6f6fa, #090909);
+  --panel: light-dark(#fff, #17171a);
+  --ink: light-dark(#1c1c2b, #f5f5f7);
+  --muted-text: light-dark(#59596b, #b8b7c3);
+  --line: light-dark(#22224b22, #ffffff24);
+  --action: light-dark(#5141cc, #c3baff);
+  --atlas-blue: light-dark(#5642db, #a99bff);
+  --home-control: light-dark(#ffffffa6, #ffffff0d);
+  --home-hover: light-dark(#e8e5ff, #ffffff18);
   color: var(--ink);
+}
+html:has(#main.atlas-home) #topbar {
+  --action: light-dark(#202033, #fff);
+  --line: transparent;
+  --surface: light-dark(#e7e7ef, #222);
 }
 html:has(#main.atlas-home) #topbar .market-header {
   max-width: none;
   padding-inline: clamp(16px, 2.5vw, 56px);
-}
-html:has(#main.atlas-home) #topbar .brand-light {
-  display: none;
-}
-html:has(#main.atlas-home) #topbar .brand-dark {
-  display: block;
 }
 html:has(#main.atlas-home) #topbar [data-search] {
   background: linear-gradient(130deg, #bc46ea, #675afa);
@@ -1135,8 +1131,8 @@ html:has(#main.atlas-home) #topbar [data-search] {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(300px, 1fr) auto;
   background:
-    radial-gradient(ellipse 60% 33% at 50% 34%, #131820, transparent), #090909;
-  color: #e1e4ea;
+    radial-gradient(ellipse 60% 33% at 50% 34%, light-dark(#e5e7ff, #131820), transparent), var(--canvas);
+  color: light-dark(#1e1d32, #e1e4ea);
 }
 .home-hero-content {
   position: relative;
@@ -1165,7 +1161,7 @@ html:has(#main.atlas-home) #topbar [data-search] {
 }
 .home-hero p {
   margin: clamp(12px, 2dvh, 26px) 0 clamp(22px, 4.2dvh, 60px);
-  color: #9ea7b7;
+  color: light-dark(#595d76, #9ea7b7);
   font-size: clamp(15px, 1.18vw, 21px);
   line-height: 1.55;
 }
@@ -1176,11 +1172,11 @@ html:has(#main.atlas-home) #topbar [data-search] {
   align-items: center;
   width: min(100%, clamp(530px, 38vw, 690px));
   border-radius: 16px;
-  background: #e2e5eb;
+  background: light-dark(#fff, #e2e5eb);
   padding: 5px 5px 5px 19px;
   gap: 12px;
   color: #475064;
-  box-shadow: 0 10px 28px #0003;
+  box-shadow: 0 10px 28px light-dark(#30226b20, #0003), 0 0 0 1px var(--line);
 }
 .home-search:focus-within {
   outline: 3px solid #827aff;
@@ -1221,11 +1217,11 @@ html:has(#main.atlas-home) #topbar [data-search] {
   position: absolute;
   inset: calc(100% + 10px) 0 auto;
   padding: 6px;
-  border: 1px solid #37373f;
+  border: 1px solid var(--line);
   border-radius: 14px;
-  background: #191a20;
-  box-shadow: 0 12px 35px #0006;
-  color: white;
+  background: var(--panel);
+  box-shadow: var(--shadow-lg);
+  color: var(--ink);
 }
 .home-matches a {
   display: flex;
@@ -1238,11 +1234,11 @@ html:has(#main.atlas-home) #topbar [data-search] {
   border-radius: 8px;
 }
 .home-matches small {
-  color: #a9afbf;
+  color: var(--muted-text);
   flex: none;
 }
 .home-matches a:is(:focus-visible, :hover) {
-  background: #333342;
+  background: light-dark(#f0efff, #333342);
 }
 .home-trials {
   --gap: clamp(8px, 0.8vw, 18px);
@@ -1276,18 +1272,19 @@ html:has(#main.atlas-home) #topbar [data-search] {
   place-items: center;
   height: 100%;
   border-radius: 9px;
-  background: #111;
+  background: light-dark(#fff, #111);
   overflow: hidden;
   container-type: size;
 }
 .wall-poster {
   width: min(100cqw, 380cqh / 2.44);
   aspect-ratio: 380 / 244;
-  background: url("../../assets/home/galaxy.webp") no-repeat;
+  background: url("../../assets/home/galaxy-light.webp") no-repeat;
   background-size: 800% 300%;
   background-position: calc(var(--index) * 100% / 7) calc(var(--row) * 50%);
   pointer-events: none;
 }
+[data-theme=dark] .wall-poster { background-image: url("../../assets/home/galaxy.webp"); }
 .wall-demo iframe {
   pointer-events: none;
   border: 0;
@@ -1309,7 +1306,7 @@ html:has(#main.atlas-home) #topbar [data-search] {
   scale: 1.2;
 }
 .wall-row li:is(:hover, :focus-within) .wall-demo {
-  box-shadow: inset 0 0 0 1px #484653;
+  box-shadow: inset 0 0 0 1px light-dark(#bdb7ef, #484653);
 }
 .wall-tools {
   position: absolute;
@@ -1318,7 +1315,7 @@ html:has(#main.atlas-home) #topbar [data-search] {
   align-items: center;
   gap: 2px;
   font-size: 12px;
-  color: #d7d7e2;
+  color: var(--ink);
   opacity: 0;
   pointer-events: none;
 }
@@ -1336,7 +1333,7 @@ html:has(#main.atlas-home) #topbar [data-search] {
   height: 34px;
   border: 0;
   color: inherit;
-  background: #23232a;
+  background: light-dark(#efeff9, #23232a);
   border-radius: 8px;
 }
 .wall-tools svg {
@@ -1344,7 +1341,7 @@ html:has(#main.atlas-home) #topbar [data-search] {
   height: 16px;
 }
 .wall-tools .saved svg {
-  fill: #b9a4ff;
+  fill: var(--action);
 }
 .wall-row li:is(:hover, :focus-within) .wall-tools {
   opacity: 1;
@@ -1353,6 +1350,7 @@ html:has(#main.atlas-home) #topbar [data-search] {
   pointer-events: auto;
 }
 .wall-tools :is(button, a):hover {
+  color: white;
   background: #5443de;
 }
 .wall-row :focus-visible {
@@ -1405,20 +1403,21 @@ html:has(#main.atlas-home) #topbar [data-search] {
   border: 0;
   background: none;
   padding: 0;
-  color: #c4c5cb;
+  color: var(--muted-text);
   font-size: 14px;
   min-height: 44px;
 }
 .home-hero-actions .wall-all {
-  background: #27272e;
+  background: light-dark(#28263f, #27272e);
   border-radius: 10px;
   color: white;
   padding-inline: 20px;
   font-weight: 600;
 }
 .home-hero-actions :is(a, button):hover {
-  color: #bbaaff;
+  color: var(--action);
 }
+.home-hero-actions .wall-all:hover { color: white; background: #5348eb; }
 .home-hero-actions [data-wall-toggle] {
   position: absolute;
   right: 20px;
@@ -1426,7 +1425,7 @@ html:has(#main.atlas-home) #topbar [data-search] {
 }
 @media (max-width: 900px), (hover: none), (prefers-reduced-motion: reduce) {
   .home-trials {
-    --tile: clamp(165px, 42vw, 250px);
+    --tile: max(12.5vw, clamp(165px, 42vw, 250px));
     mask-image: none;
   }
   .home-hero-actions [data-wall-toggle] {
@@ -1480,15 +1479,15 @@ html:has(#main.atlas-home) #topbar [data-search] {
 .home-kinds a {
   padding: 11px 18px;
   border-radius: 24px;
-  color: #dddce8;
-  background: #ffffff08;
+  color: var(--ink);
+  background: var(--home-control);
   border: 1px solid var(--line);
 }
 .home-paths {
   display: grid;
   align-content: center;
   gap: clamp(16px, 3dvh, 36px);
-  background: radial-gradient(ellipse at 50% 45%, #1c1c29, transparent 70%), #090909;
+  background: radial-gradient(ellipse at 50% 45%, light-dark(#e6e9fb, #1c1c29), transparent 70%), var(--canvas);
 }
 .home-paths header + .style-paths { margin-bottom: clamp(12px, 4dvh, 60px); }
 .home-paths h2 { font-size: clamp(30px, 3vw, 54px); }
@@ -1505,7 +1504,7 @@ html:has(#main.atlas-home) #topbar [data-search] {
   border-radius: 18px;
   border: 1px solid var(--line);
   background: var(--panel);
-  color: #f8f7fb;
+  color: var(--ink);
 }
 .style-paths strong {
   padding: 14px 16px;
@@ -1529,10 +1528,10 @@ html:has(#main.atlas-home) #topbar [data-search] {
   min-height: clamp(120px, 17dvh, 208px);
   padding: clamp(12px, 1.5vw, 24px);
 }
-.home-paths .prompt-paths a { background: linear-gradient(135deg, #1b1a22, #45316c); }
-.home-paths .prompt-paths a:nth-child(2) { background: linear-gradient(135deg, #1c1a1a, #6d3428); }
-.home-paths .prompt-paths a:nth-child(3) { background: linear-gradient(135deg, #151b20, #194d45); }
-.home-paths .prompt-paths a:nth-child(4) { background: linear-gradient(135deg, #191a20, #284679); }
+.home-paths .prompt-paths a { background: linear-gradient(135deg, light-dark(#f4eeff, #1b1a22), light-dark(#dbceff, #45316c)); }
+.home-paths .prompt-paths a:nth-child(2) { background: linear-gradient(135deg, light-dark(#fff3eb, #1c1a1a), light-dark(#ffcfbc, #6d3428)); }
+.home-paths .prompt-paths a:nth-child(3) { background: linear-gradient(135deg, light-dark(#e7fbf2, #151b20), light-dark(#aee6d8, #194d45)); }
+.home-paths .prompt-paths a:nth-child(4) { background: linear-gradient(135deg, light-dark(#eff6ff, #191a20), light-dark(#c2d9ff, #284679)); }
 .prompt-paths strong { position: relative; line-height: 1.32; text-wrap: balance; }
 .prompt-paths a > svg { position: absolute; left: 7%; top: 14%; }
 .home-paths .prompt-art {
@@ -1549,9 +1548,9 @@ html:has(#main.atlas-home) #topbar [data-search] {
 .home-paths .prompt-art svg { width: 100%; height: auto; }
 .home-paths a:hover, .home-kinds a:hover, .home-components li > a:hover {
   border-color: #b5aaff;
-  color: #ded8ff;
+  color: var(--action);
 }
-.home-components li > a:hover .home-component-caption svg { background: #6557ea; }
+.home-components li > a:hover .home-component-caption svg { background: #6557ea; color: #fff; }
 @media (prefers-reduced-motion: no-preference) {
   .home-components li > a, .home-paths :is(.style-paths, .prompt-paths) a {
     transition: transform .24s ease, border-color .24s;
@@ -1623,9 +1622,9 @@ html:has(#main.atlas-home) #topbar [data-search] {
   grid-template-rows: auto 1fr;
   min-height: calc(100dvh - var(--home-nav-height));
   padding-block: clamp(18px, 4dvh, 60px);
-  color: #f7f7fa;
+  color: var(--ink);
   background:
-    radial-gradient(ellipse 48% 60% at 50% 48%, #54419c 0%, #211b3b 52%, transparent 100%), #090909;
+    radial-gradient(ellipse 48% 60% at 50% 48%, light-dark(#b7a7ff, #54419c) 0%, light-dark(#e3ddff, #211b3b) 52%, transparent 100%), var(--canvas);
 }
 .home-case-panel .home-cases-heading {
   align-items: center;
@@ -1654,7 +1653,7 @@ html:has(#main.atlas-home) #topbar [data-search] {
   content: "";
   position: absolute;
   inset: 0;
-  background: repeating-radial-gradient(ellipse 49% 40% at center, transparent 0 11%, #bca7ff30 11.1% 11.3%, transparent 11.4% 16%);
+  background: repeating-radial-gradient(ellipse 49% 40% at center, transparent 0 11%, light-dark(#6241b422, #bca7ff30) 11.1% 11.3%, transparent 11.4% 16%);
   transform: rotate(-11deg);
   mask-image: radial-gradient(ellipse, black, transparent 76%);
 }
@@ -1674,7 +1673,7 @@ html:has(#main.atlas-home) #topbar [data-search] {
 .home-hero-device[data-position="current"] {
   z-index: 3;
   --phone-edge: #d9d6fc;
-  box-shadow: 0 0 0 3px #ccc3ff2e, 0 22px 56px #0a071d99;
+  box-shadow: 0 0 0 3px #ccc3ff2e, 0 22px 56px light-dark(#37207733, #0a071d99);
 }
 .home-hero-device:is([data-position="previous"], [data-position="next"]) {
   --scale: .86;
@@ -1714,13 +1713,13 @@ html:has(#main.atlas-home) #topbar [data-search] {
   margin-bottom: clamp(14px, 2.5dvh, 32px);
   font-size: clamp(15px, 1.4vw, 22px);
 }
-.home-hero-caption span { color: #b6b2c7; }
+.home-hero-caption span { color: var(--muted-text); }
 .home-hero-caption strong::before {
   display: inline-block;
   content: "";
   width: 4px;
   height: 4px;
-  background: #aca1ff;
+  background: var(--action);
   border-radius: 50%;
   margin: 0 12px .25em 0;
 }
@@ -1729,8 +1728,8 @@ html:has(#main.atlas-home) #topbar [data-search] {
   align-items: center;
 }
 .home-hero-controls {
-  background: #ffffff0d;
-  border: 1px solid #ffffff20;
+  background: var(--home-control);
+  border: 1px solid var(--line);
   border-radius: 99px;
   padding: 4px;
   gap: 2px;
@@ -1744,10 +1743,11 @@ html:has(#main.atlas-home) #topbar [data-search] {
   padding: 0;
   border: none;
   background: transparent;
-  color: white;
+  color: var(--ink);
 }
-.home-hero-controls button[data-hero-rotation] { background: #6155e6; }
-.home-hero-controls button:is(:hover,:focus-visible) { background: #ffffff24; }
+.home-hero-controls button:is(:hover,:focus-visible) { background: var(--home-hover); }
+.home-hero-controls button[data-hero-rotation] { background: #6155e6; color: white; }
+.home-hero-controls button[data-hero-rotation]:hover { background: #4537bd; }
 .home-hero-pages button { width: clamp(24px, 4vw, 38px); }
 .home-hero-pages button::before {
   content: "";
@@ -1756,7 +1756,7 @@ html:has(#main.atlas-home) #topbar [data-search] {
   border-radius: 8px;
   background: #817f90;
 }
-.home-hero-pages button[aria-current=true]::before { width: 65%; background: #c1baff; }
+.home-hero-pages button[aria-current=true]::before { width: 65%; background: var(--action); }
 @media (max-width: 1079px) {
   .home-hero-device {
     --phone-shell-width: min(58vw, 41cqh);

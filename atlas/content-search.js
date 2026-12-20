@@ -1,5 +1,5 @@
 // @ts-check
-import { resources, resourceSearchFields, isListed } from "../catalog.js";
+import { resources, resourceSearchIndex, isListed } from "../catalog.js";
 import { guidance, tools } from "../guidance-catalog.js";
 import { createSearchIndex, rankSearch } from "../search.js";
 /** @type {import('./guidance-types').ContentHit[]} */
@@ -38,16 +38,21 @@ export const contentEntries = [
 ];
 // Saved items use the complete index, including links from earlier editions.
 const publicEntries = contentEntries.filter(({item}) => !("preview" in item) || isListed(item));
-const index = createSearchIndex(contentEntries, (r) =>
-  r.domain === "ui" && "sourceId" in r.item
-    ? resourceSearchFields(r.item)
-    : {
-        names: r.name,
-        aliases: r.aliases,
-        description: r.description,
-        context: r.context,
-      },
+const index = createSearchIndex(
+  contentEntries.filter((hit) => hit.domain !== "ui"),
+  (hit) => ({
+    names: hit.name,
+    aliases: hit.aliases,
+    description: hit.description,
+    context: hit.context,
+  }),
 );
+// Keep the same normalized fields for the library and cross-domain results.
+for (const hit of contentEntries) {
+  if (hit.domain !== "ui" || !("sourceId" in hit.item)) continue;
+  const entry = resourceSearchIndex.get(hit.item);
+  if (entry) index.set(hit, entry);
+}
 /** @param {string} q @param {typeof contentEntries} [items] */
 export const searchContent = (q, items = publicEntries) =>
   rankSearch(items, q, index);
