@@ -97,10 +97,30 @@ export function mountSearchSuggestions(t) {
   });
 }
 
-/** @param {Resource[]} items */
-export function orderExamples(items) {
+// Only explicit trials in this tab count. Freeze the order while the user
+// interacts with a card, so opening a preview never moves it under the pointer.
+/** @type {Map<string, {last:number, count:number}>} */
+const usage = new Map();
+let sequence = 0;
+let order = "featured";
+let snapshot = new Map(usage);
+/** @param {string} id */
+function recordTrial(id) {
+  usage.set(id, { last: ++sequence, count: (usage.get(id)?.count ?? 0) + 1 });
+}
+
+/** @param {Resource[]} items @param {Set<string>} favorites */
+export function orderExamples(items, favorites) {
+  /** @param {Resource} item */
+  function score(item) {
+    if (order === "saved") return Number(favorites.has(key(item)));
+    if (order === "recent") return snapshot.get(item.id)?.last ?? 0;
+    if (order === "frequent") return snapshot.get(item.id)?.count ?? 0;
+    return 0;
+  }
   return [...items].sort(
-    (a, b) => (rank.get(a.id) ?? rank.size) - (rank.get(b.id) ?? rank.size),
+    (a, b) => score(b) - score(a) ||
+      (rank.get(a.id) ?? rank.size) - (rank.get(b.id) ?? rank.size),
   );
 }
 
@@ -113,7 +133,10 @@ export function activate(button, update) {
     maybe(`#results [data-component-pick="${CSS.escape(resourceId)}"]`);
   const field = element("#filters input[name=demo]");
   if (!(field instanceof HTMLInputElement)) return;
-  if (!trials.delete(id)) trials.add(id);
+  if (!trials.delete(id)) {
+    trials.add(id);
+    recordTrial(id);
+  }
   // Returning to another list must not revive a shared or filtered-out trial.
   field.value = [...trials].reverse().find(triggerFor) || "";
   update(true);
@@ -129,18 +152,21 @@ function exampleCover(resource, index) {
   return `<img data-cover="${esc(resource.cover)}" ${src} alt="" loading="lazy" decoding="async" width="${resource.preview.width}" height="${resource.preview.height}">`;
 }
 
-/** @param {HTMLElement} results @param {Dependencies} dependencies @param {Resource[]} items @param {{purpose:string;searching:boolean;platform:string;demo:string;total:number;more:string}} options */
+/** @param {HTMLElement} results @param {Dependencies} dependencies @param {Resource[]} items @param {{purpose:string;searching:boolean;platform:string;demo:string;total:number;more:string;updateResults:()=>void}} options */
 export function renderGallery(
   results,
   dependencies,
   items,
-  { purpose, searching, platform, demo, total, more },
+  { purpose, searching, platform, demo, total, more, updateResults },
 ) {
   const { l, t, href } = dependencies;
   const linked = demo && items.find((item) => item.id === demo);
   const focusLinked = !results.dataset.componentGallery && !history.state?.browse;
   results.dataset.componentGallery = "true";
-  if (linked) trials.add(linked.id);
+  if (linked) {
+    trials.add(linked.id);
+    if (focusLinked) recordTrial(linked.id);
+  }
   const category = Object.entries(componentPurposes).find(([id]) => id === purpose)?.[1];
   const title = !total && linked ? t("分享的组件", "Shared component")
     : searching ? t("搜索结果", "Search results")
@@ -150,6 +176,12 @@ export function renderGallery(
         <header class="component-group-header">
           <h2 id="component-results-title">${title}</h2>
           ${total ? `<span class="component-results-count">${t(`${total} 个组件`, `${total} components`)}</span>` : ""}
+          ${!searching && total > 1 ? `<select class="component-order" aria-label="${t("组件排序", "Sort components")}">
+            <option value="featured">${t("精选优先", "Featured")}</option>
+            <option value="recent">${t("最近试用", "Recent trials")}</option>
+            <option value="frequent">${t("常用优先", "Most tried")}</option>
+            <option value="saved">${t("收藏优先", "Saved first")}</option>
+          </select>` : ""}
         </header>
         <ul class="comparison-grid component-rows" role="list">${items
           .map((item, index) => {
@@ -181,6 +213,15 @@ export function renderGallery(
   directObserver.disconnect();
   covers?.disconnect();
   reconcileResults(results, html);
+  const sort = results.querySelector("select.component-order");
+  if (sort instanceof HTMLSelectElement) {
+    sort.value = order;
+    sort.onchange = () => {
+      order = sort.value;
+      snapshot = new Map(usage);
+      updateResults();
+    };
+  }
   covers = observeCovers(results);
 
   /** @type {Parameters<typeof motionPreviews.observe>[0]} */
@@ -324,6 +365,8 @@ function mountTrial(panel, { appState, l, href, t, saveButton }, resource, autom
       <a class="button" data-open="${key(resource)}" href="${href(resource.type, resource.id)}">${t("打开大画布", "Open full preview")}${icon("arrow-up-right")}</a>
       <a class="button" data-open="${key(resource)}" data-viewer-tab="code" href="${href(resource.type, resource.id, { tab: "code" })}">${t("查看源码", "View source")}</a>
       ${saveButton(resource)}
+      <button type="button" class="icon-button" data-card-prompt="${key(resource)}" aria-label="${t("复制提示词", "Copy prompt")}" title="${t("复制提示词", "Copy prompt")}">${icon("copy")}</button>
+      <a class="text-link" href="${href("compose", "", { reference: key(resource) })}">${t("组合提示词", "Use in a prompt")}</a>
       <a class="text-link" data-trial-context hidden>${t("同场景案例", "Designs for this platform")}</a>
     </div></div>`;
   panel.innerHTML = `${tools}<div class="component-trial-stage" data-state="loading">

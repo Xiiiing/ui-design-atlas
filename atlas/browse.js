@@ -662,7 +662,7 @@ export function createBrowse({
     }
     const searching = Boolean(values.q?.trim());
     if (layout === "library" && workbench && !searching)
-      ordered = workbench.orderExamples(items);
+      ordered = workbench.orderExamples(items, appState.favorites);
     const visible = ordered.slice(0, appState.limit);
     const extra =
       appState.route.view === "favorites"
@@ -692,7 +692,7 @@ export function createBrowse({
       if (shared) batch.unshift(shared);
       workbench.renderGallery(results, { appState, saveButton, l, t, href }, batch, {
         purpose: values.purpose === "all" ? "" : values.purpose,
-        searching, demo: values.demo, total: items.length,
+        searching, demo: values.demo, total: items.length, updateResults,
         platform: Object.hasOwn(platforms, platform) ? platform : "",
         more: remaining > 0 ? `<button type="button" class="button load-more" data-more>${t("显示更多", "Show more")} <span>(${remaining})</span>${icon("arrow-down")}</button>` : "",
       });

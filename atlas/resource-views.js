@@ -29,7 +29,7 @@ export const coverURL = (cover, theme) =>
   theme === "dark" ? cover.replace(/\.png$/, "-dark.png") : cover;
 
 /** @param {HTMLElement} container */
-export function observeCovers(container) {
+export function observeCovers(container, rootMargin = "240px") {
   // Native lazy loading fetches the next several screens even on a phone.
   const covers = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
@@ -39,7 +39,7 @@ export function observeCovers(container) {
       target.removeAttribute("data-deferred");
       covers.unobserve(target);
     }
-  }, { rootMargin: "240px" });
+  }, { rootMargin });
   for (const image of all("img[data-deferred]", container)) covers.observe(image);
   return covers;
 }

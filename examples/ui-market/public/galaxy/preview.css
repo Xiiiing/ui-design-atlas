@@ -134,3 +134,96 @@ button.card {
     animation: none;
   }
 }
+
+/* The wall uses a fixed canvas for both the cover and the hover preview. */
+html[data-wall] body {
+  background: #111;
+  color: white;
+}
+[data-wall] #root :focus-visible {
+  outline: none;
+}
+[data-resource="galaxy-generate"],
+[data-resource="galaxy-orbit-key"],
+[data-resource="galaxy-player"],
+[data-resource="galaxy-saturn"] {
+  --paper: #18181c;
+}
+[data-resource="galaxy-menu"] .menuButton {
+  box-shadow: 0 4px 15px #0003;
+  cursor: pointer;
+}
+#sample :is(.menuButton, .theme-switch) {
+  position: relative;
+}
+#sample :is(.menuButton, .theme-switch) input {
+  display: block;
+  visibility: visible;
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  cursor: pointer;
+}
+#sample label:has(input:focus-visible) {
+  outline: 3px solid #768bff;
+  outline-offset: 6px;
+}
+:lang(zh) .name::before {
+  content: "深色模式";
+}
+:lang(zh) .name::after {
+  content: "浅色模式";
+}
+#myRange {
+  width: min(74vw, 270px);
+}
+.search-bar {
+  width: min(86vw, 310px);
+}
+.search-bar::after {
+  pointer-events: none;
+}
+#ser {
+  box-sizing: border-box;
+}
+button.btn-content {
+  border: none;
+  cursor: pointer;
+}
+[data-resource="galaxy-lever"] .toggle-container {
+  font-size: 24px;
+}
+[data-resource="galaxy-ivory"] .switch {
+  scale: 0.88;
+}
+[data-resource="galaxy-rainbow"] .loader {
+  position: relative;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(:has(#pause)) #sample * {
+    animation: none !important;
+  }
+  body:not(:has(#pause)) #sample *::before,
+  body:not(:has(#pause)) #sample *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+[data-resource="galaxy-saturn"] button {
+  width: min(300px, 82vw);
+  height: min(200px, 82dvh);
+  cursor: pointer;
+}
+[data-resource="galaxy-saturn"] button:is(:focus-visible, [data-hover]) .main {
+  transform: rotateZ(240deg);
+  scale: 1.4;
+  filter: drop-shadow(-1px -1px 5px #69e9d6);
+}
+/* Keep the rings and caption inside the short wall tile while it tilts. */
+[data-wall] [data-resource="galaxy-saturn"] button[data-hover] .main {
+  transform: rotateZ(12deg);
+  scale: 1.1;
+}

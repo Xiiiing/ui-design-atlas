@@ -71,7 +71,7 @@ const bundle = await build({
   },
   outbase: root,
   assetNames: "[dir]/[name]",
-  loader: { ".woff2": "file", ".svg": "file" },
+  loader: { ".woff2": "file", ".svg": "file", ".webp": "file" },
   bundle: true,
   charset: "utf8",
   format: "esm",

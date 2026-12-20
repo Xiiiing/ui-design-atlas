@@ -8,7 +8,16 @@ const pause = document.querySelector("#pause");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const label = sample.querySelector("input");
 const card = sample.querySelector(".content");
-const automatic = params.has("motion-preview") || params.has("thumb");
+const wall = params.has("wall");
+const automatic = wall || params.has("motion-preview") || params.has("thumb");
+if (wall) {
+  root.setAttribute("data-wall", "");
+  if (!params.has("thumb") && !reduced.matches) {
+    sample.querySelector("button, label")?.setAttribute("data-hover", "");
+    if (label?.type === "checkbox")
+      requestAnimationFrame(() => (label.checked = true));
+  }
+}
 let paused = reduced.matches;
 
 function send(type) {
@@ -26,11 +35,21 @@ function render() {
     sample.setAttribute("aria-label", document.title);
   if (card) card.textContent = chinese ? "按住我" : "Hold Me : )";
   if (label) {
-    if (label.type === "text") {
+    if (label.id === "ser") {
+      label.placeholder = chinese ? "搜索…" : "Search ...";
+      label.setAttribute("aria-label", chinese ? "搜索" : "Search");
+    } else if (label.type === "text") {
       label.placeholder = chinese ? "输入用户名" : "Enter username";
       label.setAttribute("aria-label", chinese ? "用户名" : "Username");
     } else
-      label.setAttribute("aria-label", chinese ? "夜间模式" : "Night mode");
+      label.setAttribute(
+        "aria-label",
+        resourceId === "galaxy-sky-switch"
+          ? chinese
+            ? "夜间模式"
+            : "Night mode"
+          : document.title,
+      );
   }
   if (pause) {
     pause.hidden = automatic;

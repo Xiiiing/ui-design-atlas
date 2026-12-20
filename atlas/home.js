@@ -3,10 +3,14 @@ import { findResource, getCase, listedResources, resourceSource } from "../catal
 import { icon } from "../icons.js";
 import { all, element } from "./dom.js";
 import { escapeHTML as esc } from "./html.js";
+import { mountWall, renderWall } from "./home-wall.js";
+import { promptArt } from "./prompt-art.js";
+import { guidance } from "../guidance-catalog.js";
 import { mountHomeScenes, renderHomeScenes } from "./home-scenes.js";
 import { mountHomeMotion } from "./home-motion.js";
 import { mountHomeChapters } from "./home-chapters.js";
-import { componentPurpose, designScope } from "./library-classification.js";
+import { visualStyles } from "../resource-tags.js";
+import { componentKinds, componentPurpose, designScope } from "./library-classification.js";
 import { coverURL, key } from "./resource-views.js";
 
 const featuredSystems = [
@@ -42,12 +46,13 @@ function exhibitItem(resource) {
 }
 const defaultSystem = "screenbench-pureai";
 const library = listedResources.filter((resource) => !designScope(resource));
-const sourceCount = new Set(library.map((resource) => resource.sourceId)).size;
-const quickTrials = [
-  "galaxy-sky-switch",
-  "galaxy-synthwave",
-  "galaxy-typewriter",
-];
+const styleSamples = {
+  natural: "galaxy-sky-switch",
+  technology: "galaxy-synthwave",
+  editorial: "galaxy-mosaic",
+  enterprise: "antd-table",
+  minimal: "magicui-ripple-button",
+};
 const featuredComponents = [
   "tabler-icon-browser",
   "ui-moments-detent-dial",
@@ -60,6 +65,7 @@ const wrap = (index, count) => ((index % count) + count) % count;
 /**
  * @param {HTMLElement} main
  * @param {Pick<import("./types").BaseDependencies, "t"|"l"|"href"> & {
+ *   favorites?:Set<string>;
  *   shellTheme:()=>import("./types").Theme;
  *   params:URLSearchParams;
  *   updateLocation:(params:URLSearchParams)=>void;
@@ -68,7 +74,7 @@ const wrap = (index, count) => ((index % count) + count) % count;
  */
 export function mountHome(
   main,
-  { t, l, href, shellTheme, params, updateLocation, items },
+  { t, l, href, shellTheme, params, updateLocation, items, favorites = new Set() },
 ) {
   const systems = items
     ? items.map(exhibitItem)
@@ -108,26 +114,23 @@ export function mountHome(
       )
     : 0;
   /** @param {string[]} ids */
-  function componentCards(ids, defer = false) {
+  function componentCards(ids) {
     return ids.flatMap((id) => {
       const resource = library.find((item) => item.id === id);
       if (!resource) return [];
       const purpose = componentPurpose(resource);
       const source = resourceSource(resource).name;
-      /** @type {Record<string, string>} */
-      const filter = resource.sourceId === "galaxy" ? { library: "galaxy" } : { purpose };
-      return `<li data-poster="${id}"><a href="${href("library", "", { ...filter, demo: id })}">
-        ${defer ? "" : '<span class="component-art">'}<img data-cover="${esc(resource.cover)}" ${defer ? "data-deferred" : `src="${esc(coverURL(resource.cover, shellTheme()))}"`} width="${resource.preview.width}" height="${resource.preview.height}" alt="" loading="lazy" decoding="async">${defer ? "" : "</span>"}
+      return `<li data-poster="${id}"><a href="${href("library", "", { purpose, demo: id })}">
+        <img data-cover="${esc(resource.cover)}" data-deferred width="${resource.preview.width}" height="${resource.preview.height}" alt="" loading="lazy" decoding="async">
         <span class="home-component-caption"><span><small>${esc(source)}</small><strong>${esc(l(resource.name))}</strong></span>${icon("arrow-up-right")}</span>
       </a></li>`;
     }).join("");
   }
   const introduction = items
     ? ""
-    : renderHomeScenes(systems, title, { t, l, href, shellTheme }, {
+    : renderHomeScenes(systems, title, { t, l, href }, {
         total: library.length,
-        sourceCount,
-        trials: componentCards(quickTrials),
+        trials: renderWall({ t, l, href }, favorites),
       });
   main.innerHTML = `${introduction}<section class="exhibit${items ? " exhibit-designs" : ""}" data-exhibit-resources="${systems.map(({ resource }) => key(resource)).join(" ")}" aria-label="${t("界面展台", "Interface exhibition")}"${!items && requested < 0 ? " hidden" : ""}>
     <div class="exhibit-gallery">
@@ -172,7 +175,18 @@ export function mountHome(
       <h2 id="home-components-title" tabindex="-1">${t("精选组件", "Featured components")}</h2>
       <a href="${href("library")}">${t("浏览组件库", "Browse components")} ${icon("arrow-up-right")}</a>
     </header>
-    <ul>${componentCards(featuredComponents, true)}</ul>
+    <ul>${componentCards(featuredComponents)}</ul>
+    <div class="home-kinds">${["buttons", "switches", "cards", "text", "effects"].map((kind) =>
+      `<a href="${href("library", "", { kind })}">${t(...componentKinds[kind])}</a>`).join("")}</div>
+  </section>
+  <section class="home-collection home-paths" data-home-panel="paths">
+    <header><h2 tabindex="-1">${t("按风格探索","Explore by style")}</h2></header>
+    <div class="style-paths">${Object.entries(styleSamples).map(([visual,id]) => {
+      const item = library.find(r => r.id === id);
+      return item ? `<a href="${href("library","",{visual})}"><img data-cover="${esc(item.cover)}" data-deferred alt=""><strong>${t(...visualStyles[visual])}</strong></a>` : "";
+    }).join("")}</div>
+    <header><h2>${t("设计提示词","Design prompts")}</h2><a href="${href("compose")}">${t("组合提示词","Compose a prompt")}${icon("arrow-up-right")}</a></header>
+    <div class="prompt-paths">${guidance.filter(g=>g.kind==="prompt").map(g=>`<a href="${href("prompts",g.id)}">${promptArt(g.id)}<strong>${esc(l(g.name))}</strong></a>`).join("")}</div>
   </section>`}`;
 
   const root = element(".exhibit", main);
@@ -504,12 +518,7 @@ export function mountHome(
     const lifecycle = new AbortController();
     const canAnimate = matchMedia("(prefers-reduced-motion: no-preference)");
     if (requested < 0) mountHomeChapters(main, canAnimate, lifecycle.signal);
-    const search = element("form.home-search", main);
-    search.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const q = element("input", search).value.trim();
-      location.hash = href("library", "", q ? { q } : {});
-    });
+    mountWall(main, canAnimate, lifecycle.signal, {t,l,href});
     mountHomeScenes(main, canAnimate, lifecycle.signal);
     if (requested >= 0 && !history.state?.browse) {
       root.scrollIntoView({ block: "start" });

@@ -13530,7 +13530,8 @@
       "public/galaxy/preview.js"
     ],
     "originalUrl": "https://uiverse.io/rishichawda/fluffy-robin-48",
-    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Toggle-switches/rishichawda_fluffy-robin-48.html"
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Toggle-switches/rishichawda_fluffy-robin-48.html",
+    "author": "rishichawda"
   },
   {
     "id": "galaxy-synthwave",
@@ -13625,7 +13626,8 @@
       "public/galaxy/preview.js"
     ],
     "originalUrl": "https://uiverse.io/StealthWorm/polite-mole-15",
-    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/StealthWorm_polite-mole-15.html"
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/StealthWorm_polite-mole-15.html",
+    "author": "StealthWorm"
   },
   {
     "id": "galaxy-typewriter",
@@ -13719,7 +13721,8 @@
       "public/galaxy/preview.js"
     ],
     "originalUrl": "https://uiverse.io/Nawsome/kind-mole-87",
-    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/loaders/Nawsome_kind-mole-87.html"
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/loaders/Nawsome_kind-mole-87.html",
+    "author": "Nawsome"
   },
   {
     "id": "galaxy-username",
@@ -13814,7 +13817,8 @@
       "public/galaxy/preview.js"
     ],
     "originalUrl": "https://uiverse.io/0xnihilism/wise-lizard-57",
-    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Inputs/0xnihilism_wise-lizard-57.html"
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Inputs/0xnihilism_wise-lizard-57.html",
+    "author": "0xnihilism"
   },
   {
     "id": "galaxy-tilt-card",
@@ -13909,7 +13913,8 @@
       "public/galaxy/preview.js"
     ],
     "originalUrl": "https://uiverse.io/htwarriors108/proud-fish-6",
-    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Cards/htwarriors108_proud-fish-6.html"
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Cards/htwarriors108_proud-fish-6.html",
+    "author": "htwarriors108"
   },
   {
     "id": "galaxy-cubes",
@@ -14003,7 +14008,8 @@
       "public/galaxy/preview.js"
     ],
     "originalUrl": "https://uiverse.io/gsperandio/shaggy-kangaroo-12",
-    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/loaders/gsperandio_shaggy-kangaroo-12.html"
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/loaders/gsperandio_shaggy-kangaroo-12.html",
+    "author": "gsperandio"
   },
   {
     "id": "galaxy-beacon",
@@ -14097,7 +14103,8 @@
       "public/galaxy/preview.js"
     ],
     "originalUrl": "https://uiverse.io/Juanes200122/great-starfish-26",
-    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/loaders/Juanes200122_great-starfish-26.html"
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/loaders/Juanes200122_great-starfish-26.html",
+    "author": "Juanes200122"
   },
   {
     "id": "galaxy-mosaic",
@@ -14189,6 +14196,1865 @@
       "public/galaxy/preview.js"
     ],
     "originalUrl": "https://uiverse.io/csemszepp/old-hound-37",
-    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Patterns/csemszepp_old-hound-37.html"
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Patterns/csemszepp_old-hound-37.html",
+    "author": "csemszepp"
+  },
+  {
+    "id": "galaxy-generate",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "hover",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "星芒生成",
+      "en": "Generate"
+    },
+    "description": {
+      "zh-CN": "星芒与文字在悬停时亮起，暗色胶囊泛出紫色光晕。 原作 @AlimurtuzaCodes。",
+      "en": "A sparkle and label light up over a violet glow. By @AlimurtuzaCodes."
+    },
+    "useCases": {
+      "zh-CN": "适用于生成插图。",
+      "en": "Use for generating artwork."
+    },
+    "principle": {
+      "zh-CN": "星芒与文字在悬停时亮起，暗色胶囊泛出紫色光晕。",
+      "en": "A sparkle and label light up over a violet glow."
+    },
+    "rules": {
+      "zh-CN": [
+        "将光晕留在文字外侧。"
+      ],
+      "en": [
+        "Keep the glow outside the text."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「星芒生成」。适用于生成插图。星芒与文字在悬停时亮起，暗色胶囊泛出紫色光晕。将光晕留在文字外侧。保留 @AlimurtuzaCodes 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Generate from Uiverse Galaxy. Use for generating artwork. A sparkle and label light up over a violet glow. Keep the glow outside the text. Respect reduced motion, keep assets local and retain the MIT license and credit to @AlimurtuzaCodes."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「星芒生成」的视觉语言。星芒与文字在悬停时亮起，暗色胶囊泛出紫色光晕。将光晕留在文字外侧。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Generate. A sparkle and label light up over a violet glow. Keep the glow outside the text. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "星星",
+        "AI",
+        "AlimurtuzaCodes"
+      ],
+      "en": [
+        "AI",
+        "AlimurtuzaCodes"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-generate.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/generate/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/generate/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Buttons/AlimurtuzaCodes_average-liger-0.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/AlimurtuzaCodes/average-liger-0",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/AlimurtuzaCodes_average-liger-0.html",
+    "author": "AlimurtuzaCodes"
+  },
+  {
+    "id": "galaxy-launch",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "hover",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "火箭发射",
+      "en": "Launch"
+    },
+    "description": {
+      "zh-CN": "小火箭在聚焦时升空，按钮边缘随之亮起。 原作 @nhfiz。",
+      "en": "A rocket lifts off on focus as the rim lights up. By @nhfiz."
+    },
+    "useCases": {
+      "zh-CN": "适用于启动新项目。",
+      "en": "Use for launching a project."
+    },
+    "principle": {
+      "zh-CN": "小火箭在聚焦时升空，按钮边缘随之亮起。",
+      "en": "A rocket lifts off on focus as the rim lights up."
+    },
+    "rules": {
+      "zh-CN": [
+        "让主体留在原位，焦点移开后复位。"
+      ],
+      "en": [
+        "Keep the base in place and reset on blur."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「火箭发射」。适用于启动新项目。小火箭在聚焦时升空，按钮边缘随之亮起。让主体留在原位，焦点移开后复位。保留 @nhfiz 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Launch from Uiverse Galaxy. Use for launching a project. A rocket lifts off on focus as the rim lights up. Keep the base in place and reset on blur. Respect reduced motion, keep assets local and retain the MIT license and credit to @nhfiz."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「火箭发射」的视觉语言。小火箭在聚焦时升空，按钮边缘随之亮起。让主体留在原位，焦点移开后复位。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Launch. A rocket lifts off on focus as the rim lights up. Keep the base in place and reset on blur. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "启动",
+        "rocket",
+        "nhfiz"
+      ],
+      "en": [
+        "rocket",
+        "nhfiz"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-launch.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/launch/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/launch/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Buttons/nhfiz_unlucky-pug-80.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/nhfiz/unlucky-pug-80",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/nhfiz_unlucky-pug-80.html",
+    "author": "nhfiz"
+  },
+  {
+    "id": "galaxy-play-key",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "hover",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "minimal",
+    "style": {
+      "zh-CN": "中性极简",
+      "en": "Neutral minimal"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "立体播放键",
+      "en": "Play Key"
+    },
+    "description": {
+      "zh-CN": "青色键帽和三角图标在按下时一起下沉。 原作 @elijahgummer。",
+      "en": "A teal keycap sinks with its play icon on press. By @elijahgummer."
+    },
+    "useCases": {
+      "zh-CN": "适用于播放音频。",
+      "en": "Use for starting audio."
+    },
+    "principle": {
+      "zh-CN": "青色键帽和三角图标在按下时一起下沉。",
+      "en": "A teal keycap sinks with its play icon on press."
+    },
+    "rules": {
+      "zh-CN": [
+        "用底边厚度表达按压深度。"
+      ],
+      "en": [
+        "Convey key travel through the bottom edge."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「立体播放键」。适用于播放音频。青色键帽和三角图标在按下时一起下沉。用底边厚度表达按压深度。保留 @elijahgummer 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Play Key from Uiverse Galaxy. Use for starting audio. A teal keycap sinks with its play icon on press. Convey key travel through the bottom edge. Respect reduced motion, keep assets local and retain the MIT license and credit to @elijahgummer."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「立体播放键」的视觉语言。青色键帽和三角图标在按下时一起下沉。用底边厚度表达按压深度。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Play Key. A teal keycap sinks with its play icon on press. Convey key travel through the bottom edge. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "播放",
+        "media",
+        "elijahgummer"
+      ],
+      "en": [
+        "media",
+        "elijahgummer"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-play-key.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/play-key/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/play-key/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Buttons/elijahgummer_proud-goat-69.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/elijahgummer/proud-goat-69",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/elijahgummer_proud-goat-69.html",
+    "author": "elijahgummer"
+  },
+  {
+    "id": "galaxy-tilt-arrow",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "hover",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "斜面箭头",
+      "en": "Tilt Arrow"
+    },
+    "description": {
+      "zh-CN": "倾斜的紫色渐变键带有脉动箭头。 原作 @Wasim-Rana。",
+      "en": "An arrow pulses on a tilted purple key. By @Wasim-Rana."
+    },
+    "useCases": {
+      "zh-CN": "适用于邀请加入。",
+      "en": "Use for accepting an invitation."
+    },
+    "principle": {
+      "zh-CN": "倾斜的紫色渐变键带有脉动箭头。",
+      "en": "An arrow pulses on a tilted purple key."
+    },
+    "rules": {
+      "zh-CN": [
+        "文字与箭头共用同一倾角。"
+      ],
+      "en": [
+        "Keep text and arrow at the same angle."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「斜面箭头」。适用于邀请加入。倾斜的紫色渐变键带有脉动箭头。文字与箭头共用同一倾角。保留 @Wasim-Rana 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Tilt Arrow from Uiverse Galaxy. Use for accepting an invitation. An arrow pulses on a tilted purple key. Keep text and arrow at the same angle. Respect reduced motion, keep assets local and retain the MIT license and credit to @Wasim-Rana."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「斜面箭头」的视觉语言。倾斜的紫色渐变键带有脉动箭头。文字与箭头共用同一倾角。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Tilt Arrow. An arrow pulses on a tilted purple key. Keep text and arrow at the same angle. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "立体",
+        "purple",
+        "Wasim-Rana"
+      ],
+      "en": [
+        "purple",
+        "Wasim-Rana"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-tilt-arrow.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/tilt-arrow/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/tilt-arrow/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Buttons/Wasim-Rana_lazy-fish-83.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/Wasim-Rana/lazy-fish-83",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/Wasim-Rana_lazy-fish-83.html",
+    "author": "Wasim-Rana"
+  },
+  {
+    "id": "galaxy-saturn",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "hover",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "行星探索",
+      "en": "Explore Saturn"
+    },
+    "description": {
+      "zh-CN": "星环与小行星环绕深绿色球体，中央保留探索入口。 原作 @Lakshay-art。",
+      "en": "Rings and asteroids frame an emerald planet and its Explore label. By @Lakshay-art."
+    },
+    "useCases": {
+      "zh-CN": "适用于探索专题。",
+      "en": "Use for exploring a collection."
+    },
+    "principle": {
+      "zh-CN": "星环与小行星环绕深绿色球体，中央保留探索入口。",
+      "en": "Rings and asteroids frame an emerald planet and its Explore label."
+    },
+    "rules": {
+      "zh-CN": [
+        "把星环分在球体前后两层。"
+      ],
+      "en": [
+        "Layer the rings behind and in front of the planet."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「行星探索」。适用于探索专题。星环与小行星环绕深绿色球体，中央保留探索入口。把星环分在球体前后两层。保留 @Lakshay-art 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Explore Saturn from Uiverse Galaxy. Use for exploring a collection. Rings and asteroids frame an emerald planet and its Explore label. Layer the rings behind and in front of the planet. Respect reduced motion, keep assets local and retain the MIT license and credit to @Lakshay-art."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「行星探索」的视觉语言。星环与小行星环绕深绿色球体，中央保留探索入口。把星环分在球体前后两层。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Explore Saturn. Rings and asteroids frame an emerald planet and its Explore label. Layer the rings behind and in front of the planet. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "土星",
+        "太空",
+        "space",
+        "Lakshay-art"
+      ],
+      "en": [
+        "space",
+        "Lakshay-art"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-saturn.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/saturn/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/saturn/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Buttons/Lakshay-art_chilly-goat-78.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/Lakshay-art/chilly-goat-78",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/Lakshay-art_chilly-goat-78.html",
+    "author": "Lakshay-art"
+  },
+  {
+    "id": "galaxy-shortcut",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "hover",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "minimal",
+    "style": {
+      "zh-CN": "中性极简",
+      "en": "Neutral minimal"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "快捷键按钮",
+      "en": "Shortcut Key"
+    },
+    "description": {
+      "zh-CN": "蓝色操作按钮右侧嵌入一枚有厚度的字母键。 原作 @SelfMadeSystem。",
+      "en": "A raised letter key sits inside a blue action button. By @SelfMadeSystem."
+    },
+    "useCases": {
+      "zh-CN": "适用于提示快捷键。",
+      "en": "Use for showing a keyboard shortcut."
+    },
+    "principle": {
+      "zh-CN": "蓝色操作按钮右侧嵌入一枚有厚度的字母键。",
+      "en": "A raised letter key sits inside a blue action button."
+    },
+    "rules": {
+      "zh-CN": [
+        "键帽只展示提示，接入业务时绑定真实快捷键。"
+      ],
+      "en": [
+        "Bind the displayed key to a real action when integrating."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「快捷键按钮」。适用于提示快捷键。蓝色操作按钮右侧嵌入一枚有厚度的字母键。键帽只展示提示，接入业务时绑定真实快捷键。保留 @SelfMadeSystem 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Shortcut Key from Uiverse Galaxy. Use for showing a keyboard shortcut. A raised letter key sits inside a blue action button. Bind the displayed key to a real action when integrating. Respect reduced motion, keep assets local and retain the MIT license and credit to @SelfMadeSystem."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「快捷键按钮」的视觉语言。蓝色操作按钮右侧嵌入一枚有厚度的字母键。键帽只展示提示，接入业务时绑定真实快捷键。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Shortcut Key. A raised letter key sits inside a blue action button. Bind the displayed key to a real action when integrating. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "键帽",
+        "keyboard",
+        "SelfMadeSystem"
+      ],
+      "en": [
+        "keyboard",
+        "SelfMadeSystem"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-shortcut.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/shortcut/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/shortcut/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Buttons/SelfMadeSystem_tough-fireant-47.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/SelfMadeSystem/tough-fireant-47",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/SelfMadeSystem_tough-fireant-47.html",
+    "author": "SelfMadeSystem"
+  },
+  {
+    "id": "galaxy-next",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "hover",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "editorial",
+    "style": {
+      "zh-CN": "编辑式",
+      "en": "Editorial"
+    },
+    "styleIds": [
+      "editorial"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "前进箭头",
+      "en": "Next Arrow"
+    },
+    "description": {
+      "zh-CN": "玫红色按钮中的多层箭头在悬停时向前展开。 原作 @Li-Deheng。",
+      "en": "Stacked arrows spread forward inside a pink pill on hover. By @Li-Deheng."
+    },
+    "useCases": {
+      "zh-CN": "适用于切换章节。",
+      "en": "Use for advancing a chapter."
+    },
+    "principle": {
+      "zh-CN": "玫红色按钮中的多层箭头在悬停时向前展开。",
+      "en": "Stacked arrows spread forward inside a pink pill on hover."
+    },
+    "rules": {
+      "zh-CN": [
+        "错开每层箭头的出现时间。"
+      ],
+      "en": [
+        "Stagger the arrow layers."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「前进箭头」。适用于切换章节。玫红色按钮中的多层箭头在悬停时向前展开。错开每层箭头的出现时间。保留 @Li-Deheng 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Next Arrow from Uiverse Galaxy. Use for advancing a chapter. Stacked arrows spread forward inside a pink pill on hover. Stagger the arrow layers. Respect reduced motion, keep assets local and retain the MIT license and credit to @Li-Deheng."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「前进箭头」的视觉语言。玫红色按钮中的多层箭头在悬停时向前展开。错开每层箭头的出现时间。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Next Arrow. Stacked arrows spread forward inside a pink pill on hover. Stagger the arrow layers. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "翻页",
+        "next",
+        "Li-Deheng"
+      ],
+      "en": [
+        "next",
+        "Li-Deheng"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-next.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/next/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/next/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Buttons/Li-Deheng_shy-moth-10.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/Li-Deheng/shy-moth-10",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/Li-Deheng_shy-moth-10.html",
+    "author": "Li-Deheng"
+  },
+  {
+    "id": "galaxy-download",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "hover",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "minimal",
+    "style": {
+      "zh-CN": "中性极简",
+      "en": "Neutral minimal"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "琥珀下载键",
+      "en": "Download Key"
+    },
+    "description": {
+      "zh-CN": "琥珀色底板在悬停时变亮，下载图标保持清晰。 原作 @guilhermeyohan。",
+      "en": "The amber surface brightens while the download glyph stays sharp. By @guilhermeyohan."
+    },
+    "useCases": {
+      "zh-CN": "适用于导出资源。",
+      "en": "Use for exporting a resource."
+    },
+    "principle": {
+      "zh-CN": "琥珀色底板在悬停时变亮，下载图标保持清晰。",
+      "en": "The amber surface brightens while the download glyph stays sharp."
+    },
+    "rules": {
+      "zh-CN": [
+        "保持图标与文案对齐，示例不触发文件下载。"
+      ],
+      "en": [
+        "Align icon and text without starting a download in the demo."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「琥珀下载键」。适用于导出资源。琥珀色底板在悬停时变亮，下载图标保持清晰。保持图标与文案对齐，示例不触发文件下载。保留 @guilhermeyohan 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Download Key from Uiverse Galaxy. Use for exporting a resource. The amber surface brightens while the download glyph stays sharp. Align icon and text without starting a download in the demo. Respect reduced motion, keep assets local and retain the MIT license and credit to @guilhermeyohan."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「琥珀下载键」的视觉语言。琥珀色底板在悬停时变亮，下载图标保持清晰。保持图标与文案对齐，示例不触发文件下载。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Download Key. The amber surface brightens while the download glyph stays sharp. Align icon and text without starting a download in the demo. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "下载",
+        "export",
+        "guilhermeyohan"
+      ],
+      "en": [
+        "export",
+        "guilhermeyohan"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-download.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/download/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/download/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Buttons/guilhermeyohan_wet-pug-5.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/guilhermeyohan/wet-pug-5",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/guilhermeyohan_wet-pug-5.html",
+    "author": "guilhermeyohan"
+  },
+  {
+    "id": "galaxy-folder",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "hover",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "翻页文件夹",
+      "en": "Document Folder"
+    },
+    "description": {
+      "zh-CN": "悬停时文件夹翻开，内部纸张从封面后方露出。 原作 @vinodjangid07。",
+      "en": "Hover opens the folder to reveal a sheet behind its cover. By @vinodjangid07."
+    },
+    "useCases": {
+      "zh-CN": "适用于进入文档中心。",
+      "en": "Use for opening a document hub."
+    },
+    "principle": {
+      "zh-CN": "悬停时文件夹翻开，内部纸张从封面后方露出。",
+      "en": "Hover opens the folder to reveal a sheet behind its cover."
+    },
+    "rules": {
+      "zh-CN": [
+        "将翻转原点固定在文件夹底部。"
+      ],
+      "en": [
+        "Pivot the cover around its lower edge."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「翻页文件夹」。适用于进入文档中心。悬停时文件夹翻开，内部纸张从封面后方露出。将翻转原点固定在文件夹底部。保留 @vinodjangid07 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Document Folder from Uiverse Galaxy. Use for opening a document hub. Hover opens the folder to reveal a sheet behind its cover. Pivot the cover around its lower edge. Respect reduced motion, keep assets local and retain the MIT license and credit to @vinodjangid07."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「翻页文件夹」的视觉语言。悬停时文件夹翻开，内部纸张从封面后方露出。将翻转原点固定在文件夹底部。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Document Folder. Hover opens the folder to reveal a sheet behind its cover. Pivot the cover around its lower edge. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "文档",
+        "files",
+        "vinodjangid07"
+      ],
+      "en": [
+        "files",
+        "vinodjangid07"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-folder.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/folder/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/folder/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Buttons/vinodjangid07_evil-chicken-13.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/vinodjangid07/evil-chicken-13",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/vinodjangid07_evil-chicken-13.html",
+    "author": "vinodjangid07"
+  },
+  {
+    "id": "galaxy-candy",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "hover",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "editorial",
+    "style": {
+      "zh-CN": "编辑式",
+      "en": "Editorial"
+    },
+    "styleIds": [
+      "editorial"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "软糖按键",
+      "en": "Candy Key"
+    },
+    "description": {
+      "zh-CN": "浅粉色键帽沿着多层描边和阴影向下压。 原作 @Madflows。",
+      "en": "A pastel pink keycap depresses over layered outlines and shadows. By @Madflows."
+    },
+    "useCases": {
+      "zh-CN": "适用于查看说明。",
+      "en": "Use for opening a guide."
+    },
+    "principle": {
+      "zh-CN": "浅粉色键帽沿着多层描边和阴影向下压。",
+      "en": "A pastel pink keycap depresses over layered outlines and shadows."
+    },
+    "rules": {
+      "zh-CN": [
+        "按下时缩短底部阴影，释放时复位。"
+      ],
+      "en": [
+        "Shorten the shadow on press and restore it on release."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「软糖按键」。适用于查看说明。浅粉色键帽沿着多层描边和阴影向下压。按下时缩短底部阴影，释放时复位。保留 @Madflows 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Candy Key from Uiverse Galaxy. Use for opening a guide. A pastel pink keycap depresses over layered outlines and shadows. Shorten the shadow on press and restore it on release. Respect reduced motion, keep assets local and retain the MIT license and credit to @Madflows."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「软糖按键」的视觉语言。浅粉色键帽沿着多层描边和阴影向下压。按下时缩短底部阴影，释放时复位。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Candy Key. A pastel pink keycap depresses over layered outlines and shadows. Shorten the shadow on press and restore it on release. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "粉色",
+        "立体",
+        "pink",
+        "Madflows"
+      ],
+      "en": [
+        "pink",
+        "Madflows"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-candy.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/candy/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/candy/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Buttons/Madflows_terrible-catfish-72.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/Madflows/terrible-catfish-72",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/Madflows_terrible-catfish-72.html",
+    "author": "Madflows"
+  },
+  {
+    "id": "galaxy-mode",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "editorial",
+    "style": {
+      "zh-CN": "编辑式",
+      "en": "Editorial"
+    },
+    "styleIds": [
+      "editorial"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "日月模式键",
+      "en": "Mode Key"
+    },
+    "description": {
+      "zh-CN": "黑白标签带着月亮和太阳图标切换明暗状态。 原作 @Praashoo7。",
+      "en": "A monochrome label switches between a moon and a sun. By @Praashoo7."
+    },
+    "useCases": {
+      "zh-CN": "适用于选择明暗外观。",
+      "en": "Use for choosing an appearance."
+    },
+    "principle": {
+      "zh-CN": "黑白标签带着月亮和太阳图标切换明暗状态。",
+      "en": "A monochrome label switches between a moon and a sun."
+    },
+    "rules": {
+      "zh-CN": [
+        "让文字和图标同步反映复选框状态。"
+      ],
+      "en": [
+        "Sync the text and icon with the checked state."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「日月模式键」。适用于选择明暗外观。黑白标签带着月亮和太阳图标切换明暗状态。让文字和图标同步反映复选框状态。保留 @Praashoo7 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Mode Key from Uiverse Galaxy. Use for choosing an appearance. A monochrome label switches between a moon and a sun. Sync the text and icon with the checked state. Respect reduced motion, keep assets local and retain the MIT license and credit to @Praashoo7."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「日月模式键」的视觉语言。黑白标签带着月亮和太阳图标切换明暗状态。让文字和图标同步反映复选框状态。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Mode Key. A monochrome label switches between a moon and a sun. Sync the text and icon with the checked state. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "主题",
+        "toggle",
+        "Praashoo7"
+      ],
+      "en": [
+        "toggle",
+        "Praashoo7"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-mode.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/mode/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/mode/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Checkboxes/Praashoo7_cuddly-bat-26.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/Praashoo7/cuddly-bat-26",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Checkboxes/Praashoo7_cuddly-bat-26.html",
+    "author": "Praashoo7"
+  },
+  {
+    "id": "galaxy-menu",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "minimal",
+    "style": {
+      "zh-CN": "中性极简",
+      "en": "Neutral minimal"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "浮雕菜单",
+      "en": "Raised Menu"
+    },
+    "description": {
+      "zh-CN": "三条横线在点击后折叠成交叉图标。 原作 @Jack17432。",
+      "en": "Three strokes fold into a cross on activation. By @Jack17432."
+    },
+    "useCases": {
+      "zh-CN": "适用于展开折叠菜单。",
+      "en": "Use for toggling a menu."
+    },
+    "principle": {
+      "zh-CN": "三条横线在点击后折叠成交叉图标。",
+      "en": "Three strokes fold into a cross on activation."
+    },
+    "rules": {
+      "zh-CN": [
+        "保持按钮面积不变，保留键盘操作。"
+      ],
+      "en": [
+        "Keep a stable target and support keyboard input."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「浮雕菜单」。适用于展开折叠菜单。三条横线在点击后折叠成交叉图标。保持按钮面积不变，保留键盘操作。保留 @Jack17432 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Raised Menu from Uiverse Galaxy. Use for toggling a menu. Three strokes fold into a cross on activation. Keep a stable target and support keyboard input. Respect reduced motion, keep assets local and retain the MIT license and credit to @Jack17432."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「浮雕菜单」的视觉语言。三条横线在点击后折叠成交叉图标。保持按钮面积不变，保留键盘操作。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Raised Menu. Three strokes fold into a cross on activation. Keep a stable target and support keyboard input. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "汉堡菜单",
+        "hamburger",
+        "Jack17432"
+      ],
+      "en": [
+        "hamburger",
+        "Jack17432"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-menu.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/menu/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/menu/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Checkboxes/Jack17432_shaggy-earwig-15.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/Jack17432/shaggy-earwig-15",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Checkboxes/Jack17432_shaggy-earwig-15.html",
+    "author": "Jack17432"
+  },
+  {
+    "id": "galaxy-player",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "圆环播放键",
+      "en": "Playback Ring"
+    },
+    "description": {
+      "zh-CN": "橙色圆环内的播放三角变成一对暂停竖线。 原作 @mobinkakei。",
+      "en": "An orange ring switches between play and pause symbols. By @mobinkakei."
+    },
+    "useCases": {
+      "zh-CN": "适用于切换媒体状态。",
+      "en": "Use for changing playback state."
+    },
+    "principle": {
+      "zh-CN": "橙色圆环内的播放三角变成一对暂停竖线。",
+      "en": "An orange ring switches between play and pause symbols."
+    },
+    "rules": {
+      "zh-CN": [
+        "保留清晰轮廓，示例仅演示状态变化。"
+      ],
+      "en": [
+        "Keep the outline clear and demonstrate state without starting media."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「圆环播放键」。适用于切换媒体状态。橙色圆环内的播放三角变成一对暂停竖线。保留清晰轮廓，示例仅演示状态变化。保留 @mobinkakei 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Playback Ring from Uiverse Galaxy. Use for changing playback state. An orange ring switches between play and pause symbols. Keep the outline clear and demonstrate state without starting media. Respect reduced motion, keep assets local and retain the MIT license and credit to @mobinkakei."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「圆环播放键」的视觉语言。橙色圆环内的播放三角变成一对暂停竖线。保留清晰轮廓，示例仅演示状态变化。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Playback Ring. An orange ring switches between play and pause symbols. Keep the outline clear and demonstrate state without starting media. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "媒体",
+        "pause",
+        "mobinkakei"
+      ],
+      "en": [
+        "pause",
+        "mobinkakei"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-player.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/player/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/player/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Checkboxes/mobinkakei_tender-badger-3.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/mobinkakei/tender-badger-3",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Checkboxes/mobinkakei_tender-badger-3.html",
+    "author": "mobinkakei"
+  },
+  {
+    "id": "galaxy-lever",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "机械拨杆",
+      "en": "Lever Switch"
+    },
+    "description": {
+      "zh-CN": "红色球头沿着金属槽前后拨动。 原作 @njesenberger。",
+      "en": "A red ball handle pivots along a metal slot. By @njesenberger."
+    },
+    "useCases": {
+      "zh-CN": "适用于开关设备。",
+      "en": "Use for toggling a device."
+    },
+    "principle": {
+      "zh-CN": "红色球头沿着金属槽前后拨动。",
+      "en": "A red ball handle pivots along a metal slot."
+    },
+    "rules": {
+      "zh-CN": [
+        "以杆底为轴并保持插槽位置固定。"
+      ],
+      "en": [
+        "Anchor the pivot at the base of the handle."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「机械拨杆」。适用于开关设备。红色球头沿着金属槽前后拨动。以杆底为轴并保持插槽位置固定。保留 @njesenberger 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Lever Switch from Uiverse Galaxy. Use for toggling a device. A red ball handle pivots along a metal slot. Anchor the pivot at the base of the handle. Respect reduced motion, keep assets local and retain the MIT license and credit to @njesenberger."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「机械拨杆」的视觉语言。红色球头沿着金属槽前后拨动。以杆底为轴并保持插槽位置固定。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Lever Switch. A red ball handle pivots along a metal slot. Anchor the pivot at the base of the handle. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "拟物",
+        "toggle",
+        "switch",
+        "njesenberger"
+      ],
+      "en": [
+        "toggle",
+        "switch",
+        "njesenberger"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-lever.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/lever/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/lever/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Toggle-switches/njesenberger_brave-firefox-90.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/njesenberger/brave-firefox-90",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Toggle-switches/njesenberger_brave-firefox-90.html",
+    "author": "njesenberger"
+  },
+  {
+    "id": "galaxy-ivory",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "natural",
+    "style": {
+      "zh-CN": "自然柔和",
+      "en": "Natural"
+    },
+    "styleIds": [
+      "natural"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "象牙滑钮",
+      "en": "Ivory Switch"
+    },
+    "description": {
+      "zh-CN": "浅色滑块在凹槽中移动，露出另一侧的状态字样。 原作 @vikramsinghnegi。",
+      "en": "A pale thumb slides through a recessed track to reveal its state. By @vikramsinghnegi."
+    },
+    "useCases": {
+      "zh-CN": "适用于设置偏好。",
+      "en": "Use for changing a preference."
+    },
+    "principle": {
+      "zh-CN": "浅色滑块在凹槽中移动，露出另一侧的状态字样。",
+      "en": "A pale thumb slides through a recessed track to reveal its state."
+    },
+    "rules": {
+      "zh-CN": [
+        "让状态文字保持在滑块之外。"
+      ],
+      "en": [
+        "Keep the state label outside the thumb."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「象牙滑钮」。适用于设置偏好。浅色滑块在凹槽中移动，露出另一侧的状态字样。让状态文字保持在滑块之外。保留 @vikramsinghnegi 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Ivory Switch from Uiverse Galaxy. Use for changing a preference. A pale thumb slides through a recessed track to reveal its state. Keep the state label outside the thumb. Respect reduced motion, keep assets local and retain the MIT license and credit to @vikramsinghnegi."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「象牙滑钮」的视觉语言。浅色滑块在凹槽中移动，露出另一侧的状态字样。让状态文字保持在滑块之外。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Ivory Switch. A pale thumb slides through a recessed track to reveal its state. Keep the state label outside the thumb. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "拟物",
+        "toggle",
+        "switch",
+        "vikramsinghnegi"
+      ],
+      "en": [
+        "toggle",
+        "switch",
+        "vikramsinghnegi"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-ivory.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/ivory/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/ivory/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Toggle-switches/vikramsinghnegi_sharp-cheetah-12.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/vikramsinghnegi/sharp-cheetah-12",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Toggle-switches/vikramsinghnegi_sharp-cheetah-12.html",
+    "author": "vikramsinghnegi"
+  },
+  {
+    "id": "galaxy-spectrum",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "input",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "光谱滑条",
+      "en": "Spectrum Slider"
+    },
+    "description": {
+      "zh-CN": "彩色渐变轨道上有一枚可拖动的圆形滑块。 原作 @PriyanshuGupta28。",
+      "en": "A circular thumb travels along a spectrum gradient. By @PriyanshuGupta28."
+    },
+    "useCases": {
+      "zh-CN": "适用于调整效果强度。",
+      "en": "Use for adjusting intensity."
+    },
+    "principle": {
+      "zh-CN": "彩色渐变轨道上有一枚可拖动的圆形滑块。",
+      "en": "A circular thumb travels along a spectrum gradient."
+    },
+    "rules": {
+      "zh-CN": [
+        "支持方向键微调和触摸滑动。"
+      ],
+      "en": [
+        "Support arrow keys and touch dragging."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「光谱滑条」。适用于调整效果强度。彩色渐变轨道上有一枚可拖动的圆形滑块。支持方向键微调和触摸滑动。保留 @PriyanshuGupta28 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Spectrum Slider from Uiverse Galaxy. Use for adjusting intensity. A circular thumb travels along a spectrum gradient. Support arrow keys and touch dragging. Respect reduced motion, keep assets local and retain the MIT license and credit to @PriyanshuGupta28."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「光谱滑条」的视觉语言。彩色渐变轨道上有一枚可拖动的圆形滑块。支持方向键微调和触摸滑动。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Spectrum Slider. A circular thumb travels along a spectrum gradient. Support arrow keys and touch dragging. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "范围",
+        "range",
+        "PriyanshuGupta28"
+      ],
+      "en": [
+        "range",
+        "PriyanshuGupta28"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-spectrum.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/spectrum/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/spectrum/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Inputs/PriyanshuGupta28_bright-swan-54.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/PriyanshuGupta28/bright-swan-54",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Inputs/PriyanshuGupta28_bright-swan-54.html",
+    "author": "PriyanshuGupta28"
+  },
+  {
+    "id": "galaxy-ribbon",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "渐变丝带",
+      "en": "Ribbon Loader"
+    },
+    "description": {
+      "zh-CN": "多色线段沿矢量路径划过，留下流动的渐变。 原作 @SelfMadeSystem。",
+      "en": "Colored strokes trace vector paths in a flowing gradient. By @SelfMadeSystem."
+    },
+    "useCases": {
+      "zh-CN": "适用于等待绘制。",
+      "en": "Use for waiting for rendering."
+    },
+    "principle": {
+      "zh-CN": "多色线段沿矢量路径划过，留下流动的渐变。",
+      "en": "Colored strokes trace vector paths in a flowing gradient."
+    },
+    "rules": {
+      "zh-CN": [
+        "通过描边长度和偏移控制运动。"
+      ],
+      "en": [
+        "Animate stroke length and offset together."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「渐变丝带」。适用于等待绘制。多色线段沿矢量路径划过，留下流动的渐变。通过描边长度和偏移控制运动。保留 @SelfMadeSystem 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Ribbon Loader from Uiverse Galaxy. Use for waiting for rendering. Colored strokes trace vector paths in a flowing gradient. Animate stroke length and offset together. Respect reduced motion, keep assets local and retain the MIT license and credit to @SelfMadeSystem."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「渐变丝带」的视觉语言。多色线段沿矢量路径划过，留下流动的渐变。通过描边长度和偏移控制运动。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Ribbon Loader. Colored strokes trace vector paths in a flowing gradient. Animate stroke length and offset together. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "加载",
+        "spinner",
+        "SelfMadeSystem"
+      ],
+      "en": [
+        "spinner",
+        "SelfMadeSystem"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-ribbon.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/ribbon/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/ribbon/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/loaders/SelfMadeSystem_pretty-treefrog-77.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/SelfMadeSystem/pretty-treefrog-77",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/loaders/SelfMadeSystem_pretty-treefrog-77.html",
+    "author": "SelfMadeSystem"
+  },
+  {
+    "id": "galaxy-rainbow",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto"
+    ],
+    "motion": true,
+    "styleId": "natural",
+    "style": {
+      "zh-CN": "自然柔和",
+      "en": "Natural"
+    },
+    "styleIds": [
+      "natural"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "彩虹弧线",
+      "en": "Rainbow Arcs"
+    },
+    "description": {
+      "zh-CN": "五条同心彩色弧线以不同的延迟旋转。 原作 @vk-uiux。",
+      "en": "Five concentric colored arcs turn with staggered delays. By @vk-uiux."
+    },
+    "useCases": {
+      "zh-CN": "适用于等待同步。",
+      "en": "Use for waiting for a sync."
+    },
+    "principle": {
+      "zh-CN": "五条同心彩色弧线以不同的延迟旋转。",
+      "en": "Five concentric colored arcs turn with staggered delays."
+    },
+    "rules": {
+      "zh-CN": [
+        "固定圆心并为每层弧线预留间隔。"
+      ],
+      "en": [
+        "Keep a common center and separate the arcs."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「彩虹弧线」。适用于等待同步。五条同心彩色弧线以不同的延迟旋转。固定圆心并为每层弧线预留间隔。保留 @vk-uiux 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Rainbow Arcs from Uiverse Galaxy. Use for waiting for a sync. Five concentric colored arcs turn with staggered delays. Keep a common center and separate the arcs. Respect reduced motion, keep assets local and retain the MIT license and credit to @vk-uiux."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「彩虹弧线」的视觉语言。五条同心彩色弧线以不同的延迟旋转。固定圆心并为每层弧线预留间隔。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Rainbow Arcs. Five concentric colored arcs turn with staggered delays. Keep a common center and separate the arcs. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "加载",
+        "spinner",
+        "vk-uiux"
+      ],
+      "en": [
+        "spinner",
+        "vk-uiux"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-rainbow.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/rainbow/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/rainbow/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/loaders/vk-uiux_light-vampirebat-28.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/vk-uiux/light-vampirebat-28",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/loaders/vk-uiux_light-vampirebat-28.html",
+    "author": "vk-uiux"
+  },
+  {
+    "id": "galaxy-glass-search",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "search",
+    "categories": [
+      "search"
+    ],
+    "interactions": [
+      "input"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "流光搜索框",
+      "en": "Glass Search"
+    },
+    "description": {
+      "zh-CN": "深色玻璃输入框的边缘在聚焦时出现流动高光。 原作 @seyed-mohsen-mousavi。",
+      "en": "The dark glass field shifts its edge highlight on focus. By @seyed-mohsen-mousavi."
+    },
+    "useCases": {
+      "zh-CN": "适用于输入搜索词。",
+      "en": "Use for entering a search term."
+    },
+    "principle": {
+      "zh-CN": "深色玻璃输入框的边缘在聚焦时出现流动高光。",
+      "en": "The dark glass field shifts its edge highlight on focus."
+    },
+    "rules": {
+      "zh-CN": [
+        "保留左侧图标空间和可见焦点。"
+      ],
+      "en": [
+        "Reserve icon space and a visible focus indicator."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「流光搜索框」。适用于输入搜索词。深色玻璃输入框的边缘在聚焦时出现流动高光。保留左侧图标空间和可见焦点。保留 @seyed-mohsen-mousavi 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Glass Search from Uiverse Galaxy. Use for entering a search term. The dark glass field shifts its edge highlight on focus. Reserve icon space and a visible focus indicator. Respect reduced motion, keep assets local and retain the MIT license and credit to @seyed-mohsen-mousavi."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「流光搜索框」的视觉语言。深色玻璃输入框的边缘在聚焦时出现流动高光。保留左侧图标空间和可见焦点。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Glass Search. The dark glass field shifts its edge highlight on focus. Reserve icon space and a visible focus indicator. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "检索",
+        "search",
+        "seyed-mohsen-mousavi"
+      ],
+      "en": [
+        "search",
+        "seyed-mohsen-mousavi"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-glass-search.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/glass-search/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/glass-search/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Inputs/seyed-mohsen-mousavi_average-elephant-52.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/seyed-mohsen-mousavi/average-elephant-52",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Inputs/seyed-mohsen-mousavi_average-elephant-52.html",
+    "author": "seyed-mohsen-mousavi"
+  },
+  {
+    "id": "galaxy-orbit-key",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "hover",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "轨道按钮",
+      "en": "Orbit Button"
+    },
+    "description": {
+      "zh-CN": "紫色发光轨道绕过按钮的前后两面。 原作 @MuhammadHasann。",
+      "en": "A glowing violet orbit wraps around a button. By @MuhammadHasann."
+    },
+    "useCases": {
+      "zh-CN": "适用于强调主要操作。",
+      "en": "Use for highlighting a main action."
+    },
+    "principle": {
+      "zh-CN": "紫色发光轨道绕过按钮的前后两面。",
+      "en": "A glowing violet orbit wraps around a button."
+    },
+    "rules": {
+      "zh-CN": [
+        "将装饰层隔离在按钮周围，保留文字对比。"
+      ],
+      "en": [
+        "Isolate the orbit around the key and preserve text contrast."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「轨道按钮」。适用于强调主要操作。紫色发光轨道绕过按钮的前后两面。将装饰层隔离在按钮周围，保留文字对比。保留 @MuhammadHasann 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Orbit Button from Uiverse Galaxy. Use for highlighting a main action. A glowing violet orbit wraps around a button. Isolate the orbit around the key and preserve text contrast. Respect reduced motion, keep assets local and retain the MIT license and credit to @MuhammadHasann."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「轨道按钮」的视觉语言。紫色发光轨道绕过按钮的前后两面。将装饰层隔离在按钮周围，保留文字对比。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Orbit Button. A glowing violet orbit wraps around a button. Isolate the orbit around the key and preserve text contrast. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "环绕",
+        "space",
+        "MuhammadHasann"
+      ],
+      "en": [
+        "space",
+        "MuhammadHasann"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-orbit-key.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/orbit-key/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/orbit-key/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Buttons/MuhammadHasann_old-wombat-33.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/MuhammadHasann/old-wombat-33",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/MuhammadHasann_old-wombat-33.html",
+    "author": "MuhammadHasann"
   }
 ]

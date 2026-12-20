@@ -8,6 +8,8 @@ import {
 } from "../preview-covers.js";
 import { resources, resourcePreview } from "../catalog.js";
 import { resourcePresentation } from "../presentation.js";
+import { wallRows } from "../atlas/wall-items.js";
+const wallItems = new Set(wallRows.flat().map((slug) => "galaxy-" + slug));
 const port = 4188;
 const server = spawn(process.execPath, ["scripts/serve.mjs", "--dist"], {
   env: { ...process.env, PORT: String(port) },
@@ -61,6 +63,7 @@ try {
   }
   if (!ready) throw Error("Preview server did not start");
   await mkdir("assets/previews", { recursive: true });
+  const posters = new Map();
   const jobs = resources.filter(
     (r) =>
       !process.argv[2] ||
@@ -137,6 +140,19 @@ try {
               path: png,
               animations: "allow",
             });
+            if (theme === "dark" && wallItems.has(r.id)) {
+              await page.setViewportSize({ width: 380, height: 244 });
+              url.searchParams.set("wall", "1");
+              url.searchParams.set("lang", "en");
+              await page.goto(url.href);
+              await page.evaluate(() => {
+                for (const anim of document.getAnimations()) {
+                  anim.pause();
+                  anim.currentTime = 720;
+                }
+              });
+              posters.set(r.id, (await page.screenshot()).toString("base64"));
+            }
             if (responsiveCovers.has(r.cover)) {
               for (const width of coverWidths) {
                 const webp = await page.evaluate(
@@ -171,6 +187,26 @@ try {
       await page.close();
     }),
   );
+  // A single sheet keeps the first visit independent of the number of cards.
+  if (posters.size === wallItems.size) {
+    const page = await browser.newPage();
+    const sheet = await page.evaluate(async (rows) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = rows[0].length * 380;
+      canvas.height = rows.length * 244;
+      for (const [y, row] of rows.entries()) {
+        for (const [x, data] of row.entries()) {
+          const image = new Image();
+          image.src = "data:image/png;base64," + data;
+          await image.decode();
+          canvas.getContext("2d").drawImage(image, x * 380, y * 244);
+        }
+      }
+      return canvas.toDataURL("image/webp", 0.91).split(",")[1];
+    }, wallRows.map((row) => row.map((slug) => posters.get("galaxy-" + slug))));
+    await mkdir("assets/home", { recursive: true });
+    await writeFile("assets/home/galaxy.webp", Buffer.from(sheet, "base64"));
+  }
 } finally {
   await browser.close();
   server.kill();

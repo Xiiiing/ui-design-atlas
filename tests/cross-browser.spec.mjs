@@ -6,7 +6,7 @@ test("Phone gallery shows component cards and runs a trial within its preview", 
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("#home?lang=zh-CN");
-  await expect(page.locator(".home-trials a")).toHaveCount(3);
+  await expect(page.locator(".home-trials .wall-demo")).toHaveCount(24);
   await page.getByRole("searchbox", { name: "搜索组件" }).press("Enter");
   await expect(page.locator(".component-row")).toHaveCount(12);
   await page.evaluate(() => document.fonts.ready);

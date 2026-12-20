@@ -5,6 +5,8 @@
 const motionPreviews = new Set([
   "galaxy-typewriter",
   "galaxy-cubes",
+  "galaxy-ribbon",
+  "galaxy-rainbow",
   "galaxy-beacon",
   "magicui-animated-list",
   "magicui-blur-fade",

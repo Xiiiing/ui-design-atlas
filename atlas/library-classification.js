@@ -28,6 +28,9 @@ export const componentKinds = {
 
 /** @type {Record<string, string>} */
 const kindOverrides = {
+  "galaxy-mode": "switches",
+  "galaxy-lever": "switches",
+  "galaxy-ivory": "switches",
   "galaxy-sky-switch": "switches",
   "ui-moments-bloom-toggle": "switches",
   "ui-moments-bell-toggle": "switches",

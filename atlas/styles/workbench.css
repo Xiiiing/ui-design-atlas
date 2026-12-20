@@ -20,6 +20,21 @@
   font: var(--display-weight) clamp(17px, 1.6vw, 22px) / 1.15 var(--display-font);
 }
 
+.component-order {
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 4px;
+}
+@media (max-width: 480px) {
+  .component-group-header { gap: 6px; flex-wrap: wrap; }
+  .component-order { font-size: 12px; max-width: 104px; }
+}
+
 .component-results-count {
   color: var(--muted-text);
   font-size: 13px;
@@ -342,15 +357,13 @@
 [data-theme="dark"] [data-poster="ui-moments-bloom-toggle"] {
   --pattern: radial-gradient(#cbff7033 1px, transparent 1.4px) center / 16px 16px;
 }
-[data-theme="dark"] .home-trials a { color: white; }
 .component-trial[data-direct] .component-trial-stage[data-state="loading"] {
   visibility: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .home-trials img, .component-cover img {
+  .component-cover img {
     transition: scale 350ms cubic-bezier(.2,.7,.3,1);
   }
-  .home-trials a:is(:hover,:focus-visible) img { scale: calc(var(--zoom) * 1.08); }
   .component-row:is(:hover,:focus-visible) img { scale: 1.08; }
 }
 [data-poster^="galaxy-"] .component-cover img { object-fit: cover; }

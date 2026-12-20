@@ -1,0 +1,33 @@
+// Each live demo and its static cover use the same 380 × 244 stage.
+export const wallRows = [
+  [
+    "sky-switch",
+    "generate",
+    "folder",
+    "ivory",
+    "saturn",
+    "download",
+    "synthwave",
+    "rainbow",
+  ],
+  [
+    "glass-search",
+    "play-key",
+    "tilt-arrow",
+    "typewriter",
+    "shortcut",
+    "menu",
+    "next",
+    "mode",
+  ],
+  [
+    "launch",
+    "player",
+    "candy",
+    "lever",
+    "ribbon",
+    "orbit-key",
+    "spectrum",
+    "beacon",
+  ],
+];

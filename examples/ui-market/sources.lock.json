@@ -906,6 +906,106 @@
           "upstream": "Patterns/csemszepp_old-hound-37.html",
           "original": "public/galaxy/upstream/Patterns/csemszepp_old-hound-37.html",
           "sha256": "0c37f3a0da99d508c329db5c778d0405f8b37dcb03575e5bc528f0a806611c10"
+        },
+        {
+          "upstream": "Buttons/AlimurtuzaCodes_average-liger-0.html",
+          "original": "public/galaxy/upstream/Buttons/AlimurtuzaCodes_average-liger-0.html",
+          "sha256": "fb45f5b95c2b6c4a3719f9df9ebdf75e0800faa652ca1e22c71286f030d3479b"
+        },
+        {
+          "upstream": "Buttons/nhfiz_unlucky-pug-80.html",
+          "original": "public/galaxy/upstream/Buttons/nhfiz_unlucky-pug-80.html",
+          "sha256": "d7363c3f6e45b4f44f328e38a66282331da19b56050695986afd0cc62c76a85a"
+        },
+        {
+          "upstream": "Buttons/elijahgummer_proud-goat-69.html",
+          "original": "public/galaxy/upstream/Buttons/elijahgummer_proud-goat-69.html",
+          "sha256": "edd010989a0064a2fdbd2889c8463513aa437fa8108ec31f38b1a2cd7fd7ee9e"
+        },
+        {
+          "upstream": "Buttons/Wasim-Rana_lazy-fish-83.html",
+          "original": "public/galaxy/upstream/Buttons/Wasim-Rana_lazy-fish-83.html",
+          "sha256": "31078463dba1bc5590cfbb7a45e8b1eb43d3626afac56d0788ed93a2bc432f64"
+        },
+        {
+          "upstream": "Buttons/Lakshay-art_chilly-goat-78.html",
+          "original": "public/galaxy/upstream/Buttons/Lakshay-art_chilly-goat-78.html",
+          "sha256": "710d9661466ada1279e7c2143c3db7d99630cd5b14393eca1cfbeddffbf54576"
+        },
+        {
+          "upstream": "Buttons/SelfMadeSystem_tough-fireant-47.html",
+          "original": "public/galaxy/upstream/Buttons/SelfMadeSystem_tough-fireant-47.html",
+          "sha256": "a166dddef516ca75fe565cca63b74ae8fdacffa7b2372722d1c08cc16c47f006"
+        },
+        {
+          "upstream": "Buttons/Li-Deheng_shy-moth-10.html",
+          "original": "public/galaxy/upstream/Buttons/Li-Deheng_shy-moth-10.html",
+          "sha256": "ca664edaafaba516ad009563ad5bb16a3ee3ce8436a5990d45cfd849e4217bbe"
+        },
+        {
+          "upstream": "Buttons/guilhermeyohan_wet-pug-5.html",
+          "original": "public/galaxy/upstream/Buttons/guilhermeyohan_wet-pug-5.html",
+          "sha256": "07f00f90199440ee20fc8bff34afed9bdd3175437e8726a3337b38364c6d8c8f"
+        },
+        {
+          "upstream": "Buttons/vinodjangid07_evil-chicken-13.html",
+          "original": "public/galaxy/upstream/Buttons/vinodjangid07_evil-chicken-13.html",
+          "sha256": "53a494e330bfa3d4dee05d0efeb5f05f47bbe74ed322107dc6589c29598224bb"
+        },
+        {
+          "upstream": "Buttons/Madflows_terrible-catfish-72.html",
+          "original": "public/galaxy/upstream/Buttons/Madflows_terrible-catfish-72.html",
+          "sha256": "a9e961ed6479d60186722f9e0f80eb1da11a6a9ae22175b09653250a5a52b464"
+        },
+        {
+          "upstream": "Checkboxes/Praashoo7_cuddly-bat-26.html",
+          "original": "public/galaxy/upstream/Checkboxes/Praashoo7_cuddly-bat-26.html",
+          "sha256": "4f29898e352846a2942fd8612fbabb3a14efd5134ccb7c03f8ce1ccf419dd81a"
+        },
+        {
+          "upstream": "Checkboxes/Jack17432_shaggy-earwig-15.html",
+          "original": "public/galaxy/upstream/Checkboxes/Jack17432_shaggy-earwig-15.html",
+          "sha256": "a79cf0cfc0d3f097cbfd6bb9742e3f24f1c1b0981303ab19da3770d7972b08dd"
+        },
+        {
+          "upstream": "Checkboxes/mobinkakei_tender-badger-3.html",
+          "original": "public/galaxy/upstream/Checkboxes/mobinkakei_tender-badger-3.html",
+          "sha256": "bd295d2f7dd672d8c19b458dcc679788c820563f8d50dab81b72eb03ef7bdfc7"
+        },
+        {
+          "upstream": "Toggle-switches/njesenberger_brave-firefox-90.html",
+          "original": "public/galaxy/upstream/Toggle-switches/njesenberger_brave-firefox-90.html",
+          "sha256": "2675d6b2bf6472ca183ff01db0567f92e1df8f43d57905631145d5decd4e916c"
+        },
+        {
+          "upstream": "Toggle-switches/vikramsinghnegi_sharp-cheetah-12.html",
+          "original": "public/galaxy/upstream/Toggle-switches/vikramsinghnegi_sharp-cheetah-12.html",
+          "sha256": "da25f9fd7d3396a83473e444084d3aab69f9519cf610454aba9bd3e46edb0b2d"
+        },
+        {
+          "upstream": "Inputs/PriyanshuGupta28_bright-swan-54.html",
+          "original": "public/galaxy/upstream/Inputs/PriyanshuGupta28_bright-swan-54.html",
+          "sha256": "e75b9cb0fe50744d0e0a88b8bf9006275bf2e3524dc43987a3749e6ec49a1c27"
+        },
+        {
+          "upstream": "loaders/SelfMadeSystem_pretty-treefrog-77.html",
+          "original": "public/galaxy/upstream/loaders/SelfMadeSystem_pretty-treefrog-77.html",
+          "sha256": "742c6f329780da6b666ae5a783d088a94218ba8211aef836a3c8de438bb9a70f"
+        },
+        {
+          "upstream": "loaders/vk-uiux_light-vampirebat-28.html",
+          "original": "public/galaxy/upstream/loaders/vk-uiux_light-vampirebat-28.html",
+          "sha256": "3df7bbf27ad099a0fa734d22031c483e9e76f2eb19df21cab34f3a2ecf2139bb"
+        },
+        {
+          "upstream": "Inputs/seyed-mohsen-mousavi_average-elephant-52.html",
+          "original": "public/galaxy/upstream/Inputs/seyed-mohsen-mousavi_average-elephant-52.html",
+          "sha256": "ea59c10e7da2bccbcff4da603ba25d100116ff462890c5890053b1d79be55fa2"
+        },
+        {
+          "upstream": "Buttons/MuhammadHasann_old-wombat-33.html",
+          "original": "public/galaxy/upstream/Buttons/MuhammadHasann_old-wombat-33.html",
+          "sha256": "f2bfc8ae563c3c258191b4ff29d154af4929104a8aaa96494461f388c936dbb6"
         }
       ]
     }

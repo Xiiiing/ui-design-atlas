@@ -49,7 +49,7 @@ test("Home sections enter with the scroll and retain focus and reduced-motion be
   await page.evaluate(() => { document.documentElement.style.scrollSnapType = "none"; });
   await page.evaluate(() => document.fonts.ready);
   const hero = page.locator('[data-home-panel="intro"]');
-  const carousel = hero.locator(".home-hero-carousel");
+  const carousel = hero.locator(".home-trials");
   const heading = page.locator(".home-cases-heading");
   const featured = page.locator(".home-components li").first();
   const opacity = (node) =>
@@ -159,7 +159,7 @@ test("The home index selects a case and featured components open ready to try", 
 }, info) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("#home?lang=en");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Interface Design Atlas");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Discover design ideas\s*for better interfaces/);
   const hero = page.getByRole("region", { name: "Featured mobile screens" });
   await expect(hero.locator("img:visible")).toHaveCount(5);
   await expect(hero.locator("[data-hero-slide]")).toHaveCount(6);
@@ -233,6 +233,10 @@ test("The phone carousel rotates, pauses on hover and hands control to the keybo
   await page.goto("#home?lang=en");
   const hero = page.getByRole("region", { name: "Featured mobile screens" });
   const active = hero.locator('[data-position="current"]');
+  await page.locator('[data-home-panel="cases"]').evaluate((el) =>
+    el.scrollIntoView({ behavior: "instant", block: "start" }),
+  );
+  await expect(hero).toBeInViewport({ ratio: 0.8 });
   await expect(hero.getByRole("button", { name: "Pause carousel" })).toBeVisible();
   await expect(active).toHaveAttribute("data-case-page", "chat");
   await page.clock.runFor(6501);
@@ -268,14 +272,13 @@ test("The carousel resumes autoplay when its stage returns to the viewport", asy
   const active = hero.locator('[data-position="current"]');
   await expect(active).toHaveAttribute("data-case-page", "chat");
 
-  await page.locator('[data-home-panel="cases"]').evaluate((el) =>
-    el.scrollIntoView({ behavior: "instant", block: "start" }),
-  );
   await expect(hero).not.toBeInViewport({ ratio: 0.15 });
   await page.clock.runFor(14000);
   await expect(active).toHaveAttribute("data-case-page", "chat");
 
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await page.locator('[data-home-panel="cases"]').evaluate((el) =>
+    el.scrollIntoView({ behavior: "instant", block: "start" }),
+  );
   await expect(hero).toBeInViewport({ ratio: 0.8 });
   await page.clock.runFor(6800);
   await expect(active).toHaveAttribute("data-case-page", "review");
@@ -293,6 +296,7 @@ test("Swiping the phone carousel at 320px changes screens without opening a case
     await expect(hero.locator("img:visible")).toHaveCount(3);
     await expect(hero.locator("button[data-hero-index]")).toHaveCount(6);
     await expect(hero.getByRole("button", { name: "播放轮播" })).toBeVisible();
+    await active.scrollIntoViewIfNeeded();
     const box = await active.boundingBox();
     const x = box.x + box.width * 0.7;
     const y = box.y + box.height * 0.4;

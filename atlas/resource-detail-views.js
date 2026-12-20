@@ -31,7 +31,7 @@ export function createResourceDetails({ appState, t, href, l }) {
       ? `<section class="detail-section"><h3>${t("适用场景", "Use cases")}</h3><p>${esc(useCase)}</p></section>`
       : "";
     const linked = guidanceForResource(key(r));
-    const linkedHTML = linked.length
+    const linkedHTML = linked.length || r.sourceId === "galaxy"
       ? `<section class="detail-section related-guidance"><h3>${t("相关设计指导", "Related guidance")}</h3>${linked.map((g) => `<a class="text-link" href="${href("guidance", g.id)}">${esc(l(g.name))}${icon("arrow-up-right")}</a>`).join("")}<a class="button" href="${href("compose", "", { reference: key(r) })}">${t("加入提示词组合", "Use in a prompt")}</a></section>`
       : "";
     const notes = principle || rules ? `<section class="detail-section"><h3>${t("设计解读 · 本站整理", "Design notes · Atlas interpretation")}</h3>${principle ? `<p>${esc(l(principle))}</p>` : ""}${

@@ -30,9 +30,9 @@ test("Home search and quick trials open the right component on a phone", async (
 
   const links = page
     .getByRole("navigation", { name: "快速试用" })
-    .getByRole("link");
-  await expect(links).toHaveCount(3);
-  for (const link of await links.all()) {
+    .locator(".wall-demo");
+  await expect(links).toHaveCount(24);
+  for (const link of [links.nth(0), links.nth(8), links.nth(16)]) {
     await expect(link).toBeInViewport({ ratio: 0.95 });
     const id = new URLSearchParams(
       (await link.getAttribute("href")).split("?")[1],

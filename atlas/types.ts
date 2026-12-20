@@ -19,6 +19,7 @@ export interface Resource {
   sourceId: string;
   libraryIds: string[];
   libraryVersions?: Record<string, string>;
+  author?: string;
   tags?: Localized<string[]>;
   cover: string;
   category: Category;

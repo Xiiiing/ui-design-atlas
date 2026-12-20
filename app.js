@@ -81,6 +81,7 @@ function renderHome() {
     .then(({ mountHome }) => {
       if (serial !== guidanceSerial) return;
       disposeHome = mountHome(main, {
+        favorites: appState.favorites,
         href,
         l,
         t,
