@@ -118,3 +118,20 @@ were written by UI Design Atlas. They use these upstream packages:
 
 The corresponding licenses are included in `licenses/`. npm package
 versions and integrity hashes are recorded in `package-lock.json`.
+
+## Uiverse Galaxy
+
+[Galaxy snapshot adbd2ad](https://github.com/uiverse-io/galaxy/tree/adbd2adde0a299a3956ea288fb444ec01891ca41) · Copyright (c) 2023 Uiverse.io · [MIT](licenses/galaxy-LICENSE)
+
+| Atlas demo | Original contributor and work |
+| --- | --- |
+| Day & Night | [rishichawda](https://uiverse.io/rishichawda/fluffy-robin-48) |
+| Synthwave | [StealthWorm](https://uiverse.io/StealthWorm/polite-mole-15) |
+| Typewriter | [Nawsome](https://uiverse.io/Nawsome/kind-mole-87) |
+| Bold Username | [0xnihilism](https://uiverse.io/0xnihilism/wise-lizard-57) |
+| Tilt Card | [htwarriors108](https://uiverse.io/htwarriors108/proud-fish-6) |
+| Cube Pulse | [gsperandio](https://uiverse.io/gsperandio/shaggy-kangaroo-12) |
+| Amber Beacon | [Juanes200122](https://uiverse.io/Juanes200122/great-starfish-26) |
+| Mosaic Tiles | [csemszepp](https://uiverse.io/csemszepp/old-hound-37) |
+
+The original HTML and CSS snippets, including the design inspiration note on Day & Night, are preserved in `public/galaxy/upstream/`. Atlas wraps them for standalone use and adds responsive sizing, keyboard controls, localized labels, motion controls and theme support. Each component ZIP includes the original snippet and license.

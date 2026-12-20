@@ -28,6 +28,22 @@ export const types = {
 export const coverURL = (cover, theme) =>
   theme === "dark" ? cover.replace(/\.png$/, "-dark.png") : cover;
 
+/** @param {HTMLElement} container */
+export function observeCovers(container) {
+  // Native lazy loading fetches the next several screens even on a phone.
+  const covers = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || !target.isConnected || !(target instanceof HTMLImageElement)) continue;
+      const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      target.src = coverURL(target.dataset.cover || "", theme);
+      target.removeAttribute("data-deferred");
+      covers.unobserve(target);
+    }
+  }, { rootMargin: "240px" });
+  for (const image of all("img[data-deferred]", container)) covers.observe(image);
+  return covers;
+}
+
 export { validFavorite } from "./favorite-data.js";
 
 /** @param {import("./types").BaseDependencies & {syncNavigation:()=>void;shellTheme:()=>import("./types").Theme}} dependencies */

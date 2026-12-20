@@ -353,3 +353,4 @@
   .home-trials a:is(:hover,:focus-visible) img { scale: calc(var(--zoom) * 1.08); }
   .component-row:is(:hover,:focus-visible) img { scale: 1.08; }
 }
+[data-poster^="galaxy-"] .component-cover img { object-fit: cover; }

@@ -207,13 +207,15 @@ for (const [id, source] of Object.entries(sourceLock.sources)) {
   }
 }
 console.log("Verified pinned upstream snapshots and SHA-256 checksums.");
-const momentsEntries = spawnSync(
-  process.execPath,
-  [fileURLToPath(new URL("scripts/sync-ui-moments.mjs", base)), "--check"],
-  { encoding: "utf8" },
-);
-assert.equal(momentsEntries.status, 0, momentsEntries.stderr);
-console.log(momentsEntries.stdout.trim());
+for (const script of ["sync-ui-moments.mjs", "sync-galaxy.mjs"]) {
+  const entries = spawnSync(
+    process.execPath,
+    [fileURLToPath(new URL("scripts/" + script, base)), "--check"],
+    { encoding: "utf8" },
+  );
+  assert.equal(entries.status, 0, entries.stderr);
+  if (entries.stdout.trim()) console.log(entries.stdout.trim());
+}
 
 const shellSources = JSON.parse(
   await readFile(new URL("vendor/yingxu-ui/sources.lock.json", base), "utf8"),

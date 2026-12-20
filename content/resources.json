@@ -13436,5 +13436,759 @@
     ],
     "originalUrl": "https://github.com/Xiiiing/ui-design-atlas",
     "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/63820f2fa971152e86efc09581726ecc3159dec6/examples/ui-market/src/demos/atlas/pattern-gradient.tsx"
+  },
+  {
+    "id": "galaxy-sky-switch",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "natural",
+    "style": {
+      "zh-CN": "自然柔和",
+      "en": "Natural"
+    },
+    "styleIds": [
+      "natural"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "昼夜开关",
+      "en": "Day & Night"
+    },
+    "description": {
+      "zh-CN": "拨动开关，云朵和太阳让位给星星与月亮。 原作 @rishichawda。",
+      "en": "Slide the sun past the clouds to reveal a moonlit sky. By @rishichawda."
+    },
+    "useCases": {
+      "zh-CN": "用于切换日间和夜间阅读模式。",
+      "en": "Switch between day and night reading modes."
+    },
+    "principle": {
+      "zh-CN": "拨动开关，云朵和太阳让位给星星与月亮。",
+      "en": "Slide the sun past the clouds to reveal a moonlit sky."
+    },
+    "rules": {
+      "zh-CN": [
+        "用同一个复选框驱动滑块位移和两组图形的淡入淡出，保留空格键操作。"
+      ],
+      "en": [
+        "Drive the thumb and both sky layers from a single checkbox. Keep Space activation."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「昼夜开关」。用于切换日间和夜间阅读模式。拨动开关，云朵和太阳让位给星星与月亮。用同一个复选框驱动滑块位移和两组图形的淡入淡出，保留空格键操作。保留 @rishichawda 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Day & Night from Uiverse Galaxy. Switch between day and night reading modes. Slide the sun past the clouds to reveal a moonlit sky. Drive the thumb and both sky layers from a single checkbox. Keep Space activation. Respect reduced motion, keep assets local and retain the MIT license and credit to @rishichawda."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「昼夜开关」的视觉语言。拨动开关，云朵和太阳让位给星星与月亮。用同一个复选框驱动滑块位移和两组图形的淡入淡出，保留空格键操作。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Day & Night. Slide the sun past the clouds to reveal a moonlit sky. Drive the thumb and both sky layers from a single checkbox. Keep Space activation. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "主题",
+        "天空",
+        "星月",
+        "rishichawda"
+      ],
+      "en": [
+        "theme",
+        "sky",
+        "toggle",
+        "switch",
+        "rishichawda"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-sky-switch.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/sky-switch/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/sky-switch/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Toggle-switches/rishichawda_fluffy-robin-48.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/rishichawda/fluffy-robin-48",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Toggle-switches/rishichawda_fluffy-robin-48.html"
+  },
+  {
+    "id": "galaxy-synthwave",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "hover",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "霓虹按钮",
+      "en": "Synthwave"
+    },
+    "description": {
+      "zh-CN": "金属字悬在粉紫色透视网格上，聚焦时灯光亮起。 原作 @StealthWorm。",
+      "en": "Chrome lettering lights up over a receding violet grid on focus. By @StealthWorm."
+    },
+    "useCases": {
+      "zh-CN": "用于音乐播放器或复古活动页的主入口。",
+      "en": "Highlight the main action on a music or retro event page."
+    },
+    "principle": {
+      "zh-CN": "金属字悬在粉紫色透视网格上，聚焦时灯光亮起。",
+      "en": "Chrome lettering lights up over a receding violet grid on focus."
+    },
+    "rules": {
+      "zh-CN": [
+        "把网格裁切到圆角内，外发光留在边缘，离开或失焦后停止循环。"
+      ],
+      "en": [
+        "Clip the grid inside the rounded corners and keep the glow outside. Stop the loop when idle."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「霓虹按钮」。用于音乐播放器或复古活动页的主入口。金属字悬在粉紫色透视网格上，聚焦时灯光亮起。把网格裁切到圆角内，外发光留在边缘，离开或失焦后停止循环。保留 @StealthWorm 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Synthwave from Uiverse Galaxy. Highlight the main action on a music or retro event page. Chrome lettering lights up over a receding violet grid on focus. Clip the grid inside the rounded corners and keep the glow outside. Stop the loop when idle. Respect reduced motion, keep assets local and retain the MIT license and credit to @StealthWorm."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「霓虹按钮」的视觉语言。金属字悬在粉紫色透视网格上，聚焦时灯光亮起。把网格裁切到圆角内，外发光留在边缘，离开或失焦后停止循环。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Synthwave. Chrome lettering lights up over a receding violet grid on focus. Clip the grid inside the rounded corners and keep the glow outside. Stop the loop when idle. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "合成波",
+        "复古",
+        "发光",
+        "StealthWorm"
+      ],
+      "en": [
+        "neon",
+        "retro",
+        "glow",
+        "StealthWorm"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-synthwave.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/synthwave/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/synthwave/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Buttons/StealthWorm_polite-mole-15.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/StealthWorm/polite-mole-15",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/StealthWorm_polite-mole-15.html"
+  },
+  {
+    "id": "galaxy-typewriter",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto"
+    ],
+    "motion": true,
+    "styleId": "editorial",
+    "style": {
+      "zh-CN": "编辑式",
+      "en": "Editorial"
+    },
+    "styleIds": [
+      "editorial"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "打字机",
+      "en": "Typewriter"
+    },
+    "description": {
+      "zh-CN": "蓝色打字机逐键敲击，纸张上移，滑架回到行首。 原作 @Nawsome。",
+      "en": "A blue typewriter taps out a line, feeds the paper and returns the carriage. By @Nawsome."
+    },
+    "useCases": {
+      "zh-CN": "在生成文稿或导出文本时提示等待。",
+      "en": "Show activity while composing a draft or exporting text."
+    },
+    "principle": {
+      "zh-CN": "蓝色打字机逐键敲击，纸张上移，滑架回到行首。",
+      "en": "A blue typewriter taps out a line, feeds the paper and returns the carriage."
+    },
+    "rules": {
+      "zh-CN": [
+        "共用一个循环时长，让滑架回位、进纸与按键同步。没有实际进度时省去百分比。"
+      ],
+      "en": [
+        "Use one timing cycle for keys, paper and carriage. Omit percentages when progress is unknown."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「打字机」。在生成文稿或导出文本时提示等待。蓝色打字机逐键敲击，纸张上移，滑架回到行首。共用一个循环时长，让滑架回位、进纸与按键同步。没有实际进度时省去百分比。保留 @Nawsome 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Typewriter from Uiverse Galaxy. Show activity while composing a draft or exporting text. A blue typewriter taps out a line, feeds the paper and returns the carriage. Use one timing cycle for keys, paper and carriage. Omit percentages when progress is unknown. Respect reduced motion, keep assets local and retain the MIT license and credit to @Nawsome."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「打字机」的视觉语言。蓝色打字机逐键敲击，纸张上移，滑架回到行首。共用一个循环时长，让滑架回位、进纸与按键同步。没有实际进度时省去百分比。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Typewriter. A blue typewriter taps out a line, feeds the paper and returns the carriage. Use one timing cycle for keys, paper and carriage. Omit percentages when progress is unknown. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "等待",
+        "加载",
+        "写作",
+        "Nawsome"
+      ],
+      "en": [
+        "writing",
+        "loading",
+        "keyboard",
+        "Nawsome"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-typewriter.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/typewriter/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/typewriter/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/loaders/Nawsome_kind-mole-87.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/Nawsome/kind-mole-87",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/loaders/Nawsome_kind-mole-87.html"
+  },
+  {
+    "id": "galaxy-username",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "input",
+      "hover"
+    ],
+    "motion": true,
+    "styleId": "editorial",
+    "style": {
+      "zh-CN": "编辑式",
+      "en": "Editorial"
+    },
+    "styleIds": [
+      "editorial"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "硬边输入框",
+      "en": "Bold Username"
+    },
+    "description": {
+      "zh-CN": "黄色姓名签压在粗黑边框上，输入时文本框向前抬起。 原作 @0xnihilism。",
+      "en": "A yellow name tag overlaps a heavy black border. The text field lifts on focus. By @0xnihilism."
+    },
+    "useCases": {
+      "zh-CN": "用于个人资料编辑或注册昵称输入。",
+      "en": "Edit a display name on a profile or signup form."
+    },
+    "principle": {
+      "zh-CN": "黄色姓名签压在粗黑边框上，输入时文本框向前抬起。",
+      "en": "A yellow name tag overlaps a heavy black border. The text field lifts on focus."
+    },
+    "rules": {
+      "zh-CN": [
+        "保留可见标签，点击头像也能定位输入框。给偏移阴影留出空间，避免遮住相邻字段。"
+      ],
+      "en": [
+        "Keep the label visible and focus the input from the avatar. Reserve space for the offset shadow."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「硬边输入框」。用于个人资料编辑或注册昵称输入。黄色姓名签压在粗黑边框上，输入时文本框向前抬起。保留可见标签，点击头像也能定位输入框。给偏移阴影留出空间，避免遮住相邻字段。保留 @0xnihilism 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Bold Username from Uiverse Galaxy. Edit a display name on a profile or signup form. A yellow name tag overlaps a heavy black border. The text field lifts on focus. Keep the label visible and focus the input from the avatar. Reserve space for the offset shadow. Respect reduced motion, keep assets local and retain the MIT license and credit to @0xnihilism."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「硬边输入框」的视觉语言。黄色姓名签压在粗黑边框上，输入时文本框向前抬起。保留可见标签，点击头像也能定位输入框。给偏移阴影留出空间，避免遮住相邻字段。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Bold Username. A yellow name tag overlaps a heavy black border. The text field lifts on focus. Keep the label visible and focus the input from the avatar. Reserve space for the offset shadow. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "粗野主义",
+        "用户名",
+        "表单",
+        "0xnihilism"
+      ],
+      "en": [
+        "brutalism",
+        "input",
+        "profile",
+        "0xnihilism"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-username.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/username/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/username/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Inputs/0xnihilism_wise-lizard-57.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/0xnihilism/wise-lizard-57",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Inputs/0xnihilism_wise-lizard-57.html"
+  },
+  {
+    "id": "galaxy-tilt-card",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "cards",
+    "categories": [
+      "cards"
+    ],
+    "interactions": [
+      "hover",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "悬浮光卡",
+      "en": "Tilt Card"
+    },
+    "description": {
+      "zh-CN": "倾斜的渐变光卡在悬停时立起，按下时轻微回弹。 原作 @htwarriors108。",
+      "en": "A tilted panel with a gradient rim stands upright on hover and shifts on press. By @htwarriors108."
+    },
+    "useCases": {
+      "zh-CN": "用于可选的封面或游戏道具卡片。",
+      "en": "Show a selectable cover or item card."
+    },
+    "principle": {
+      "zh-CN": "倾斜的渐变光卡在悬停时立起，按下时轻微回弹。",
+      "en": "A tilted panel with a gradient rim stands upright on hover and shifts on press."
+    },
+    "rules": {
+      "zh-CN": [
+        "让平面内容和发光边缘同步旋转，键盘聚焦时也能正面阅读卡片。"
+      ],
+      "en": [
+        "Rotate the content and glowing rim together. Make the card face forward on keyboard focus."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「悬浮光卡」。用于可选的封面或游戏道具卡片。倾斜的渐变光卡在悬停时立起，按下时轻微回弹。让平面内容和发光边缘同步旋转，键盘聚焦时也能正面阅读卡片。保留 @htwarriors108 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Tilt Card from Uiverse Galaxy. Show a selectable cover or item card. A tilted panel with a gradient rim stands upright on hover and shifts on press. Rotate the content and glowing rim together. Make the card face forward on keyboard focus. Respect reduced motion, keep assets local and retain the MIT license and credit to @htwarriors108."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「悬浮光卡」的视觉语言。倾斜的渐变光卡在悬停时立起，按下时轻微回弹。让平面内容和发光边缘同步旋转，键盘聚焦时也能正面阅读卡片。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Tilt Card. A tilted panel with a gradient rim stands upright on hover and shifts on press. Rotate the content and glowing rim together. Make the card face forward on keyboard focus. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "透视",
+        "立体",
+        "卡片",
+        "htwarriors108"
+      ],
+      "en": [
+        "perspective",
+        "3D",
+        "neon",
+        "htwarriors108"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-tilt-card.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/tilt-card/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/tilt-card/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Cards/htwarriors108_proud-fish-6.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/htwarriors108/proud-fish-6",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Cards/htwarriors108_proud-fish-6.html"
+  },
+  {
+    "id": "galaxy-cubes",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "方块节拍",
+      "en": "Cube Pulse"
+    },
+    "description": {
+      "zh-CN": "六块暖色立方体依次收缩和展开，组成一束流动的光柱。 原作 @gsperandio。",
+      "en": "Six warm cubes shrink and expand in sequence to form a pulsing column. By @gsperandio."
+    },
+    "useCases": {
+      "zh-CN": "用于队列处理或多阶段任务的等待提示。",
+      "en": "Show an active queue or a multi-stage operation."
+    },
+    "principle": {
+      "zh-CN": "六块暖色立方体依次收缩和展开，组成一束流动的光柱。",
+      "en": "Six warm cubes shrink and expand in sequence to form a pulsing column."
+    },
+    "rules": {
+      "zh-CN": [
+        "固定等距视角，在相邻方块间错开缩放时间，保持整体占位不变。"
+      ],
+      "en": [
+        "Keep a fixed isometric view and stagger the scaling of adjacent cubes without changing layout."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「方块节拍」。用于队列处理或多阶段任务的等待提示。六块暖色立方体依次收缩和展开，组成一束流动的光柱。固定等距视角，在相邻方块间错开缩放时间，保持整体占位不变。保留 @gsperandio 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Cube Pulse from Uiverse Galaxy. Show an active queue or a multi-stage operation. Six warm cubes shrink and expand in sequence to form a pulsing column. Keep a fixed isometric view and stagger the scaling of adjacent cubes without changing layout. Respect reduced motion, keep assets local and retain the MIT license and credit to @gsperandio."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「方块节拍」的视觉语言。六块暖色立方体依次收缩和展开，组成一束流动的光柱。固定等距视角，在相邻方块间错开缩放时间，保持整体占位不变。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Cube Pulse. Six warm cubes shrink and expand in sequence to form a pulsing column. Keep a fixed isometric view and stagger the scaling of adjacent cubes without changing layout. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "加载",
+        "立体",
+        "方块",
+        "gsperandio"
+      ],
+      "en": [
+        "isometric",
+        "cube",
+        "loading",
+        "gsperandio"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-cubes.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/cubes/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/cubes/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/loaders/gsperandio_shaggy-kangaroo-12.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/gsperandio/shaggy-kangaroo-12",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/loaders/gsperandio_shaggy-kangaroo-12.html"
+  },
+  {
+    "id": "galaxy-beacon",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "琥珀信标",
+      "en": "Amber Beacon"
+    },
+    "description": {
+      "zh-CN": "金色粒子从深色方台升起，底部两层轮廓依次浮动。 原作 @Juanes200122。",
+      "en": "Gold particles rise from a dark pedestal as two outlines float beneath it. By @Juanes200122."
+    },
+    "useCases": {
+      "zh-CN": "在建立连接或同步数据时显示持续活动。",
+      "en": "Indicate activity while connecting or syncing data."
+    },
+    "principle": {
+      "zh-CN": "金色粒子从深色方台升起，底部两层轮廓依次浮动。",
+      "en": "Gold particles rise from a dark pedestal as two outlines float beneath it."
+    },
+    "rules": {
+      "zh-CN": [
+        "保持底座稳定，让光束透明度和粒子高度同步变化，底部轮廓稍后跟随。"
+      ],
+      "en": [
+        "Anchor the base and synchronize beam opacity with particle height. Offset the lower outlines slightly."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「琥珀信标」。在建立连接或同步数据时显示持续活动。金色粒子从深色方台升起，底部两层轮廓依次浮动。保持底座稳定，让光束透明度和粒子高度同步变化，底部轮廓稍后跟随。保留 @Juanes200122 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Amber Beacon from Uiverse Galaxy. Indicate activity while connecting or syncing data. Gold particles rise from a dark pedestal as two outlines float beneath it. Anchor the base and synchronize beam opacity with particle height. Offset the lower outlines slightly. Respect reduced motion, keep assets local and retain the MIT license and credit to @Juanes200122."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「琥珀信标」的视觉语言。金色粒子从深色方台升起，底部两层轮廓依次浮动。保持底座稳定，让光束透明度和粒子高度同步变化，底部轮廓稍后跟随。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Amber Beacon. Gold particles rise from a dark pedestal as two outlines float beneath it. Anchor the base and synchronize beam opacity with particle height. Offset the lower outlines slightly. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "粒子",
+        "加载",
+        "光束",
+        "Juanes200122"
+      ],
+      "en": [
+        "particles",
+        "loading",
+        "beam",
+        "Juanes200122"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-beacon.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/beacon/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/beacon/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/loaders/Juanes200122_great-starfish-26.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/Juanes200122/great-starfish-26",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/loaders/Juanes200122_great-starfish-26.html"
+  },
+  {
+    "id": "galaxy-mosaic",
+    "type": "component",
+    "sourceId": "galaxy",
+    "libraryIds": [
+      "galaxy"
+    ],
+    "category": "backgrounds",
+    "categories": [
+      "backgrounds"
+    ],
+    "interactions": [],
+    "motion": false,
+    "styleId": "editorial",
+    "style": {
+      "zh-CN": "编辑式",
+      "en": "Editorial"
+    },
+    "styleIds": [
+      "editorial"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "source-available",
+    "name": {
+      "zh-CN": "拼色瓷砖",
+      "en": "Mosaic Tiles"
+    },
+    "description": {
+      "zh-CN": "姜黄、砖红和深青色三角形沿白色细缝拼成连续图案。 原作 @csemszepp。",
+      "en": "Ochre, brick and teal triangles meet along thin white seams in a seamless repeat. By @csemszepp."
+    },
+    "useCases": {
+      "zh-CN": "用作专题封面或分区标题的装饰底纹。",
+      "en": "Decorate an editorial cover or a section divider."
+    },
+    "principle": {
+      "zh-CN": "姜黄、砖红和深青色三角形沿白色细缝拼成连续图案。",
+      "en": "Ochre, brick and teal triangles meet along thin white seams in a seamless repeat."
+    },
+    "rules": {
+      "zh-CN": [
+        "用同一尺寸变量控制所有渐变的重复周期，正文区域加实色衬底以保证可读性。"
+      ],
+      "en": [
+        "Give all gradient layers one repeat size. Place text on a solid surface for contrast."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML 和 CSS 复用 Uiverse Galaxy 的「拼色瓷砖」。用作专题封面或分区标题的装饰底纹。姜黄、砖红和深青色三角形沿白色细缝拼成连续图案。用同一尺寸变量控制所有渐变的重复周期，正文区域加实色衬底以保证可读性。保留 @csemszepp 的署名和 MIT 许可，支持减少动态效果，无需联网加载资源。",
+      "en": "Use the native HTML and CSS of Mosaic Tiles from Uiverse Galaxy. Decorate an editorial cover or a section divider. Ochre, brick and teal triangles meet along thin white seams in a seamless repeat. Give all gradient layers one repeat size. Place text on a solid surface for contrast. Respect reduced motion, keep assets local and retain the MIT license and credit to @csemszepp."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「拼色瓷砖」的视觉语言。姜黄、砖红和深青色三角形沿白色细缝拼成连续图案。用同一尺寸变量控制所有渐变的重复周期，正文区域加实色衬底以保证可读性。保留现有业务数据、操作逻辑和无障碍语义，按页面密度调整留白和尺寸，并检查深浅背景下的对比度。",
+      "en": "Adapt the visual language of Mosaic Tiles. Ochre, brick and teal triangles meet along thin white seams in a seamless repeat. Give all gradient layers one repeat size. Place text on a solid surface for contrast. Preserve the existing data, behavior and semantics. Adjust spacing to fit the page and check contrast on light and dark surfaces."
+    },
+    "tags": {
+      "zh-CN": [
+        "图案",
+        "背景",
+        "几何",
+        "csemszepp"
+      ],
+      "en": [
+        "pattern",
+        "geometry",
+        "background",
+        "csemszepp"
+      ]
+    },
+    "cover": "./assets/previews/component-galaxy-mosaic.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/galaxy/mosaic/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/galaxy/mosaic/index.html"
+    ],
+    "supportFiles": [
+      "licenses/galaxy-LICENSE",
+      "public/galaxy/upstream/Patterns/csemszepp_old-hound-37.html",
+      "public/galaxy/preview.css",
+      "public/galaxy/preview.js"
+    ],
+    "originalUrl": "https://uiverse.io/csemszepp/old-hound-37",
+    "sourceUrl": "https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Patterns/csemszepp_old-hound-37.html"
   }
 ]

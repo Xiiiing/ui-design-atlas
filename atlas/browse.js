@@ -253,7 +253,7 @@ export function createBrowse({
       (c) => c.id === appState.route.params.get("collection"),
     );
     const expanded = (appState.browseFiltersExpanded ??= [
-      "library",
+      ...(appState.route.view === "library" ? [] : ["library"]),
       "technology",
       "project",
       "motion",

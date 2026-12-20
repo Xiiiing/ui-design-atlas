@@ -239,5 +239,17 @@
     "name": "ScreenBench",
     "version": "22bcf57",
     "docs": "https://github.com/xintu1314/screenbench"
+  },
+  "galaxy": {
+    "id": "galaxy",
+    "name": "Uiverse Galaxy",
+    "version": "adbd2ad",
+    "docs": "https://uiverse.io",
+    "aliases": [
+      "Uiverse",
+      "Galaxy",
+      "UIverse.io",
+      "银河"
+    ]
   }
 }

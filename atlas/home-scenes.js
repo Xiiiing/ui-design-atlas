@@ -4,7 +4,7 @@ import { icon } from "../icons.js";
 import { all, element, maybe } from "./dom.js";
 import { mountHomeCarousel, phonePosition } from "./home-carousel.js";
 import { escapeHTML as esc } from "./html.js";
-import { coverURL } from "./resource-views.js";
+import { coverURL, observeCovers } from "./resource-views.js";
 
 /** @typedef {import("./types").Resource} Resource */
 /** @typedef {Pick<Resource, "name" | "cover" | "preview"> & {key:string}} Screen */
@@ -129,8 +129,9 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }, col
       </section>` : ""}
       </div>
         <div class="home-hero-actions">
-          <a href="${href("library")}">${t("浏览组件库", "Explore components")} ${icon("arrow-right")}</a>
-          <button type="button" data-home-browse aria-label="${t("浏览精选案例", "Browse featured cases")}">${t("浏览精选案例", "Featured cases")} ${icon("arrow-down")}</button>
+          <a class="home-galaxy" href="${href("library", "", { library: "galaxy" })}">${t("Galaxy 精选", "Galaxy picks")} ${icon("arrow-up-right")}</a>
+          <a href="${href("library")}">${t("全部组件", "Library")} ${icon("arrow-right")}</a>
+          <button type="button" data-home-browse aria-label="${t("浏览精选案例", "Browse featured cases")}">${t("精选案例", "Cases")} ${icon("arrow-down")}</button>
         </div>
     </div>
     </header>
@@ -152,17 +153,7 @@ export function renderHomeScenes(systems, title, { t, l, href, shellTheme }, col
 
 /** @param {HTMLElement} main @param {MediaQueryList} canAnimate @param {AbortSignal} signal */
 export function mountHomeScenes(main, canAnimate, signal) {
-  // Native lazy loading fetches the next several chapters even on a phone.
-  const covers = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting || !(target instanceof HTMLImageElement)) continue;
-      const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-      target.src = coverURL(target.dataset.cover || "", theme);
-      target.removeAttribute("data-deferred");
-      covers.unobserve(target);
-    }
-  }, { rootMargin: "240px" });
-  for (const image of all("img[data-deferred]", main)) covers.observe(image);
+  const covers = observeCovers(main);
   signal.addEventListener("abort", () => covers.disconnect(), { once: true });
   const origin = history.state?.browse?.workflowFocus;
   const carousel = maybe(".home-hero-carousel", main);

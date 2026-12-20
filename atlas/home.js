@@ -44,9 +44,9 @@ const defaultSystem = "screenbench-pureai";
 const library = listedResources.filter((resource) => !designScope(resource));
 const sourceCount = new Set(library.map((resource) => resource.sourceId)).size;
 const quickTrials = [
-  "ui-moments-bloom-toggle",
-  "ui-moments-scrub-wave",
-  "ui-moments-flip-coin",
+  "galaxy-sky-switch",
+  "galaxy-synthwave",
+  "galaxy-typewriter",
 ];
 const featuredComponents = [
   "tabler-icon-browser",
@@ -114,7 +114,9 @@ export function mountHome(
       if (!resource) return [];
       const purpose = componentPurpose(resource);
       const source = resourceSource(resource).name;
-      return `<li data-poster="${id}"><a href="${href("library", "", { purpose, demo: id })}">
+      /** @type {Record<string, string>} */
+      const filter = resource.sourceId === "galaxy" ? { library: "galaxy" } : { purpose };
+      return `<li data-poster="${id}"><a href="${href("library", "", { ...filter, demo: id })}">
         ${defer ? "" : '<span class="component-art">'}<img data-cover="${esc(resource.cover)}" ${defer ? "data-deferred" : `src="${esc(coverURL(resource.cover, shellTheme()))}"`} width="${resource.preview.width}" height="${resource.preview.height}" alt="" loading="lazy" decoding="async">${defer ? "" : "</span>"}
         <span class="home-component-caption"><span><small>${esc(source)}</small><strong>${esc(l(resource.name))}</strong></span>${icon("arrow-up-right")}</span>
       </a></li>`;

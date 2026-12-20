@@ -855,6 +855,59 @@
           "sha256": "e22a1124096905b1071e6a32f7008b5ae68e9245dc3aaceef93b11eaedf216a7"
         }
       ]
+    },
+    "galaxy": {
+      "repo": "https://github.com/uiverse-io/galaxy",
+      "commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+      "license": "MIT",
+      "sourceRoot": ".",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/galaxy-LICENSE",
+          "sha256": "7feadcd7a611d37a4546c99f63a162bdf65656137828ebcba92e57dccfa368a4"
+        },
+        {
+          "upstream": "Toggle-switches/rishichawda_fluffy-robin-48.html",
+          "original": "public/galaxy/upstream/Toggle-switches/rishichawda_fluffy-robin-48.html",
+          "sha256": "a5fcd1ec35de07188cfe955df0444a4685eed794b5245940e656495f43401fab"
+        },
+        {
+          "upstream": "Buttons/StealthWorm_polite-mole-15.html",
+          "original": "public/galaxy/upstream/Buttons/StealthWorm_polite-mole-15.html",
+          "sha256": "812c560fa967855a18cbc2d7fce55e6fa52213f41faecae9d9550f22ed1d90fa"
+        },
+        {
+          "upstream": "loaders/Nawsome_kind-mole-87.html",
+          "original": "public/galaxy/upstream/loaders/Nawsome_kind-mole-87.html",
+          "sha256": "0238e54cffdbd023bb68d2a90bce67d82b3b1ffd6f15087a6da0cb01d52e413c"
+        },
+        {
+          "upstream": "Inputs/0xnihilism_wise-lizard-57.html",
+          "original": "public/galaxy/upstream/Inputs/0xnihilism_wise-lizard-57.html",
+          "sha256": "01f0425f3d6dfa2481cbe00ae63ae74004862c08530708f93ff26cf40775468d"
+        },
+        {
+          "upstream": "Cards/htwarriors108_proud-fish-6.html",
+          "original": "public/galaxy/upstream/Cards/htwarriors108_proud-fish-6.html",
+          "sha256": "de96eccd92aad3ea48831ae8cb8d22ce7f130414c98596ec740fd83709b8621e"
+        },
+        {
+          "upstream": "loaders/gsperandio_shaggy-kangaroo-12.html",
+          "original": "public/galaxy/upstream/loaders/gsperandio_shaggy-kangaroo-12.html",
+          "sha256": "932262de967a6a1824dd22197b9a31c768c9bf60baaa95d62988a6ab9c452718"
+        },
+        {
+          "upstream": "loaders/Juanes200122_great-starfish-26.html",
+          "original": "public/galaxy/upstream/loaders/Juanes200122_great-starfish-26.html",
+          "sha256": "d4dec4ca3df0ddda83febd308dfe6cb6eb0087552d598a687b16ee60b295a2af"
+        },
+        {
+          "upstream": "Patterns/csemszepp_old-hound-37.html",
+          "original": "public/galaxy/upstream/Patterns/csemszepp_old-hound-37.html",
+          "sha256": "0c37f3a0da99d508c329db5c778d0405f8b37dcb03575e5bc528f0a806611c10"
+        }
+      ]
     }
   },
   "foundation": {

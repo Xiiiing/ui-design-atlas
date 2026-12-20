@@ -266,5 +266,15 @@
       "zh-CN": "保留开源示例的浅色与中文内容。本站增加多屏导航和本地操作反馈。",
       "en": "The open-source showcase keeps its light palette and Chinese sample content. Atlas adds screen navigation and local feedback."
     }
+  },
+  "galaxy": {
+    "id": "galaxy",
+    "name": "Uiverse Galaxy",
+    "author": "Uiverse.io",
+    "repo": "https://github.com/uiverse-io/galaxy",
+    "docs": "https://uiverse.io",
+    "commit": "adbd2adde0a299a3956ea288fb444ec01891ca41",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/galaxy-LICENSE"
   }
 }

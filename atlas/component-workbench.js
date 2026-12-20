@@ -7,7 +7,7 @@ import {
   componentPurpose,
   componentPurposes,
 } from "./library-classification.js";
-import { coverURL, key } from "./resource-views.js";
+import { coverURL, key, observeCovers } from "./resource-views.js";
 import { reconcileResults } from "./results.js";
 import { element, maybe, all } from "./dom.js";
 import { createMotionPreviews, hasMotionPreview } from "./component-motion.js";
@@ -18,16 +18,19 @@ import { createMotionPreviews, hasMotionPreview } from "./component-motion.js";
 const examples = [
   "ui-moments-detent-dial",
   "ui-moments-bloom-toggle",
-  "ui-moments-flip-coin",
+  "galaxy-synthwave",
   "bencho-context-meter",
   "ui-moments-scrub-wave",
-  "effect-atlas-pixel-wipe-button",
+  "galaxy-sky-switch",
   "bencho-slide-confirm",
   "cmdk-workspace-command",
   "tabler-icon-browser",
   "antd-form",
-  "ui-moments-ink-switch",
+  "galaxy-typewriter",
   "beui-expandable-tabs",
+  "ui-moments-flip-coin",
+  "effect-atlas-pixel-wipe-button",
+  "ui-moments-ink-switch",
   "magicui-meteors",
   "magicui-marquee",
   "magicui-border-beam",
@@ -38,6 +41,8 @@ const examples = [
 ];
 // These small native demos have no forms, navigation or external effects.
 const directExamples = new Set([
+  "galaxy-sky-switch",
+  "galaxy-synthwave",
   "ui-moments-bloom-toggle",
   "ui-moments-flip-coin",
   "ui-moments-scrub-wave",
@@ -48,6 +53,8 @@ const trials = new Set();
 /** @type {WeakMap<HTMLIFrameElement, {ready:()=>void;failed:()=>void}>} */
 const frames = new WeakMap();
 const motionPreviews = createMotionPreviews();
+/** @type {IntersectionObserver | undefined} */
+let covers;
 /** @type {WeakMap<Element, () => void>} */
 const deferred = new WeakMap();
 const directObserver = new IntersectionObserver((entries) => {
@@ -62,6 +69,7 @@ const directObserver = new IntersectionObserver((entries) => {
 const pausedPreviews = new Set();
 
 export function stopMotionPreviews() {
+  covers?.disconnect();
   directObserver.disconnect();
   motionPreviews.stop();
 }
@@ -113,12 +121,12 @@ export function activate(button, update) {
   target?.focus({ preventScroll: true });
 }
 
-/** @param {Resource} resource */
-function exampleCover(resource) {
+/** @param {Resource} resource @param {number} index */
+function exampleCover(resource, index) {
   const theme =
     document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-  const url = coverURL(resource.cover, theme);
-  return `<img data-cover="${esc(resource.cover)}" src="${esc(url)}" alt="" loading="lazy" decoding="async" width="${resource.preview.width}" height="${resource.preview.height}">`;
+  const src = index < 3 ? `src="${esc(coverURL(resource.cover, theme))}"` : "data-deferred";
+  return `<img data-cover="${esc(resource.cover)}" ${src} alt="" loading="lazy" decoding="async" width="${resource.preview.width}" height="${resource.preview.height}">`;
 }
 
 /** @param {HTMLElement} results @param {Dependencies} dependencies @param {Resource[]} items @param {{purpose:string;searching:boolean;platform:string;demo:string;total:number;more:string}} options */
@@ -144,14 +152,14 @@ export function renderGallery(
           ${total ? `<span class="component-results-count">${t(`${total} 个组件`, `${total} components`)}</span>` : ""}
         </header>
         <ul class="comparison-grid component-rows" role="list">${items
-          .map((item) => {
+          .map((item, index) => {
             const origin = resourceSource(item).name;
             const direct = directExamples.has(item.id);
             const meta = [origin, t(...componentPurposes[componentPurpose(item)])];
             if (!isListed(item)) meta.unshift(t("旧链接", "Shared"));
             return `<li class="asset-card" data-poster="${item.id}" data-resource="${key(item)}">
             <button class="component-row" type="button" data-component-pick="${item.id}" aria-expanded="false" aria-controls="component-try-${item.id}">
-              <span class="component-cover">${exampleCover(item)}</span>
+              <span class="component-cover">${exampleCover(item, index)}</span>
               <span class="component-caption">
                 <span class="component-name">${esc(l(item.name))}</span>
                 <span class="component-origin">${esc(meta.join(" · "))}</span>
@@ -171,7 +179,9 @@ export function renderGallery(
         ${more}
       </section>`;
   directObserver.disconnect();
+  covers?.disconnect();
   reconcileResults(results, html);
+  covers = observeCovers(results);
 
   /** @type {Parameters<typeof motionPreviews.observe>[0]} */
   const previews = [];
@@ -293,7 +303,7 @@ window.addEventListener("message", (event) => {
 function mountTrial(panel, { appState, l, href, t, saveButton }, resource, automatic = false) {
   const name = esc(l(resource.name));
   // Compact hosts hide duplicate headings and fit fixed-height motion stages.
-  const compact = resource.sourceId === "ui-moments" ||
+  const compact = resource.sourceId === "galaxy" || resource.sourceId === "ui-moments" ||
     resource.sourceId === "effect-atlas" || hasMotionPreview(resource.id);
   const preview = compact ? inlinePreviewURL : embeddedPreviewURL;
   const url = new URL(
