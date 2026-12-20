@@ -1,5 +1,6 @@
 // @ts-check
 import { findResource, getCase, listedResources, resourceSource } from "../catalog.js";
+import { setFieldValue } from "../shell/controls.tsx";
 import { icon } from "../icons.js";
 import { all, element } from "./dom.js";
 import { escapeHTML as esc } from "./html.js";
@@ -271,7 +272,7 @@ export function mountHome(
       options.dataset.group = choiceGroup;
       options.innerHTML =
         choices.length > 6
-          ? `<select data-exhibit-index aria-label="${t("选择界面", "Select interface")}">${choices.map((label, index) => `<option value="${index}">${esc(label)}</option>`).join("")}</select>`
+          ? `<select id="exhibit-index" data-shell-control data-exhibit-index aria-label="${t("选择界面", "Select interface")}">${choices.map((label, index) => `<option value="${index}">${esc(label)}</option>`).join("")}</select>`
           : choices
               .map(
                 (label, index) =>
@@ -281,7 +282,8 @@ export function mountHome(
     }
     options.hidden = choices.length === 1;
     const indexSelect = options.querySelector("select");
-    if (indexSelect) indexSelect.value = String(selection);
+    if (indexSelect?.dataset.shellField) setFieldValue("exhibit-index", String(selection));
+    else if (indexSelect) indexSelect.value = String(selection);
     for (const button of all("button[data-exhibit-option]", options))
       button.setAttribute(
         "aria-pressed",
@@ -414,7 +416,7 @@ export function mountHome(
   });
 
   root.addEventListener("keydown", (event) => {
-    if (event.target instanceof HTMLSelectElement) return;
+    if (event.target instanceof Element && event.target.closest("select, [role=combobox]")) return;
     if (event.key === "Escape" && inspected) {
       event.preventDefault();
       back.click();

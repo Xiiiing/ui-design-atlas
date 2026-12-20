@@ -2442,3 +2442,66 @@ dialog {
   max-height: none;
   overflow: visible;
 }
+
+/* Atlas form controls. Demo documents keep their original styles. */
+.atlas-select-trigger:not(.language-trigger):is(:hover, [data-state="open"]) {
+  border-color: var(--atlas-blue);
+}
+.atlas-select-trigger:not(.language-trigger)[data-state="open"] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--atlas-blue) 14%, transparent);
+}
+.atlas-select-trigger[data-state="open"] > span:last-child svg {
+  rotate: 180deg;
+}
+.atlas-select-content:not(.language-content) .atlas-select-item {
+  min-height: 38px;
+  border-radius: 6px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.atlas-select-item[data-state="checked"]:not([data-disabled]) {
+  color: var(--atlas-blue);
+  background: color-mix(in srgb, var(--atlas-blue) 9%, var(--panel));
+  font-weight: 600;
+}
+:is(.facet-group, .composer-options, .guidance-checks) input[type="checkbox"] {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  align-self: center;
+  background: var(--panel);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 5px;
+  color: var(--panel);
+  cursor: inherit;
+}
+:is(.facet-group, .composer-options, .guidance-checks) input[type="checkbox"]:checked {
+  background: var(--atlas-blue);
+  border-color: var(--atlas-blue);
+}
+:is(.facet-group, .composer-options, .guidance-checks) input[type="checkbox"]:checked::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+:is(.facet-group, .composer-options, .guidance-checks) label:hover input:enabled {
+  border-color: var(--atlas-blue);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-select-trigger svg, :is(.facet-group, .composer-options, .guidance-checks) input {
+    transition: background-color 150ms, border-color 150ms, rotate 150ms;
+  }
+}
+@media (forced-colors: active) {
+  :is(.facet-group, .composer-options, .guidance-checks) input[type="checkbox"] {
+    appearance: auto;
+  }
+  :is(.facet-group, .composer-options, .guidance-checks) input[type="checkbox"]:checked::after { content: none; }
+}

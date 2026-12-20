@@ -256,10 +256,13 @@ test("Library sorts personal trials and sends the selected reference to the comp
   await page.goto("#library?lang=en&library=galaxy&demo=galaxy-saturn");
   const trial = page.locator("#component-try-galaxy-saturn");
   await trial.locator("[data-save]").click();
-  const sort = page.locator(".component-order");
+  const sort = page.getByRole("combobox", { name: "Sort components" });
   const top = page.locator(".component-row").first();
-  for (const order of ["saved", "recent", "frequent"]) {
-    await sort.selectOption(order);
+  for (const name of ["Saved first", "Recent trials", "Most tried"]) {
+    await sort.click();
+    await page.getByRole("option", { name }).click();
+    await expect(sort).toHaveText(name);
+    await expect(sort).toBeFocused();
     await expect(top).toHaveAttribute("data-component-pick", "galaxy-saturn");
   }
   await trial.getByRole("link", { name: "Use in a prompt" }).click();

@@ -36,8 +36,10 @@ test("The public catalogue has one primary home per resource", async ({
   await page.locator("[data-primary-view=designs]").click();
   const exhibit = page.locator(".exhibit-designs");
   await expect(exhibit.locator("[data-exhibit-stage]")).toBeVisible();
-  const selector = exhibit.locator("[data-exhibit-index]");
-  await selector.selectOption({ label: "Shadcn Admin" });
+  const selector = exhibit.getByRole("combobox", { name: "选择界面" });
+  await selector.click();
+  await page.getByRole("option", { name: "Shadcn Admin", exact: true }).click();
+  await expect(selector).toHaveText("Shadcn Admin");
   await exhibit.locator("[data-active] button").click();
   await exhibit.getByRole("button", { name: "任务管理", exact: true }).click();
   const taskPage = exhibit.locator("[data-exhibit-open]");

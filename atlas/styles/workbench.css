@@ -20,19 +20,10 @@
   font: var(--display-weight) clamp(17px, 1.6vw, 22px) / 1.15 var(--display-font);
 }
 
-.component-order {
-  margin-left: auto;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
-  font-size: 13px;
-  padding: 6px 4px;
-}
+.component-order { margin-left: auto; min-width: 0; }
 @media (max-width: 480px) {
   .component-group-header { gap: 6px; flex-wrap: wrap; }
-  .component-order { font-size: 12px; max-width: 104px; }
+  .component-order .atlas-select-trigger { min-height: 40px; font-size: 12px; gap: 4px; padding-inline: 8px; }
 }
 
 .component-results-count {
@@ -180,8 +171,14 @@
 }
 
 .component-row:is(:hover, :focus-visible, [aria-expanded="true"]) .component-try-label {
-  background: var(--action);
-  color: var(--on-primary);
+  color: var(--atlas-blue);
+  background: color-mix(in srgb, var(--atlas-blue) 10%, var(--panel));
+}
+/* Indicate focus on the visible action, even when a live iframe covers the row. */
+.component-row:focus-visible { outline: none; }
+.component-row:focus-visible .component-try-label {
+  outline: 2px solid var(--atlas-blue);
+  outline-offset: -2px;
 }
 
 .component-try-label svg,
@@ -197,26 +194,46 @@
 }
 
 .component-trial-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 7px;
-  padding: var(--space-2);
-  border-top: 1px solid var(--line);
-  background: var(--stage);
-  border-radius: 0 0 var(--card-radius) var(--card-radius);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(max-content, 1fr));
+  padding: 4px;
+  gap: 2px;
+  margin-top: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
 }
-
-.component-trial-actions .asset-save {
+.component-trial-actions :is(button, a) {
   position: static;
-  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  min-height: 52px;
+  padding: 4px 0;
+  gap: 5px;
   opacity: 1;
+  line-height: 1.3;
+  font-weight: 500;
+  font-size: 11px;
+  background: transparent;
+  color: var(--muted-text);
+  border: 0;
+  border-radius: 10px;
 }
-
-.component-trial-actions .text-link {
-  padding: 6px 2px;
+.component-trial-actions :is(button, a):is(:hover, :focus-visible, .saved) {
+  color: var(--atlas-blue);
+  background: color-mix(in srgb, var(--atlas-blue) 9%, transparent);
+}
+.component-trial-actions .saved svg { fill: currentColor; }
+.component-trial-actions :is(button, a) svg { width: 17px; height: 17px; }
+.component-trial-tools [data-trial-context] {
+  margin: 8px;
   font-size: 13px;
 }
+.component-trial-tools [data-trial-context] svg { width: 14px; height: 14px; }
 
 .component-trial-stage {
   position: absolute;
@@ -268,7 +285,7 @@
 }
 
 @media (max-width: 630px) {
-  .component-group-header { margin-bottom: 12px; }
+  .component-group-header { margin-bottom: 6px; }
   .library-page.atlas-gallery .component-rows > li { scroll-margin-top: 36px; }
   .component-rows {
     gap: 16px;

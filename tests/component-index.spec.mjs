@@ -119,3 +119,52 @@ test("Prompt artwork stays paired with the task after filtering", async ({ page 
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   await expect(page).toHaveURL(/prompts\/visual-quality/);
 });
+
+test("Trial actions stay together on the smallest phone and support keyboard use", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 680 });
+  await page.goto("#library?lang=en&library=galaxy&demo=galaxy-saturn");
+  const actions = page.getByRole("group", { name: "Component actions" });
+  const controls = actions.locator("a,button");
+  await expect(controls).toHaveCount(5);
+  const bounds = await controls.evaluateAll((all) => all.map((el) => el.getBoundingClientRect().toJSON()));
+  for (const box of bounds) {
+    expect(box.y).toBe(bounds[0].y);
+    expect(box.width).toBeGreaterThanOrEqual(44);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.right).toBeLessThanOrEqual(320);
+  }
+  const save = actions.getByRole("button", { name: /Save/ });
+  await save.press("Space");
+  await expect(save).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Tab");
+  await expect(actions.getByRole("button", { name: "Copy prompt" })).toBeFocused();
+  await actions.getByRole("link", { name: "Use in a prompt" }).click();
+  await expect(page.locator("#compose-reference")).toContainText("Explore Saturn");
+  const mode = page.getByRole("combobox", { name: "Usage environment" });
+  await mode.press("Enter");
+  await expect(page.getByRole("option", { name: "Ordinary chat" })).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(page.getByRole("option", { name: "Coding assistant" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(mode).toHaveText("Coding assistant");
+  await expect(mode).toBeFocused();
+  await expect(page.locator("[name=mode]")).toHaveValue("agent");
+});
+
+test("Chinese trial labels fit on one line at 320px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 680 });
+  await page.goto("#library?lang=zh-CN&library=galaxy&demo=galaxy-saturn");
+  const controls = page.getByRole("group", { name: "组件操作" }).locator("a,button");
+  await expect(controls).toHaveCount(5);
+  await page.evaluate(() => document.fonts.ready);
+  const sizes = await controls.evaluateAll((items) => items.map((item) => {
+    const range = document.createRange();
+    range.selectNodeContents(item.lastChild);
+    return [range.getClientRects().length, item.clientWidth, item.getBoundingClientRect().right];
+  }));
+  for (const [lines, width, right] of sizes) {
+    expect(lines).toBe(1);
+    expect(width).toBeGreaterThanOrEqual(44);
+    expect(right).toBeLessThanOrEqual(320);
+  }
+});

@@ -66,7 +66,7 @@ export function renderHomeScenes(systems, title, { t, l, href }, collection) {
   /** @param {string} id @param {string} name @param {string} context @param {{system:System; screen:Screen; caption:string}[]} entries */
   function rail(id, name, context, entries) {
     if (!entries.length) return "";
-    return `<section class="home-rail home-rail-${id}" data-home-rail="${id}"${id === "wide" ? ' data-home-panel="wide"' : ""} aria-labelledby="home-rail-title-${id}">
+    return `<section class="home-rail home-rail-${id}" data-home-rail="${id}" data-home-panel="${id}" aria-labelledby="home-rail-title-${id}">
       <header class="home-rail-heading">
         <div><h3 id="home-rail-title-${id}" tabindex="-1">${name}</h3><p>${esc(context)}</p></div>
         <div class="home-rail-controls">
@@ -76,9 +76,7 @@ export function renderHomeScenes(systems, title, { t, l, href }, collection) {
       </header>
       <ul class="home-rail-track" id="home-rail-track-${id}" role="list" tabindex="0" aria-labelledby="home-rail-title-${id}">
         ${entries.map(({ system, screen, caption }) => `<li><a ${caseLink(system, screen, `rail-${id}`)} draggable="false">
-          <span class="home-rail-media">${id === "phone"
-            ? `<span class="home-phone-frame">${screenshot(screen)}</span>`
-            : screenshot(screen)}</span>
+          <span class="home-rail-media">${screenshot(screen)}</span>
           <span class="home-rail-caption"><strong>${esc(caption)}</strong>${icon("arrow-up-right")}</span>
         </a></li>`).join("")}
       </ul>
@@ -109,32 +107,29 @@ export function renderHomeScenes(systems, title, { t, l, href }, collection) {
   </div>
   <section class="home-case-index" aria-labelledby="home-cases-title">
     <div class="home-case-panel" data-home-panel="cases">
-    <header class="home-cases-heading">
-      <h2 id="home-cases-title" tabindex="-1">${t("精选案例", "Featured cases")}</h2>
-      <a href="${href("designs")}">${t("浏览全部界面", "View all interfaces")} ${icon("arrow-up-right")}</a>
-    </header>
-    <div class="home-mobile-show">
+      <header class="home-cases-heading">
+        <h2 id="home-cases-title" tabindex="-1">${t("精选案例", "Featured cases")}</h2>
+        <a class="case-browse" href="${href("designs")}">${t("浏览全部界面", "View all interfaces")} ${icon("arrow-up-right")}</a>
+      </header>
       ${heroScreens.length ? `<section class="home-hero-carousel" aria-label="${t("精选手机界面", "Featured mobile screens")}" aria-roledescription="${t("轮播", "carousel")}">
+        <div class="home-hero-caption" aria-live="off" aria-atomic="true">
+          <span data-hero-case></span>
+          <strong data-hero-caption></strong>
+        </div>
         <div class="home-hero-controls" ${heroScreens.length > 1 ? "" : "data-single-screen"}>
           <button type="button" data-hero-rotation data-play-label="${t("播放轮播", "Play carousel")}" data-pause-label="${t("暂停轮播", "Pause carousel")}" aria-label="${t("播放轮播", "Play carousel")}" aria-controls="home-hero-screens">
             <span class="home-hero-pause" aria-hidden="true"></span><span class="home-hero-play" aria-hidden="true">${icon("play")}</span>
           </button>
           <button type="button" data-hero-step="-1" aria-controls="home-hero-screens" aria-label="${t("上一个手机界面", "Previous mobile screen")}">${icon("chevron-left")}</button>
-          <div class="home-hero-caption" aria-live="off" aria-atomic="true">
-            <strong data-hero-caption>${esc(heroScreens[initial].caption)}</strong>
-            <span data-hero-case>${esc(title(heroScreens[initial].system))}</span>
+          <div class="home-hero-pages" role="group" aria-label="${t("选择手机界面", "Choose a mobile screen")}">
+            ${heroScreens.map(({ system, caption }, index) => `<button type="button" data-hero-index="${index}" aria-current="${index === initial}" aria-controls="home-hero-screens" aria-label="${esc(`${title(system)} · ${caption}`)}"></button>`).join("")}
           </div>
           <button type="button" data-hero-step="1" aria-controls="home-hero-screens" aria-label="${t("下一个手机界面", "Next mobile screen")}">${icon("chevron-right")}</button>
         </div>
         <div id="home-hero-screens" class="home-hero-screens">
           ${heroScreens.map(heroSlide).join("")}
         </div>
-        <div class="home-hero-pages" role="group" aria-label="${t("选择手机界面", "Choose a mobile screen")}">
-          ${heroScreens.map(({ system, caption }, index) => `<button type="button" data-hero-index="${index}" aria-current="${index === initial}" aria-controls="home-hero-screens" aria-label="${esc(`${title(system)} · ${caption}`)}"></button>`).join("")}
-        </div>
       </section>` : ""}
-    ${rail("phone", t("移动端", "Mobile"), phones.map(title).join(" · "), phoneScreens)}
-    </div>
     </div>
     ${rail("wide", t("网页与桌面端", "Web and desktop"), t("从产品首页到管理后台", "From landing pages to admin dashboards"), systems.flatMap((system) => {
       const screen = system.pages.find((page) => !isPortrait(page));
@@ -148,7 +143,11 @@ export function mountHomeScenes(main, canAnimate, signal) {
   // Keep the second chapter off the initial network path, even on phones.
   const covers = observeCovers(main, "64px 240px");
   signal.addEventListener("abort", () => covers.disconnect(), { once: true });
-  const origin = history.state?.browse?.workflowFocus;
+  // Restore entries saved before the two mobile galleries were combined.
+  const previousFocus = history.state?.browse?.workflowFocus;
+  const origin = typeof previousFocus === "string"
+    ? previousFocus.replace(/^home-rail-phone-/, "home-feature-")
+    : undefined;
   const carousel = maybe(".home-hero-carousel", main);
   if (carousel) mountHomeCarousel(carousel, canAnimate, signal, origin);
   const cases = element("#home-cases-title", main);

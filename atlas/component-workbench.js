@@ -13,7 +13,7 @@ import { element, maybe, all } from "./dom.js";
 import { createMotionPreviews, hasMotionPreview } from "./component-motion.js";
 
 /** @typedef {import("./types").Resource} Resource */
-/** @typedef {import("./types").BaseDependencies & {saveButton:(resource:Resource)=>string}} Dependencies */
+/** @typedef {import("./types").BaseDependencies & {saveButton:(resource:Resource,showLabel?:boolean)=>string}} Dependencies */
 
 const examples = [
   "ui-moments-detent-dial",
@@ -176,12 +176,12 @@ export function renderGallery(
         <header class="component-group-header">
           <h2 id="component-results-title">${title}</h2>
           ${total ? `<span class="component-results-count">${t(`${total} 个组件`, `${total} components`)}</span>` : ""}
-          ${!searching && total > 1 ? `<select class="component-order" aria-label="${t("组件排序", "Sort components")}">
+          ${!searching && total > 1 ? `<span class="component-order"><select id="component-order" data-shell-control aria-label="${t("组件排序", "Sort components")}">
             <option value="featured">${t("精选优先", "Featured")}</option>
             <option value="recent">${t("最近试用", "Recent trials")}</option>
             <option value="frequent">${t("常用优先", "Most tried")}</option>
             <option value="saved">${t("收藏优先", "Saved first")}</option>
-          </select>` : ""}
+          </select></span>` : ""}
         </header>
         <ul class="comparison-grid component-rows" role="list">${items
           .map((item, index) => {
@@ -213,11 +213,13 @@ export function renderGallery(
   directObserver.disconnect();
   covers?.disconnect();
   reconcileResults(results, html);
-  const sort = results.querySelector("select.component-order");
-  if (sort instanceof HTMLSelectElement) {
-    sort.value = order;
-    sort.onchange = () => {
-      order = sort.value;
+  const sort = maybe(".component-order", results);
+  if (sort) {
+    const field = sort.querySelector("select");
+    if (field) field.value = order;
+    sort.onchange = (event) => {
+      if (!(event.target instanceof HTMLSelectElement)) return;
+      order = event.target.value;
       snapshot = new Map(usage);
       updateResults();
     };
@@ -361,14 +363,15 @@ function mountTrial(panel, { appState, l, href, t, saveButton }, resource, autom
   if (panel.hasAttribute("data-direct")) url.searchParams.set("poster", "1");
   const waitsForDemo = url.searchParams.has("item");
   const tools = automatic ? "" : `<div class="component-trial-tools">
-    <div class="component-trial-actions">
-      <a class="button" data-open="${key(resource)}" href="${href(resource.type, resource.id)}">${t("打开大画布", "Open full preview")}${icon("arrow-up-right")}</a>
-      <a class="button" data-open="${key(resource)}" data-viewer-tab="code" href="${href(resource.type, resource.id, { tab: "code" })}">${t("查看源码", "View source")}</a>
-      ${saveButton(resource)}
-      <button type="button" class="icon-button" data-card-prompt="${key(resource)}" aria-label="${t("复制提示词", "Copy prompt")}" title="${t("复制提示词", "Copy prompt")}">${icon("copy")}</button>
-      <a class="text-link" href="${href("compose", "", { reference: key(resource) })}">${t("组合提示词", "Use in a prompt")}</a>
-      <a class="text-link" data-trial-context hidden>${t("同场景案例", "Designs for this platform")}</a>
-    </div></div>`;
+    <div class="component-trial-actions" role="group" aria-label="${t("组件操作", "Component actions")}">
+      <a data-open="${key(resource)}" href="${href(resource.type, resource.id)}" aria-label="${t("打开大画布", "Open full preview")}">${icon("maximize")}${t("大画布", "Open")}</a>
+      <a data-open="${key(resource)}" data-viewer-tab="code" href="${href(resource.type, resource.id, { tab: "code" })}" aria-label="${t("查看源码", "View source")}">${icon("code-xml")}${t("源码", "Code")}</a>
+      ${saveButton(resource, true)}
+      <button type="button" data-card-prompt="${key(resource)}" aria-label="${t("复制提示词", "Copy prompt")}" title="${t("复制提示词", "Copy prompt")}">${icon("copy")}${t("复制提示词", "Copy")}</button>
+      <a href="${href("compose", "", { reference: key(resource) })}" aria-label="${t("组合提示词", "Use in a prompt")}">${icon("layers")}${t("组合", "Compose")}</a>
+    </div>
+    <a class="text-link" data-trial-context hidden>${t("同场景案例", "Designs for this platform")}${icon("arrow-up-right")}</a>
+  </div>`;
   panel.innerHTML = `${tools}<div class="component-trial-stage" data-state="loading">
       <div class="component-trial-status"><p role="status">${t("正在加载演示…", "Loading demo…")}</p>
         <button type="button" class="button" hidden>${t("重试", "Retry")}</button>

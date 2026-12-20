@@ -7,7 +7,7 @@ test("Phone previews keep an even rim and the original screen proportions", asyn
     await page.setViewportSize({ width, height });
     const hero = page.locator(".home-hero-device:visible");
     await expect(hero).toHaveCount(visible);
-    const frames = page.locator(".home-hero-device:visible, .home-rail-phone .home-phone-frame");
+    const frames = page.locator(".home-hero-device:visible");
     const geometry = await frames.evaluateAll((devices) => devices.map((device) => {
       const image = device.querySelector("img");
       const outerStyle = getComputedStyle(device);
@@ -27,7 +27,7 @@ test("Phone previews keep an even rim and the original screen proportions", asyn
         ),
       };
     }));
-    expect(geometry).toHaveLength(visible + 4);
+    expect(geometry).toHaveLength(visible);
     for (const frame of geometry) {
       expect(frame.rim).toBeGreaterThanOrEqual(3);
       expect(frame.rimDifference).toBeLessThan(0.1);
@@ -148,7 +148,7 @@ test("A vertical touch swipe settles on the full featured case chapter", async (
       Math.abs(el.getBoundingClientRect().top - document.querySelector("#topbar").getBoundingClientRect().bottom),
     )).toBeLessThan(2);
     await expect(cases.getByRole("heading", { name: "精选案例" })).toBeInViewport();
-    await expect(cases.getByRole("list")).toBeInViewport({ ratio: 0.98 });
+    await expect(cases.locator(".home-hero-screens")).toBeInViewport({ ratio: 0.98 });
   } finally {
     await context.close();
   }
@@ -188,9 +188,9 @@ test("The home index selects a case and featured components open ready to try", 
   await expect(page.locator(".exhibit")).toBeHidden();
   await page.getByRole("button", { name: "Browse featured cases" }).click();
   await expect(cases.getByRole("heading", { level: 2 })).toBeFocused();
-  const mobile = cases.getByRole("region", { name: "Mobile", exact: true });
+  const mobile = cases.getByRole("region", { name: "Featured mobile screens" });
   const wide = cases.getByRole("region", { name: "Web and desktop" });
-  await expect(mobile.getByRole("listitem")).toHaveCount(4);
+  await expect(mobile.locator("[data-hero-slide]")).toHaveCount(6);
   await expect(wide.getByRole("listitem")).toHaveCount(5);
   const track = wide.getByRole("list");
   await wide.getByRole("button", { name: "Next preview" }).click();
@@ -316,41 +316,41 @@ test("Swiping the phone carousel at 320px changes screens without opening a case
   }
 });
 
-test("The mobile and wide galleries scroll independently and open their selected screens", async ({
-  page,
-}) => {
+test("The phone stage supports dragging, keyboard navigation and restoring a screen independently of the wide gallery", async ({ page }) => {
   await page.setViewportSize({ width: 800, height: 850 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("#home?lang=en");
-  const mobile = page.getByRole("region", { name: "Mobile", exact: true });
-  const track = mobile.getByRole("list");
-  await track.scrollIntoViewIfNeeded();
+  const mobile = page.getByRole("region", { name: "Featured mobile screens" });
+  await mobile.scrollIntoViewIfNeeded();
+  const track = mobile.locator(".home-hero-screens");
   const box = await track.boundingBox();
-  const x = box.x + box.width * 0.68;
-  const y = box.y + box.height * 0.4;
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
   await page.mouse.move(x, y);
   await page.mouse.down();
-  await page.mouse.move(x - 284, y, { steps: 8 });
+  await page.mouse.move(x - 164, y, { steps: 8 });
   await page.mouse.up();
-  await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(120);
   await expect(page).toHaveURL(/#home/);
-  await expect(page.getByRole("region", { name: "Web and desktop" }).getByRole("list")).toHaveJSProperty("scrollLeft", 0);
-  await track.focus();
+  const changeReview = mobile.getByRole("link", { name: "Open screen: Change review" });
+  await expect(changeReview).toBeInViewport({ ratio: 0.98 });
+  await changeReview.press("ArrowLeft");
+  await expect(mobile.getByRole("link", { name: /Agent conversation/ })).toBeFocused();
   await page.keyboard.press("ArrowRight");
-  const changeReview = mobile.getByRole("link", { name: "Change review" });
-  await changeReview.click();
-  await expect(page).toHaveURL(/#case\/screenbench-pureai.*page=review/);
-  await expect(page.locator("#case-preview")).toHaveAttribute("src", /pureai\/review\/index\.html/);
-  await page.locator(".viewer-leading [data-close-viewer]").click();
   await expect(changeReview).toBeFocused();
-  await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(120);
-
-  await changeReview.click();
-  await expect(page.locator("#case-preview")).toHaveAttribute("src", /pureai\/review\/index\.html/);
-  await page.reload();
-  await page.locator(".viewer-leading [data-close-viewer]").click();
-  await expect(changeReview).toBeFocused();
-  await expect(changeReview).toBeInViewport({ ratio: 0.9 });
+  await expect(page.getByRole("region", { name: "Web and desktop" }).getByRole("list")).toHaveJSProperty("scrollLeft", 0);
+  for (const reload of [false, true]) {
+    await changeReview.click();
+    await expect(page).toHaveURL(/#case\/screenbench-pureai.*page=review/);
+    await expect(page.locator("#case-preview")).toHaveAttribute("src", /pureai\/review\/index\.html/);
+    if (reload) {
+      // A protocol reload can insert an about:blank entry in Firefox and lose history.state.
+      await Promise.all([page.waitForEvent("load"), page.evaluate(() => location.reload())]);
+      expect(await page.evaluate(() => performance.getEntriesByType("navigation")[0].type)).toBe("reload");
+    }
+    await page.locator(".viewer-leading [data-close-viewer]").click();
+    await expect(changeReview).toBeFocused();
+    await expect(changeReview).toBeInViewport({ ratio: 0.9 });
+  }
 });
 
 test("Drag across systems, inspect a screen and return from the interactive case", async ({
