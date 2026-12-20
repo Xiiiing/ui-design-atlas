@@ -141,7 +141,7 @@ function SelectAdapter({ source }: { source: HTMLSelectElement }) {
   return (
     <MarketSelect
       {...attributes}
-      iconOnly={source.hasAttribute("data-locale")}
+      languagePicker={source.hasAttribute("data-locale")}
       id={id}
       name={source.name || undefined}
       data-shell-field={id}

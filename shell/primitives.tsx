@@ -8,7 +8,7 @@ import {
 } from "react";
 import * as Select from "@radix-ui/react-select";
 import * as Menu from "@radix-ui/react-dropdown-menu";
-import { Check, ChevronDown, Languages } from "lucide-react";
+import { Check, ChevronDown, Globe } from "lucide-react";
 import { lockPageScroll } from "./scroll-lock";
 
 const portalHost = (el: HTMLElement | null) =>
@@ -25,9 +25,9 @@ export function MarketSelect({
   form,
   disabled,
   required,
-  iconOnly = false,
+  languagePicker = false,
   ...rest
-}: SelectHTMLAttributes<HTMLSelectElement> & { iconOnly?: boolean }) {
+}: SelectHTMLAttributes<HTMLSelectElement> & { languagePicker?: boolean }) {
   const options = children as React.ReactElement<{
     value: string;
     children: ReactNode;
@@ -39,6 +39,9 @@ export function MarketSelect({
   const [container, setContainer] = useState<HTMLElement>();
   const [open, setOpen] = useState(false);
   const selected = String(value ?? options[0]?.props.value ?? "");
+  const languageLabel = languagePicker
+    ? `${rest["aria-label"]}: ${options.find((o) => o.props.value === selected)?.props.children}`
+    : undefined;
   const close = (next: boolean) => {
     if (next) {
       setContainer(portalHost(trigger.current));
@@ -86,49 +89,42 @@ export function MarketSelect({
         <Select.Trigger
           ref={trigger}
           id={id}
-          aria-label={rest["aria-label"]}
+          aria-label={languageLabel ?? rest["aria-label"]}
           className={
-            iconOnly
+            languagePicker
               ? "atlas-select-trigger language-trigger"
               : "atlas-select-trigger"
           }
-          title={
-            iconOnly
-              ? `${rest["aria-label"]}: ${options.find((o) => o.props.value === selected)?.props.children}`
-              : undefined
-          }
+          title={languageLabel}
           aria-required={required}
         >
-          {iconOnly ? (
-            <Languages size={18} aria-hidden="true" />
-          ) : (
+          {languagePicker ? (
             <>
-              <Select.Value />
-              <Select.Icon>
-                <ChevronDown size={14} />
-              </Select.Icon>
+              <Globe className="language-globe" aria-hidden="true" />
+              <span lang={selected}>{selected === "en" ? "EN" : "中文"}</span>
             </>
+          ) : (
+            <Select.Value />
           )}
+          <Select.Icon>
+            <ChevronDown size={14} />
+          </Select.Icon>
         </Select.Trigger>
         <Select.Portal container={container}>
           <Select.Content
             position="popper"
-            align={iconOnly ? "end" : "start"}
+            aria-label={languagePicker ? rest["aria-label"] : undefined}
+            align={languagePicker ? "end" : "start"}
             sideOffset={6}
             collisionPadding={12}
             className={
-              iconOnly
+              languagePicker
                 ? "atlas-select-content language-content"
                 : "atlas-select-content"
             }
           >
             <Select.Viewport>
               <Select.Group>
-                {iconOnly && (
-                  <Select.Label className="language-heading">
-                    语言 / Language
-                  </Select.Label>
-                )}
                 {options.map((o) => (
                   <Select.Item
                     className="atlas-select-item"
@@ -136,7 +132,14 @@ export function MarketSelect({
                     key={o.props.value}
                     disabled={o.props.disabled}
                   >
-                    <Select.ItemText>{o.props.children}</Select.ItemText>
+                    {languagePicker && (
+                      <span className="language-letter" aria-hidden="true">
+                        {o.props.value === "en" ? "A" : "文"}
+                      </span>
+                    )}
+                    <Select.ItemText lang={languagePicker ? o.props.value : undefined}>
+                      {o.props.children}
+                    </Select.ItemText>
                     <Select.ItemIndicator>
                       <Check size={14} />
                     </Select.ItemIndicator>

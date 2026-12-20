@@ -133,7 +133,37 @@ test("Navigation stays readable and pinned without moving content", async ({
   ).toBeLessThan(0.001);
 });
 
-test("Language icon supports keyboard selection, focus restoration and persistence", async ({
+test("Language picker shows the locale and keeps the pending home search", async ({ page }) => {
+  for (const [width, colorScheme] of [[320, "dark"], [1440, "light"]]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.goto("#home?lang=zh-CN");
+    const input = page.locator(".home-search input");
+    const trigger = page.locator("#site-locale");
+    await input.fill("Cut Room");
+    await expect(trigger).toHaveText("中文");
+    await expect(trigger).toHaveAccessibleName(/语言.*中文/);
+    expect((await trigger.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    await trigger.click();
+    const popup = page.locator(".language-content");
+    await expect(popup).toBeVisible();
+    const box = await popup.boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+    await expect(popup.locator('[data-state="checked"]')).toHaveAccessibleName("中文");
+    await popup.getByRole("option", { name: "English", exact: true }).click();
+    await expect(trigger).toHaveText("EN");
+    await expect(trigger).toHaveAccessibleName(/Language.*English/);
+    await expect(trigger).toBeFocused();
+    await expect(input).toHaveValue("Cut Room");
+    await input.focus();
+    await expect(page.locator(".home-matches")).toContainText("Cut Room");
+    await input.press("Enter");
+    await expect(page).toHaveURL(/#component\/dawnui-shred-to-delete.*lang=en/);
+  }
+});
+
+test("Language picker supports keyboard selection, focus restoration and persistence", async ({
   page,
 }) => {
   await page.goto("#explore?lang=en&category=buttons");
@@ -255,16 +285,17 @@ test("A native demo theme choice remains usable after a same-color shell mode ch
 });
 
 test("Touch users can operate compact navigation and dismiss the language picker", async ({
-  browser,
+  browser, browserName, baseURL,
 }) => {
   const context = await browser.newContext({
+    baseURL,
     viewport: { width: 375, height: 900 },
     hasTouch: true,
-    isMobile: true,
+    isMobile: browserName !== "firefox",
     colorScheme: "dark",
   });
   const page = await context.newPage();
-  await page.goto("http://127.0.0.1:4173/ui-design-atlas/#explore?lang=zh-CN");
+  await page.goto("#explore?lang=zh-CN");
   await page.evaluate(() => scrollTo(0, 600));
   await expect(page.locator("#topbar")).toHaveClass("is-compact");
   await page.locator("#site-locale").tap();
