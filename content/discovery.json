@@ -210,6 +210,86 @@
         "swiper-quick-start",
         "react-markdown-preview"
       ]
+    },
+    {
+      "id": "ui-moments-controls",
+      "name": {
+        "zh-CN": "UI Moments · 原创控件",
+        "en": "UI Moments · Controls"
+      },
+      "description": {
+        "zh-CN": "36 个可操作的按钮、手势、输入与反馈示例。",
+        "en": "36 original controls for actions, gestures, inputs and feedback."
+      },
+      "resources": [
+        "ui-moments-ink-switch",
+        "ui-moments-detent-dial",
+        "ui-moments-hold-confirm",
+        "ui-moments-odometer",
+        "ui-moments-leaf-tabs",
+        "ui-moments-tide-progress",
+        "ui-moments-magnet-grid",
+        "ui-moments-jelly-pad",
+        "ui-moments-hue-orbit",
+        "ui-moments-merge-drops",
+        "ui-moments-pull-cord",
+        "ui-moments-flip-coin",
+        "ui-moments-ripple-pad",
+        "ui-moments-bloom-toggle",
+        "ui-moments-swipe-confirm",
+        "ui-moments-pull-refresh",
+        "ui-moments-elastic-string",
+        "ui-moments-domino-row",
+        "ui-moments-rocker-switch",
+        "ui-moments-scrub-wave",
+        "ui-moments-snap-grid",
+        "ui-moments-radial-menu",
+        "ui-moments-step-track",
+        "ui-moments-breath-orb",
+        "ui-moments-checklist",
+        "ui-moments-pebble-rating",
+        "ui-moments-notch-slider",
+        "ui-moments-strength-meter",
+        "ui-moments-chip-input",
+        "ui-moments-plan-picker",
+        "ui-moments-copy-morph",
+        "ui-moments-like-burst",
+        "ui-moments-paper-plane",
+        "ui-moments-download-ring",
+        "ui-moments-code-shake",
+        "ui-moments-bell-toggle"
+      ]
+    },
+    {
+      "id": "ui-moments-loaders",
+      "name": {
+        "zh-CN": "UI Moments · 加载动效",
+        "en": "UI Moments · Loaders"
+      },
+      "description": {
+        "zh-CN": "18 个可调大小、颜色和周期的加载动效，附 HTML 与 React 版本。",
+        "en": "18 adjustable loading indicators with HTML and React implementations."
+      },
+      "resources": [
+        "ui-moments-loader-paper-fold",
+        "ui-moments-loader-signal-return",
+        "ui-moments-loader-tide-ring",
+        "ui-moments-loader-stack-blocks",
+        "ui-moments-loader-metronome-dot",
+        "ui-moments-loader-rising-words",
+        "ui-moments-loader-dot-field",
+        "ui-moments-loader-sand-turn",
+        "ui-moments-loader-draft-card",
+        "ui-moments-loader-clock-hands",
+        "ui-moments-loader-orbit-pair",
+        "ui-moments-loader-level-bars",
+        "ui-moments-loader-square-lap",
+        "ui-moments-loader-pendulum",
+        "ui-moments-loader-nested-squares",
+        "ui-moments-loader-gap-ring",
+        "ui-moments-loader-pixel-snake",
+        "ui-moments-loader-flip-tile"
+      ]
     }
   ],
   "cases": [

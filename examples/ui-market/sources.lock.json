@@ -757,9 +757,9 @@
     },
     "ui-moments": {
       "repo": "https://github.com/guanmo-ai/ui-moments",
-      "commit": "cd49fd207d9333d3c442ffdbf39a9b3b055d358f",
+      "commit": "a82d4693aa965034e676f0abf3bd4fcbdac8243c",
       "license": "MIT",
-      "sourceRoot": "gallery/originals",
+      "sourceRoot": "gallery",
       "files": [
         {
           "upstream": "LICENSE",
@@ -799,32 +799,57 @@
         {
           "upstream": "gallery/originals/index.html",
           "original": "public/ui-moments/upstream/gallery/originals/index.html",
-          "sha256": "7bbb1b694c613be66a6f6f419419e08db789a996f816bce3e1c40eb279ca23ab"
+          "sha256": "aae4c3740ea85a7f5e7810db21a08f5d629351548333d07d69ec915bbc640dcd"
         },
         {
           "upstream": "gallery/originals/visual.html",
           "original": "public/ui-moments/upstream/gallery/originals/visual.html",
-          "sha256": "c36d12721353377c89ecbdcc704a9a8ed7b7e8df25cca356b82130a4bab90549"
+          "sha256": "11bb5ddb78928ac0e2ed87a8d67a71d78f5fe0f02ce1155d555b30018e0e4999"
         },
         {
           "upstream": "gallery/originals/gestures.html",
           "original": "public/ui-moments/upstream/gallery/originals/gestures.html",
-          "sha256": "0ae9d5d8d118b61922efc8abcefa1b189b7ae0c3eb7f9961443342b7f928072c"
+          "sha256": "b922bfdc713457e2b8e1f3276946787601ec2c36bc593cee7b55125df45510ce"
         },
         {
           "upstream": "gallery/originals/actions.html",
           "original": "public/ui-moments/upstream/gallery/originals/actions.html",
-          "sha256": "16deda5b727b2f861903c873993bac5d857048f734b57b3855f2c203d0236924"
+          "sha256": "9b2c97244c80168e46416bb0b38f339e57724986b40da6831607a1cd209f7670"
         },
         {
           "upstream": "gallery/originals/inputs.html",
           "original": "public/ui-moments/upstream/gallery/originals/inputs.html",
-          "sha256": "869131b4c01d39325da0ba8784c024365fdf36f7c1c17820bf42383209a066e4"
+          "sha256": "13d7f64da0c2685209bec71dd5db8e1f700ff6b0b0aa1585e790ef9a1590c9e1"
         },
         {
           "upstream": "gallery/originals/color.html",
           "original": "public/ui-moments/upstream/gallery/originals/color.html",
-          "sha256": "c2d217a3d31a1b3092a710c8efb9a5fd1e32096e6e8f1d13028d7bf82a46e32c"
+          "sha256": "613916d75eb32da7b404ebb0b164bcce24461d04a2c0990dcfe79384c2447271"
+        },
+        {
+          "upstream": "gallery/originals/interaction.mjs",
+          "original": "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+          "sha256": "5fa745bec6b0b8310b73893f0c5174010df12c1432d6be6a16f6293ced8243a4"
+        },
+        {
+          "upstream": "gallery/originals/interaction.css",
+          "original": "public/ui-moments/upstream/gallery/originals/interaction.css",
+          "sha256": "87f4db71a890b1948f94d8b48b118fc2caedf4977193d18410c76a4f8aa9dd9e"
+        },
+        {
+          "upstream": "gallery/loaders/originals.mjs",
+          "original": "public/ui-moments/upstream/gallery/loaders/originals.mjs",
+          "sha256": "f48cf7a012041f445a25846f410f857a3ebf87e60ddefbee2adcc9977406d29c"
+        },
+        {
+          "upstream": "gallery/loaders/motifs.mjs",
+          "original": "public/ui-moments/upstream/gallery/loaders/motifs.mjs",
+          "sha256": "013b74576fd8040c3ed66840151a2add452ff5413c57fa1289d71c4c03c8937a"
+        },
+        {
+          "upstream": "gallery/loaders/snippets.mjs",
+          "original": "public/ui-moments/upstream/gallery/loaders/snippets.mjs",
+          "sha256": "7fb38d1ba231947dee5b6bf9eb5ba09e1a22199fc30b938807898cc19400ed69"
         }
       ]
     },

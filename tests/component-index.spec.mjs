@@ -1,4 +1,6 @@
 import { test, expect } from "@playwright/test";
+import { listedResources } from "../catalog.js";
+import { componentKind } from "../atlas/library-classification.js";
 
 test("A control type is shareable and source opens without starting a trial", async ({
   page,
@@ -8,7 +10,13 @@ test("A control type is shareable and source opens without starting a trial", as
   const switches = page.locator("[data-kind=switches]");
   await expect(switches).toHaveAttribute("aria-pressed", "true");
   const cards = page.locator(".component-row");
-  await expect(cards).toHaveCount(9);
+  const switchCount = listedResources.filter(
+    (resource) => componentKind(resource) === "switches",
+  ).length;
+  await expect(cards).toHaveCount(Math.min(switchCount, 12));
+  await expect(
+    page.locator('[data-component-pick="ui-moments-pull-cord"]'),
+  ).toBeVisible();
   await page.locator("#filters [name=q]").fill("墨滴");
   await expect(cards).toHaveCount(1);
   await page.reload();
@@ -25,7 +33,7 @@ test("A control type is shareable and source opens without starting a trial", as
   await expect(code).toBeFocused();
   await expect(switches).toHaveAttribute("aria-pressed", "true");
   await page.locator("[data-remove-filter=q]").click();
-  await expect(cards).toHaveCount(9);
+  await expect(cards).toHaveCount(Math.min(switchCount, 12));
   await page.locator("[data-remove-filter=kind]").click();
   await expect(cards).toHaveCount(12);
   await expect(page).not.toHaveURL(/kind=/);

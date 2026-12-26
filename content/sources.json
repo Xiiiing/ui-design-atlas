@@ -236,8 +236,8 @@
     "name": "UI Moments",
     "author": "观默 / guanmo-ai",
     "repo": "https://github.com/guanmo-ai/ui-moments",
-    "docs": "https://github.com/guanmo-ai/ui-moments",
-    "commit": "cd49fd207d9333d3c442ffdbf39a9b3b055d358f",
+    "docs": "https://guanmo-ai.github.io/ui-moments/",
+    "commit": "a82d4693aa965034e676f0abf3bd4fcbdac8243c",
     "license": "MIT",
     "licenseFile": "./examples/ui-market/licenses/ui-moments-LICENSE",
     "notice": {

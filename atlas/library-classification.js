@@ -34,6 +34,8 @@ const kindOverrides = {
   "galaxy-ivory": "switches",
   "galaxy-sky-switch": "switches",
   "ui-moments-bloom-toggle": "switches",
+  "ui-moments-pull-cord": "switches",
+  "ui-moments-breath-orb": "effects",
   "ui-moments-bell-toggle": "switches",
   "ui-moments-ink-switch": "switches",
   "ui-moments-rocker-switch": "switches",

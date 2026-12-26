@@ -78,6 +78,7 @@ Morrow、Bloom、Orbit 和 Forma 四套模板及派生资源已移除。旧的�
 | [Fluent UI](https://github.com/microsoft/fluentui)       | 数据表格、工具栏、对话框与通知。 |
 | [shadcn/ui](https://github.com/shadcn-ui/ui)             | 登录、注册、侧栏与仪表盘区块。   |
 | [Shadcn Admin](https://github.com/satnaing/shadcn-admin) | 多页后台与共享组件。             |
+| [UI Moments](https://github.com/guanmo-ai/ui-moments) · 观默 | [36 个原创控件](https://xiiiing.github.io/ui-design-atlas/#explore?lang=zh-CN&collection=ui-moments-controls)与 [18 个加载动效](https://xiiiing.github.io/ui-design-atlas/#explore?lang=zh-CN&collection=ui-moments-loaders)。 |
 
 [20 款 React 组件](https://xiiiing.github.io/ui-design-atlas/#explore?lang=zh-CN&collection=react-essentials)按 [Isk真白的清单](https://x.com/iskunzhenbai/status/2136039430058332257)整理。可在组件库按库名查找、试用，复制组件或风格提示词。
 

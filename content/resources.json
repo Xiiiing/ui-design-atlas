@@ -5551,23 +5551,26 @@
     "codeFormat": "static",
     "files": [
       "public/ui-moments/bloom-toggle/index.html",
+      "public/ui-moments/shared/interaction.js",
       "public/ui-moments/shared/upstream.js",
       "public/ui-moments/shared/upstream.css"
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/visual.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/visual.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/visual.html#bloom-toggle",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/visual.html#bloom-toggle"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/visual.html#bloom-toggle",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/visual.html#bloom-toggle"
   },
   {
     "id": "ui-moments-snap-grid",
@@ -5639,23 +5642,26 @@
     "codeFormat": "static",
     "files": [
       "public/ui-moments/snap-grid/index.html",
+      "public/ui-moments/shared/interaction.js",
       "public/ui-moments/shared/upstream.js",
       "public/ui-moments/shared/upstream.css"
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/gestures.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/gestures.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/gestures.html#snap-grid",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/gestures.html#snap-grid"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html#snap-grid",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html#snap-grid"
   },
   {
     "id": "ui-moments-merge-drops",
@@ -5690,8 +5696,8 @@
       "en": "Merge Drops"
     },
     "description": {
-      "zh-CN": "两滴大小不同的圆形相遇、融合再分开。",
-      "en": "Two unequal drops merge and separate."
+      "zh-CN": "拖动小水滴与大水滴融合，松开让它们弹回。",
+      "en": "Drag the smaller drop into the larger one and release to spring apart."
     },
     "useCases": {
       "zh-CN": "等待背景点缀。",
@@ -5727,23 +5733,26 @@
     "codeFormat": "static",
     "files": [
       "public/ui-moments/merge-drops/index.html",
+      "public/ui-moments/shared/interaction.js",
       "public/ui-moments/shared/upstream.js",
       "public/ui-moments/shared/upstream.css"
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/visual.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/visual.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/visual.html#merge-drops",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/visual.html#merge-drops"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/visual.html#merge-drops",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/visual.html#merge-drops"
   },
   {
     "id": "ui-moments-paper-plane",
@@ -5820,18 +5829,19 @@
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/actions.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/actions.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/actions.html#paper-plane",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/actions.html#paper-plane"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/actions.html#paper-plane",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/actions.html#paper-plane"
   },
   {
     "id": "ui-moments-detent-dial",
@@ -5845,7 +5855,8 @@
       "forms"
     ],
     "interactions": [
-      "drag"
+      "drag",
+      "input"
     ],
     "motion": true,
     "styleId": "motion-neutral",
@@ -5866,8 +5877,8 @@
       "en": "Detent Dial"
     },
     "description": {
-      "zh-CN": "使用滑块或方向键切换十二个旋钮档位。",
-      "en": "Select one of twelve dial detents with the range or arrow keys."
+      "zh-CN": "沿圆周拖动或用方向键逐档调节旋钮。",
+      "en": "Drag around the dial or use arrow keys to step between ticks."
     },
     "useCases": {
       "zh-CN": "离散数值选择。",
@@ -5903,23 +5914,26 @@
     "codeFormat": "static",
     "files": [
       "public/ui-moments/detent-dial/index.html",
+      "public/ui-moments/shared/interaction.js",
       "public/ui-moments/shared/upstream.js",
       "public/ui-moments/shared/upstream.css"
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/index.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/index.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/index.html#detent-dial",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/index.html#detent-dial"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/index.html#detent-dial",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/index.html#detent-dial"
   },
   {
     "id": "ui-moments-domino-row",
@@ -5991,23 +6005,26 @@
     "codeFormat": "static",
     "files": [
       "public/ui-moments/domino-row/index.html",
+      "public/ui-moments/shared/interaction.js",
       "public/ui-moments/shared/upstream.js",
       "public/ui-moments/shared/upstream.css"
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/gestures.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/gestures.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/gestures.html#domino-row",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/gestures.html#domino-row"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html#domino-row",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html#domino-row"
   },
   {
     "id": "ui-moments-pebble-rating",
@@ -6079,23 +6096,26 @@
     "codeFormat": "static",
     "files": [
       "public/ui-moments/pebble-rating/index.html",
+      "public/ui-moments/shared/interaction.js",
       "public/ui-moments/shared/upstream.js",
       "public/ui-moments/shared/upstream.css"
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/inputs.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/inputs.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/inputs.html#pebble-rating",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/inputs.html#pebble-rating"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/inputs.html#pebble-rating",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/inputs.html#pebble-rating"
   },
   {
     "id": "ui-moments-jelly-pad",
@@ -6130,8 +6150,8 @@
       "en": "Jelly Pad"
     },
     "description": {
-      "zh-CN": "点按方块，先压扁再弹起回到原位。",
-      "en": "Press the pad to squash, bounce and settle."
+      "zh-CN": "沿拖动方向拉伸方块，松手后弹回中心。",
+      "en": "Stretch the cube in the drag direction and spring back to the center on release."
     },
     "useCases": {
       "zh-CN": "触感按压反馈。",
@@ -6167,23 +6187,26 @@
     "codeFormat": "static",
     "files": [
       "public/ui-moments/jelly-pad/index.html",
+      "public/ui-moments/shared/interaction.js",
       "public/ui-moments/shared/upstream.js",
       "public/ui-moments/shared/upstream.css"
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/visual.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/visual.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/visual.html#jelly-pad",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/visual.html#jelly-pad"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/visual.html#jelly-pad",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/visual.html#jelly-pad"
   },
   {
     "id": "ui-moments-swipe-confirm",
@@ -6197,7 +6220,8 @@
       "buttons"
     ],
     "interactions": [
-      "drag"
+      "drag",
+      "click"
     ],
     "motion": true,
     "styleId": "motion-neutral",
@@ -6218,8 +6242,8 @@
       "en": "Swipe Confirm"
     },
     "description": {
-      "zh-CN": "拖到末端才确认，未达阈值会回弹。",
-      "en": "Confirm at the end of the rail; shorter drags spring back."
+      "zh-CN": "向右拖至末端或快速甩动确认，取消拖动时回弹。",
+      "en": "Drag to the end or flick right to confirm. An interrupted drag springs back."
     },
     "useCases": {
       "zh-CN": "有意图的确认操作。",
@@ -6255,23 +6279,26 @@
     "codeFormat": "static",
     "files": [
       "public/ui-moments/swipe-confirm/index.html",
+      "public/ui-moments/shared/interaction.js",
       "public/ui-moments/shared/upstream.js",
       "public/ui-moments/shared/upstream.css"
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/gestures.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/gestures.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/gestures.html#swipe-confirm",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/gestures.html#swipe-confirm"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html#swipe-confirm",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html#swipe-confirm"
   },
   {
     "id": "ui-moments-elastic-string",
@@ -6285,7 +6312,8 @@
       "feedback"
     ],
     "interactions": [
-      "drag"
+      "drag",
+      "input"
     ],
     "motion": true,
     "styleId": "motion-neutral",
@@ -6306,8 +6334,8 @@
       "en": "Elastic String"
     },
     "description": {
-      "zh-CN": "点击弦线或拨动按钮，观察阻尼回弹。",
-      "en": "Pluck the string or press its button to see a damped vibration."
+      "zh-CN": "拉动弦线或用键盘拨弦，观察振幅逐渐减小。",
+      "en": "Pull the string or pluck it with the keyboard and watch the oscillation decay."
     },
     "useCases": {
       "zh-CN": "弹性运动参考。",
@@ -6343,23 +6371,26 @@
     "codeFormat": "static",
     "files": [
       "public/ui-moments/elastic-string/index.html",
+      "public/ui-moments/shared/interaction.js",
       "public/ui-moments/shared/upstream.js",
       "public/ui-moments/shared/upstream.css"
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/gestures.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/gestures.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/gestures.html#elastic-string",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/gestures.html#elastic-string"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html#elastic-string",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html#elastic-string"
   },
   {
     "id": "ui-moments-ripple-pad",
@@ -6431,23 +6462,26 @@
     "codeFormat": "static",
     "files": [
       "public/ui-moments/ripple-pad/index.html",
+      "public/ui-moments/shared/interaction.js",
       "public/ui-moments/shared/upstream.js",
       "public/ui-moments/shared/upstream.css"
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/visual.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/visual.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/visual.html#ripple-pad",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/visual.html#ripple-pad"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/visual.html#ripple-pad",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/visual.html#ripple-pad"
   },
   {
     "id": "ui-moments-download-ring",
@@ -6524,18 +6558,19 @@
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/actions.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/actions.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/actions.html#download-ring",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/actions.html#download-ring"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/actions.html#download-ring",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/actions.html#download-ring"
   },
   {
     "id": "ui-moments-leaf-tabs",
@@ -6607,23 +6642,26 @@
     "codeFormat": "static",
     "files": [
       "public/ui-moments/leaf-tabs/index.html",
+      "public/ui-moments/shared/interaction.js",
       "public/ui-moments/shared/upstream.js",
       "public/ui-moments/shared/upstream.css"
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/index.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/index.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/index.html#leaf-tabs",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/index.html#leaf-tabs",
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/index.html#leaf-tabs",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/index.html#leaf-tabs",
     "platformIds": [
       "web",
       "mobile"
@@ -6704,18 +6742,19 @@
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/actions.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/actions.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/actions.html#bell-toggle",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/actions.html#bell-toggle"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/actions.html#bell-toggle",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/actions.html#bell-toggle"
   },
   {
     "id": "ui-moments-ink-switch",
@@ -6787,23 +6826,26 @@
     "codeFormat": "static",
     "files": [
       "public/ui-moments/ink-switch/index.html",
+      "public/ui-moments/shared/interaction.js",
       "public/ui-moments/shared/upstream.js",
       "public/ui-moments/shared/upstream.css"
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/index.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/index.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/index.html#ink-switch",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/index.html#ink-switch"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/index.html#ink-switch",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/index.html#ink-switch"
   },
   {
     "id": "ui-moments-rocker-switch",
@@ -6875,23 +6917,26 @@
     "codeFormat": "static",
     "files": [
       "public/ui-moments/rocker-switch/index.html",
+      "public/ui-moments/shared/interaction.js",
       "public/ui-moments/shared/upstream.js",
       "public/ui-moments/shared/upstream.css"
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/gestures.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/gestures.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/gestures.html#rocker-switch",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/gestures.html#rocker-switch"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html#rocker-switch",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html#rocker-switch"
   },
   {
     "id": "ui-moments-scrub-wave",
@@ -6963,23 +7008,26 @@
     "codeFormat": "static",
     "files": [
       "public/ui-moments/scrub-wave/index.html",
+      "public/ui-moments/shared/interaction.js",
       "public/ui-moments/shared/upstream.js",
       "public/ui-moments/shared/upstream.css"
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/gestures.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/gestures.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/gestures.html#scrub-wave",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/gestures.html#scrub-wave"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html#scrub-wave",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html#scrub-wave"
   },
   {
     "id": "ui-moments-odometer",
@@ -7051,23 +7099,26 @@
     "codeFormat": "static",
     "files": [
       "public/ui-moments/odometer/index.html",
+      "public/ui-moments/shared/interaction.js",
       "public/ui-moments/shared/upstream.js",
       "public/ui-moments/shared/upstream.css"
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/index.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/index.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/index.html#odometer-stepper",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/index.html#odometer-stepper"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/index.html#odometer-stepper",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/index.html#odometer-stepper"
   },
   {
     "id": "ui-moments-tide-progress",
@@ -7081,8 +7132,7 @@
       "data"
     ],
     "interactions": [
-      "input",
-      "auto"
+      "click"
     ],
     "motion": true,
     "styleId": "motion-neutral",
@@ -7103,8 +7153,8 @@
       "en": "Tide Progress"
     },
     "description": {
-      "zh-CN": "拖动进度，圆形容器中的波浪随读数升降。",
-      "en": "Move the range to raise the waves with the progress value."
+      "zh-CN": "点按水球逐档升高水位，满后再点清空。",
+      "en": "Tap to raise the water level in steps. Tap again when full to empty it."
     },
     "useCases": {
       "zh-CN": "进度可视化。",
@@ -7140,23 +7190,26 @@
     "codeFormat": "static",
     "files": [
       "public/ui-moments/tide-progress/index.html",
+      "public/ui-moments/shared/interaction.js",
       "public/ui-moments/shared/upstream.js",
       "public/ui-moments/shared/upstream.css"
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/index.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/index.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/index.html#tide-progress",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/index.html#tide-progress"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/index.html#tide-progress",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/index.html#tide-progress"
   },
   {
     "id": "ui-moments-magnet-grid",
@@ -7228,23 +7281,26 @@
     "codeFormat": "static",
     "files": [
       "public/ui-moments/magnet-grid/index.html",
+      "public/ui-moments/shared/interaction.js",
       "public/ui-moments/shared/upstream.js",
       "public/ui-moments/shared/upstream.css"
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/visual.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/visual.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/visual.html#magnet-grid",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/visual.html#magnet-grid"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/visual.html#magnet-grid",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/visual.html#magnet-grid"
   },
   {
     "id": "ui-moments-checklist",
@@ -7279,8 +7335,8 @@
       "en": "Checklist"
     },
     "description": {
-      "zh-CN": "独立勾选任务，文字划线并更新完成数。",
-      "en": "Check tasks independently with strikes and a completion count."
+      "zh-CN": "分别勾选任务，在文字上画出删除线。",
+      "en": "Check tasks independently to draw a line through each completed item."
     },
     "useCases": {
       "zh-CN": "任务清单。",
@@ -7316,23 +7372,26 @@
     "codeFormat": "static",
     "files": [
       "public/ui-moments/checklist/index.html",
+      "public/ui-moments/shared/interaction.js",
       "public/ui-moments/shared/upstream.js",
       "public/ui-moments/shared/upstream.css"
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/inputs.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/inputs.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/inputs.html#stroke-checklist",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/inputs.html#stroke-checklist"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/inputs.html#stroke-checklist",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/inputs.html#stroke-checklist"
   },
   {
     "id": "ui-moments-flip-coin",
@@ -7404,23 +7463,26 @@
     "codeFormat": "static",
     "files": [
       "public/ui-moments/flip-coin/index.html",
+      "public/ui-moments/shared/interaction.js",
       "public/ui-moments/shared/upstream.js",
       "public/ui-moments/shared/upstream.css"
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/color.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/color.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/color.html#flip-coin",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/color.html#flip-coin"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/color.html#flip-coin",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/color.html#flip-coin"
   },
   {
     "id": "ui-moments-radial-menu",
@@ -7492,23 +7554,26 @@
     "codeFormat": "static",
     "files": [
       "public/ui-moments/radial-menu/index.html",
+      "public/ui-moments/shared/interaction.js",
       "public/ui-moments/shared/upstream.js",
       "public/ui-moments/shared/upstream.css"
     ],
     "supportFiles": [
       "public/ui-moments/ATTRIBUTION.md",
-      "licenses/ui-moments-LICENSE",
-      "licenses/ui-moments-Geist-OFL",
-      "public/ui-moments/upstream/gallery/originals/gestures.html",
       "public/ui-moments/upstream/LICENSE",
-      "public/ui-moments/upstream/assets/embed.js",
-      "public/ui-moments/upstream/assets/icon.svg",
       "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
       "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
-      "licenses/ui-moments-adapter-LICENSE"
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/gestures.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
     ],
-    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/gestures.html#radial-menu",
-    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/cd49fd207d9333d3c442ffdbf39a9b3b055d358f/gallery/originals/gestures.html#radial-menu"
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html#radial-menu",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html#radial-menu"
   },
   {
     "id": "radix-file-menu",
@@ -14171,5 +14236,2865 @@
       "zh-CN": "上方等宽文本框与下方淡底排版区对照。标题加粗，代码用强调色，长文本可换行。沿用现有内容和操作，只迁移视觉样式。",
       "en": "Pair a monospace editor with a tinted result below. Use bold headings, an accent for code and wrapping for long lines. Keep existing content and behavior and apply the visual treatment only."
     }
+  },
+  {
+    "id": "ui-moments-hold-confirm",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "长按确认",
+      "en": "Hold to Confirm"
+    },
+    "description": {
+      "zh-CN": "按住完成操作。提前松手会重置进度，即将完成时文字会轻轻颤动。",
+      "en": "Hold to complete the action. The progress resets if you release early, and the label trembles just before completion."
+    },
+    "useCases": {
+      "zh-CN": "敏感操作的二次确认。",
+      "en": "Confirm a destructive action."
+    },
+    "principle": {
+      "zh-CN": "以胶囊内的填充面表示已按住的时间，临近完成时给文字短促的颤动，成功时换成对勾。",
+      "en": "Fill the pill as the hold progresses. Give the label a brief tremor near completion and finish with a check mark."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "使用随附的 UI Moments「长按确认」源码实现敏感操作的二次确认。让鼠标、触屏和空格或 Enter 长按 1.1 秒触发模拟删除。提前松手或失焦就复位，轻点给出长按提示，完成后恢复。保留键盘操作、减少动态效果设置与 MIT 署名。",
+      "en": "Use the supplied UI Moments Hold to Confirm source. Require a 1.1 s press with pointer, touch, Space or Enter for a simulated deletion. Cancel on early release or blur, explain how to hold on short taps and reset after completion. Preserve keyboard access, reduced-motion behavior and MIT attribution."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「长按确认」的视觉反馈。以胶囊内的填充面表示已按住的时间，临近完成时给文字短促的颤动，成功时换成对勾。适配现有界面配色，减少动态效果时直接呈现结果。",
+      "en": "Adapt the Hold to Confirm feedback to the current palette. Fill the pill as the hold progresses. Give the label a brief tremor near completion and finish with a check mark. Show the final state directly with reduced motion."
+    },
+    "cover": "./assets/previews/component-ui-moments-hold-confirm.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/hold-confirm/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/hold-confirm/index.html",
+      "public/ui-moments/shared/interaction.js",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/index.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/index.html#hold-confirm",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/index.html#hold-confirm"
+  },
+  {
+    "id": "ui-moments-hue-orbit",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "drag",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "色轮",
+      "en": "Hue Orbit"
+    },
+    "description": {
+      "zh-CN": "沿色环拖动即可选色。选中的色点会放大，中心色块随之换色。",
+      "en": "Drag around the wheel to pick a hue. The selected dot grows and the center swatch changes color."
+    },
+    "useCases": {
+      "zh-CN": "主题色选择器。",
+      "en": "Choose an accent color."
+    },
+    "principle": {
+      "zh-CN": "放大选中的彩色圆点，用中心大色块同步预览，保留色轮周围的空白和清晰焦点。",
+      "en": "Enlarge the active dot and mirror its color in a large central swatch. Leave clear space and a visible focus ring around the wheel."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "使用随附的 UI Moments「色轮」源码实现主题色选择器。把十二个色点均布在圆周上，初始为 270°。沿环拖动时吸附到 30° 的整数倍，也可用方向键逐档调整并朗读角度。保留键盘操作、减少动态效果设置与 MIT 署名。",
+      "en": "Use the supplied UI Moments Hue Orbit source. Space twelve hues around a circle starting at 270°. Snap drags to 30° increments, support arrow keys and announce the selected hue. Preserve keyboard access, reduced-motion behavior and MIT attribution."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「色轮」的视觉反馈。放大选中的彩色圆点，用中心大色块同步预览，保留色轮周围的空白和清晰焦点。适配现有界面配色，减少动态效果时直接呈现结果。",
+      "en": "Adapt the Hue Orbit feedback to the current palette. Enlarge the active dot and mirror its color in a large central swatch. Leave clear space and a visible focus ring around the wheel. Show the final state directly with reduced motion."
+    },
+    "cover": "./assets/previews/component-ui-moments-hue-orbit.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/hue-orbit/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/hue-orbit/index.html",
+      "public/ui-moments/shared/interaction.js",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/color.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/color.html#hue-orbit",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/color.html#hue-orbit"
+  },
+  {
+    "id": "ui-moments-pull-cord",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "drag",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "拉绳灯",
+      "en": "Pull Cord Lamp"
+    },
+    "description": {
+      "zh-CN": "拉动绳子即可开关灯。绳子会弹回，灯罩亮起时会投下暖色光束。",
+      "en": "Pull the cord to toggle the lamp. The cord springs back and the shade casts a warm beam."
+    },
+    "useCases": {
+      "zh-CN": "情景照明开关。",
+      "en": "Switch ambient lighting."
+    },
+    "principle": {
+      "zh-CN": "用细绳连接灯罩和圆珠，释放后绳珠弹回。开灯时以暖色光锥和柔和明暗变化反馈。",
+      "en": "Connect the shade to a bead with a fine cord that springs back. Use a warm cone of light and a soft tonal shift to signal the on state."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "使用随附的 UI Moments「拉绳灯」源码实现情景照明开关。下拉灯绳再释放即可切换灯的开关，允许点按绳珠或用键盘触发。取消拖动时回到原状态，同步开关的无障碍值。保留键盘操作、减少动态效果设置与 MIT 署名。",
+      "en": "Use the supplied UI Moments Pull Cord Lamp source. Toggle the lamp when the cord is pulled down and released. Allow a click or keyboard activation on the bead. Preserve state on cancellation and update the accessible switch value. Preserve keyboard access, reduced-motion behavior and MIT attribution."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「拉绳灯」的视觉反馈。用细绳连接灯罩和圆珠，释放后绳珠弹回。开灯时以暖色光锥和柔和明暗变化反馈。适配现有界面配色，减少动态效果时直接呈现结果。",
+      "en": "Adapt the Pull Cord Lamp feedback to the current palette. Connect the shade to a bead with a fine cord that springs back. Use a warm cone of light and a soft tonal shift to signal the on state. Show the final state directly with reduced motion."
+    },
+    "cover": "./assets/previews/component-ui-moments-pull-cord.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/pull-cord/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/pull-cord/index.html",
+      "public/ui-moments/shared/interaction.js",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/color.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/color.html#pull-cord",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/color.html#pull-cord"
+  },
+  {
+    "id": "ui-moments-pull-refresh",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "drag",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "下拉刷新",
+      "en": "Pull to Refresh"
+    },
+    "description": {
+      "zh-CN": "下拉时会画出进度环。拉过阈值后松手即可刷新，列表会落入新的一行。",
+      "en": "Pull down to draw the progress ring. Release past the threshold to refresh and drop in a new row."
+    },
+    "useCases": {
+      "zh-CN": "移动端列表刷新。",
+      "en": "Refresh a mobile feed."
+    },
+    "principle": {
+      "zh-CN": "让进度环随下拉距离逐段显现，松手后让列表回弹。新行短暂高亮后融入其余灰阶占位行。",
+      "en": "Reveal the progress ring in proportion to the pull distance, spring the list back on release and briefly emphasize the new row among muted placeholders."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "使用随附的 UI Moments「下拉刷新」源码实现移动端列表刷新。手指或鼠标下拉超过阈值后松开，进入约 1.1 秒的模拟加载。顶部插入一条新记录并移除末条，支持键盘刷新，加载中避免重复触发。保留键盘操作、减少动态效果设置与 MIT 署名。",
+      "en": "Use the supplied UI Moments Pull to Refresh source. Release past the pull threshold to start a simulated 1.1 s refresh. Prepend a row, remove the last row, offer a keyboard trigger and ignore repeat pulls while loading. Preserve keyboard access, reduced-motion behavior and MIT attribution."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「下拉刷新」的视觉反馈。让进度环随下拉距离逐段显现，松手后让列表回弹。新行短暂高亮后融入其余灰阶占位行。适配现有界面配色，减少动态效果时直接呈现结果。",
+      "en": "Adapt the Pull to Refresh feedback to the current palette. Reveal the progress ring in proportion to the pull distance, spring the list back on release and briefly emphasize the new row among muted placeholders. Show the final state directly with reduced motion."
+    },
+    "cover": "./assets/previews/component-ui-moments-pull-refresh.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/pull-refresh/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/pull-refresh/index.html",
+      "public/ui-moments/shared/interaction.js",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/gestures.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html#pull-refresh",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html#pull-refresh"
+  },
+  {
+    "id": "ui-moments-step-track",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "步骤条",
+      "en": "Step Track"
+    },
+    "description": {
+      "zh-CN": "前进时，轨道向前延伸，下一个节点随之弹起。",
+      "en": "The track extends and the next node bounces as you advance."
+    },
+    "useCases": {
+      "zh-CN": "多步表单进度。",
+      "en": "Show a multistep form."
+    },
+    "principle": {
+      "zh-CN": "用一条细线串起等距圆点，连线先延伸，新节点再回弹，前后按钮保持对称。",
+      "en": "Link evenly spaced circles with a fine line. Grow the line before bouncing the next node, keeping the two controls symmetrical."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "使用随附的 UI Moments「步骤条」源码实现多步表单进度。以第二步为起始位置，用前进和后退按钮控制四个步骤。边界处禁用相应按钮，进度条同步当前步骤和总数。保留键盘操作、减少动态效果设置与 MIT 署名。",
+      "en": "Use the supplied UI Moments Step Track source. Start at step two of four. Advance and retreat with two buttons, disabling the corresponding button at each end. Expose the current step and total on the progress bar. Preserve keyboard access, reduced-motion behavior and MIT attribution."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「步骤条」的视觉反馈。用一条细线串起等距圆点，连线先延伸，新节点再回弹，前后按钮保持对称。适配现有界面配色，减少动态效果时直接呈现结果。",
+      "en": "Adapt the Step Track feedback to the current palette. Link evenly spaced circles with a fine line. Grow the line before bouncing the next node, keeping the two controls symmetrical. Show the final state directly with reduced motion."
+    },
+    "cover": "./assets/previews/component-ui-moments-step-track.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/step-track/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/step-track/index.html",
+      "public/ui-moments/shared/interaction.js",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/gestures.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html#step-track",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html#step-track"
+  },
+  {
+    "id": "ui-moments-breath-orb",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "backgrounds",
+    "categories": [
+      "backgrounds"
+    ],
+    "interactions": [
+      "auto",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "呼吸球",
+      "en": "Breath Orb"
+    },
+    "description": {
+      "zh-CN": "圆球以四秒一吸、四秒一呼的节奏起伏，外环略微滞后。按下可以暂停。",
+      "en": "The orb follows a four-second inhale and exhale, with an outer ring slightly behind. Press to pause."
+    },
+    "useCases": {
+      "zh-CN": "呼吸练习节拍。",
+      "en": "Pace a breathing exercise."
+    },
+    "principle": {
+      "zh-CN": "让中心圆平缓缩放，两层淡色外环依次滞后。保留均匀留白，避免突变和闪烁。",
+      "en": "Ease the central disc in and out and lag two faint concentric rings behind it. Keep even negative space and avoid abrupt flashes."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "使用随附的 UI Moments「呼吸球」源码实现呼吸练习节拍。用四秒吸气、四秒呼气的周期循环，点击或键盘激活可原地暂停和继续。减少动态效果时保持静态。保留键盘操作、减少动态效果设置与 MIT 署名。",
+      "en": "Use the supplied UI Moments Breath Orb source. Use a four-second inhale and four-second exhale. Let pointer and keyboard users pause and resume in place and provide a still frame with reduced motion. Preserve keyboard access, reduced-motion behavior and MIT attribution."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「呼吸球」的视觉反馈。让中心圆平缓缩放，两层淡色外环依次滞后。保留均匀留白，避免突变和闪烁。适配现有界面配色，减少动态效果时直接呈现结果。",
+      "en": "Adapt the Breath Orb feedback to the current palette. Ease the central disc in and out and lag two faint concentric rings behind it. Keep even negative space and avoid abrupt flashes. Show the final state directly with reduced motion."
+    },
+    "cover": "./assets/previews/component-ui-moments-breath-orb.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/breath-orb/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/breath-orb/index.html",
+      "public/ui-moments/shared/interaction.js",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/gestures.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html#breath-orb",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/gestures.html#breath-orb"
+  },
+  {
+    "id": "ui-moments-notch-slider",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "drag",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "档位滑块",
+      "en": "Notch Slider"
+    },
+    "description": {
+      "zh-CN": "在 XS 到 XL 之间拖动滑块。拖动时滑块变宽，当前档位的标签会抬起。",
+      "en": "Drag the thumb between XS and XL. It widens during the drag and lifts the active size label."
+    },
+    "useCases": {
+      "zh-CN": "商品尺码选择。",
+      "en": "Pick a product size."
+    },
+    "principle": {
+      "zh-CN": "等距排布五个刻度，拖动时加宽滑块并抬高当前标签，释放后让滑块回到圆形。",
+      "en": "Space five ticks evenly. Widen the thumb on drag, raise the active label and round the thumb again on release."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "使用随附的 UI Moments「档位滑块」源码实现商品尺码选择。用原生范围输入提供 XS、S、M、L、XL 五个离散档位，从 M 开始。拖动或按方向键时同步轨道填充、选中标签及读屏值。保留键盘操作、减少动态效果设置与 MIT 署名。",
+      "en": "Use the supplied UI Moments Notch Slider source. Use a native range input for five discrete sizes from XS to XL starting at M. Keep the rail, selected label and spoken value in sync on drag and arrow keys. Preserve keyboard access, reduced-motion behavior and MIT attribution."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「档位滑块」的视觉反馈。等距排布五个刻度，拖动时加宽滑块并抬高当前标签，释放后让滑块回到圆形。适配现有界面配色，减少动态效果时直接呈现结果。",
+      "en": "Adapt the Notch Slider feedback to the current palette. Space five ticks evenly. Widen the thumb on drag, raise the active label and round the thumb again on release. Show the final state directly with reduced motion."
+    },
+    "cover": "./assets/previews/component-ui-moments-notch-slider.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/notch-slider/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/notch-slider/index.html",
+      "public/ui-moments/shared/interaction.js",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/inputs.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/inputs.html#notch-slider",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/inputs.html#notch-slider"
+  },
+  {
+    "id": "ui-moments-strength-meter",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "input",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "密码强度",
+      "en": "Strength Meter"
+    },
+    "description": {
+      "zh-CN": "四段强度条随密码强度填充并变色。切换密码可见性时，眼睛图标会眨一下。",
+      "en": "Four segments fill and change color. The eye blinks when you toggle password visibility."
+    },
+    "useCases": {
+      "zh-CN": "注册时的密码提示。",
+      "en": "Give password feedback at signup."
+    },
+    "principle": {
+      "zh-CN": "将四段细条放在字段下方，按等级同步长度、颜色和文字，用眼睛图标的短促眨动回应显示切换。",
+      "en": "Set four thin bars under the field. Pair the filled length and color with a strength label and a brief blink of the visibility icon."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "使用随附的 UI Moments「密码强度」源码实现注册时的密码提示。仅用示例文本在本地按长度和字符种类计算演示等级。短于四个字符提示过短，实时更新四段指示和文字，允许显示或隐藏内容，不提交或存储输入。保留键盘操作、减少动态效果设置与 MIT 署名。",
+      "en": "Use the supplied UI Moments Strength Meter source. Score sample text locally using length and character classes. Flag fewer than four characters, update four segments and a text label, and allow reveal and hide. Never send or persist input. Preserve keyboard access, reduced-motion behavior and MIT attribution."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「密码强度」的视觉反馈。将四段细条放在字段下方，按等级同步长度、颜色和文字，用眼睛图标的短促眨动回应显示切换。适配现有界面配色，减少动态效果时直接呈现结果。",
+      "en": "Adapt the Strength Meter feedback to the current palette. Set four thin bars under the field. Pair the filled length and color with a strength label and a brief blink of the visibility icon. Show the final state directly with reduced motion."
+    },
+    "cover": "./assets/previews/component-ui-moments-strength-meter.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/strength-meter/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/strength-meter/index.html",
+      "public/ui-moments/shared/interaction.js",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/inputs.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/inputs.html#strength-meter",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/inputs.html#strength-meter"
+  },
+  {
+    "id": "ui-moments-chip-input",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "input",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "标签输入",
+      "en": "Chip Input"
+    },
+    "description": {
+      "zh-CN": "按 Enter 添加标签，按 Backspace 删除最后一个标签。输入重复标签时，输入框会抖动。",
+      "en": "Press Enter to add a tag or Backspace to remove the last one. The field shakes on a duplicate."
+    },
+    "useCases": {
+      "zh-CN": "编辑关键词和标签。",
+      "en": "Edit keyword tags."
+    },
+    "principle": {
+      "zh-CN": "让圆角标签与输入光标在同一行自然换行，新项轻弹出现，移除时缩小淡出，重复时只让字段轻晃。",
+      "en": "Wrap rounded chips with the input caret, pop new chips into place, shrink and fade removals and give only the field a short shake for duplicates."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "使用随附的 UI Moments「标签输入」源码实现编辑关键词和标签。输入最多八个字符，用回车或中英文逗号添加。跳过输入法组合过程，拒绝重复值。保留最近五项，空输入按退格移除末项，也可点叉逐个删除。保留键盘操作、减少动态效果设置与 MIT 署名。",
+      "en": "Use the supplied UI Moments Chip Input source. Accept up to eight characters per tag with Enter or a comma. Respect IME composition, reject duplicates and retain the newest five. Support Backspace on an empty field and individual remove buttons. Preserve keyboard access, reduced-motion behavior and MIT attribution."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「标签输入」的视觉反馈。让圆角标签与输入光标在同一行自然换行，新项轻弹出现，移除时缩小淡出，重复时只让字段轻晃。适配现有界面配色，减少动态效果时直接呈现结果。",
+      "en": "Adapt the Chip Input feedback to the current palette. Wrap rounded chips with the input caret, pop new chips into place, shrink and fade removals and give only the field a short shake for duplicates. Show the final state directly with reduced motion."
+    },
+    "cover": "./assets/previews/component-ui-moments-chip-input.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/chip-input/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/chip-input/index.html",
+      "public/ui-moments/shared/interaction.js",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/inputs.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/inputs.html#chip-input",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/inputs.html#chip-input"
+  },
+  {
+    "id": "ui-moments-plan-picker",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "方案卡片",
+      "en": "Plan Picker"
+    },
+    "description": {
+      "zh-CN": "选择另一张卡片时，边框会滑过去，到达后略微压缩。",
+      "en": "The selection outline slides between cards and compresses slightly on arrival."
+    },
+    "useCases": {
+      "zh-CN": "订阅方案单选。",
+      "en": "Choose a subscription plan."
+    },
+    "principle": {
+      "zh-CN": "三张等宽小卡并排，价格次于名称。让同一条描边滑到目标卡片，落定时轻微收缩。",
+      "en": "Line up three equal cards and subordinate the price to the plan name. Slide a shared border to the selected card with a slight squeeze on arrival."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "使用随附的 UI Moments「方案卡片」源码实现订阅方案单选。在同一原生单选组中显示免费、每月 4 美元和每月 12 美元三种方案。默认选中中间档，点击和方向键都能移动选择框，保留方案和价格文字。保留键盘操作、减少动态效果设置与 MIT 署名。",
+      "en": "Use the supplied UI Moments Plan Picker source. Use a native radio group with free, $4 and $12 monthly plans. Start on the middle option and move selection by click or arrow key while preserving the plan and price labels. Preserve keyboard access, reduced-motion behavior and MIT attribution."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「方案卡片」的视觉反馈。三张等宽小卡并排，价格次于名称。让同一条描边滑到目标卡片，落定时轻微收缩。适配现有界面配色，减少动态效果时直接呈现结果。",
+      "en": "Adapt the Plan Picker feedback to the current palette. Line up three equal cards and subordinate the price to the plan name. Slide a shared border to the selected card with a slight squeeze on arrival. Show the final state directly with reduced motion."
+    },
+    "cover": "./assets/previews/component-ui-moments-plan-picker.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/plan-picker/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/plan-picker/index.html",
+      "public/ui-moments/shared/interaction.js",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/inputs.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/gallery/originals/interaction.mjs",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/inputs.html#plan-picker",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/inputs.html#plan-picker"
+  },
+  {
+    "id": "ui-moments-copy-morph",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "复制按钮",
+      "en": "Copy Button"
+    },
+    "description": {
+      "zh-CN": "复制图标变成对勾，文字向上滚动，显示「已复制」。",
+      "en": "The copy icon becomes a checkmark, and the label rolls up to show “Copied.”"
+    },
+    "useCases": {
+      "zh-CN": "分享公开链接。",
+      "en": "Share a public link."
+    },
+    "principle": {
+      "zh-CN": "固定胶囊按钮宽度，剪贴板图标缩小后画出对勾，两段文字垂直换位，避免周围布局跳动。",
+      "en": "Keep the pill width fixed, shrink the clipboard icon as the check is drawn and swap the two labels vertically without shifting nearby content."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "使用随附的 UI Moments「复制按钮」源码实现分享公开链接。按下按钮时将示例的公开链接写入剪贴板。只有成功后才显示对勾和已复制，约 1.6 秒后复位，权限不足时明确告知失败并允许重试。保留键盘操作、减少动态效果设置与 MIT 署名。",
+      "en": "Use the supplied UI Moments Copy Button source. Copy the public demo URL on activation. Show a tick and success text only after the write succeeds, reset after 1.6 s and show a retryable error if clipboard access fails. Preserve keyboard access, reduced-motion behavior and MIT attribution."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「复制按钮」的视觉反馈。固定胶囊按钮宽度，剪贴板图标缩小后画出对勾，两段文字垂直换位，避免周围布局跳动。适配现有界面配色，减少动态效果时直接呈现结果。",
+      "en": "Adapt the Copy Button feedback to the current palette. Keep the pill width fixed, shrink the clipboard icon as the check is drawn and swap the two labels vertically without shifting nearby content. Show the final state directly with reduced motion."
+    },
+    "cover": "./assets/previews/component-ui-moments-copy-morph.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/copy-morph/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/copy-morph/index.html",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/actions.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/actions.html#copy-morph",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/actions.html#copy-morph"
+  },
+  {
+    "id": "ui-moments-like-burst",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "点赞爆发",
+      "en": "Like Burst"
+    },
+    "description": {
+      "zh-CN": "爱心先压扁再回弹，迸出一圈波纹和火花，计数随之滚动。",
+      "en": "A heart squashes and rebounds, sending out a ring and sparks as the count rolls."
+    },
+    "useCases": {
+      "zh-CN": "内容点赞与撤销。",
+      "en": "Like and unlike content."
+    },
+    "principle": {
+      "zh-CN": "爱心按压后回弹，外圈和短促火花同步扩散。让新旧数字沿不同方向滚动，撤销时收敛反馈。",
+      "en": "Squash and rebound the heart with a brief expanding ring and sparks. Roll the digits in opposite directions for like and undo, with a quieter undo."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "使用随附的 UI Moments「点赞爆发」源码实现内容点赞与撤销。初始计数为 128，点赞后显示 129，再次按下撤销。用 aria-pressed 表示选中状态，计数区礼貌播报变化，所有状态仅限本地。保留键盘操作、减少动态效果设置与 MIT 署名。",
+      "en": "Use the supplied UI Moments Like Burst source. Start at 128, increment to 129 on like and undo on a second activation. Expose aria-pressed, announce the count politely and keep state local. Preserve keyboard access, reduced-motion behavior and MIT attribution."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「点赞爆发」的视觉反馈。爱心按压后回弹，外圈和短促火花同步扩散。让新旧数字沿不同方向滚动，撤销时收敛反馈。适配现有界面配色，减少动态效果时直接呈现结果。",
+      "en": "Adapt the Like Burst feedback to the current palette. Squash and rebound the heart with a brief expanding ring and sparks. Roll the digits in opposite directions for like and undo, with a quieter undo. Show the final state directly with reduced motion."
+    },
+    "cover": "./assets/previews/component-ui-moments-like-burst.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/like-burst/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/like-burst/index.html",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/actions.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/actions.html#like-burst",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/actions.html#like-burst"
+  },
+  {
+    "id": "ui-moments-code-shake",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms",
+      "auth"
+    ],
+    "interactions": [
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "验证码输入",
+      "en": "Code Shake"
+    },
+    "description": {
+      "zh-CN": "输入四位验证码时，焦点自动前进，也支持粘贴。输错会抖动并清空，输对时各格会亮起。",
+      "en": "A four-digit verification input advances automatically and supports paste. Wrong codes shake and clear, while the right code lights up each field."
+    },
+    "useCases": {
+      "zh-CN": "四位验证码输入反馈。",
+      "en": "Enter a four-digit verification code."
+    },
+    "principle": {
+      "zh-CN": "等宽数字居中，焦点描边明确，错误时整组短促横摇，成功时逐格点亮。提示文字始终留在下方。",
+      "en": "Center tabular digits in equal cells with a clear focus outline. Shake the group briefly on error and light up cells in sequence on success, reserving space for feedback below."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "使用随附的 UI Moments「验证码输入」源码实现四位验证码输入反馈。设置四个单字符数字框，自动前进，支持粘贴和退格回跳。示例码为 2468。输错时提示错误、清空并重新聚焦，正确则高亮后复位，校验仅作本地演示。保留键盘操作、减少动态效果设置与 MIT 署名。",
+      "en": "Use the supplied UI Moments Code Shake source. Use four single-digit fields with auto-advance, paste and Backspace navigation. Use 2468 for local demonstration only. On failure announce the error, clear and refocus. Highlight success and reset. Preserve keyboard access, reduced-motion behavior and MIT attribution."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「验证码输入」的视觉反馈。等宽数字居中，焦点描边明确，错误时整组短促横摇，成功时逐格点亮。提示文字始终留在下方。适配现有界面配色，减少动态效果时直接呈现结果。",
+      "en": "Adapt the Code Shake feedback to the current palette. Center tabular digits in equal cells with a clear focus outline. Shake the group briefly on error and light up cells in sequence on success, reserving space for feedback below. Show the final state directly with reduced motion."
+    },
+    "cover": "./assets/previews/component-ui-moments-code-shake.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/code-shake/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/code-shake/index.html",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/originals/actions.html",
+      "public/ui-moments/upstream/gallery/originals/interaction.css",
+      "public/ui-moments/upstream/assets/embed.js",
+      "public/ui-moments/upstream/assets/icon.svg"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/actions.html#code-shake",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/originals/actions.html#code-shake"
+  },
+  {
+    "id": "ui-moments-loader-paper-fold",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native",
+      "react"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "纸张折叠加载",
+      "en": "Paper Fold Loader"
+    },
+    "description": {
+      "zh-CN": "纸片沿对角折痕依次掀起，再落回原位。",
+      "en": "Sheets lift one by one along a diagonal fold, then settle back into place."
+    },
+    "useCases": {
+      "zh-CN": "文稿打开时的等待反馈。",
+      "en": "Opening a document."
+    },
+    "principle": {
+      "zh-CN": "使用几何动效表示耗时未知的等待。纸片沿对角折痕依次掀起，再落回原位。每轮 2.4 秒，用一个可朗读的状态说明代替百分比。",
+      "en": "Use a geometric animation for indeterminate progress. Sheets lift one by one along a diagonal fold, then settle back into place. Repeat every 2.4 s with one accessible status label."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "为文稿打开接入 UI Moments「纸张折叠」加载动效。纸片沿对角折痕依次掀起，再落回原位。使用随附的 HTML/CSS 或 LoadingIndicator.jsx，默认尺寸 86 px，周期 2.4 秒，浅色用 #a44333，深色用 #d2d2d7。开放尺寸、颜色和周期参数。等待中保留一条可朗读的状态，完成后移除指示器，减少动态效果时暂停循环。保留 MIT 许可。",
+      "en": "Use the UI Moments Paper Fold indicator for opening a document. Sheets lift one by one along a diagonal fold, then settle back into place. Start from the provided HTML/CSS or LoadingIndicator.jsx. Expose size (86 px), color (#a44333 in light mode, #d2d2d7 in dark mode) and period (2.4 s). Keep a single accessible status while busy, remove it on completion and pause with reduced motion. Retain the MIT notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「纸张折叠」的几何节奏。纸片沿对角折痕依次掀起，再落回原位。将主体放在固定的正方形区域内，以 2.4 秒为循环基准，保留留白和单色层次。在深浅主题下分别检查轮廓，暂停时保持图形可辨认。",
+      "en": "Adapt the geometric rhythm of Paper Fold. Sheets lift one by one along a diagonal fold, then settle back into place. Use a stable square footprint and a 2.4 s loop. Preserve whitespace and tonal contrast. Keep the paused silhouette legible in both themes."
+    },
+    "cover": "./assets/previews/component-ui-moments-loader-paper-fold.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/loader-paper-fold/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/loader-paper-fold/index.html",
+      "public/ui-moments/loader-paper-fold/LoadingIndicator.jsx",
+      "public/ui-moments/shared/loader.js",
+      "public/ui-moments/shared/loader.css",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/loaders/originals.mjs",
+      "public/ui-moments/upstream/gallery/loaders/motifs.mjs",
+      "public/ui-moments/upstream/gallery/loaders/snippets.mjs"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/originals.mjs#L5",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/originals.mjs#L5"
+  },
+  {
+    "id": "ui-moments-loader-signal-return",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native",
+      "react"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "信号回转加载",
+      "en": "Signal Return Loader"
+    },
+    "description": {
+      "zh-CN": "信号沿折线传到远端，再从下方轨道折返。",
+      "en": "A signal follows the zigzag to the far end and returns along the lower track."
+    },
+    "useCases": {
+      "zh-CN": "消息同步时的等待反馈。",
+      "en": "Syncing messages."
+    },
+    "principle": {
+      "zh-CN": "使用线条动效表示耗时未知的等待。信号沿折线传到远端，再从下方轨道折返。每轮 2.65 秒，用一个可朗读的状态说明代替百分比。",
+      "en": "Use a line animation for indeterminate progress. A signal follows the zigzag to the far end and returns along the lower track. Repeat every 2.65 s with one accessible status label."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "为消息同步接入 UI Moments「信号回转」加载动效。信号沿折线传到远端，再从下方轨道折返。使用随附的 HTML/CSS 或 LoadingIndicator.jsx，默认尺寸 108 px，周期 2.65 秒，浅色用 #64488c，深色用 #e8e8ed。开放尺寸、颜色和周期参数。等待中保留一条可朗读的状态，完成后移除指示器，减少动态效果时暂停循环。保留 MIT 许可。",
+      "en": "Use the UI Moments Signal Return indicator for syncing messages. A signal follows the zigzag to the far end and returns along the lower track. Start from the provided HTML/CSS or LoadingIndicator.jsx. Expose size (108 px), color (#64488c in light mode, #e8e8ed in dark mode) and period (2.65 s). Keep a single accessible status while busy, remove it on completion and pause with reduced motion. Retain the MIT notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「信号回转」的线条节奏。信号沿折线传到远端，再从下方轨道折返。将主体放在固定的正方形区域内，以 2.65 秒为循环基准，保留留白和单色层次。在深浅主题下分别检查轮廓，暂停时保持图形可辨认。",
+      "en": "Adapt the line rhythm of Signal Return. A signal follows the zigzag to the far end and returns along the lower track. Use a stable square footprint and a 2.65 s loop. Preserve whitespace and tonal contrast. Keep the paused silhouette legible in both themes."
+    },
+    "cover": "./assets/previews/component-ui-moments-loader-signal-return.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/loader-signal-return/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/loader-signal-return/index.html",
+      "public/ui-moments/loader-signal-return/LoadingIndicator.jsx",
+      "public/ui-moments/shared/loader.js",
+      "public/ui-moments/shared/loader.css",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/loaders/originals.mjs",
+      "public/ui-moments/upstream/gallery/loaders/motifs.mjs",
+      "public/ui-moments/upstream/gallery/loaders/snippets.mjs"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/originals.mjs#L52",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/originals.mjs#L52"
+  },
+  {
+    "id": "ui-moments-loader-tide-ring",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native",
+      "react"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "潮环加载",
+      "en": "Tide Ring Loader"
+    },
+    "description": {
+      "zh-CN": "旋转的圆弧像潮水一样涨落。",
+      "en": "A rotating arc swells and recedes like the tide."
+    },
+    "useCases": {
+      "zh-CN": "内容加载时的等待反馈。",
+      "en": "Loading content."
+    },
+    "principle": {
+      "zh-CN": "使用环形动效表示耗时未知的等待。旋转的圆弧像潮水一样涨落。每轮 1.6 秒，用一个可朗读的状态说明代替百分比。",
+      "en": "Use a ring animation for indeterminate progress. A rotating arc swells and recedes like the tide. Repeat every 1.6 s with one accessible status label."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "为内容加载接入 UI Moments「潮环」加载动效。旋转的圆弧像潮水一样涨落。使用随附的 HTML/CSS 或 LoadingIndicator.jsx，默认尺寸 72 px，周期 1.6 秒，浅色用 #434eaa，深色用 #bcc4ff。开放尺寸、颜色和周期参数。等待中保留一条可朗读的状态，完成后移除指示器，减少动态效果时暂停循环。保留 MIT 许可。",
+      "en": "Use the UI Moments Tide Ring indicator for loading content. A rotating arc swells and recedes like the tide. Start from the provided HTML/CSS or LoadingIndicator.jsx. Expose size (72 px), color (#434eaa in light mode, #bcc4ff in dark mode) and period (1.6 s). Keep a single accessible status while busy, remove it on completion and pause with reduced motion. Retain the MIT notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「潮环」的环形节奏。旋转的圆弧像潮水一样涨落。将主体放在固定的正方形区域内，以 1.6 秒为循环基准，保留留白和单色层次。在深浅主题下分别检查轮廓，暂停时保持图形可辨认。",
+      "en": "Adapt the ring rhythm of Tide Ring. A rotating arc swells and recedes like the tide. Use a stable square footprint and a 1.6 s loop. Preserve whitespace and tonal contrast. Keep the paused silhouette legible in both themes."
+    },
+    "cover": "./assets/previews/component-ui-moments-loader-tide-ring.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/loader-tide-ring/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/loader-tide-ring/index.html",
+      "public/ui-moments/loader-tide-ring/LoadingIndicator.jsx",
+      "public/ui-moments/shared/loader.js",
+      "public/ui-moments/shared/loader.css",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/loaders/originals.mjs",
+      "public/ui-moments/upstream/gallery/loaders/motifs.mjs",
+      "public/ui-moments/upstream/gallery/loaders/snippets.mjs"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L9",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L9"
+  },
+  {
+    "id": "ui-moments-loader-stack-blocks",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native",
+      "react"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "叠块加载",
+      "en": "Stack Blocks Loader"
+    },
+    "description": {
+      "zh-CN": "三块薄片依次落下叠起，再一起滑出。",
+      "en": "Three tiles drop into a stack, then slide out together."
+    },
+    "useCases": {
+      "zh-CN": "卡片列表加载时的等待反馈。",
+      "en": "Loading a card stack."
+    },
+    "principle": {
+      "zh-CN": "使用几何动效表示耗时未知的等待。三块薄片依次落下叠起，再一起滑出。每轮 2.2 秒，用一个可朗读的状态说明代替百分比。",
+      "en": "Use a geometric animation for indeterminate progress. Three tiles drop into a stack, then slide out together. Repeat every 2.2 s with one accessible status label."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "为卡片列表加载接入 UI Moments「叠块」加载动效。三块薄片依次落下叠起，再一起滑出。使用随附的 HTML/CSS 或 LoadingIndicator.jsx，默认尺寸 72 px，周期 2.2 秒，浅色用 #a4492f，深色用 #ffbd99。开放尺寸、颜色和周期参数。等待中保留一条可朗读的状态，完成后移除指示器，减少动态效果时暂停循环。保留 MIT 许可。",
+      "en": "Use the UI Moments Stack Blocks indicator for loading a card stack. Three tiles drop into a stack, then slide out together. Start from the provided HTML/CSS or LoadingIndicator.jsx. Expose size (72 px), color (#a4492f in light mode, #ffbd99 in dark mode) and period (2.2 s). Keep a single accessible status while busy, remove it on completion and pause with reduced motion. Retain the MIT notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「叠块」的几何节奏。三块薄片依次落下叠起，再一起滑出。将主体放在固定的正方形区域内，以 2.2 秒为循环基准，保留留白和单色层次。在深浅主题下分别检查轮廓，暂停时保持图形可辨认。",
+      "en": "Adapt the geometric rhythm of Stack Blocks. Three tiles drop into a stack, then slide out together. Use a stable square footprint and a 2.2 s loop. Preserve whitespace and tonal contrast. Keep the paused silhouette legible in both themes."
+    },
+    "cover": "./assets/previews/component-ui-moments-loader-stack-blocks.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/loader-stack-blocks/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/loader-stack-blocks/index.html",
+      "public/ui-moments/loader-stack-blocks/LoadingIndicator.jsx",
+      "public/ui-moments/shared/loader.js",
+      "public/ui-moments/shared/loader.css",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/loaders/originals.mjs",
+      "public/ui-moments/upstream/gallery/loaders/motifs.mjs",
+      "public/ui-moments/upstream/gallery/loaders/snippets.mjs"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L37",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L37"
+  },
+  {
+    "id": "ui-moments-loader-metronome-dot",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native",
+      "react"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "节拍弹跳加载",
+      "en": "Beat Bounce Loader"
+    },
+    "description": {
+      "zh-CN": "圆点在两条竖线之间来回弹跳，撞到时会压扁。",
+      "en": "A dot bounces between two bars and squashes on contact."
+    },
+    "useCases": {
+      "zh-CN": "短暂等待时的等待反馈。",
+      "en": "A short wait."
+    },
+    "principle": {
+      "zh-CN": "使用圆点动效表示耗时未知的等待。圆点在两条竖线之间来回弹跳，撞到时会压扁。每轮 1.1 秒，用一个可朗读的状态说明代替百分比。",
+      "en": "Use a dot animation for indeterminate progress. A dot bounces between two bars and squashes on contact. Repeat every 1.1 s with one accessible status label."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "为短暂等待接入 UI Moments「节拍弹跳」加载动效。圆点在两条竖线之间来回弹跳，撞到时会压扁。使用随附的 HTML/CSS 或 LoadingIndicator.jsx，默认尺寸 72 px，周期 1.1 秒，浅色用 #2f6f86，深色用 #9fdcf0。开放尺寸、颜色和周期参数。等待中保留一条可朗读的状态，完成后移除指示器，减少动态效果时暂停循环。保留 MIT 许可。",
+      "en": "Use the UI Moments Beat Bounce indicator for a short wait. A dot bounces between two bars and squashes on contact. Start from the provided HTML/CSS or LoadingIndicator.jsx. Expose size (72 px), color (#2f6f86 in light mode, #9fdcf0 in dark mode) and period (1.1 s). Keep a single accessible status while busy, remove it on completion and pause with reduced motion. Retain the MIT notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「节拍弹跳」的圆点节奏。圆点在两条竖线之间来回弹跳，撞到时会压扁。将主体放在固定的正方形区域内，以 1.1 秒为循环基准，保留留白和单色层次。在深浅主题下分别检查轮廓，暂停时保持图形可辨认。",
+      "en": "Adapt the dot rhythm of Beat Bounce. A dot bounces between two bars and squashes on contact. Use a stable square footprint and a 1.1 s loop. Preserve whitespace and tonal contrast. Keep the paused silhouette legible in both themes."
+    },
+    "cover": "./assets/previews/component-ui-moments-loader-metronome-dot.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/loader-metronome-dot/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/loader-metronome-dot/index.html",
+      "public/ui-moments/loader-metronome-dot/LoadingIndicator.jsx",
+      "public/ui-moments/shared/loader.js",
+      "public/ui-moments/shared/loader.css",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/loaders/originals.mjs",
+      "public/ui-moments/upstream/gallery/loaders/motifs.mjs",
+      "public/ui-moments/upstream/gallery/loaders/snippets.mjs"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L74",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L74"
+  },
+  {
+    "id": "ui-moments-loader-rising-words",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native",
+      "react"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "浮字加载",
+      "en": "Floating Text Loader"
+    },
+    "description": {
+      "zh-CN": "「Loading」的字母从左向右依次升起、落下。",
+      "en": "The letters in “Loading” rise and fall from left to right."
+    },
+    "useCases": {
+      "zh-CN": "页面加载提示时的等待反馈。",
+      "en": "Page loading status."
+    },
+    "principle": {
+      "zh-CN": "使用文字动效表示耗时未知的等待。「Loading」的字母从左向右依次升起、落下。每轮 1.8 秒，用一个可朗读的状态说明代替百分比。",
+      "en": "Use a type animation for indeterminate progress. The letters in “Loading” rise and fall from left to right. Repeat every 1.8 s with one accessible status label."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "为页面加载提示接入 UI Moments「浮字」加载动效。「Loading」的字母从左向右依次升起、落下。使用随附的 HTML/CSS 或 LoadingIndicator.jsx，默认尺寸 72 px，周期 1.8 秒，浅色用 #18181b，深色用 #fafafa。开放尺寸、颜色和周期参数。等待中保留一条可朗读的状态，完成后移除指示器，减少动态效果时暂停循环。保留 MIT 许可。",
+      "en": "Use the UI Moments Floating Text indicator for page loading status. The letters in “Loading” rise and fall from left to right. Start from the provided HTML/CSS or LoadingIndicator.jsx. Expose size (72 px), color (#18181b in light mode, #fafafa in dark mode) and period (1.8 s). Keep a single accessible status while busy, remove it on completion and pause with reduced motion. Retain the MIT notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「浮字」的文字节奏。「Loading」的字母从左向右依次升起、落下。将主体放在固定的正方形区域内，以 1.8 秒为循环基准，保留留白和单色层次。在深浅主题下分别检查轮廓，暂停时保持图形可辨认。",
+      "en": "Adapt the type rhythm of Floating Text. The letters in “Loading” rise and fall from left to right. Use a stable square footprint and a 1.8 s loop. Preserve whitespace and tonal contrast. Keep the paused silhouette legible in both themes."
+    },
+    "cover": "./assets/previews/component-ui-moments-loader-rising-words.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/loader-rising-words/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/loader-rising-words/index.html",
+      "public/ui-moments/loader-rising-words/LoadingIndicator.jsx",
+      "public/ui-moments/shared/loader.js",
+      "public/ui-moments/shared/loader.css",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/loaders/originals.mjs",
+      "public/ui-moments/upstream/gallery/loaders/motifs.mjs",
+      "public/ui-moments/upstream/gallery/loaders/snippets.mjs"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L118",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L118"
+  },
+  {
+    "id": "ui-moments-loader-dot-field",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native",
+      "react"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "点阵波加载",
+      "en": "Dot Field Loader"
+    },
+    "description": {
+      "zh-CN": "九个点沿对角线依次变大，像风掠过田地。",
+      "en": "Nine dots swell along a diagonal, like wind crossing a field."
+    },
+    "useCases": {
+      "zh-CN": "内容生成时的等待反馈。",
+      "en": "Generating content."
+    },
+    "principle": {
+      "zh-CN": "使用圆点动效表示耗时未知的等待。九个点沿对角线依次变大，像风掠过田地。每轮 1.4 秒，用一个可朗读的状态说明代替百分比。",
+      "en": "Use a dot animation for indeterminate progress. Nine dots swell along a diagonal, like wind crossing a field. Repeat every 1.4 s with one accessible status label."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "为内容生成接入 UI Moments「点阵波」加载动效。九个点沿对角线依次变大，像风掠过田地。使用随附的 HTML/CSS 或 LoadingIndicator.jsx，默认尺寸 72 px，周期 1.4 秒，浅色用 #2f6f86，深色用 #9fdcf0。开放尺寸、颜色和周期参数。等待中保留一条可朗读的状态，完成后移除指示器，减少动态效果时暂停循环。保留 MIT 许可。",
+      "en": "Use the UI Moments Dot Field indicator for generating content. Nine dots swell along a diagonal, like wind crossing a field. Start from the provided HTML/CSS or LoadingIndicator.jsx. Expose size (72 px), color (#2f6f86 in light mode, #9fdcf0 in dark mode) and period (1.4 s). Keep a single accessible status while busy, remove it on completion and pause with reduced motion. Retain the MIT notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「点阵波」的圆点节奏。九个点沿对角线依次变大，像风掠过田地。将主体放在固定的正方形区域内，以 1.4 秒为循环基准，保留留白和单色层次。在深浅主题下分别检查轮廓，暂停时保持图形可辨认。",
+      "en": "Adapt the dot rhythm of Dot Field. Nine dots swell along a diagonal, like wind crossing a field. Use a stable square footprint and a 1.4 s loop. Preserve whitespace and tonal contrast. Keep the paused silhouette legible in both themes."
+    },
+    "cover": "./assets/previews/component-ui-moments-loader-dot-field.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/loader-dot-field/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/loader-dot-field/index.html",
+      "public/ui-moments/loader-dot-field/LoadingIndicator.jsx",
+      "public/ui-moments/shared/loader.js",
+      "public/ui-moments/shared/loader.css",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/loaders/originals.mjs",
+      "public/ui-moments/upstream/gallery/loaders/motifs.mjs",
+      "public/ui-moments/upstream/gallery/loaders/snippets.mjs"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L146",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L146"
+  },
+  {
+    "id": "ui-moments-loader-sand-turn",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native",
+      "react"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "翻转沙漏加载",
+      "en": "Sand Turn Loader"
+    },
+    "description": {
+      "zh-CN": "沙子流到下半部，沙漏随后翻转。",
+      "en": "Sand runs into the lower half, then the hourglass flips."
+    },
+    "useCases": {
+      "zh-CN": "排队等待时的等待反馈。",
+      "en": "Waiting in a queue."
+    },
+    "principle": {
+      "zh-CN": "使用图标动效表示耗时未知的等待。沙子流到下半部，沙漏随后翻转。每轮 2.6 秒，用一个可朗读的状态说明代替百分比。",
+      "en": "Use a icon animation for indeterminate progress. Sand runs into the lower half, then the hourglass flips. Repeat every 2.6 s with one accessible status label."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "为排队等待接入 UI Moments「翻转沙漏」加载动效。沙子流到下半部，沙漏随后翻转。使用随附的 HTML/CSS 或 LoadingIndicator.jsx，默认尺寸 72 px，周期 2.6 秒，浅色用 #a4492f，深色用 #ffbd99。开放尺寸、颜色和周期参数。等待中保留一条可朗读的状态，完成后移除指示器，减少动态效果时暂停循环。保留 MIT 许可。",
+      "en": "Use the UI Moments Sand Turn indicator for waiting in a queue. Sand runs into the lower half, then the hourglass flips. Start from the provided HTML/CSS or LoadingIndicator.jsx. Expose size (72 px), color (#a4492f in light mode, #ffbd99 in dark mode) and period (2.6 s). Keep a single accessible status while busy, remove it on completion and pause with reduced motion. Retain the MIT notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「翻转沙漏」的图标节奏。沙子流到下半部，沙漏随后翻转。将主体放在固定的正方形区域内，以 2.6 秒为循环基准，保留留白和单色层次。在深浅主题下分别检查轮廓，暂停时保持图形可辨认。",
+      "en": "Adapt the icon rhythm of Sand Turn. Sand runs into the lower half, then the hourglass flips. Use a stable square footprint and a 2.6 s loop. Preserve whitespace and tonal contrast. Keep the paused silhouette legible in both themes."
+    },
+    "cover": "./assets/previews/component-ui-moments-loader-sand-turn.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/loader-sand-turn/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/loader-sand-turn/index.html",
+      "public/ui-moments/loader-sand-turn/LoadingIndicator.jsx",
+      "public/ui-moments/shared/loader.js",
+      "public/ui-moments/shared/loader.css",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/loaders/originals.mjs",
+      "public/ui-moments/upstream/gallery/loaders/motifs.mjs",
+      "public/ui-moments/upstream/gallery/loaders/snippets.mjs"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L176",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L176"
+  },
+  {
+    "id": "ui-moments-loader-draft-card",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native",
+      "react"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "文稿骨架加载",
+      "en": "Article Skeleton Loader"
+    },
+    "description": {
+      "zh-CN": "一束高光扫过头像和三行占位线。",
+      "en": "A highlight sweeps across an avatar and three placeholder lines."
+    },
+    "useCases": {
+      "zh-CN": "文章首屏加载时的等待反馈。",
+      "en": "Loading an article preview."
+    },
+    "principle": {
+      "zh-CN": "使用骨架屏动效表示耗时未知的等待。一束高光扫过头像和三行占位线。每轮 1.6 秒，用一个可朗读的状态说明代替百分比。",
+      "en": "Use a skeleton animation for indeterminate progress. A highlight sweeps across an avatar and three placeholder lines. Repeat every 1.6 s with one accessible status label."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "为文章首屏加载接入 UI Moments「文稿骨架」加载动效。一束高光扫过头像和三行占位线。使用随附的 HTML/CSS 或 LoadingIndicator.jsx，默认尺寸 72 px，周期 1.6 秒，浅色用 #434eaa，深色用 #bcc4ff。开放尺寸、颜色和周期参数。等待中保留一条可朗读的状态，完成后移除指示器，减少动态效果时暂停循环。保留 MIT 许可。",
+      "en": "Use the UI Moments Article Skeleton indicator for loading an article preview. A highlight sweeps across an avatar and three placeholder lines. Start from the provided HTML/CSS or LoadingIndicator.jsx. Expose size (72 px), color (#434eaa in light mode, #bcc4ff in dark mode) and period (1.6 s). Keep a single accessible status while busy, remove it on completion and pause with reduced motion. Retain the MIT notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「文稿骨架」的骨架屏节奏。一束高光扫过头像和三行占位线。将主体放在固定的正方形区域内，以 1.6 秒为循环基准，保留留白和单色层次。在深浅主题下分别检查轮廓，暂停时保持图形可辨认。",
+      "en": "Adapt the skeleton rhythm of Article Skeleton. A highlight sweeps across an avatar and three placeholder lines. Use a stable square footprint and a 1.6 s loop. Preserve whitespace and tonal contrast. Keep the paused silhouette legible in both themes."
+    },
+    "cover": "./assets/previews/component-ui-moments-loader-draft-card.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/loader-draft-card/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/loader-draft-card/index.html",
+      "public/ui-moments/loader-draft-card/LoadingIndicator.jsx",
+      "public/ui-moments/shared/loader.js",
+      "public/ui-moments/shared/loader.css",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/loaders/originals.mjs",
+      "public/ui-moments/upstream/gallery/loaders/motifs.mjs",
+      "public/ui-moments/upstream/gallery/loaders/snippets.mjs"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L216",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L216"
+  },
+  {
+    "id": "ui-moments-loader-clock-hands",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native",
+      "react"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "时针加载",
+      "en": "Clock Hands Loader"
+    },
+    "description": {
+      "zh-CN": "长针转一圈，短针向前移动，刻度随之亮起。",
+      "en": "The long hand turns once as the short hand advances and the ticks light up."
+    },
+    "useCases": {
+      "zh-CN": "定时任务等待时的等待反馈。",
+      "en": "Waiting on a scheduled task."
+    },
+    "principle": {
+      "zh-CN": "使用线条动效表示耗时未知的等待。长针转一圈，短针向前移动，刻度随之亮起。每轮 2 秒，用一个可朗读的状态说明代替百分比。",
+      "en": "Use a line animation for indeterminate progress. The long hand turns once as the short hand advances and the ticks light up. Repeat every 2 s with one accessible status label."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "为定时任务等待接入 UI Moments「时针」加载动效。长针转一圈，短针向前移动，刻度随之亮起。使用随附的 HTML/CSS 或 LoadingIndicator.jsx，默认尺寸 72 px，周期 2 秒，浅色用 #2f6f86，深色用 #9fdcf0。开放尺寸、颜色和周期参数。等待中保留一条可朗读的状态，完成后移除指示器，减少动态效果时暂停循环。保留 MIT 许可。",
+      "en": "Use the UI Moments Clock Hands indicator for waiting on a scheduled task. The long hand turns once as the short hand advances and the ticks light up. Start from the provided HTML/CSS or LoadingIndicator.jsx. Expose size (72 px), color (#2f6f86 in light mode, #9fdcf0 in dark mode) and period (2 s). Keep a single accessible status while busy, remove it on completion and pause with reduced motion. Retain the MIT notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「时针」的线条节奏。长针转一圈，短针向前移动，刻度随之亮起。将主体放在固定的正方形区域内，以 2 秒为循环基准，保留留白和单色层次。在深浅主题下分别检查轮廓，暂停时保持图形可辨认。",
+      "en": "Adapt the line rhythm of Clock Hands. The long hand turns once as the short hand advances and the ticks light up. Use a stable square footprint and a 2 s loop. Preserve whitespace and tonal contrast. Keep the paused silhouette legible in both themes."
+    },
+    "cover": "./assets/previews/component-ui-moments-loader-clock-hands.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/loader-clock-hands/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/loader-clock-hands/index.html",
+      "public/ui-moments/loader-clock-hands/LoadingIndicator.jsx",
+      "public/ui-moments/shared/loader.js",
+      "public/ui-moments/shared/loader.css",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/loaders/originals.mjs",
+      "public/ui-moments/upstream/gallery/loaders/motifs.mjs",
+      "public/ui-moments/upstream/gallery/loaders/snippets.mjs"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L241",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L241"
+  },
+  {
+    "id": "ui-moments-loader-orbit-pair",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native",
+      "react"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "双星绕行加载",
+      "en": "Orbit Pair Loader"
+    },
+    "description": {
+      "zh-CN": "两个点沿相反方向绕行，相遇时会缩小。",
+      "en": "Two dots orbit in opposite directions and shrink as they meet."
+    },
+    "useCases": {
+      "zh-CN": "后台同步时的等待反馈。",
+      "en": "Background sync."
+    },
+    "principle": {
+      "zh-CN": "使用环形动效表示耗时未知的等待。两个点沿相反方向绕行，相遇时会缩小。每轮 1.4 秒，用一个可朗读的状态说明代替百分比。",
+      "en": "Use a ring animation for indeterminate progress. Two dots orbit in opposite directions and shrink as they meet. Repeat every 1.4 s with one accessible status label."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "为后台同步接入 UI Moments「双星绕行」加载动效。两个点沿相反方向绕行，相遇时会缩小。使用随附的 HTML/CSS 或 LoadingIndicator.jsx，默认尺寸 72 px，周期 1.4 秒，浅色用 #18181b，深色用 #fafafa。开放尺寸、颜色和周期参数。等待中保留一条可朗读的状态，完成后移除指示器，减少动态效果时暂停循环。保留 MIT 许可。",
+      "en": "Use the UI Moments Orbit Pair indicator for background sync. Two dots orbit in opposite directions and shrink as they meet. Start from the provided HTML/CSS or LoadingIndicator.jsx. Expose size (72 px), color (#18181b in light mode, #fafafa in dark mode) and period (1.4 s). Keep a single accessible status while busy, remove it on completion and pause with reduced motion. Retain the MIT notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「双星绕行」的环形节奏。两个点沿相反方向绕行，相遇时会缩小。将主体放在固定的正方形区域内，以 1.4 秒为循环基准，保留留白和单色层次。在深浅主题下分别检查轮廓，暂停时保持图形可辨认。",
+      "en": "Adapt the ring rhythm of Orbit Pair. Two dots orbit in opposite directions and shrink as they meet. Use a stable square footprint and a 1.4 s loop. Preserve whitespace and tonal contrast. Keep the paused silhouette legible in both themes."
+    },
+    "cover": "./assets/previews/component-ui-moments-loader-orbit-pair.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/loader-orbit-pair/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/loader-orbit-pair/index.html",
+      "public/ui-moments/loader-orbit-pair/LoadingIndicator.jsx",
+      "public/ui-moments/shared/loader.js",
+      "public/ui-moments/shared/loader.css",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/loaders/originals.mjs",
+      "public/ui-moments/upstream/gallery/loaders/motifs.mjs",
+      "public/ui-moments/upstream/gallery/loaders/snippets.mjs"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L266",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L266"
+  },
+  {
+    "id": "ui-moments-loader-level-bars",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native",
+      "react"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "电平加载",
+      "en": "Level Bars Loader"
+    },
+    "description": {
+      "zh-CN": "五根竖条像音量电平表一样起伏。",
+      "en": "Five bars rise and fall like an audio level meter."
+    },
+    "useCases": {
+      "zh-CN": "音频处理时的等待反馈。",
+      "en": "Processing audio."
+    },
+    "principle": {
+      "zh-CN": "使用线条动效表示耗时未知的等待。五根竖条像音量电平表一样起伏。每轮 1.2 秒，用一个可朗读的状态说明代替百分比。",
+      "en": "Use a line animation for indeterminate progress. Five bars rise and fall like an audio level meter. Repeat every 1.2 s with one accessible status label."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "为音频处理接入 UI Moments「电平」加载动效。五根竖条像音量电平表一样起伏。使用随附的 HTML/CSS 或 LoadingIndicator.jsx，默认尺寸 72 px，周期 1.2 秒，浅色用 #18181b，深色用 #fafafa。开放尺寸、颜色和周期参数。等待中保留一条可朗读的状态，完成后移除指示器，减少动态效果时暂停循环。保留 MIT 许可。",
+      "en": "Use the UI Moments Level Bars indicator for processing audio. Five bars rise and fall like an audio level meter. Start from the provided HTML/CSS or LoadingIndicator.jsx. Expose size (72 px), color (#18181b in light mode, #fafafa in dark mode) and period (1.2 s). Keep a single accessible status while busy, remove it on completion and pause with reduced motion. Retain the MIT notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「电平」的线条节奏。五根竖条像音量电平表一样起伏。将主体放在固定的正方形区域内，以 1.2 秒为循环基准，保留留白和单色层次。在深浅主题下分别检查轮廓，暂停时保持图形可辨认。",
+      "en": "Adapt the line rhythm of Level Bars. Five bars rise and fall like an audio level meter. Use a stable square footprint and a 1.2 s loop. Preserve whitespace and tonal contrast. Keep the paused silhouette legible in both themes."
+    },
+    "cover": "./assets/previews/component-ui-moments-loader-level-bars.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/loader-level-bars/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/loader-level-bars/index.html",
+      "public/ui-moments/loader-level-bars/LoadingIndicator.jsx",
+      "public/ui-moments/shared/loader.js",
+      "public/ui-moments/shared/loader.css",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/loaders/originals.mjs",
+      "public/ui-moments/upstream/gallery/loaders/motifs.mjs",
+      "public/ui-moments/upstream/gallery/loaders/snippets.mjs"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L285",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L285"
+  },
+  {
+    "id": "ui-moments-loader-square-lap",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native",
+      "react"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "绕方加载",
+      "en": "Square Track Loader"
+    },
+    "description": {
+      "zh-CN": "一个方块沿方框绕行，在每个角停顿片刻。",
+      "en": "A square travels around a frame, pausing at each corner."
+    },
+    "useCases": {
+      "zh-CN": "文件传输等待时的等待反馈。",
+      "en": "Waiting on a transfer."
+    },
+    "principle": {
+      "zh-CN": "使用几何动效表示耗时未知的等待。一个方块沿方框绕行，在每个角停顿片刻。每轮 1.8 秒，用一个可朗读的状态说明代替百分比。",
+      "en": "Use a geometric animation for indeterminate progress. A square travels around a frame, pausing at each corner. Repeat every 1.8 s with one accessible status label."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "为文件传输等待接入 UI Moments「绕方」加载动效。一个方块沿方框绕行，在每个角停顿片刻。使用随附的 HTML/CSS 或 LoadingIndicator.jsx，默认尺寸 72 px，周期 1.8 秒，浅色用 #18181b，深色用 #fafafa。开放尺寸、颜色和周期参数。等待中保留一条可朗读的状态，完成后移除指示器，减少动态效果时暂停循环。保留 MIT 许可。",
+      "en": "Use the UI Moments Square Track indicator for waiting on a transfer. A square travels around a frame, pausing at each corner. Start from the provided HTML/CSS or LoadingIndicator.jsx. Expose size (72 px), color (#18181b in light mode, #fafafa in dark mode) and period (1.8 s). Keep a single accessible status while busy, remove it on completion and pause with reduced motion. Retain the MIT notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「绕方」的几何节奏。一个方块沿方框绕行，在每个角停顿片刻。将主体放在固定的正方形区域内，以 1.8 秒为循环基准，保留留白和单色层次。在深浅主题下分别检查轮廓，暂停时保持图形可辨认。",
+      "en": "Adapt the geometric rhythm of Square Track. A square travels around a frame, pausing at each corner. Use a stable square footprint and a 1.8 s loop. Preserve whitespace and tonal contrast. Keep the paused silhouette legible in both themes."
+    },
+    "cover": "./assets/previews/component-ui-moments-loader-square-lap.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/loader-square-lap/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/loader-square-lap/index.html",
+      "public/ui-moments/loader-square-lap/LoadingIndicator.jsx",
+      "public/ui-moments/shared/loader.js",
+      "public/ui-moments/shared/loader.css",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/loaders/originals.mjs",
+      "public/ui-moments/upstream/gallery/loaders/motifs.mjs",
+      "public/ui-moments/upstream/gallery/loaders/snippets.mjs"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L306",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L306"
+  },
+  {
+    "id": "ui-moments-loader-pendulum",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native",
+      "react"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "摆锤加载",
+      "en": "Pendulum Loader"
+    },
+    "description": {
+      "zh-CN": "摆锤左右摆动，接近两端时放慢。",
+      "en": "A pendulum swings side to side and slows at the top of each swing."
+    },
+    "useCases": {
+      "zh-CN": "任务等待时的等待反馈。",
+      "en": "Waiting on a task."
+    },
+    "principle": {
+      "zh-CN": "使用线条动效表示耗时未知的等待。摆锤左右摆动，接近两端时放慢。每轮 1.6 秒，用一个可朗读的状态说明代替百分比。",
+      "en": "Use a line animation for indeterminate progress. A pendulum swings side to side and slows at the top of each swing. Repeat every 1.6 s with one accessible status label."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "为任务等待接入 UI Moments「摆锤」加载动效。摆锤左右摆动，接近两端时放慢。使用随附的 HTML/CSS 或 LoadingIndicator.jsx，默认尺寸 72 px，周期 1.6 秒，浅色用 #18181b，深色用 #fafafa。开放尺寸、颜色和周期参数。等待中保留一条可朗读的状态，完成后移除指示器，减少动态效果时暂停循环。保留 MIT 许可。",
+      "en": "Use the UI Moments Pendulum indicator for waiting on a task. A pendulum swings side to side and slows at the top of each swing. Start from the provided HTML/CSS or LoadingIndicator.jsx. Expose size (72 px), color (#18181b in light mode, #fafafa in dark mode) and period (1.6 s). Keep a single accessible status while busy, remove it on completion and pause with reduced motion. Retain the MIT notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「摆锤」的线条节奏。摆锤左右摆动，接近两端时放慢。将主体放在固定的正方形区域内，以 1.6 秒为循环基准，保留留白和单色层次。在深浅主题下分别检查轮廓，暂停时保持图形可辨认。",
+      "en": "Adapt the line rhythm of Pendulum. A pendulum swings side to side and slows at the top of each swing. Use a stable square footprint and a 1.6 s loop. Preserve whitespace and tonal contrast. Keep the paused silhouette legible in both themes."
+    },
+    "cover": "./assets/previews/component-ui-moments-loader-pendulum.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/loader-pendulum/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/loader-pendulum/index.html",
+      "public/ui-moments/loader-pendulum/LoadingIndicator.jsx",
+      "public/ui-moments/shared/loader.js",
+      "public/ui-moments/shared/loader.css",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/loaders/originals.mjs",
+      "public/ui-moments/upstream/gallery/loaders/motifs.mjs",
+      "public/ui-moments/upstream/gallery/loaders/snippets.mjs"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L328",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L328"
+  },
+  {
+    "id": "ui-moments-loader-nested-squares",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native",
+      "react"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "回字加载",
+      "en": "Nested Squares Loader"
+    },
+    "description": {
+      "zh-CN": "三道方框从中心向外扩张，最外层逐渐淡去。",
+      "en": "Three square outlines expand from the center, with the outer one fading away."
+    },
+    "useCases": {
+      "zh-CN": "批量处理中时的等待反馈。",
+      "en": "Processing a batch."
+    },
+    "principle": {
+      "zh-CN": "使用几何动效表示耗时未知的等待。三道方框从中心向外扩张，最外层逐渐淡去。每轮 2 秒，用一个可朗读的状态说明代替百分比。",
+      "en": "Use a geometric animation for indeterminate progress. Three square outlines expand from the center, with the outer one fading away. Repeat every 2 s with one accessible status label."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "为批量处理中接入 UI Moments「回字」加载动效。三道方框从中心向外扩张，最外层逐渐淡去。使用随附的 HTML/CSS 或 LoadingIndicator.jsx，默认尺寸 72 px，周期 2 秒，浅色用 #18181b，深色用 #fafafa。开放尺寸、颜色和周期参数。等待中保留一条可朗读的状态，完成后移除指示器，减少动态效果时暂停循环。保留 MIT 许可。",
+      "en": "Use the UI Moments Nested Squares indicator for processing a batch. Three square outlines expand from the center, with the outer one fading away. Start from the provided HTML/CSS or LoadingIndicator.jsx. Expose size (72 px), color (#18181b in light mode, #fafafa in dark mode) and period (2 s). Keep a single accessible status while busy, remove it on completion and pause with reduced motion. Retain the MIT notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「回字」的几何节奏。三道方框从中心向外扩张，最外层逐渐淡去。将主体放在固定的正方形区域内，以 2 秒为循环基准，保留留白和单色层次。在深浅主题下分别检查轮廓，暂停时保持图形可辨认。",
+      "en": "Adapt the geometric rhythm of Nested Squares. Three square outlines expand from the center, with the outer one fading away. Use a stable square footprint and a 2 s loop. Preserve whitespace and tonal contrast. Keep the paused silhouette legible in both themes."
+    },
+    "cover": "./assets/previews/component-ui-moments-loader-nested-squares.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/loader-nested-squares/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/loader-nested-squares/index.html",
+      "public/ui-moments/loader-nested-squares/LoadingIndicator.jsx",
+      "public/ui-moments/shared/loader.js",
+      "public/ui-moments/shared/loader.css",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/loaders/originals.mjs",
+      "public/ui-moments/upstream/gallery/loaders/motifs.mjs",
+      "public/ui-moments/upstream/gallery/loaders/snippets.mjs"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L345",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L345"
+  },
+  {
+    "id": "ui-moments-loader-gap-ring",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native",
+      "react"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "缺环加载",
+      "en": "Broken Ring Loader"
+    },
+    "description": {
+      "zh-CN": "断续的圆环持续转动，缺口时开时合。",
+      "en": "A dashed ring spins as its gap opens and closes."
+    },
+    "useCases": {
+      "zh-CN": "刷新数据时的等待反馈。",
+      "en": "Refreshing data."
+    },
+    "principle": {
+      "zh-CN": "使用环形动效表示耗时未知的等待。断续的圆环持续转动，缺口时开时合。每轮 1.3 秒，用一个可朗读的状态说明代替百分比。",
+      "en": "Use a ring animation for indeterminate progress. A dashed ring spins as its gap opens and closes. Repeat every 1.3 s with one accessible status label."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "为刷新数据接入 UI Moments「缺环」加载动效。断续的圆环持续转动，缺口时开时合。使用随附的 HTML/CSS 或 LoadingIndicator.jsx，默认尺寸 72 px，周期 1.3 秒，浅色用 #18181b，深色用 #fafafa。开放尺寸、颜色和周期参数。等待中保留一条可朗读的状态，完成后移除指示器，减少动态效果时暂停循环。保留 MIT 许可。",
+      "en": "Use the UI Moments Broken Ring indicator for refreshing data. A dashed ring spins as its gap opens and closes. Start from the provided HTML/CSS or LoadingIndicator.jsx. Expose size (72 px), color (#18181b in light mode, #fafafa in dark mode) and period (1.3 s). Keep a single accessible status while busy, remove it on completion and pause with reduced motion. Retain the MIT notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「缺环」的环形节奏。断续的圆环持续转动，缺口时开时合。将主体放在固定的正方形区域内，以 1.3 秒为循环基准，保留留白和单色层次。在深浅主题下分别检查轮廓，暂停时保持图形可辨认。",
+      "en": "Adapt the ring rhythm of Broken Ring. A dashed ring spins as its gap opens and closes. Use a stable square footprint and a 1.3 s loop. Preserve whitespace and tonal contrast. Keep the paused silhouette legible in both themes."
+    },
+    "cover": "./assets/previews/component-ui-moments-loader-gap-ring.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/loader-gap-ring/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/loader-gap-ring/index.html",
+      "public/ui-moments/loader-gap-ring/LoadingIndicator.jsx",
+      "public/ui-moments/shared/loader.js",
+      "public/ui-moments/shared/loader.css",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/loaders/originals.mjs",
+      "public/ui-moments/upstream/gallery/loaders/motifs.mjs",
+      "public/ui-moments/upstream/gallery/loaders/snippets.mjs"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L362",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L362"
+  },
+  {
+    "id": "ui-moments-loader-pixel-snake",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native",
+      "react"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "方阵蛇加载",
+      "en": "Pixel Snake Loader"
+    },
+    "description": {
+      "zh-CN": "一串亮点在 4×4 方阵中蜿蜒穿行。",
+      "en": "A lit snake winds through a four-by-four grid."
+    },
+    "useCases": {
+      "zh-CN": "数据计算时的等待反馈。",
+      "en": "Computing results."
+    },
+    "principle": {
+      "zh-CN": "使用几何动效表示耗时未知的等待。一串亮点在 4×4 方阵中蜿蜒穿行。每轮 1.8 秒，用一个可朗读的状态说明代替百分比。",
+      "en": "Use a geometric animation for indeterminate progress. A lit snake winds through a four-by-four grid. Repeat every 1.8 s with one accessible status label."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "为数据计算接入 UI Moments「方阵蛇」加载动效。一串亮点在 4×4 方阵中蜿蜒穿行。使用随附的 HTML/CSS 或 LoadingIndicator.jsx，默认尺寸 72 px，周期 1.8 秒，浅色用 #18181b，深色用 #fafafa。开放尺寸、颜色和周期参数。等待中保留一条可朗读的状态，完成后移除指示器，减少动态效果时暂停循环。保留 MIT 许可。",
+      "en": "Use the UI Moments Pixel Snake indicator for computing results. A lit snake winds through a four-by-four grid. Start from the provided HTML/CSS or LoadingIndicator.jsx. Expose size (72 px), color (#18181b in light mode, #fafafa in dark mode) and period (1.8 s). Keep a single accessible status while busy, remove it on completion and pause with reduced motion. Retain the MIT notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「方阵蛇」的几何节奏。一串亮点在 4×4 方阵中蜿蜒穿行。将主体放在固定的正方形区域内，以 1.8 秒为循环基准，保留留白和单色层次。在深浅主题下分别检查轮廓，暂停时保持图形可辨认。",
+      "en": "Adapt the geometric rhythm of Pixel Snake. A lit snake winds through a four-by-four grid. Use a stable square footprint and a 1.8 s loop. Preserve whitespace and tonal contrast. Keep the paused silhouette legible in both themes."
+    },
+    "cover": "./assets/previews/component-ui-moments-loader-pixel-snake.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/loader-pixel-snake/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/loader-pixel-snake/index.html",
+      "public/ui-moments/loader-pixel-snake/LoadingIndicator.jsx",
+      "public/ui-moments/shared/loader.js",
+      "public/ui-moments/shared/loader.css",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/loaders/originals.mjs",
+      "public/ui-moments/upstream/gallery/loaders/motifs.mjs",
+      "public/ui-moments/upstream/gallery/loaders/snippets.mjs"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L378",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L378"
+  },
+  {
+    "id": "ui-moments-loader-flip-tile",
+    "type": "component",
+    "sourceId": "ui-moments",
+    "libraryIds": [
+      "ui-moments"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "auto",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "motion-neutral",
+    "style": {
+      "zh-CN": "中性动效",
+      "en": "Neutral motion"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native",
+      "react"
+    ],
+    "audience": "b2c",
+    "provenance": "open-source",
+    "name": {
+      "zh-CN": "翻块加载",
+      "en": "Flip Tile Loader"
+    },
+    "description": {
+      "zh-CN": "方块先横向翻转，再纵向翻转，像沿纸面滚动。",
+      "en": "A square flips horizontally, then vertically, as if rolling across a page."
+    },
+    "useCases": {
+      "zh-CN": "切换视图时的等待反馈。",
+      "en": "Switching views."
+    },
+    "principle": {
+      "zh-CN": "使用几何动效表示耗时未知的等待。方块先横向翻转，再纵向翻转，像沿纸面滚动。每轮 1.6 秒，用一个可朗读的状态说明代替百分比。",
+      "en": "Use a geometric animation for indeterminate progress. A square flips horizontally, then vertically, as if rolling across a page. Repeat every 1.6 s with one accessible status label."
+    },
+    "rules": {
+      "zh-CN": [
+        "复用固定版本的 UI Moments 官方实现，保留 MIT 许可。本站适配主题、语言、暂停与预览布局。"
+      ],
+      "en": [
+        "Reuse the pinned UI Moments implementation and retain its MIT license. Atlas adapts theme, language, pause and preview framing."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "为切换视图接入 UI Moments「翻块」加载动效。方块先横向翻转，再纵向翻转，像沿纸面滚动。使用随附的 HTML/CSS 或 LoadingIndicator.jsx，默认尺寸 72 px，周期 1.6 秒，浅色用 #18181b，深色用 #fafafa。开放尺寸、颜色和周期参数。等待中保留一条可朗读的状态，完成后移除指示器，减少动态效果时暂停循环。保留 MIT 许可。",
+      "en": "Use the UI Moments Flip Tile indicator for switching views. A square flips horizontally, then vertically, as if rolling across a page. Start from the provided HTML/CSS or LoadingIndicator.jsx. Expose size (72 px), color (#18181b in light mode, #fafafa in dark mode) and period (1.6 s). Keep a single accessible status while busy, remove it on completion and pause with reduced motion. Retain the MIT notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "参考「翻块」的几何节奏。方块先横向翻转，再纵向翻转，像沿纸面滚动。将主体放在固定的正方形区域内，以 1.6 秒为循环基准，保留留白和单色层次。在深浅主题下分别检查轮廓，暂停时保持图形可辨认。",
+      "en": "Adapt the geometric rhythm of Flip Tile. A square flips horizontally, then vertically, as if rolling across a page. Use a stable square footprint and a 1.6 s loop. Preserve whitespace and tonal contrast. Keep the paused silhouette legible in both themes."
+    },
+    "cover": "./assets/previews/component-ui-moments-loader-flip-tile.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "mode": "inline",
+      "url": "./examples/ui-market/ui-moments/loader-flip-tile/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/ui-moments/loader-flip-tile/index.html",
+      "public/ui-moments/loader-flip-tile/LoadingIndicator.jsx",
+      "public/ui-moments/shared/loader.js",
+      "public/ui-moments/shared/loader.css",
+      "public/ui-moments/shared/upstream.js",
+      "public/ui-moments/shared/upstream.css"
+    ],
+    "supportFiles": [
+      "public/ui-moments/ATTRIBUTION.md",
+      "public/ui-moments/upstream/LICENSE",
+      "public/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2",
+      "public/ui-moments/upstream/assets/fonts/OFL-Geist.txt",
+      "licenses/ui-moments-LICENSE",
+      "licenses/ui-moments-Geist-OFL",
+      "licenses/ui-moments-adapter-LICENSE",
+      "public/ui-moments/upstream/gallery/loaders/originals.mjs",
+      "public/ui-moments/upstream/gallery/loaders/motifs.mjs",
+      "public/ui-moments/upstream/gallery/loaders/snippets.mjs"
+    ],
+    "originalUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L398",
+    "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/loaders/motifs.mjs#L398"
   }
 ]

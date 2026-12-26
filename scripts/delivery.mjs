@@ -142,7 +142,7 @@ export async function generateDelivery(root, out) {
       continue;
     }
     if (
-      /\.(tsx?|js|css|json|md|txt|html|svg)$/.test(rel) ||
+      /\.(tsx?|m?jsx?|css|json|md|txt|html|svg)$/.test(rel) ||
       /(^|\/)LICENSE$/.test(rel) ||
       rel.startsWith("licenses/")
     )

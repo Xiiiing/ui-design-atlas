@@ -47,6 +47,8 @@ const galleryCovers = {
     selector: ".radial-main",
   },
   "ui-moments-bloom-toggle": { width: 320, height: 240, selector: ".bloom" },
+  "ui-moments-pull-cord": { width: 320, height: 240, selector: ".lamp-bead" },
+  "ui-moments-like-burst": { width: 320, height: 240, selector: ".like", settle: 210 },
   "ui-moments-ripple-pad": {
     width: 320,
     height: 240,
@@ -100,7 +102,8 @@ try {
         const r = jobs[index++];
         try {
           const framing = resourcePresentation(r);
-          const cover = galleryCovers[r.id];
+          const loader = r.id.startsWith("ui-moments-loader-");
+          const cover = loader ? {width: 320, height: 240, settle: 0} : galleryCovers[r.id];
           const action = cover?.button || referenceCoverActions[r.id];
           const { width, height } =
             cover || (essentialDemo(r)
@@ -139,6 +142,15 @@ try {
               timeout: 20000,
             });
             await page.evaluate(() => document.fonts.ready);
+            // Match the same legible part of the cycle in both palettes.
+            if (loader) await page.evaluate(() => {
+              for (const animation of document.getAnimations()) {
+                animation.pause();
+                animation.currentTime = animation.effect.getTiming().duration * 0.4;
+              }
+            });
+            if (r.id === "ui-moments-code-shake")
+              await page.locator(".code input").first().pressSequentially("246");
             // The standalone pause button is interactive only in a live trial.
             if (r.sourceId === "ui-moments")
               await page.addStyleTag({
