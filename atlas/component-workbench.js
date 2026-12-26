@@ -188,7 +188,9 @@ export function renderGallery(
         </header>
         <ul class="comparison-grid component-rows" role="list">${items
           .map((item, index) => {
-            const origin = resourceSource(item).name;
+            const integrated = item.sourceId === "ui-moments" && item.libraryIds.length > 1;
+            const source = resourceSource(item).name;
+            const origin = integrated ? source + " · " + l(item.style) : source;
             const direct = directExamples.has(item.id);
             const meta = [origin, item.sourceId === "dawnui"
               ? t("仅限非商业使用", "Noncommercial")
@@ -199,7 +201,7 @@ export function renderGallery(
               <span class="component-cover">${exampleCover(item, index)}</span>
               <span class="component-caption">
                 <span class="component-name">${esc(l(item.name))}</span>
-                <span class="component-origin">${esc(meta.join(" · "))}</span>
+                <span class="component-origin"${integrated ? " data-integrated" : ""}>${esc(meta.join(" · "))}</span>
               </span>
               <span class="component-try-label" data-try-open>${direct ? t("展开", "More") : t("试用", "Try")}${icon("arrow-down")}</span>
               <span class="component-try-label" data-try-close>${t("收起", "Close")}${icon("x")}</span>
@@ -366,7 +368,7 @@ function mountTrial(panel, { appState, l, href, t, saveButton }, resource, autom
   );
   if (automatic) url.searchParams.set("motion-preview", "1");
   if (panel.hasAttribute("data-direct")) url.searchParams.set("poster", "1");
-  const waitsForDemo = url.searchParams.has("item");
+  const waitsForDemo = url.searchParams.has("item") || url.searchParams.get("embed") === "ui";
   const tools = automatic ? "" : `<div class="component-trial-tools">
     <div class="component-trial-actions" role="group" aria-label="${t("组件操作", "Component actions")}">
       <a data-open="${key(resource)}" href="${href(resource.type, resource.id)}" aria-label="${t("打开大画布", "Open full preview")}">${icon("maximize")}${t("大画布", "Open")}</a>

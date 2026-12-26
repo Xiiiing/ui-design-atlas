@@ -439,5 +439,16 @@
       "编辑器",
       "Markdown"
     ]
+  },
+  "astryx": {
+    "id": "astryx",
+    "name": "Astryx",
+    "version": "0.7.17",
+    "docs": "https://github.com/meta/astryx",
+    "aliases": [
+      "Meta",
+      "@astryxdesign/core",
+      "Astryx Design System"
+    ]
   }
 }

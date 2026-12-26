@@ -1,5 +1,5 @@
 // @ts-check
-import { findResource } from "../catalog.js";
+import { findResource, loadDescriptions, needsDescriptions } from "../catalog.js";
 import { normalize } from "../search.js";
 import { icon } from "../icons.js";
 import { element, all } from "./dom.js";
@@ -140,9 +140,22 @@ export function mountWall(main, motion, signal, { t, l, href, shellTheme }) {
   let lastQuery = "";
   /** @type {ReturnType<typeof searchContent>} */
   let matches = [];
-  function suggest() {
+  async function suggest() {
     if (!(input instanceof HTMLInputElement)) return;
     const query = input.value.trim();
+    if (query && needsDescriptions()) {
+      try {
+        await loadDescriptions();
+      } catch {
+        if (input.value.trim() === query) {
+          results.textContent = t("搜索数据读取失败，请重试。", "Search data could not be loaded. Retry.");
+          results.hidden = false;
+        }
+        return;
+      }
+      if (signal.aborted || input.value.trim() !== query ||
+          isComposing({ target: input }) || !input.matches(":focus")) return;
+    }
     if (query === lastQuery) {
       results.hidden = !matches.length;
       return;
@@ -176,10 +189,21 @@ export function mountWall(main, motion, signal, { t, l, href, shellTheme }) {
   input.addEventListener("compositionend", suggest);
   input.addEventListener("focus", suggest);
   const form = element(".home-search", main);
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (isComposing({ target: input })) return;
-    suggest();
+    const value = input.value.trim();
+    if (value && needsDescriptions()) {
+      try {
+        await loadDescriptions();
+      } catch {
+        if (!signal.aborted && input.value.trim() === value)
+          location.hash = href("library", "", { q: value });
+        return;
+      }
+      if (signal.aborted || input.value.trim() !== value) return;
+    }
+    void suggest();
     const q = lastQuery;
     const first = matches[0];
     const phrase = normalize(q);

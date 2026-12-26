@@ -1,0 +1,15 @@
+{
+  "name": "atlas-ui-moments",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "npm ci --ignore-scripts --prefix gallery/fluent-ui && npm ci --ignore-scripts --prefix gallery/astryx && npm ci --ignore-scripts --prefix gallery/astryx/experimental",
+    "sync": "node gallery/astryx/tools/sync-showcases.mjs",
+    "build": "npm run build --prefix gallery/fluent-ui && npm run build --prefix gallery/astryx && node src/package-site.mjs",
+    "dev": "npm run build && npm run preview",
+    "preview": "node src/serve.mjs"
+  },
+  "engines": {
+    "node": ">=24.12.0"
+  }
+}

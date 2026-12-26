@@ -9,6 +9,7 @@ import {
 import { resources, resourcePreview } from "../catalog.js";
 import { resourcePresentation } from "../presentation.js";
 import { wallRows } from "../atlas/wall-items.js";
+import { captureMoment } from "./capture-ui-moments.mjs";
 const wallItems = new Set(wallRows.flat().map((slug) => "galaxy-" + slug));
 const port = 4188;
 const server = spawn(process.execPath, ["scripts/serve.mjs", "--dist"], {
@@ -101,6 +102,12 @@ try {
       while (index < jobs.length) {
         const r = jobs[index++];
         try {
+          if (r.codeProject === "ui-moments") {
+            for (const theme of ["light", "dark"])
+              await captureMoment(page, r, "http://127.0.0.1:" + port + "/", theme);
+            console.log("Captured " + r.id);
+            continue;
+          }
           const framing = resourcePresentation(r);
           const loader = r.id.startsWith("ui-moments-loader-");
           const cover = loader ? {width: 320, height: 240, settle: 0} : galleryCovers[r.id];

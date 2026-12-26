@@ -7,9 +7,15 @@ import { upstream, resources } from "../catalog.js";
 import { deliveryFiles } from "./delivery-files.mjs";
 import { writeDetails } from "./catalog-data.mjs";
 import { generateGuidance } from "./guidance-data.mjs";
+import { sourceArchive } from "./source-archive.mjs";
+import { publishMoments } from "./ui-moments.mjs";
 import { resourceCode } from "./resource-code.mjs";
 
-export async function generateDelivery(root, out) {
+export async function generateDelivery(
+  root,
+  out,
+  { deferResources = false } = {},
+) {
   const example = path.join(root, "examples/shadcn-admin");
   const market = path.join(root, "examples/ui-market");
   const marketOut = path.join(out, "examples/ui-market");
@@ -151,7 +157,9 @@ export async function generateDelivery(root, out) {
       marketBinaryFiles[rel] = (await readFile(file)).toString("base64");
   }
   marketFiles["atlas-catalog.json"] = JSON.stringify(
-    resources.map(({ id, name, sourceId }) => ({ id, name, sourceId })),
+    resources
+      .filter((r) => !r.codeProject)
+      .map(({ id, name, sourceId }) => ({ id, name, sourceId })),
   );
   await writeFile(
     path.join(out, "code/ui-market.json"),
@@ -214,44 +222,53 @@ export async function generateDelivery(root, out) {
   // Per-resource source files are loaded independently; full manifests remain opt-in.
   await mkdir(path.join(out, "code/resources"), { recursive: true });
   await mkdir(path.join(out, "downloads/resources"), { recursive: true });
+  async function createZip(file, manifest, notice) {
+    const data = await sourceArchive(path.basename(file), manifest, notice);
+    await writeFile(path.join(out, `downloads/${file}.zip`), data);
+  }
+  // In dev, keep each notice once. The request handler compresses only
+  // the requested resource instead of rebuilding every ZIP on each keystroke.
+  const deferred = new Map();
+  const moments = await publishMoments(
+    root,
+    out,
+    allowLists["ui-moments"],
+    createZip,
+  );
+  const marketNotice = marketNotices.join("");
   for (const resource of resources) {
-    const project =
-      resource.sourceId === "shadcn-admin" ? "shadcn-admin" : "ui-market";
-    const manifest = resourceCode(
-      resource,
-      resource.sourceId === "dawnui"
-        ? dawnFiles
-        : project === "shadcn-admin" ? files : marketFiles,
-      project,
-      project === "ui-market" ? marketBinaryFiles : {},
-    );
+    const admin = resource.sourceId === "shadcn-admin";
+    const { manifest, notice } =
+      resource.codeProject === "ui-moments"
+        ? moments(resource)
+        : {
+            manifest: resourceCode(
+              resource,
+              resource.sourceId === "dawnui"
+                ? dawnFiles
+                : admin
+                  ? files
+                  : marketFiles,
+              admin ? "shadcn-admin" : "ui-market",
+              admin ? {} : marketBinaryFiles,
+            ),
+            notice: admin ? noticeText : marketNotice,
+          };
     const slug = `${resource.type}-${resource.id}`;
     await writeFile(
       path.join(out, `code/resources/${slug}.json`),
       JSON.stringify(manifest),
     );
-    const zip = archiver("zip", { zlib: { level: 6 } });
-    const destination = createWriteStream(
-      path.join(out, `downloads/resources/${slug}.zip`),
-    );
-    const finished = new Promise((resolve, reject) => {
-      destination.on("close", resolve);
-      destination.on("error", reject);
-      zip.on("error", reject);
-    });
-    zip.pipe(destination);
-    for (const [name, content] of Object.entries(manifest.files))
-      zip.append(content, { name: `${slug}/${name}` });
-    for (const [name, content] of Object.entries(manifest.binaryFiles || {}))
-      zip.append(Buffer.from(content, "base64"), { name: `${slug}/${name}` });
-    if (manifest.project !== "static")
-      zip.append(
-        project === "shadcn-admin" ? noticeText : marketNotices.join(""),
-        { name: `${slug}/THIRD_PARTY_NOTICES.md` },
-      );
-    await zip.finalize();
-    await finished;
+    if (deferResources) {
+      if (!deferred.has(notice)) deferred.set(notice, []);
+      deferred.get(notice).push(slug);
+    } else await createZip("resources/" + slug, manifest, notice);
   }
+  if (deferResources)
+    await writeFile(
+      path.join(out, ".resource-notices.json"),
+      JSON.stringify([...deferred]),
+    );
   console.log(
     "Built resource source manifests and file-set ZIPs with dependency closure and reuse notes.",
   );
@@ -265,5 +282,6 @@ if (
   await generateDelivery(
     fileURLToPath(new URL("../", import.meta.url)),
     path.resolve(process.argv[2]),
+    { deferResources: process.argv[3] === "--defer-resources" },
   );
 }

@@ -18,6 +18,7 @@ export const componentKinds = {
   search: ["搜索", "Search"],
   navigation: ["导航与菜单", "Navigation"],
   cards: ["卡片与布局", "Cards & layouts"],
+  icons: ["图标与头像", "Icons & avatars"],
   data: ["图表与表格", "Charts & tables"],
   feedback: ["通知与弹窗", "Alerts & dialogs"],
   loading: ["加载与进度", "Loading & progress"],
@@ -39,6 +40,8 @@ const kindOverrides = {
   "ui-moments-bell-toggle": "switches",
   "ui-moments-ink-switch": "switches",
   "ui-moments-rocker-switch": "switches",
+  "ui-moments-fluent-switch": "switches",
+  "ui-moments-astryx-switch": "switches",
   "antd-search": "search",
   "tabler-icon-browser": "search",
   "shadcn-admin-filter-toolbar": "search",
@@ -60,7 +63,9 @@ const kindOverrides = {
 
 /** @param {import("./types").Resource} resource */
 export function componentKind(resource) {
-  return kindOverrides[resource.id] || (resource.category === "layout" ? "cards" : resource.category);
+  if (kindOverrides[resource.id]) return kindOverrides[resource.id];
+  if (resource.category === "avatars") return "icons";
+  return resource.category === "layout" ? "cards" : resource.category;
 }
 
 /** @type {Record<string, [string, string]>} */
@@ -109,6 +114,8 @@ const purposesByCategory = {
   navigation: "navigation",
   layout: "navigation",
   cards: "content",
+  icons: "content",
+  avatars: "content",
   data: "content",
   commerce: "content",
   portfolio: "content",
@@ -135,6 +142,9 @@ const purposeExceptions = {
   "dnd-kit-agenda": "input",
   "number-flow-seat-total": "content",
   "react-markdown-preview": "content",
+  "ui-moments-astryx-nav-icon": "navigation",
+  "ui-moments-astryx-avatar-status-dot": "feedback",
+  "ui-moments-astryx-timer": "feedback",
   "ui-moments-scrub-wave": "input",
   "ui-moments-domino-row": "effects",
   "ui-moments-jelly-pad": "effects",
@@ -148,10 +158,11 @@ const purposeExceptions = {
 /** @param {import("./types").Resource} resource */
 export function componentPurpose(resource) {
   if (designScope(resource)) return "";
-  return (
-    /** @type {Record<string, string>} */ (purposeExceptions)[resource.id] ||
-    purposesByCategory[resource.category]
-  );
+  const exception = /** @type {Record<string, string>} */ (purposeExceptions)[resource.id];
+  if (exception) return exception;
+  if (resource.category === "text" && resource.libraryIds.includes("astryx"))
+    return "content";
+  return purposesByCategory[resource.category];
 }
 
 /** @type {Record<string, [string, string]>} */

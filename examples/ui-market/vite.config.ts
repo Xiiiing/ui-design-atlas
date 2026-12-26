@@ -34,12 +34,15 @@ function resourceNames(): Plugin {
         id: string;
         name: Record<string, string>;
         sourceId: string;
+        codeProject?: string;
       }[];
       return (
         "export default " +
         JSON.stringify(
           Object.fromEntries(
-            entries.map((r) => [r.id, { name: r.name, sourceId: r.sourceId }]),
+            entries
+              .filter((r) => !r.codeProject)
+              .map((r) => [r.id, { name: r.name, sourceId: r.sourceId }]),
           ),
         )
       );

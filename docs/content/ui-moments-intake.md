@@ -36,3 +36,44 @@ The password meter illustrates input feedback using sample data. Scrub Wave
 has no audio. Unpack each ZIP with its paths intact and open the HTML path
 named in `ATLAS-REUSE.md`. Font bytes, MIT notices and the Geist OFL travel
 with each archive.
+
+## React integrations
+
+The [standalone project](../../examples/ui-moments/README.md) merges both
+featured lists and the upstream Other index. The same IDs drive the three
+collections, live previews, local source panel and downloads.
+
+| Collection | Count | Entry |
+| --- | ---: | --- |
+| `ui-moments-fluent` | 51 | Fluent UI React 9.75.2 JSX groups |
+| `ui-moments-astryx` | 165 | 162 CLI templates plus three UI Moments controls |
+| `ui-moments-experimental` | 55 | 26 charts and 29 Lab stories |
+
+The UI Moments project keeps its original English demo labels. Both Atlas
+locales include use cases, design notes and separate component and style
+prompts. WebGL needs graphics support. Dictation uses browser permissions
+only when requested by the visitor. Demo data, actions and prices are local.
+
+On a source update, compare the three upstream catalogs and the two Astryx
+revisions in [the credits](../../examples/ui-moments/ATTRIBUTION.md).
+Preserve matching hashes for unchanged files in `sources.lock.json`, review
+the adapted build scripts and regenerate the editable templates from a
+clean tree. Regeneration replaces local template edits. The distributed
+project installs no CLI. Use a separate checkout of the pinned UI Moments
+revision for the original CLI and its placeholder mappings. Set `UPSTREAM`
+to the absolute path of that checkout.
+
+```sh
+npm run setup --prefix examples/ui-moments
+npm ci --ignore-scripts --prefix "$UPSTREAM/gallery/astryx"
+CLI="$UPSTREAM/gallery/astryx/node_modules/@astryxdesign/cli"
+npm run sync --prefix examples/ui-moments -- --from "$CLI"
+npm run sync --prefix examples/ui-moments -- --check --from "$CLI"
+npm run build --prefix examples/ui-moments
+```
+
+Review every added entry in `content/resources.json` and the corresponding
+collection and delivery allowlist. Keep the preview and selected source file
+in sync. The embedded site uses the same materialized TSX, local media,
+Storybook source and locked packages as the downloaded project. Capture
+both poster themes with `npm run capture:previews` and run `npm run verify`.

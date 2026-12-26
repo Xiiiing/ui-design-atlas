@@ -1,1 +1,4 @@
 examples/ui-market/public/galaxy/upstream/** -text -whitespace
+examples/ui-market/public/ui-moments/upstream/** -text
+examples/ui-moments/** text=auto eol=lf
+examples/ui-moments/gallery/astryx/experimental/vendor/astryx/** -text -whitespace

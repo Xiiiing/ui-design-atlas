@@ -19,6 +19,7 @@ const detailFields = new Set([
   "originalUrl",
   "libraryVersions",
   "codeFormat",
+  "codeProject",
   // Legacy case notes belong to the detail payload, not the library index.
   "english",
   "summary",
@@ -66,6 +67,8 @@ export function validateCatalog(
     ids.add(r.id);
     if (!["b2b", "b2c"].includes(r.audience)) fail(r, "audience");
     if (typeof r.motion !== "boolean") fail(r, "motion");
+    if (r.codeProject && (r.codeProject !== "ui-moments" || r.sourceId !== "ui-moments" || r.codeFormat))
+      fail(r, "source project");
     if (r.preview?.mode && !["inline", "canvas"].includes(r.preview.mode))
       fail(r, "preview mode");
     if (
@@ -154,9 +157,28 @@ export async function readCatalog(root) {
     validateCatalog(resources, sources, libraries, discovery, vocabulary),
   );
 }
+// Only the first page of component cards needs its captions at startup.
+// The gallery uses titles, and a detail view loads its own complete record.
+export function catalogSummaries(resources) {
+  let components = 0;
+  const descriptions = {};
+  const rows = resources.map((resource) => {
+    const row = summaryOf(resource);
+    if (row.type === "component" && ++components > 24) {
+      descriptions[row.id] = row.description;
+      delete row.description;
+    }
+    return row;
+  });
+  return { rows, descriptions };
+}
 export async function writeDetails(root, out) {
   const resources = await readCatalog(root);
   await mkdir(path.join(out, "details"), { recursive: true });
+  await writeFile(
+    path.join(out, "details/descriptions.json"),
+    JSON.stringify(catalogSummaries(resources).descriptions),
+  );
   for (const r of resources)
     await writeFile(
       path.join(out, "details", `${r.type}-${r.id}.json`),
@@ -248,16 +270,15 @@ export function catalogEsbuildPlugin(root) {
       build.onLoad(
         { filter: /[/\\]content[/\\]resources\.json$/ },
         async () => {
-          const rows = (await readCatalog(root)).map((resource) => {
-            const row = summaryOf(resource);
+          const { rows } = catalogSummaries(await readCatalog(root));
+          for (const row of rows) {
             if (row.cover === `./assets/previews/${row.type}-${row.id}.png`)
               delete row.cover;
             if (row.category === row.categories[0]) delete row.category;
             if (row.preview.url === marketPreviewPrefix + row.id) {
               row.preview = { ...row.preview, url: true };
             }
-            return row;
-          });
+          }
           // Keep repeated fields together for compression. Sparse slots
           // preserve absent properties without changing the runtime records.
           const fields = [...new Set(rows.flatMap(Object.keys))].sort();

@@ -7,6 +7,7 @@ const nodes = {
   "kind-forms": [["path", { d: "M10 4h4m-2 0v16m-2 0h4M8 7H2v10h6m8-10h6v10h-6" }]],
   "kind-navigation": [["path", { d: "M3 12 21 3l-8 18-2-8z" }]],
   "kind-cards": [["path", { d: "M3 7h18v13H3zM6 3h12M7 12h5" }]],
+  "kind-icons": [["circle", { cx: 12, cy: 12, r: 9 }], ["circle", { cx: 12, cy: 10, r: 3 }], ["path", { d: "M6 18.7a6.5 6.5 0 0 1 12 0" }]],
   "kind-data": [["path", { d: "M4 4v16h17M9 15v-5m5 5V4m5 11v-3" }]],
   "kind-feedback": [["path", { d: "M3 4h18v13H9l-6 4zM7 9h10M7 12h5" }]],
   "kind-loading": [["path", { d: "M12 3a9 9 0 1 1-9 9M4 8l.2-.4M7 4.5l.4-.2" }]],

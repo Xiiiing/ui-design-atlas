@@ -1,3 +1,22 @@
+import { expect } from "@playwright/test";
+import { listedResources, searchResources } from "../catalog.js";
+
+// Library queries can fill more than one page. Check every visible ID so
+// the unfiltered first 24 cards cannot satisfy an in-flight filter change.
+export async function expectFluentResults(page, { category, query } = {}) {
+  const matches = listedResources.filter(
+    (r) => r.libraryIds.includes("fluent") && (!category || r.categories.includes(category)),
+  );
+  const expected = (query ? searchResources(query, matches) : matches)
+    .slice(0, 24)
+    .map((r) => r.type + ":" + r.id);
+  await expect.poll(() =>
+    page.locator("#results .asset-card").evaluateAll((cards) =>
+      cards.map((card) => card.dataset.resource),
+    ),
+  ).toEqual(expected);
+}
+
 // Use the visible navigation for both main destinations and supporting material.
 export async function activatePrimary(page, view) {
   const link = page.locator(`.market-navigation [data-primary-view="${view}"]`);

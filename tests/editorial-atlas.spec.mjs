@@ -1,4 +1,4 @@
-import { openClassification } from "./navigation.mjs";
+import { expectFluentResults, openClassification } from "./navigation.mjs";
 import { test, expect } from "@playwright/test";
 
 for (const lang of ["en", "zh-CN"]) {
@@ -12,7 +12,7 @@ for (const lang of ["en", "zh-CN"]) {
     await expect(page.locator("#filters")).toBeVisible();
     await expect(page.locator(".browse-intro p, .browse-intro .guidance-eyebrow")).toHaveCount(0);
     await page.locator('#filters [name=q]').fill("Fluent");
-    await expect(page.locator("#results .asset-card")).toHaveCount(4);
+    await expectFluentResults(page, { query: "Fluent" });
     await expect(page).toHaveURL(/#explore.*q=Fluent/);
     await page.goto(`#explore?lang=${lang}`);
     await openClassification(page);

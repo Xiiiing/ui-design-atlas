@@ -58,7 +58,7 @@ export interface ContentHit {
   key: string;
   view: string;
   name: Localized;
-  description: Localized;
+  description?: Localized;
   aliases?: unknown;
   context?: unknown;
   item: Resource | Guidance | Tool;

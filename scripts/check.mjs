@@ -17,6 +17,7 @@ import {
   resourcePreview,
   resourcePrompt,
 } from "../catalog.js";
+import { checkMoments } from "./ui-moments.mjs";
 import { readCatalog } from "./catalog-data.mjs";
 import { readGuidance } from "./guidance-data.mjs";
 await readGuidance(fileURLToPath(new URL("../", import.meta.url)));
@@ -149,7 +150,7 @@ for (const r of resources.filter((r) => !r.caseId && r.type !== "case")) {
     for (const field of ["principle", "useCases", "prompt", "stylePrompt"])
       assert.ok(r[field]?.[lang]?.length, `${r.id}: ${field}/${lang}`);
   for (const file of [...r.files, ...r.supportFiles])
-    await access(new URL("examples/ui-market/" + file, base));
+    await access(new URL(`examples/${r.codeProject || "ui-market"}/${file}`, base));
 }
 const { responsiveCovers, coverWidths, coverThumbnail } =
   await import("../preview-covers.js");
@@ -171,6 +172,7 @@ if (!process.argv.includes("--capture-previews"))
 for (const s of Object.values(sourceProjects).filter((s) => !s.original))
   assert.ok(s.commit?.length === 40 && s.repo && s.licenseFile);
 
+await checkMoments(fileURLToPath(base), resources, sourceProjects["ui-moments"].commit);
 const sourceLock = JSON.parse(
   await readFile(new URL("examples/ui-market/sources.lock.json", base), "utf8"),
 );

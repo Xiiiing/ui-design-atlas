@@ -1,0 +1,80 @@
+html {
+  background: #fafafa;
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  background: #161618;
+  color-scheme: dark;
+}
+html[data-gallery-active="false"] *,
+html[data-gallery-active="false"] *::before,
+html[data-gallery-active="false"] *::after {
+  animation-play-state: paused !important;
+  transition-duration: 0s !important;
+}
+
+/* Use the actual viewport as the grid track so percentage max-widths on
+   Astryx templates work on phones. Keep wide schedules scrollable from day one. */
+html:not([data-fit-preview]) #sample .showcase {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: safe center;
+  width: min(100%, 1080px);
+  min-width: 0;
+}
+html:not([data-fit-preview]) #sample .showcase > * {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+html:not([data-fit-preview]) #sample .stage {
+  overflow-x: auto;
+}
+
+/* With intrinsic grid sizing, responsive charts collapse to the width of
+   their heading. Give the plotting area a width before it measures itself. */
+#sample
+  [data-sample^="chart-"]:not([data-sample="chart-vega-radial"])
+  .showcase
+  > * {
+  width: min(100%, 720px);
+}
+html[data-fit-preview] #sample [data-sample^="chart-"] .showcase {
+  width: 640px;
+}
+html[data-fit-preview] #sample [data-sample="lab-log-stream"] .showcase {
+  width: 760px;
+}
+#sample [data-sample="chart-webgl-scatter"] .showcase > div > div {
+  flex-wrap: wrap;
+}
+#sample [data-sample="chart-webgl-scatter"] .showcase > div > div > div {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+html:not([data-fit-preview])
+  #sample
+  .stage:is([data-sample="carousel"], [data-sample="overflow-list"])
+  .showcase
+  > *,
+html:not([data-fit-preview])
+  #sample
+  [data-sample="complex-selector"]
+  .showcase
+  [style*="width: 320px"] {
+  max-width: 100% !important;
+}
+html:not([data-fit-preview])
+  #sample
+  .stage:is([data-sample="aspect-ratio"], [data-sample="button-group"])
+  .showcase
+  > * {
+  flex-wrap: wrap;
+}
+html:not([data-fit-preview])
+  #sample
+  [data-sample^="lab-tab-bar"]
+  .showcase
+  > * {
+  width: min(100%, 420px);
+}

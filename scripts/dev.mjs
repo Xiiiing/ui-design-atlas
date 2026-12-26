@@ -1,7 +1,10 @@
 import { catalogBrowserPlugin } from "./catalog-data.mjs";
+import { readDeliveryFile } from "./source-archive.mjs";
+import { buildMoments } from "./ui-moments.mjs";
+import { serveAsset } from "../examples/ui-moments/src/serve.mjs";
 import { createServer } from "vite";
 import { spawn } from "node:child_process";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -45,7 +48,7 @@ function buildDelivery(version) {
     // A new process reads the current catalog as well as current source files.
     const worker = spawn(
       process.execPath,
-      [path.join(root, "scripts/delivery.mjs"), directory],
+      [path.join(root, "scripts/delivery.mjs"), directory, "--defer-resources"],
       { cwd: root, stdio: ["ignore", "ignore", "pipe"] },
     );
     workers.add(worker);
@@ -96,7 +99,7 @@ async function readDelivery(relative) {
     try {
       const directory = await job.promise;
       if (version !== revision) continue;
-      return await readFile(path.join(directory, relative));
+      return await readDeliveryFile(directory, relative);
     } catch (error) {
       if (delivery === job) delivery = undefined;
       throw error;
@@ -210,13 +213,19 @@ try {
                   .some((part) => part === ".." || part.startsWith("."))
               )
                 return next();
+              if (relative.startsWith("examples/ui-moments/"))
+                return await serveAsset(
+                  relative.slice("examples/ui-moments/".length),
+                  res,
+                );
               const isDelivery =
                 /^(?:code\/|downloads\/|details\/|guidance\/)/.test(relative) ||
                 /^examples\/(?:ui-market|shadcn-admin)\/THIRD_PARTY_NOTICES\.md$/.test(
                   relative,
                 );
               if (!isDelivery) {
-                if (url.searchParams.has("atlas-source")) return res.writeHead(404).end();
+                if (url.searchParams.has("atlas-source"))
+                  return res.writeHead(404).end();
                 return next();
               }
               const content = await readDelivery(relative);
@@ -251,6 +260,7 @@ try {
   });
   servers.push(server);
   await server.listen();
+  buildMoments(root);
   console.log(`Atlas development: http://127.0.0.1:${port}${base}`);
 } catch (error) {
   console.error(error);

@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { catalogEsbuildPlugin } from "./catalog-data.mjs";
 import { generateDelivery } from "./delivery.mjs";
+import { buildMoments } from "./ui-moments.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const example = path.join(root, "examples/shadcn-admin");
 const shellCheck = spawnSync("npm", ["run", "check:shell"], {
@@ -118,4 +119,7 @@ for (const file of [
   await cp(path.join(market, file), path.join(marketOut, file), {
     recursive: true,
   });
+await cp(buildMoments(root), path.join(out, "examples/ui-moments"), {
+  recursive: true,
+});
 await generateDelivery(root, out);

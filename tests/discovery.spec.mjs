@@ -1,3 +1,4 @@
+import { expectFluentResults } from "./navigation.mjs";
 import { test, expect } from "@playwright/test";
 import { collectionResources, resources } from "../catalog.js";
 
@@ -25,7 +26,7 @@ test("The home exhibition links to components and their existing collections", a
   await page.goto("#discover?lang=en");
   await expect(page).toHaveURL(/#explore/);
   await page.locator('#filters [name=q]').fill("Fluent");
-  await expect(page.locator("#results .asset-card")).toHaveCount(4);
+  await expectFluentResults(page, { query: "Fluent" });
   await expect(page).toHaveURL(/#explore.*q=Fluent/);
 });
 

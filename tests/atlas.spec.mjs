@@ -1,3 +1,4 @@
+import { expectFluentResults } from "./navigation.mjs";
 import { test, expect } from "@playwright/test";
 import {
   cases,
@@ -566,7 +567,11 @@ test("Independent upstream resources load locally with source, prompts and reduc
   context,
 }) => {
   const errors = watch(page);
-  const independent = resources.filter((r) => !r.caseId && r.type !== "case");
+  // The separate React galleries exercise both themes and their own mounting
+  // contract in ui-moments-react.spec.mjs. This loop uses UI Market's DOM.
+  const independent = resources.filter(
+    (r) => !r.caseId && r.type !== "case" && r.codeProject !== "ui-moments",
+  );
   await page.route("**/*", (route) =>
     new URL(route.request().url()).origin === "http://127.0.0.1:4173"
       ? route.continue()
@@ -651,7 +656,7 @@ test("Library examples use real Ant Design and Fluent UI with working validation
   await expect(page.getByRole("row").nth(1)).not.toHaveText(first);
   await page.goto("#explore?lang=en");
   await page.locator("[name=q]").fill("微软");
-  await expect(page.locator(".asset-card")).toHaveCount(4);
+  await expectFluentResults(page, { query: "微软" });
   await page
     .locator('.asset-caption [data-open="component:fluent-dialog"]')
     .last()
@@ -686,7 +691,9 @@ for (const lang of ["en", "zh-CN"])
         ? route.continue()
         : route.abort(),
     );
-    const independent = resources.filter((r) => r.preview.url);
+    const independent = resources.filter(
+      (r) => r.preview.url && r.codeProject !== "ui-moments",
+    );
     async function check(r, width, theme) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(resourcePreview(r, lang, theme));

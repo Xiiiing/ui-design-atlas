@@ -39,7 +39,7 @@ export function createSourceCode({ appState, t, external }) {
     try {
       r = await loadResourceDetails(r);
       const project =
-        r.sourceId === "shadcn-admin" ? "shadcn-admin" : "ui-market";
+        r.codeProject || (r.sourceId === "shadcn-admin" ? "shadcn-admin" : "ui-market");
       const url =
         scope === "project"
           ? `./code/${project}.json`

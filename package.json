@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "setup:examples": "npm ci --prefix examples/shadcn-admin && npm ci --prefix examples/ui-market",
+    "setup:examples": "npm ci --prefix examples/shadcn-admin && npm ci --prefix examples/ui-market && npm run setup --prefix examples/ui-moments",
     "check": "node scripts/check.mjs && npm run check:shell && npm run check:atlas && npm run typecheck --prefix examples/shadcn-admin && npm run typecheck --prefix examples/ui-market && npm run test:unit",
     "build": "node scripts/build.mjs",
     "preview": "node scripts/serve.mjs --dist",

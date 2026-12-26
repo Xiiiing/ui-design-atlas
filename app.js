@@ -22,6 +22,7 @@ import {
 import { parse, parseHash } from "./atlas/navigation.js";
 import {
   findResource,
+  loadDescriptions,
   resourcePreview,
   resourcePrompt,
   listedResources,
@@ -311,10 +312,13 @@ function render() {
   appState.originBrowse = null;
   appState.limit = history.state?.browse?.limit || history.state?.limit || 24;
   replaceShellHTML(main, listing());
-  restoreFilters();
   const b = history.state?.browse;
-  if (b)
+  const results = element("#results");
+  const hash = location.hash;
+  restoreFilters(() => {
+    if (!b) return;
     requestAnimationFrame(() => {
+      if (!results.isConnected || location.hash !== hash) return;
       scrollBrowseTo(b.scroll);
       if (b.workflowFocus)
         maybe(`[data-workflow-link="${CSS.escape(b.workflowFocus)}"]`)?.focus({
@@ -325,6 +329,7 @@ function render() {
           `[data-resource="${b.focus}"] ${b.focusSelector || "[data-open]"}`,
         )?.focus({ preventScroll: true });
     });
+  });
   document.title = t("UI 资源市场", "UI marketplace") + " · UI Design Atlas";
 }
 
@@ -470,9 +475,9 @@ let searchController;
 /** @type {Promise<NonNullable<typeof searchController>>|undefined} */
 let searchLoad;
 function ensureSearch() {
-  searchLoad ||= import("./atlas/search.js")
+  searchLoad ||= Promise.all([import("./atlas/search.js"), loadDescriptions()])
     .then(
-      ({ createSearch }) =>
+      ([{ createSearch }]) =>
         (searchController = createSearch({ href, l, labelType, t })),
     )
     .catch((error) => {
@@ -557,6 +562,7 @@ document.addEventListener("click", async (e) => {
   if (b.hasAttribute("data-retry-guidance-module")) return renderGuidance();
   if (b.hasAttribute("data-retry-info")) return location.reload();
   if (b.hasAttribute("data-retry-saved")) return render();
+  if (b.hasAttribute("data-retry-descriptions")) return updateResults();
   if ((await handlePreviewAction(b)) || (await handleSourceAction(b))) return;
   if (b.hasAttribute("data-start-preview"))
     return liveCards.activate(b.closest(".asset-card"));
