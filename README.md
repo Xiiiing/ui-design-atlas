@@ -79,6 +79,16 @@ Morrow、Bloom、Orbit 和 Forma 四套模板及派生资源已移除。旧的�
 | [shadcn/ui](https://github.com/shadcn-ui/ui)             | 登录、注册、侧栏与仪表盘区块。   |
 | [Shadcn Admin](https://github.com/satnaing/shadcn-admin) | 多页后台与共享组件。             |
 
+[20 款 React 组件](https://xiiiing.github.io/ui-design-atlas/#explore?lang=zh-CN&collection=react-essentials)按 [Isk真白的清单](https://x.com/iskunzhenbai/status/2136039430058332257)整理。可在组件库按库名查找、试用，复制组件或风格提示词。
+
+| 用途 | 使用的项目 |
+| --- | --- |
+| 通知与浮层 | [Sonner](https://github.com/emilkowalski/sonner)、[React Hot Toast](https://github.com/timolins/react-hot-toast)、[Floating UI](https://github.com/floating-ui/floating-ui)、[Vaul](https://github.com/emilkowalski/vaul) |
+| 检索与表单 | [cmdk](https://github.com/dip/cmdk)、[input-otp](https://github.com/guilhermerodz/input-otp)、[React DayPicker](https://github.com/gpbl/react-day-picker)、[React Dropzone](https://github.com/react-dropzone/react-dropzone)、[React Hook Form](https://github.com/react-hook-form/react-hook-form)、[React Select](https://github.com/JedWatson/react-select) |
+| 导航与布局 | [Radix Primitives](https://github.com/radix-ui/primitives)、[Headless UI](https://github.com/tailwindlabs/headlessui)、[React Resizable Panels](https://github.com/bvaughn/react-resizable-panels) |
+| 轮播与拖拽 | [Embla Carousel](https://github.com/davidjerleke/embla-carousel)、[Swiper](https://github.com/nolimits4web/swiper)、[dnd kit](https://github.com/clauderic/dnd-kit) |
+| 数字、表格与内容 | [NumberFlow](https://github.com/barvian/number-flow)、[TanStack Table](https://github.com/TanStack/table)、[Recharts](https://github.com/recharts/recharts)、[React Markdown](https://github.com/remarkjs/react-markdown) |
+
 设计解读是本站的观察，提示词是本站的整理；它们与原作者的说明分别标注。演示中的表单和数据操作用于体验交互，不代表真实业务服务。
 
 ## 设计指导与提示词组合

@@ -177,6 +177,39 @@
         "magicui-marquee",
         "shadcn-admin-trend-chart"
       ]
+    },
+    {
+      "id": "react-essentials",
+      "name": {
+        "zh-CN": "20 款 React 组件",
+        "en": "20 React essentials"
+      },
+      "description": {
+        "zh-CN": "按 Isk真白的清单体验消息、检索、表单、数据、轮播和布局。",
+        "en": "Try notifications, search, inputs, data, carousels and layouts from @iskunzhenbai’s list."
+      },
+      "resources": [
+        "sonner-toast-stack",
+        "cmdk-workspace-command",
+        "input-otp-six-digits",
+        "number-flow-seat-total",
+        "embla-carousel-palettes",
+        "dnd-kit-agenda",
+        "react-day-picker-review",
+        "react-dropzone-cover",
+        "tanstack-table-projects",
+        "floating-ui-quota",
+        "radix-file-menu",
+        "headless-ui-export-help",
+        "vaul-sort-sheet",
+        "react-resizable-panels-reading",
+        "shadcn-admin-trend-chart",
+        "react-hook-form-invitation",
+        "react-hot-toast-save",
+        "react-select-topics",
+        "swiper-quick-start",
+        "react-markdown-preview"
+      ]
     }
   ],
   "cases": [

@@ -251,5 +251,193 @@
       "清晨方白晓",
       "Fang Baixiao"
     ]
+  },
+  "input-otp": {
+    "id": "input-otp",
+    "name": "input-otp",
+    "version": "1.5.0",
+    "docs": "https://github.com/guilhermerodz/input-otp#readme",
+    "aliases": [
+      "input-otp",
+      "验证码",
+      "OTP",
+      "一次性密码"
+    ]
+  },
+  "number-flow": {
+    "id": "number-flow",
+    "name": "NumberFlow",
+    "version": "0.6.2",
+    "docs": "https://github.com/barvian/number-flow#readme",
+    "aliases": [
+      "@number-flow/react",
+      "数字滚动",
+      "计数器",
+      "amount"
+    ]
+  },
+  "embla-carousel": {
+    "id": "embla-carousel",
+    "name": "Embla Carousel",
+    "version": "8.6.0",
+    "docs": "https://github.com/davidjerleke/embla-carousel#readme",
+    "aliases": [
+      "embla-carousel-react",
+      "滑动",
+      "色卡",
+      "carousel"
+    ]
+  },
+  "dnd-kit": {
+    "id": "dnd-kit",
+    "name": "dnd kit",
+    "version": "10.0.0",
+    "docs": "https://github.com/clauderic/dnd-kit#readme",
+    "aliases": [
+      "@dnd-kit/sortable",
+      "拖放",
+      "排序",
+      "drag",
+      "reorder",
+      "dnd-kit"
+    ]
+  },
+  "react-day-picker": {
+    "id": "react-day-picker",
+    "name": "React DayPicker",
+    "version": "9.14.0",
+    "docs": "https://github.com/gpbl/react-day-picker#readme",
+    "aliases": [
+      "react-day-picker",
+      "日期选择",
+      "选取区间",
+      "date",
+      "picker"
+    ]
+  },
+  "react-dropzone": {
+    "id": "react-dropzone",
+    "name": "React Dropzone",
+    "version": "20.2.3",
+    "docs": "https://github.com/react-dropzone/react-dropzone#readme",
+    "aliases": [
+      "react-dropzone",
+      "拖拽上传",
+      "文件选择",
+      "upload"
+    ]
+  },
+  "tanstack-table": {
+    "id": "tanstack-table",
+    "name": "TanStack Table",
+    "version": "9.3.1",
+    "docs": "https://github.com/TanStack/table#readme",
+    "aliases": [
+      "@tanstack/react-table",
+      "筛选",
+      "分页",
+      "排序",
+      "数据表格"
+    ]
+  },
+  "floating-ui": {
+    "id": "floating-ui",
+    "name": "Floating UI",
+    "version": "0.27.20",
+    "docs": "https://github.com/floating-ui/floating-ui#readme",
+    "aliases": [
+      "@floating-ui/react",
+      "悬浮提示",
+      "tooltip",
+      "浮层"
+    ]
+  },
+  "headless-ui": {
+    "id": "headless-ui",
+    "name": "Headless UI",
+    "version": "2.2.10",
+    "docs": "https://github.com/tailwindlabs/headlessui#readme",
+    "aliases": [
+      "@headlessui/react",
+      "折叠面板",
+      "手风琴",
+      "FAQ"
+    ]
+  },
+  "react-resizable-panels": {
+    "id": "react-resizable-panels",
+    "name": "React Resizable Panels",
+    "version": "4.28.1",
+    "docs": "https://github.com/bvaughn/react-resizable-panels#readme",
+    "aliases": [
+      "react-resizable-panels",
+      "分割线",
+      "拖动布局",
+      "split",
+      "pane"
+    ]
+  },
+  "react-hook-form": {
+    "id": "react-hook-form",
+    "name": "React Hook Form",
+    "version": "7.90.0",
+    "docs": "https://github.com/react-hook-form/react-hook-form#readme",
+    "aliases": [
+      "react-hook-form",
+      "邮箱",
+      "表单校验",
+      "validation"
+    ]
+  },
+  "react-hot-toast": {
+    "id": "react-hot-toast",
+    "name": "React Hot Toast",
+    "version": "2.6.1",
+    "docs": "https://github.com/timolins/react-hot-toast#readme",
+    "aliases": [
+      "react-hot-toast",
+      "通知",
+      "提醒",
+      "promise",
+      "toast"
+    ]
+  },
+  "react-select": {
+    "id": "react-select",
+    "name": "React Select",
+    "version": "5.10.2",
+    "docs": "https://github.com/JedWatson/react-select#readme",
+    "aliases": [
+      "react-select",
+      "下拉筛选",
+      "标签",
+      "多选",
+      "combobox"
+    ]
+  },
+  "swiper": {
+    "id": "swiper",
+    "name": "Swiper",
+    "version": "14.5.0",
+    "docs": "https://github.com/nolimits4web/swiper#readme",
+    "aliases": [
+      "swiper",
+      "分页圆点",
+      "滑动",
+      "轮播图",
+      "slides"
+    ]
+  },
+  "react-markdown": {
+    "id": "react-markdown",
+    "name": "React Markdown",
+    "version": "10.1.0",
+    "docs": "https://github.com/remarkjs/react-markdown#readme",
+    "aliases": [
+      "react-markdown",
+      "文档",
+      "编辑器",
+      "Markdown"
+    ]
   }
 }

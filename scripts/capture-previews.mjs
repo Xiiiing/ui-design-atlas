@@ -17,11 +17,19 @@ const server = spawn(process.execPath, ["scripts/serve.mjs", "--dist"], {
 });
 const browser = await chromium.launch();
 const failures = [];
+const essentialDemo = (r) => r.files?.[0]?.startsWith("src/demos/essentials/");
 const referenceDemo = (r) =>
   r.files?.[0]?.startsWith("src/demos/ui-references/");
 // Use the live control's own open state and a viewport suited to the example.
 // The viewer and its authored viewport stay unchanged.
 const galleryCovers = {
+  "dnd-kit-agenda": { width: 520, height: 424 },
+  "react-markdown-preview": { width: 520, height: 460 },
+  "tanstack-table-projects": { width: 520, height: 448 },
+  "react-day-picker-review": { width: 540, height: 534 },
+  "react-hot-toast-save": { width: 508, height: 406, button: "保存草稿", settle: 1350 },
+  "react-select-topics": { width: 520, height: 360 },
+  "floating-ui-quota": { width: 520, height: 360, button: "查看用量说明", focus: true },
   "antd-form": { width: 420, height: 344 },
   "fluent-toast": { width: 496, height: 400, button: "显示通知" },
   "fluent-toolbar": { width: 408, height: 334, button: "更多操作" },
@@ -69,6 +77,7 @@ try {
     (r) =>
       !process.argv[2] ||
       (wallOnly && wallItems.has(r.id)) ||
+      (process.argv[2] === "--essentials" && essentialDemo(r)) ||
       (process.argv[2] === "--gallery" &&
         (Object.hasOwn(galleryCovers, r.id) || r.sourceId === "ui-moments")) ||
       (process.argv[2] === "--canvas"
@@ -94,7 +103,11 @@ try {
           const cover = galleryCovers[r.id];
           const action = cover?.button || referenceCoverActions[r.id];
           const { width, height } =
-            cover || (referenceDemo(r) ? { width: 640, height: 426 } : framing);
+            cover || (essentialDemo(r)
+              ? { width: 520, height: 382 }
+              : referenceDemo(r)
+                ? { width: 640, height: 426 }
+                : framing);
           for (const theme of ["light", "dark"]) {
             await page.setViewportSize({ width, height });
             await page.emulateMedia({ colorScheme: theme });
@@ -141,7 +154,8 @@ try {
               const target = action
                 ? page.getByRole("button", { name: action, exact: true })
                 : page.locator(cover.selector);
-              await target.click({ delay: cover?.hold });
+              if (cover?.focus) await target.focus();
+              else await target.click({ delay: cover?.hold });
               await page.mouse.move(0, 0);
             }
             await page.waitForTimeout(

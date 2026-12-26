@@ -12767,5 +12767,1409 @@
     "originalUrl": "https://dawnui.csuyincs.dpdns.org/components/?set=14&q=Live%20Monitor",
     "sourceUrl": "https://github.com/csuyincs-creator/dawnui/blob/2b27e01584b688fb4bef31a63a028d6524c5a272/registry/components/morph-island.html",
     "author": "清晨方白晓"
+  },
+  {
+    "id": "input-otp-six-digits",
+    "key": "input-otp-six-digits",
+    "type": "component",
+    "sourceId": "input-otp",
+    "libraryIds": [
+      "input-otp"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms",
+      "auth"
+    ],
+    "interactions": [
+      "input",
+      "click"
+    ],
+    "motion": false,
+    "styleId": "reference-minimal",
+    "style": {
+      "zh-CN": "中性极简",
+      "en": "Neutral minimal"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "六格验证码",
+      "en": "Six-slot verification code"
+    },
+    "description": {
+      "zh-CN": "用一个输入框承载六格数字，粘贴时自动去掉分隔符。",
+      "en": "One input fills six slots and strips separators on paste."
+    },
+    "tags": {
+      "zh-CN": [
+        "六格验证码"
+      ],
+      "en": [
+        "Six-slot verification code"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "登录流程中的短码输入。",
+      "en": "Short codes in a sign-in flow."
+    },
+    "principle": {
+      "zh-CN": "浅色底格中用小圆点标出空位，当前格用紫色描边和细竖光标，数字等宽对齐。",
+      "en": "Use pale filled slots with small placeholder dots, a violet focus outline, a thin caret and tabular digits."
+    },
+    "rules": {
+      "zh-CN": [
+        "在一个可聚焦的数字输入框上绘制六格，分为两组三位。只接收六位数字，允许粘贴带空格的内容，填满后提示完成。重置后重新聚焦。只演示本地输入，不发送或验证短信。",
+        "浅色底格中用小圆点标出空位，当前格用紫色描边和细竖光标，数字等宽对齐。"
+      ],
+      "en": [
+        "Render two groups of three slots over one focusable numeric input. Accept six digits, strip separators on paste, announce completion and refocus on reset. Keep input local without sending or checking an SMS.",
+        "Use pale filled slots with small placeholder dots, a violet focus outline, a thin caret and tabular digits."
+      ]
+    },
+    "files": [
+      "src/demos/essentials/input-otp.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/essentials/shared.tsx",
+      "src/demos/essentials/essentials.css"
+    ],
+    "originalUrl": "https://github.com/guilhermerodz/input-otp#readme",
+    "sourceUrl": "https://github.com/guilhermerodz/input-otp/blob/3daad8fc88c9a041dbce98e97185efd65b3d87de/packages/input-otp/src/input.tsx",
+    "cover": "./assets/previews/component-input-otp-six-digits.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "url": "./examples/ui-market/index.html?item=input-otp-six-digits",
+      "mode": "canvas"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "使用 input-otp 在 React 中实现「六格验证码」。在一个可聚焦的数字输入框上绘制六格，分为两组三位。只接收六位数字，允许粘贴带空格的内容，填满后提示完成。重置后重新聚焦。只演示本地输入，不发送或验证短信。\n\n浅色底格中用小圆点标出空位，当前格用紫色描边和细竖光标，数字等宽对齐。支持明暗主题和可见的键盘焦点，保留来源与许可。",
+      "en": "Build “Six-slot verification code” in React with input-otp. Render two groups of three slots over one focusable numeric input. Accept six digits, strip separators on paste, announce completion and refocus on reset. Keep input local without sending or checking an SMS.\n\nUse pale filled slots with small placeholder dots, a violet focus outline, a thin caret and tabular digits. Provide light and dark themes, visible keyboard focus and retain attribution and licensing."
+    },
+    "stylePrompt": {
+      "zh-CN": "浅色底格中用小圆点标出空位，当前格用紫色描边和细竖光标，数字等宽对齐。沿用现有内容和操作，只迁移视觉样式。",
+      "en": "Use pale filled slots with small placeholder dots, a violet focus outline, a thin caret and tabular digits. Keep existing content and behavior and apply the visual treatment only."
+    }
+  },
+  {
+    "id": "number-flow-seat-total",
+    "key": "number-flow-seat-total",
+    "type": "component",
+    "sourceId": "number-flow",
+    "libraryIds": [
+      "number-flow"
+    ],
+    "category": "text",
+    "categories": [
+      "text",
+      "data"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "reference-technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2b",
+    "name": {
+      "zh-CN": "滚动金额",
+      "en": "Rolling seat total"
+    },
+    "description": {
+      "zh-CN": "增减团队席位时，美元合计按位滚动。",
+      "en": "The dollar total rolls digit by digit as the seat count changes."
+    },
+    "tags": {
+      "zh-CN": [
+        "滚动金额"
+      ],
+      "en": [
+        "Rolling seat total"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "定价页的席位和费用估算。",
+      "en": "Seat estimates on a pricing page."
+    },
+    "principle": {
+      "zh-CN": "用大号等宽数字呈现合计，淡紫底衬托深色金额，单价和数量用紧凑的小字。",
+      "en": "Set the total in large tabular figures on a lavender tint, with a compact unit-price line beneath."
+    },
+    "rules": {
+      "zh-CN": [
+        "用减号和加号把席位限制在 1 到 99，初始 8 席。每席每月 12 美元，合计按美元整数格式滚动，触及边界时禁用对应按钮。尊重减少动态效果设置，金额仅用于示例。",
+        "用大号等宽数字呈现合计，淡紫底衬托深色金额，单价和数量用紧凑的小字。"
+      ],
+      "en": [
+        "Start with eight seats and use minus and plus buttons bounded to 1–99. Roll the whole-dollar total at $12 per seat per month. Disable the relevant button at either limit and honor reduced motion. Use sample amounts only.",
+        "Set the total in large tabular figures on a lavender tint, with a compact unit-price line beneath."
+      ]
+    },
+    "files": [
+      "src/demos/essentials/number-flow.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/essentials/shared.tsx",
+      "src/demos/essentials/essentials.css"
+    ],
+    "originalUrl": "https://github.com/barvian/number-flow#readme",
+    "sourceUrl": "https://github.com/barvian/number-flow/blob/a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a/packages/react/src/index.tsx",
+    "cover": "./assets/previews/component-number-flow-seat-total.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "url": "./examples/ui-market/index.html?item=number-flow-seat-total",
+      "mode": "canvas"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "使用 @number-flow/react 在 React 中实现「滚动金额」。用减号和加号把席位限制在 1 到 99，初始 8 席。每席每月 12 美元，合计按美元整数格式滚动，触及边界时禁用对应按钮。尊重减少动态效果设置，金额仅用于示例。\n\n用大号等宽数字呈现合计，淡紫底衬托深色金额，单价和数量用紧凑的小字。支持明暗主题和可见的键盘焦点，保留来源与许可。",
+      "en": "Build “Rolling seat total” in React with @number-flow/react. Start with eight seats and use minus and plus buttons bounded to 1–99. Roll the whole-dollar total at $12 per seat per month. Disable the relevant button at either limit and honor reduced motion. Use sample amounts only.\n\nSet the total in large tabular figures on a lavender tint, with a compact unit-price line beneath. Provide light and dark themes, visible keyboard focus and retain attribution and licensing."
+    },
+    "stylePrompt": {
+      "zh-CN": "用大号等宽数字呈现合计，淡紫底衬托深色金额，单价和数量用紧凑的小字。沿用现有内容和操作，只迁移视觉样式。",
+      "en": "Set the total in large tabular figures on a lavender tint, with a compact unit-price line beneath. Keep existing content and behavior and apply the visual treatment only."
+    }
+  },
+  {
+    "id": "embla-carousel-palettes",
+    "key": "embla-carousel-palettes",
+    "type": "component",
+    "sourceId": "embla-carousel",
+    "libraryIds": [
+      "embla-carousel"
+    ],
+    "category": "cards",
+    "categories": [
+      "cards",
+      "navigation"
+    ],
+    "interactions": [
+      "drag",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "reference-natural",
+    "style": {
+      "zh-CN": "自然柔和",
+      "en": "Natural"
+    },
+    "styleIds": [
+      "natural"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "色板轮播",
+      "en": "Palette carousel"
+    },
+    "description": {
+      "zh-CN": "拖动四张自然色板，或用上一组和下一组按钮切换。",
+      "en": "Drag through four field palettes or use the previous and next buttons."
+    },
+    "tags": {
+      "zh-CN": [
+        "色板轮播"
+      ],
+      "en": [
+        "Palette carousel"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "在作品集中浏览成组配色。",
+      "en": "Browsing palette groups in a portfolio."
+    },
+    "principle": {
+      "zh-CN": "以等宽色块拼成大圆角矩形，露出下一张的窄边，下方对齐色名与双箭头。",
+      "en": "Join equal-width swatches into a rounded rectangle, reveal a sliver of the next palette and align the name with two arrows below."
+    },
+    "rules": {
+      "zh-CN": [
+        "每张色板并排放四种颜色。横拖后吸附到起点，同步更新名称和序号。首尾停止循环并禁用越界按钮，保留垂直滚动，减少动态效果时立即切换。",
+        "以等宽色块拼成大圆角矩形，露出下一张的窄边，下方对齐色名与双箭头。"
+      ],
+      "en": [
+        "Place four colors side by side per palette. Snap to the start after a horizontal drag and update the name and index. Stop at either end and disable the unavailable direction. Allow vertical scrolling and switch instantly with reduced motion.",
+        "Join equal-width swatches into a rounded rectangle, reveal a sliver of the next palette and align the name with two arrows below."
+      ]
+    },
+    "files": [
+      "src/demos/essentials/embla.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/essentials/shared.tsx",
+      "src/demos/essentials/essentials.css"
+    ],
+    "originalUrl": "https://github.com/davidjerleke/embla-carousel#readme",
+    "sourceUrl": "https://github.com/davidjerleke/embla-carousel/blob/0fe65834136f1aa35e4c1a4a477e5ccb4bb5ee54/packages/embla-carousel-react/src/components/useEmblaCarousel.ts",
+    "cover": "./assets/previews/component-embla-carousel-palettes.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "url": "./examples/ui-market/index.html?item=embla-carousel-palettes",
+      "mode": "canvas"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "使用 embla-carousel-react 在 React 中实现「色板轮播」。每张色板并排放四种颜色。横拖后吸附到起点，同步更新名称和序号。首尾停止循环并禁用越界按钮，保留垂直滚动，减少动态效果时立即切换。\n\n以等宽色块拼成大圆角矩形，露出下一张的窄边，下方对齐色名与双箭头。支持明暗主题和可见的键盘焦点，保留来源与许可。",
+      "en": "Build “Palette carousel” in React with embla-carousel-react. Place four colors side by side per palette. Snap to the start after a horizontal drag and update the name and index. Stop at either end and disable the unavailable direction. Allow vertical scrolling and switch instantly with reduced motion.\n\nJoin equal-width swatches into a rounded rectangle, reveal a sliver of the next palette and align the name with two arrows below. Provide light and dark themes, visible keyboard focus and retain attribution and licensing."
+    },
+    "stylePrompt": {
+      "zh-CN": "以等宽色块拼成大圆角矩形，露出下一张的窄边，下方对齐色名与双箭头。沿用现有内容和操作，只迁移视觉样式。",
+      "en": "Join equal-width swatches into a rounded rectangle, reveal a sliver of the next palette and align the name with two arrows below. Keep existing content and behavior and apply the visual treatment only."
+    }
+  },
+  {
+    "id": "dnd-kit-agenda",
+    "key": "dnd-kit-agenda",
+    "type": "component",
+    "sourceId": "dnd-kit",
+    "libraryIds": [
+      "dnd-kit"
+    ],
+    "category": "layout",
+    "categories": [
+      "layout",
+      "cards"
+    ],
+    "interactions": [
+      "drag",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "reference-minimal",
+    "style": {
+      "zh-CN": "中性极简",
+      "en": "Neutral minimal"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "desktop"
+    ],
+    "audience": "b2b",
+    "name": {
+      "zh-CN": "议程拖拽排序",
+      "en": "Sortable agenda"
+    },
+    "description": {
+      "zh-CN": "通过手柄或键盘调整四个议程项的顺序。",
+      "en": "Reorder four agenda items with a handle or the keyboard."
+    },
+    "tags": {
+      "zh-CN": [
+        "议程拖拽排序"
+      ],
+      "en": [
+        "Sortable agenda"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "议程、任务和播放队列的手动排序。",
+      "en": "Manual ordering for agendas and queues."
+    },
+    "principle": {
+      "zh-CN": "每行左侧是点阵手柄，右侧是浅色两位序号。拖动行用紫色边框和浮起阴影突出。",
+      "en": "Use a dotted handle on the left and a muted two-digit index on the right, with a violet border and raised shadow on the active row."
+    },
+    "rules": {
+      "zh-CN": [
+        "用 SortableContext 管理四个顺序项，拖拽手柄后按最近中心点移动。支持空格拾取与放下、方向键排序和 Escape 取消。放下后重排序号，原地释放或取消保留旧顺序。",
+        "每行左侧是点阵手柄，右侧是浅色两位序号。拖动行用紫色边框和浮起阴影突出。"
+      ],
+      "en": [
+        "Use SortableContext for four rows and closest-center collision detection on their handles. Support Space to pick up and drop, arrow keys to move, and Escape to cancel. Renumber after a drop and preserve order on cancellation or a no-op.",
+        "Use a dotted handle on the left and a muted two-digit index on the right, with a violet border and raised shadow on the active row."
+      ]
+    },
+    "files": [
+      "src/demos/essentials/sortable.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/essentials/shared.tsx",
+      "src/demos/essentials/essentials.css"
+    ],
+    "originalUrl": "https://github.com/clauderic/dnd-kit#readme",
+    "sourceUrl": "https://github.com/clauderic/dnd-kit/blob/2d862922975e5fa73e1a11845f8c781296f21d4b/packages/sortable/src/hooks/useSortable.ts",
+    "cover": "./assets/previews/component-dnd-kit-agenda.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "url": "./examples/ui-market/index.html?item=dnd-kit-agenda",
+      "mode": "canvas"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "使用 @dnd-kit/sortable 在 React 中实现「议程拖拽排序」。用 SortableContext 管理四个顺序项，拖拽手柄后按最近中心点移动。支持空格拾取与放下、方向键排序和 Escape 取消。放下后重排序号，原地释放或取消保留旧顺序。\n\n每行左侧是点阵手柄，右侧是浅色两位序号。拖动行用紫色边框和浮起阴影突出。支持明暗主题和可见的键盘焦点，保留来源与许可。",
+      "en": "Build “Sortable agenda” in React with @dnd-kit/sortable. Use SortableContext for four rows and closest-center collision detection on their handles. Support Space to pick up and drop, arrow keys to move, and Escape to cancel. Renumber after a drop and preserve order on cancellation or a no-op.\n\nUse a dotted handle on the left and a muted two-digit index on the right, with a violet border and raised shadow on the active row. Provide light and dark themes, visible keyboard focus and retain attribution and licensing."
+    },
+    "stylePrompt": {
+      "zh-CN": "每行左侧是点阵手柄，右侧是浅色两位序号。拖动行用紫色边框和浮起阴影突出。沿用现有内容和操作，只迁移视觉样式。",
+      "en": "Use a dotted handle on the left and a muted two-digit index on the right, with a violet border and raised shadow on the active row. Keep existing content and behavior and apply the visual treatment only."
+    }
+  },
+  {
+    "id": "react-day-picker-review",
+    "key": "react-day-picker-review",
+    "type": "component",
+    "sourceId": "react-day-picker",
+    "libraryIds": [
+      "react-day-picker"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "input"
+    ],
+    "motion": false,
+    "styleId": "reference-minimal",
+    "style": {
+      "zh-CN": "中性极简",
+      "en": "Neutral minimal"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2b",
+    "name": {
+      "zh-CN": "日期范围日历",
+      "en": "Date range calendar"
+    },
+    "description": {
+      "zh-CN": "在单月日历中选择评审起止日期，可翻月或清空。",
+      "en": "Select review dates in a single-month calendar, navigate months or clear the range."
+    },
+    "tags": {
+      "zh-CN": [
+        "日期范围日历"
+      ],
+      "en": [
+        "Date range calendar"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "项目排期和日期筛选。",
+      "en": "Project scheduling and date filters."
+    },
+    "principle": {
+      "zh-CN": "用实心紫色圆点标出区间两端，中间日期铺连续浅色带，周标题弱化。",
+      "en": "Use solid violet discs for the endpoints, a continuous tinted band between them and subdued weekday labels."
+    },
+    "rules": {
+      "zh-CN": [
+        "使用 range 模式、周一开头的单月日历。初始展示 2026 年 10 月 12 日至 16 日，支持键盘选日和切换月份。在底部按当前语言显示起止日期，清空后提示重新选择。",
+        "用实心紫色圆点标出区间两端，中间日期铺连续浅色带，周标题弱化。"
+      ],
+      "en": [
+        "Use a Monday-first single month in range mode. Start with October 12–16, 2026 selected. Support keyboard date selection and month navigation, localize both endpoints below the grid and show a fresh prompt after clearing.",
+        "Use solid violet discs for the endpoints, a continuous tinted band between them and subdued weekday labels."
+      ]
+    },
+    "files": [
+      "src/demos/essentials/date-range.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/essentials/shared.tsx",
+      "src/demos/essentials/essentials.css"
+    ],
+    "originalUrl": "https://github.com/gpbl/react-day-picker#readme",
+    "sourceUrl": "https://github.com/gpbl/react-day-picker/blob/a5b0c43c0aec821d24d58ed7e274db54a9a38b11/src/DayPicker.tsx",
+    "cover": "./assets/previews/component-react-day-picker-review.png",
+    "preview": {
+      "width": 640,
+      "height": 560,
+      "url": "./examples/ui-market/index.html?item=react-day-picker-review",
+      "mode": "canvas"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "使用 react-day-picker 在 React 中实现「日期范围日历」。使用 range 模式、周一开头的单月日历。初始展示 2026 年 10 月 12 日至 16 日，支持键盘选日和切换月份。在底部按当前语言显示起止日期，清空后提示重新选择。\n\n用实心紫色圆点标出区间两端，中间日期铺连续浅色带，周标题弱化。支持明暗主题和可见的键盘焦点，保留来源与许可。",
+      "en": "Build “Date range calendar” in React with react-day-picker. Use a Monday-first single month in range mode. Start with October 12–16, 2026 selected. Support keyboard date selection and month navigation, localize both endpoints below the grid and show a fresh prompt after clearing.\n\nUse solid violet discs for the endpoints, a continuous tinted band between them and subdued weekday labels. Provide light and dark themes, visible keyboard focus and retain attribution and licensing."
+    },
+    "stylePrompt": {
+      "zh-CN": "用实心紫色圆点标出区间两端，中间日期铺连续浅色带，周标题弱化。沿用现有内容和操作，只迁移视觉样式。",
+      "en": "Use solid violet discs for the endpoints, a continuous tinted band between them and subdued weekday labels. Keep existing content and behavior and apply the visual treatment only."
+    }
+  },
+  {
+    "id": "react-dropzone-cover",
+    "key": "react-dropzone-cover",
+    "type": "component",
+    "sourceId": "react-dropzone",
+    "libraryIds": [
+      "react-dropzone"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms",
+      "files"
+    ],
+    "interactions": [
+      "drag",
+      "click"
+    ],
+    "motion": false,
+    "styleId": "reference-minimal",
+    "style": {
+      "zh-CN": "中性极简",
+      "en": "Neutral minimal"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2b",
+    "name": {
+      "zh-CN": "图片拖放预览",
+      "en": "Image drop preview"
+    },
+    "description": {
+      "zh-CN": "拖入或选择一张本地图片，预览并移除，不发起上传。",
+      "en": "Drop or choose a local image, preview it and remove it without uploading."
+    },
+    "tags": {
+      "zh-CN": [
+        "图片拖放预览"
+      ],
+      "en": [
+        "Image drop preview"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "文件提交前的封面检查。",
+      "en": "Checking cover images before submission."
+    },
+    "principle": {
+      "zh-CN": "用宽阔虚线框包围图片图标和格式说明。拖入时改变底色，预览保留原比例。",
+      "en": "Frame the image icon and format hint in a spacious dashed target. Tint it on drag and preserve the preview aspect ratio."
+    },
+    "rules": {
+      "zh-CN": [
+        "让拖放区也能用键盘打开文件选择器。只接收一张不超过 2 MiB 的 PNG 或 JPEG，显示缩略图与文件名，超限或无效时提示。移除、替换和卸载时释放对象地址，文件留在本地。",
+        "用宽阔虚线框包围图片图标和格式说明。拖入时改变底色，预览保留原比例。"
+      ],
+      "en": [
+        "Make the drop target open a file picker from the keyboard. Accept one PNG or JPEG up to 2 MiB, show a thumbnail and filename, and explain rejections. Revoke the object URL on removal, replacement or unmount. Keep the file local.",
+        "Frame the image icon and format hint in a spacious dashed target. Tint it on drag and preserve the preview aspect ratio."
+      ]
+    },
+    "files": [
+      "src/demos/essentials/dropzone.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/essentials/shared.tsx",
+      "src/demos/essentials/essentials.css"
+    ],
+    "originalUrl": "https://github.com/react-dropzone/react-dropzone#readme",
+    "sourceUrl": "https://github.com/react-dropzone/react-dropzone/blob/acd72dd82bffeb5b921ec3bdbf8fe763c0538e79/src/index.tsx",
+    "cover": "./assets/previews/component-react-dropzone-cover.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "url": "./examples/ui-market/index.html?item=react-dropzone-cover",
+      "mode": "canvas"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "使用 react-dropzone 在 React 中实现「图片拖放预览」。让拖放区也能用键盘打开文件选择器。只接收一张不超过 2 MiB 的 PNG 或 JPEG，显示缩略图与文件名，超限或无效时提示。移除、替换和卸载时释放对象地址，文件留在本地。\n\n用宽阔虚线框包围图片图标和格式说明。拖入时改变底色，预览保留原比例。支持明暗主题和可见的键盘焦点，保留来源与许可。",
+      "en": "Build “Image drop preview” in React with react-dropzone. Make the drop target open a file picker from the keyboard. Accept one PNG or JPEG up to 2 MiB, show a thumbnail and filename, and explain rejections. Revoke the object URL on removal, replacement or unmount. Keep the file local.\n\nFrame the image icon and format hint in a spacious dashed target. Tint it on drag and preserve the preview aspect ratio. Provide light and dark themes, visible keyboard focus and retain attribution and licensing."
+    },
+    "stylePrompt": {
+      "zh-CN": "用宽阔虚线框包围图片图标和格式说明。拖入时改变底色，预览保留原比例。沿用现有内容和操作，只迁移视觉样式。",
+      "en": "Frame the image icon and format hint in a spacious dashed target. Tint it on drag and preserve the preview aspect ratio. Keep existing content and behavior and apply the visual treatment only."
+    }
+  },
+  {
+    "id": "tanstack-table-projects",
+    "key": "tanstack-table-projects",
+    "type": "component",
+    "sourceId": "tanstack-table",
+    "libraryIds": [
+      "tanstack-table"
+    ],
+    "category": "data",
+    "categories": [
+      "data",
+      "search"
+    ],
+    "interactions": [
+      "click",
+      "input"
+    ],
+    "motion": false,
+    "styleId": "reference-enterprise",
+    "style": {
+      "zh-CN": "企业应用",
+      "en": "Enterprise"
+    },
+    "styleIds": [
+      "enterprise"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "desktop"
+    ],
+    "audience": "b2b",
+    "name": {
+      "zh-CN": "项目文件表格",
+      "en": "Project file table"
+    },
+    "description": {
+      "zh-CN": "筛选项目名称，按名称或文件数排序，每页展示三行。",
+      "en": "Filter by project name, sort either column and page through three rows at a time."
+    },
+    "tags": {
+      "zh-CN": [
+        "项目文件表格"
+      ],
+      "en": [
+        "Project file table"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "小型后台列表与文件清点。",
+      "en": "Compact admin lists and file inventories."
+    },
+    "principle": {
+      "zh-CN": "浅底表头紧贴排序图标，名称左对齐，数量和页码使用等宽数字，细线分隔数据行。",
+      "en": "Use tinted headers with small sort icons, left-aligned names, tabular counts and page numbers, and thin row dividers."
+    },
+    "rules": {
+      "zh-CN": [
+        "用六行本地数据生成项目与文件数两列，启用列筛选、排序和分页。按名称过滤后回到第一页，表头按钮切换排序并公开 aria-sort。每页三行，在无匹配项时显示空状态并禁用翻页。",
+        "浅底表头紧贴排序图标，名称左对齐，数量和页码使用等宽数字，细线分隔数据行。"
+      ],
+      "en": [
+        "Render two columns for six local projects and file counts. Enable filtering, sorting and pagination. Reset to page one when filtering by name, expose aria-sort on the sortable headers, show three rows per page and disable navigation when nothing matches.",
+        "Use tinted headers with small sort icons, left-aligned names, tabular counts and page numbers, and thin row dividers."
+      ]
+    },
+    "files": [
+      "src/demos/essentials/table.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/essentials/shared.tsx",
+      "src/demos/essentials/essentials.css"
+    ],
+    "originalUrl": "https://github.com/TanStack/table#readme",
+    "sourceUrl": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/react-table/src/useTable.ts",
+    "cover": "./assets/previews/component-tanstack-table-projects.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "url": "./examples/ui-market/index.html?item=tanstack-table-projects",
+      "mode": "canvas"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "使用 @tanstack/react-table 在 React 中实现「项目文件表格」。用六行本地数据生成项目与文件数两列，启用列筛选、排序和分页。按名称过滤后回到第一页，表头按钮切换排序并公开 aria-sort。每页三行，在无匹配项时显示空状态并禁用翻页。\n\n浅底表头紧贴排序图标，名称左对齐，数量和页码使用等宽数字，细线分隔数据行。支持明暗主题和可见的键盘焦点，保留来源与许可。",
+      "en": "Build “Project file table” in React with @tanstack/react-table. Render two columns for six local projects and file counts. Enable filtering, sorting and pagination. Reset to page one when filtering by name, expose aria-sort on the sortable headers, show three rows per page and disable navigation when nothing matches.\n\nUse tinted headers with small sort icons, left-aligned names, tabular counts and page numbers, and thin row dividers. Provide light and dark themes, visible keyboard focus and retain attribution and licensing."
+    },
+    "stylePrompt": {
+      "zh-CN": "浅底表头紧贴排序图标，名称左对齐，数量和页码使用等宽数字，细线分隔数据行。沿用现有内容和操作，只迁移视觉样式。",
+      "en": "Use tinted headers with small sort icons, left-aligned names, tabular counts and page numbers, and thin row dividers. Keep existing content and behavior and apply the visual treatment only."
+    }
+  },
+  {
+    "id": "floating-ui-quota",
+    "key": "floating-ui-quota",
+    "type": "component",
+    "sourceId": "floating-ui",
+    "libraryIds": [
+      "floating-ui"
+    ],
+    "category": "feedback",
+    "categories": [
+      "feedback"
+    ],
+    "interactions": [
+      "hover",
+      "click"
+    ],
+    "motion": false,
+    "styleId": "reference-minimal",
+    "style": {
+      "zh-CN": "中性极简",
+      "en": "Neutral minimal"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "desktop"
+    ],
+    "audience": "b2b",
+    "name": {
+      "zh-CN": "用量提示气泡",
+      "en": "Storage usage tooltip"
+    },
+    "description": {
+      "zh-CN": "聚焦或悬停信息图标，查看共享空间的用量说明。",
+      "en": "Focus or hover over the info icon to see what counts toward storage."
+    },
+    "tags": {
+      "zh-CN": [
+        "用量提示气泡"
+      ],
+      "en": [
+        "Storage usage tooltip"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "仪表盘的辅助说明。",
+      "en": "Explanatory hints on a dashboard."
+    },
+    "principle": {
+      "zh-CN": "用高反差小气泡衬托一行说明，主数值放大，细进度条以单一强调色表示占比。",
+      "en": "Use a high-contrast compact tooltip, large primary figures and a slim progress track with one accent color."
+    },
+    "rules": {
+      "zh-CN": [
+        "在 18 GB / 24 GB 的静态用量旁加信息按钮，悬停、聚焦或触屏点击时打开说明。优先上方定位，保留 8px 间距，用 flip、shift 和 autoUpdate 处理边缘与尺寸变化，Escape 关闭。",
+        "用高反差小气泡衬托一行说明，主数值放大，细进度条以单一强调色表示占比。"
+      ],
+      "en": [
+        "Place an info button beside a static 18 GB of 24 GB readout. Show a tooltip on hover, focus or touch. Prefer the top with an 8px gap, use flip, shift and autoUpdate near edges or on resize and dismiss on Escape.",
+        "Use a high-contrast compact tooltip, large primary figures and a slim progress track with one accent color."
+      ]
+    },
+    "files": [
+      "src/demos/essentials/tooltip.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/essentials/shared.tsx",
+      "src/demos/essentials/essentials.css"
+    ],
+    "originalUrl": "https://github.com/floating-ui/floating-ui#readme",
+    "sourceUrl": "https://github.com/floating-ui/floating-ui/blob/12d94738472e922e1b3fa31b02b2b61b9ed77e6a/packages/react/src/hooks/useFloating.ts",
+    "cover": "./assets/previews/component-floating-ui-quota.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "url": "./examples/ui-market/index.html?item=floating-ui-quota",
+      "mode": "canvas"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "使用 @floating-ui/react 在 React 中实现「用量提示气泡」。在 18 GB / 24 GB 的静态用量旁加信息按钮，悬停、聚焦或触屏点击时打开说明。优先上方定位，保留 8px 间距，用 flip、shift 和 autoUpdate 处理边缘与尺寸变化，Escape 关闭。\n\n用高反差小气泡衬托一行说明，主数值放大，细进度条以单一强调色表示占比。支持明暗主题和可见的键盘焦点，保留来源与许可。",
+      "en": "Build “Storage usage tooltip” in React with @floating-ui/react. Place an info button beside a static 18 GB of 24 GB readout. Show a tooltip on hover, focus or touch. Prefer the top with an 8px gap, use flip, shift and autoUpdate near edges or on resize and dismiss on Escape.\n\nUse a high-contrast compact tooltip, large primary figures and a slim progress track with one accent color. Provide light and dark themes, visible keyboard focus and retain attribution and licensing."
+    },
+    "stylePrompt": {
+      "zh-CN": "用高反差小气泡衬托一行说明，主数值放大，细进度条以单一强调色表示占比。沿用现有内容和操作，只迁移视觉样式。",
+      "en": "Use a high-contrast compact tooltip, large primary figures and a slim progress track with one accent color. Keep existing content and behavior and apply the visual treatment only."
+    }
+  },
+  {
+    "id": "headless-ui-export-help",
+    "key": "headless-ui-export-help",
+    "type": "component",
+    "sourceId": "headless-ui",
+    "libraryIds": [
+      "headless-ui"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation",
+      "text"
+    ],
+    "interactions": [
+      "click",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "reference-editorial",
+    "style": {
+      "zh-CN": "编辑式",
+      "en": "Editorial"
+    },
+    "styleIds": [
+      "editorial"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "desktop"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "折叠导出指南",
+      "en": "Export disclosures"
+    },
+    "description": {
+      "zh-CN": "独立展开三条导出说明，观察箭头和正文同步过渡。",
+      "en": "Open three independent help sections with coordinated chevrons and text transitions."
+    },
+    "tags": {
+      "zh-CN": [
+        "折叠导出指南"
+      ],
+      "en": [
+        "Export disclosures"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "常见问题与帮助面板。",
+      "en": "FAQs and contextual help."
+    },
+    "principle": {
+      "zh-CN": "细分隔线上排列左对齐的问题和右侧箭头。答案用次级文字，随箭头旋转淡入。",
+      "en": "Pair left-aligned questions with right-hand chevrons above fine dividers. Fade secondary answer text in as the chevron turns."
+    },
+    "rules": {
+      "zh-CN": [
+        "用三个独立的 Disclosure 编排导出格式、透明度和分辨率问题，默认展开第一条。点击或按 Enter、空格分别切换，允许多条同时打开，展开状态由按钮语义表达，减少动态效果时取消过渡。",
+        "细分隔线上排列左对齐的问题和右侧箭头。答案用次级文字，随箭头旋转淡入。"
+      ],
+      "en": [
+        "Build three independent Disclosure sections for formats, transparency and resolution. Start with the first expanded. Allow click, Enter and Space without closing siblings, expose expansion on each button and skip transitions for reduced motion.",
+        "Pair left-aligned questions with right-hand chevrons above fine dividers. Fade secondary answer text in as the chevron turns."
+      ]
+    },
+    "files": [
+      "src/demos/essentials/disclosure.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/essentials/shared.tsx",
+      "src/demos/essentials/essentials.css"
+    ],
+    "originalUrl": "https://github.com/tailwindlabs/headlessui#readme",
+    "sourceUrl": "https://github.com/tailwindlabs/headlessui/blob/d13526d02a2de92c4ad7b62c15cd980636543fe2/packages/@headlessui-react/src/components/disclosure/disclosure.tsx",
+    "cover": "./assets/previews/component-headless-ui-export-help.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "url": "./examples/ui-market/index.html?item=headless-ui-export-help",
+      "mode": "canvas"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "使用 @headlessui/react 在 React 中实现「折叠导出指南」。用三个独立的 Disclosure 编排导出格式、透明度和分辨率问题，默认展开第一条。点击或按 Enter、空格分别切换，允许多条同时打开，展开状态由按钮语义表达，减少动态效果时取消过渡。\n\n细分隔线上排列左对齐的问题和右侧箭头。答案用次级文字，随箭头旋转淡入。支持明暗主题和可见的键盘焦点，保留来源与许可。",
+      "en": "Build “Export disclosures” in React with @headlessui/react. Build three independent Disclosure sections for formats, transparency and resolution. Start with the first expanded. Allow click, Enter and Space without closing siblings, expose expansion on each button and skip transitions for reduced motion.\n\nPair left-aligned questions with right-hand chevrons above fine dividers. Fade secondary answer text in as the chevron turns. Provide light and dark themes, visible keyboard focus and retain attribution and licensing."
+    },
+    "stylePrompt": {
+      "zh-CN": "细分隔线上排列左对齐的问题和右侧箭头。答案用次级文字，随箭头旋转淡入。沿用现有内容和操作，只迁移视觉样式。",
+      "en": "Pair left-aligned questions with right-hand chevrons above fine dividers. Fade secondary answer text in as the chevron turns. Keep existing content and behavior and apply the visual treatment only."
+    }
+  },
+  {
+    "id": "react-resizable-panels-reading",
+    "key": "react-resizable-panels-reading",
+    "type": "component",
+    "sourceId": "react-resizable-panels",
+    "libraryIds": [
+      "react-resizable-panels"
+    ],
+    "category": "layout",
+    "categories": [
+      "layout"
+    ],
+    "interactions": [
+      "drag",
+      "input"
+    ],
+    "motion": false,
+    "styleId": "reference-editorial",
+    "style": {
+      "zh-CN": "编辑式",
+      "en": "Editorial"
+    },
+    "styleIds": [
+      "editorial"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "desktop"
+    ],
+    "audience": "b2b",
+    "name": {
+      "zh-CN": "可调宽阅读分栏",
+      "en": "Resizable reading panes"
+    },
+    "description": {
+      "zh-CN": "拖动分隔条或按方向键调整目录与正文的宽度。",
+      "en": "Drag the separator or use arrow keys to resize the outline and reading pane."
+    },
+    "tags": {
+      "zh-CN": [
+        "可调宽阅读分栏"
+      ],
+      "en": [
+        "Resizable reading panes"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "编辑器、文档和阅读工作区。",
+      "en": "Document editors and reading workspaces."
+    },
+    "principle": {
+      "zh-CN": "浅底目录与白纸式正文相邻，居中点阵手柄明确可拖方向，标题与段落留出层级。",
+      "en": "Contrast a tinted outline with a paper-like reading pane, center the dotted grip and give headings room above body text."
+    },
+    "rules": {
+      "zh-CN": [
+        "将目录与正文放进水平 Group，初始左栏占 36%，左右最小宽度分别为 28% 和 38%。用 Separator 支持拖拽与键盘调整，两栏内容独立滚动，目录仅用于排版示意。",
+        "浅底目录与白纸式正文相邻，居中点阵手柄明确可拖方向，标题与段落留出层级。"
+      ],
+      "en": [
+        "Place the outline and article in a horizontal Group. Start the left pane at 36%, with minimum widths of 28% and 38%. Use a Separator for pointer and keyboard resizing. Let both panes scroll. The outline is illustrative.",
+        "Contrast a tinted outline with a paper-like reading pane, center the dotted grip and give headings room above body text."
+      ]
+    },
+    "files": [
+      "src/demos/essentials/panels.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/essentials/shared.tsx",
+      "src/demos/essentials/essentials.css"
+    ],
+    "originalUrl": "https://github.com/bvaughn/react-resizable-panels#readme",
+    "sourceUrl": "https://github.com/bvaughn/react-resizable-panels/blob/37cbb5b1a011795b0cfa6cbf4f5506c63c96630d/lib/flex/components/Group.tsx",
+    "cover": "./assets/previews/component-react-resizable-panels-reading.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "url": "./examples/ui-market/index.html?item=react-resizable-panels-reading",
+      "mode": "canvas"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "使用 react-resizable-panels 在 React 中实现「可调宽阅读分栏」。将目录与正文放进水平 Group，初始左栏占 36%，左右最小宽度分别为 28% 和 38%。用 Separator 支持拖拽与键盘调整，两栏内容独立滚动，目录仅用于排版示意。\n\n浅底目录与白纸式正文相邻，居中点阵手柄明确可拖方向，标题与段落留出层级。支持明暗主题和可见的键盘焦点，保留来源与许可。",
+      "en": "Build “Resizable reading panes” in React with react-resizable-panels. Place the outline and article in a horizontal Group. Start the left pane at 36%, with minimum widths of 28% and 38%. Use a Separator for pointer and keyboard resizing. Let both panes scroll. The outline is illustrative.\n\nContrast a tinted outline with a paper-like reading pane, center the dotted grip and give headings room above body text. Provide light and dark themes, visible keyboard focus and retain attribution and licensing."
+    },
+    "stylePrompt": {
+      "zh-CN": "浅底目录与白纸式正文相邻，居中点阵手柄明确可拖方向，标题与段落留出层级。沿用现有内容和操作，只迁移视觉样式。",
+      "en": "Contrast a tinted outline with a paper-like reading pane, center the dotted grip and give headings room above body text. Keep existing content and behavior and apply the visual treatment only."
+    }
+  },
+  {
+    "id": "react-hook-form-invitation",
+    "key": "react-hook-form-invitation",
+    "type": "component",
+    "sourceId": "react-hook-form",
+    "libraryIds": [
+      "react-hook-form"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "input",
+      "click"
+    ],
+    "motion": false,
+    "styleId": "reference-enterprise",
+    "style": {
+      "zh-CN": "企业应用",
+      "en": "Enterprise"
+    },
+    "styleIds": [
+      "enterprise"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "desktop"
+    ],
+    "audience": "b2b",
+    "name": {
+      "zh-CN": "邀请表单校验",
+      "en": "Invitation validation"
+    },
+    "description": {
+      "zh-CN": "离开字段或提交时检查姓名和邮箱，成功后清空表单。",
+      "en": "Validate a name and email on blur or submit, then clear the form on success."
+    },
+    "tags": {
+      "zh-CN": [
+        "邀请表单校验"
+      ],
+      "en": [
+        "Invitation validation"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "成员邀请和短表单。",
+      "en": "Team invitations and short forms."
+    },
+    "principle": {
+      "zh-CN": "垂直排列标签和输入框，错误行与红色描边呼应，表单底部用高反差通栏按钮。",
+      "en": "Stack labels above fields. Match inline errors to a red outline and anchor the form with a full-width high-contrast button."
+    },
+    "rules": {
+      "zh-CN": [
+        "注册姓名和邮箱字段。失焦或提交时拦截空白姓名、缺失邮箱和错误格式，把错误与对应输入框关联。通过后回显姓名并清空字段，再次编辑时撤下成功提示。仅本地校验，不发送邮件。",
+        "垂直排列标签和输入框，错误行与红色描边呼应，表单底部用高反差通栏按钮。"
+      ],
+      "en": [
+        "Register name and email fields. Reject blank names, missing addresses and malformed emails on blur or submit. Associate each error with its field. After success, echo the name and reset both fields. Clear feedback on edit and never send email.",
+        "Stack labels above fields. Match inline errors to a red outline and anchor the form with a full-width high-contrast button."
+      ]
+    },
+    "files": [
+      "src/demos/essentials/form.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/essentials/shared.tsx",
+      "src/demos/essentials/essentials.css"
+    ],
+    "originalUrl": "https://github.com/react-hook-form/react-hook-form#readme",
+    "sourceUrl": "https://github.com/react-hook-form/react-hook-form/blob/c07991384f41f5534d64000dd160625f80a80075/src/useForm.ts",
+    "cover": "./assets/previews/component-react-hook-form-invitation.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "url": "./examples/ui-market/index.html?item=react-hook-form-invitation",
+      "mode": "canvas"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "使用 react-hook-form 在 React 中实现「邀请表单校验」。注册姓名和邮箱字段。失焦或提交时拦截空白姓名、缺失邮箱和错误格式，把错误与对应输入框关联。通过后回显姓名并清空字段，再次编辑时撤下成功提示。仅本地校验，不发送邮件。\n\n垂直排列标签和输入框，错误行与红色描边呼应，表单底部用高反差通栏按钮。支持明暗主题和可见的键盘焦点，保留来源与许可。",
+      "en": "Build “Invitation validation” in React with react-hook-form. Register name and email fields. Reject blank names, missing addresses and malformed emails on blur or submit. Associate each error with its field. After success, echo the name and reset both fields. Clear feedback on edit and never send email.\n\nStack labels above fields. Match inline errors to a red outline and anchor the form with a full-width high-contrast button. Provide light and dark themes, visible keyboard focus and retain attribution and licensing."
+    },
+    "stylePrompt": {
+      "zh-CN": "垂直排列标签和输入框，错误行与红色描边呼应，表单底部用高反差通栏按钮。沿用现有内容和操作，只迁移视觉样式。",
+      "en": "Stack labels above fields. Match inline errors to a red outline and anchor the form with a full-width high-contrast button. Keep existing content and behavior and apply the visual treatment only."
+    }
+  },
+  {
+    "id": "react-hot-toast-save",
+    "key": "react-hot-toast-save",
+    "type": "component",
+    "sourceId": "react-hot-toast",
+    "libraryIds": [
+      "react-hot-toast"
+    ],
+    "category": "feedback",
+    "categories": [
+      "feedback",
+      "loading"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "reference-minimal",
+    "style": {
+      "zh-CN": "中性极简",
+      "en": "Neutral minimal"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "desktop"
+    ],
+    "audience": "b2b",
+    "name": {
+      "zh-CN": "保存状态轻提示",
+      "en": "Save status toast"
+    },
+    "description": {
+      "zh-CN": "在同一条通知里将保存中替换为成功或失败。",
+      "en": "Update one toast from saving to success or failure."
+    },
+    "tags": {
+      "zh-CN": [
+        "保存状态轻提示"
+      ],
+      "en": [
+        "Save status toast"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "异步草稿保存的即时反馈。",
+      "en": "Feedback during a draft save."
+    },
+    "principle": {
+      "zh-CN": "高对比悬浮条在顶部居中，状态图标与短句并排，主次按钮有清晰层级。",
+      "en": "Center a high-contrast floating strip at the top, align each status icon with a short label and separate primary and secondary actions."
+    },
+    "rules": {
+      "zh-CN": [
+        "提供保存草稿和模拟失败两种入口。用同一个 toast ID 在约一秒后把加载提示切换为对应结果。等待期间禁用两按钮，结果自动消失。卸载时清除计时器和通知，示例不写文件。",
+        "高对比悬浮条在顶部居中，状态图标与短句并排，主次按钮有清晰层级。"
+      ],
+      "en": [
+        "Offer save and simulated failure actions. Update the same toast ID from loading to the appropriate result after about a second. Disable both actions while busy, auto-dismiss the result and clear timers and toasts on unmount. Do not write a file.",
+        "Center a high-contrast floating strip at the top, align each status icon with a short label and separate primary and secondary actions."
+      ]
+    },
+    "files": [
+      "src/demos/essentials/toast.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/essentials/shared.tsx",
+      "src/demos/essentials/essentials.css"
+    ],
+    "originalUrl": "https://github.com/timolins/react-hot-toast#readme",
+    "sourceUrl": "https://github.com/timolins/react-hot-toast/blob/e725d38e0faec05f7b8fb10644b616ef978d2f4d/src/core/toast.ts",
+    "cover": "./assets/previews/component-react-hot-toast-save.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "url": "./examples/ui-market/index.html?item=react-hot-toast-save",
+      "mode": "canvas"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "使用 react-hot-toast 在 React 中实现「保存状态轻提示」。提供保存草稿和模拟失败两种入口。用同一个 toast ID 在约一秒后把加载提示切换为对应结果。等待期间禁用两按钮，结果自动消失。卸载时清除计时器和通知，示例不写文件。\n\n高对比悬浮条在顶部居中，状态图标与短句并排，主次按钮有清晰层级。支持明暗主题和可见的键盘焦点，保留来源与许可。",
+      "en": "Build “Save status toast” in React with react-hot-toast. Offer save and simulated failure actions. Update the same toast ID from loading to the appropriate result after about a second. Disable both actions while busy, auto-dismiss the result and clear timers and toasts on unmount. Do not write a file.\n\nCenter a high-contrast floating strip at the top, align each status icon with a short label and separate primary and secondary actions. Provide light and dark themes, visible keyboard focus and retain attribution and licensing."
+    },
+    "stylePrompt": {
+      "zh-CN": "高对比悬浮条在顶部居中，状态图标与短句并排，主次按钮有清晰层级。沿用现有内容和操作，只迁移视觉样式。",
+      "en": "Center a high-contrast floating strip at the top, align each status icon with a short label and separate primary and secondary actions. Keep existing content and behavior and apply the visual treatment only."
+    }
+  },
+  {
+    "id": "react-select-topics",
+    "key": "react-select-topics",
+    "type": "component",
+    "sourceId": "react-select",
+    "libraryIds": [
+      "react-select"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms",
+      "search"
+    ],
+    "interactions": [
+      "click",
+      "input"
+    ],
+    "motion": false,
+    "styleId": "reference-minimal",
+    "style": {
+      "zh-CN": "中性极简",
+      "en": "Neutral minimal"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "可搜索多选框",
+      "en": "Searchable topic picker"
+    },
+    "description": {
+      "zh-CN": "中英文检索六个主题，连续多选并移除标签。",
+      "en": "Search six topics in either language and add or remove multiple tags."
+    },
+    "tags": {
+      "zh-CN": [
+        "可搜索多选框"
+      ],
+      "en": [
+        "Searchable topic picker"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "偏好设置和内容标签。",
+      "en": "Topic preferences and content tagging."
+    },
+    "principle": {
+      "zh-CN": "紫色轻底标签内保留删除图标。聚焦时强调细边框，右侧并排放清空和下拉图标。",
+      "en": "Place removal icons inside lavender chips. Accent the thin border on focus and group clear and expand controls on the right."
+    },
+    "rules": {
+      "zh-CN": [
+        "用多选模式列出六个主题，预选动效和图标。保留中英文关键词，选择后保持菜单打开。支持键盘选择、退格移除、全部清空和无匹配提示，计数跟随选项变化，浮层避开容器裁切。",
+        "紫色轻底标签内保留删除图标。聚焦时强调细边框，右侧并排放清空和下拉图标。"
+      ],
+      "en": [
+        "Use multi-select for six topics with Motion and Icons preselected. Match Chinese and English keywords and keep the menu open after selection. Support keyboard selection, Backspace removal, clear-all and an empty result. Update the count and portal the menu outside clipping ancestors.",
+        "Place removal icons inside lavender chips. Accent the thin border on focus and group clear and expand controls on the right."
+      ]
+    },
+    "files": [
+      "src/demos/essentials/select.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/essentials/shared.tsx",
+      "src/demos/essentials/essentials.css"
+    ],
+    "originalUrl": "https://github.com/JedWatson/react-select#readme",
+    "sourceUrl": "https://github.com/JedWatson/react-select/blob/052e864b4990a67c4ee416851c34d1eb7b58267b/packages/react-select/src/Select.tsx",
+    "cover": "./assets/previews/component-react-select-topics.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "url": "./examples/ui-market/index.html?item=react-select-topics",
+      "mode": "canvas"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "使用 react-select 在 React 中实现「可搜索多选框」。用多选模式列出六个主题，预选动效和图标。保留中英文关键词，选择后保持菜单打开。支持键盘选择、退格移除、全部清空和无匹配提示，计数跟随选项变化，浮层避开容器裁切。\n\n紫色轻底标签内保留删除图标。聚焦时强调细边框，右侧并排放清空和下拉图标。支持明暗主题和可见的键盘焦点，保留来源与许可。",
+      "en": "Build “Searchable topic picker” in React with react-select. Use multi-select for six topics with Motion and Icons preselected. Match Chinese and English keywords and keep the menu open after selection. Support keyboard selection, Backspace removal, clear-all and an empty result. Update the count and portal the menu outside clipping ancestors.\n\nPlace removal icons inside lavender chips. Accent the thin border on focus and group clear and expand controls on the right. Provide light and dark themes, visible keyboard focus and retain attribution and licensing."
+    },
+    "stylePrompt": {
+      "zh-CN": "紫色轻底标签内保留删除图标。聚焦时强调细边框，右侧并排放清空和下拉图标。沿用现有内容和操作，只迁移视觉样式。",
+      "en": "Place removal icons inside lavender chips. Accent the thin border on focus and group clear and expand controls on the right. Keep existing content and behavior and apply the visual treatment only."
+    }
+  },
+  {
+    "id": "swiper-quick-start",
+    "key": "swiper-quick-start",
+    "type": "component",
+    "sourceId": "swiper",
+    "libraryIds": [
+      "swiper"
+    ],
+    "category": "cards",
+    "categories": [
+      "cards",
+      "navigation"
+    ],
+    "interactions": [
+      "drag",
+      "click",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "reference-technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "手势引导轮播",
+      "en": "Swipe onboarding"
+    },
+    "description": {
+      "zh-CN": "滑动三张几何插图，用分页圆点或方向键切换引导步骤。",
+      "en": "Swipe three illustrated steps or navigate with dots and arrow keys."
+    },
+    "tags": {
+      "zh-CN": [
+        "手势引导轮播"
+      ],
+      "en": [
+        "Swipe onboarding"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "移动端首次使用引导。",
+      "en": "First-run guides on touch devices."
+    },
+    "principle": {
+      "zh-CN": "深色圆角画布上以半透明几何图形叠放出三种节奏，居中短标题，下沿排列圆点。",
+      "en": "Layer translucent shapes on dark rounded slides in three arrangements with centered titles and small dots along the bottom."
+    },
+    "rules": {
+      "zh-CN": [
+        "使用 Swiper 的分页、键盘和无障碍模块，依次展示收集、整理与分享。支持横滑、点击圆点和左右键，同步三步计数，不自动轮换，启用减少动态效果时设为立即切换。",
+        "深色圆角画布上以半透明几何图形叠放出三种节奏，居中短标题，下沿排列圆点。"
+      ],
+      "en": [
+        "Use Swiper pagination, keyboard and accessibility modules for collecting, organizing and sharing. Support swipes, clickable dots and horizontal arrows. Keep the step count in sync, avoid autoplay and change instantly under reduced motion.",
+        "Layer translucent shapes on dark rounded slides in three arrangements with centered titles and small dots along the bottom."
+      ]
+    },
+    "files": [
+      "src/demos/essentials/swiper.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/essentials/shared.tsx",
+      "src/demos/essentials/essentials.css"
+    ],
+    "originalUrl": "https://github.com/nolimits4web/swiper#readme",
+    "sourceUrl": "https://github.com/nolimits4web/swiper/blob/34cb13c712aa3061651ce0056a73cfb29288ffa2/src/react/swiper.tsx",
+    "cover": "./assets/previews/component-swiper-quick-start.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "url": "./examples/ui-market/index.html?item=swiper-quick-start",
+      "mode": "canvas"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "使用 swiper 在 React 中实现「手势引导轮播」。使用 Swiper 的分页、键盘和无障碍模块，依次展示收集、整理与分享。支持横滑、点击圆点和左右键，同步三步计数，不自动轮换，启用减少动态效果时设为立即切换。\n\n深色圆角画布上以半透明几何图形叠放出三种节奏，居中短标题，下沿排列圆点。支持明暗主题和可见的键盘焦点，保留来源与许可。",
+      "en": "Build “Swipe onboarding” in React with swiper. Use Swiper pagination, keyboard and accessibility modules for collecting, organizing and sharing. Support swipes, clickable dots and horizontal arrows. Keep the step count in sync, avoid autoplay and change instantly under reduced motion.\n\nLayer translucent shapes on dark rounded slides in three arrangements with centered titles and small dots along the bottom. Provide light and dark themes, visible keyboard focus and retain attribution and licensing."
+    },
+    "stylePrompt": {
+      "zh-CN": "深色圆角画布上以半透明几何图形叠放出三种节奏，居中短标题，下沿排列圆点。沿用现有内容和操作，只迁移视觉样式。",
+      "en": "Layer translucent shapes on dark rounded slides in three arrangements with centered titles and small dots along the bottom. Keep existing content and behavior and apply the visual treatment only."
+    }
+  },
+  {
+    "id": "react-markdown-preview",
+    "key": "react-markdown-preview",
+    "type": "component",
+    "sourceId": "react-markdown",
+    "libraryIds": [
+      "react-markdown"
+    ],
+    "category": "text",
+    "categories": [
+      "text",
+      "forms"
+    ],
+    "interactions": [
+      "input"
+    ],
+    "motion": false,
+    "styleId": "reference-editorial",
+    "style": {
+      "zh-CN": "编辑式",
+      "en": "Editorial"
+    },
+    "styleIds": [
+      "editorial"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "desktop"
+    ],
+    "audience": "b2b",
+    "name": {
+      "zh-CN": "Markdown 即时预览",
+      "en": "Live Markdown preview"
+    },
+    "description": {
+      "zh-CN": "编辑示例周报，实时查看标题、强调、列表和行内代码。",
+      "en": "Edit a report and see headings, emphasis, lists and inline code update live."
+    },
+    "tags": {
+      "zh-CN": [
+        "Markdown 即时预览"
+      ],
+      "en": [
+        "Live Markdown preview"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "笔记、评论和发布前排版检查。",
+      "en": "Notes, comments and draft formatting checks."
+    },
+    "principle": {
+      "zh-CN": "上方等宽文本框与下方淡底排版区对照。标题加粗，代码用强调色，长文本可换行。",
+      "en": "Pair a monospace editor with a tinted result below. Use bold headings, an accent for code and wrapping for long lines."
+    },
+    "rules": {
+      "zh-CN": [
+        "在 2000 字符以内编辑周报 Markdown，将输入同步渲染到独立预览区。支持标题、列表、强调和代码。跳过原始 HTML，不加载外部图片，不生成可点击链接，不持久化内容。",
+        "上方等宽文本框与下方淡底排版区对照。标题加粗，代码用强调色，长文本可换行。"
+      ],
+      "en": [
+        "Edit up to 2,000 characters of Markdown and update a separate preview as you type. Show headings, lists, emphasis and code. Skip raw HTML, omit images and clickable links, and keep edits in memory.",
+        "Pair a monospace editor with a tinted result below. Use bold headings, an accent for code and wrapping for long lines."
+      ]
+    },
+    "files": [
+      "src/demos/essentials/markdown.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/essentials/shared.tsx",
+      "src/demos/essentials/essentials.css"
+    ],
+    "originalUrl": "https://github.com/remarkjs/react-markdown#readme",
+    "sourceUrl": "https://github.com/remarkjs/react-markdown/blob/44d2e4a44b37461ab7778d6870c1a9eb36393ad2/lib/index.js",
+    "cover": "./assets/previews/component-react-markdown-preview.png",
+    "preview": {
+      "width": 640,
+      "height": 480,
+      "url": "./examples/ui-market/index.html?item=react-markdown-preview",
+      "mode": "canvas"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "使用 react-markdown 在 React 中实现「Markdown 即时预览」。在 2000 字符以内编辑周报 Markdown，将输入同步渲染到独立预览区。支持标题、列表、强调和代码。跳过原始 HTML，不加载外部图片，不生成可点击链接，不持久化内容。\n\n上方等宽文本框与下方淡底排版区对照。标题加粗，代码用强调色，长文本可换行。支持明暗主题和可见的键盘焦点，保留来源与许可。",
+      "en": "Build “Live Markdown preview” in React with react-markdown. Edit up to 2,000 characters of Markdown and update a separate preview as you type. Show headings, lists, emphasis and code. Skip raw HTML, omit images and clickable links, and keep edits in memory.\n\nPair a monospace editor with a tinted result below. Use bold headings, an accent for code and wrapping for long lines. Provide light and dark themes, visible keyboard focus and retain attribution and licensing."
+    },
+    "stylePrompt": {
+      "zh-CN": "上方等宽文本框与下方淡底排版区对照。标题加粗，代码用强调色，长文本可换行。沿用现有内容和操作，只迁移视觉样式。",
+      "en": "Pair a monospace editor with a tinted result below. Use bold headings, an accent for code and wrapping for long lines. Keep existing content and behavior and apply the visual treatment only."
+    }
   }
 ]
