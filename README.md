@@ -75,9 +75,23 @@ Morrow、Bloom、Orbit 和 Forma 四套模板及派生资源已移除。旧的�
 | -------------------------------------------------------- | -------------------------------- |
 | [Magic UI](https://github.com/magicuidesign/magicui)     | 动效与交互组件。                 |
 | [Ant Design](https://github.com/ant-design/ant-design)   | 表格、表单、搜索与弹窗示例。     |
-| [Fluent UI](https://github.com/microsoft/fluentui)       | 数据表格、工具栏、对话框与通知。 |
 | [shadcn/ui](https://github.com/shadcn-ui/ui)             | 登录、注册、侧栏与仪表盘区块。   |
 | [Shadcn Admin](https://github.com/satnaing/shadcn-admin) | 多页后台与共享组件。             |
+| [UI Moments](https://github.com/guanmo-ai/ui-moments) · 观默 | [36 个原创控件](https://xiiiing.github.io/ui-design-atlas/#explore?lang=zh-CN&collection=ui-moments-controls)、[18 个加载动效](https://xiiiing.github.io/ui-design-atlas/#explore?lang=zh-CN&collection=ui-moments-loaders)及下列 271 个集成示例。 |
+| [Fluent UI](https://github.com/microsoft/fluentui) · Microsoft | 数据表格、工具栏、对话框、通知及 [51 个 UI Moments 示例](https://xiiiing.github.io/ui-design-atlas/#explore?lang=zh-CN&collection=ui-moments-fluent)。 |
+| [Astryx](https://github.com/meta/astryx) · Meta | [165 个稳定版示例](https://xiiiing.github.io/ui-design-atlas/#explore?lang=zh-CN&collection=ui-moments-astryx)及 [55 个实验版示例](https://xiiiing.github.io/ui-design-atlas/#explore?lang=zh-CN&collection=ui-moments-experimental)，含 26 个图表。 |
+
+在组件库筛选 [UI Moments](https://xiiiing.github.io/ui-design-atlas/#library?lang=zh-CN&library=ui-moments) 可浏览全部 325 项，包括原站「其他」分组。可以[只看含动效的示例](https://xiiiing.github.io/ui-design-atlas/#library?lang=zh-CN&library=ui-moments&motion=yes)，也可按[图标与头像](https://xiiiing.github.io/ui-design-atlas/#library?lang=zh-CN&library=ui-moments&kind=icons)、[开关](https://xiiiing.github.io/ui-design-atlas/#library?lang=zh-CN&library=ui-moments&kind=switches)等类型筛选。集成示例保留英文界面，图鉴提供中英文分类、设计解读、组件提示词和风格提示词。部分示例用于对照外观，菜单操作、表单提交等演示不连接业务服务。
+
+[20 款 React 组件](https://xiiiing.github.io/ui-design-atlas/#explore?lang=zh-CN&collection=react-essentials)按 [Isk真白的清单](https://x.com/iskunzhenbai/status/2136039430058332257)整理。可在组件库按库名查找、试用，复制组件或风格提示词。也可以[筛出含动效的条目](https://xiiiing.github.io/ui-design-atlas/#explore?lang=zh-CN&collection=react-essentials&motion=yes)。
+
+| 用途 | 使用的项目 |
+| --- | --- |
+| 通知与浮层 | [Sonner](https://github.com/emilkowalski/sonner)、[React Hot Toast](https://github.com/timolins/react-hot-toast)、[Floating UI](https://github.com/floating-ui/floating-ui)、[Vaul](https://github.com/emilkowalski/vaul) |
+| 检索与表单 | [cmdk](https://github.com/dip/cmdk)、[input-otp](https://github.com/guilhermerodz/input-otp)、[React DayPicker](https://github.com/gpbl/react-day-picker)、[React Dropzone](https://github.com/react-dropzone/react-dropzone)、[React Hook Form](https://github.com/react-hook-form/react-hook-form)、[React Select](https://github.com/JedWatson/react-select) |
+| 导航与布局 | [Radix Primitives](https://github.com/radix-ui/primitives)、[Headless UI](https://github.com/tailwindlabs/headlessui)、[React Resizable Panels](https://github.com/bvaughn/react-resizable-panels) |
+| 轮播与拖拽 | [Embla Carousel](https://github.com/davidjerleke/embla-carousel)、[Swiper](https://github.com/nolimits4web/swiper)、[dnd kit](https://github.com/clauderic/dnd-kit) |
+| 数字、表格与内容 | [NumberFlow](https://github.com/barvian/number-flow)、[TanStack Table](https://github.com/TanStack/table)、[Recharts](https://github.com/recharts/recharts)、[React Markdown](https://github.com/remarkjs/react-markdown) |
 
 设计解读是本站的观察，提示词是本站的整理；它们与原作者的说明分别标注。演示中的表单和数据操作用于体验交互，不代表真实业务服务。
 
@@ -97,13 +111,13 @@ Morrow、Bloom、Orbit 和 Forma 四套模板及派生资源已移除。旧的�
 
 ## 本地开发
 
-使用 Node.js 24.12 或更新版本，执行 `npm ci`、`npm run setup:examples`，然后运行 `npm run dev`，打开 `http://127.0.0.1:4173/ui-design-atlas/`。主站和两个示例支持自动更新。
+使用 Node.js 24.12 或更新版本，执行 `npm ci`、`npm run setup:examples`，然后运行 `npm run dev`，打开 [本地图鉴](http://127.0.0.1:4173/ui-design-atlas/)。主站、UI Market 和 Shadcn Admin 支持自动更新。[UI Moments 集成项目](examples/ui-moments/README.md) 使用三个独立的锁文件，开发服务启动时一并构建。
 
-完整验证使用 `npm run verify`；首次运行浏览器测试前执行 `npx playwright install chromium`。具体命令、热更新边界及架构见 [开发说明](docs/architecture.md)。
+首次完整验证前执行 `npx playwright install --with-deps chromium firefox webkit`，然后运行 `npm run verify`。具体命令、热更新边界及架构见 [开发说明](docs/architecture.md)。
 
 ## 来源与许可
 
-开源资源保留各自的版权与许可，具体版本和原始出处可在资源详情中查看。更多说明见 [组件与区块来源](examples/ui-market/ATTRIBUTION.md)、[后台案例来源](examples/shadcn-admin/ATTRIBUTION.md)和 [图鉴界面参考](vendor/21st-market/ATTRIBUTION.md)。
+开源资源保留各自的版权与许可，具体版本和原始出处可在资源详情中查看。更多说明见 [组件与区块来源](examples/ui-market/ATTRIBUTION.md)、[UI Moments 集成来源](examples/ui-moments/ATTRIBUTION.md)、[后台案例来源](examples/shadcn-admin/ATTRIBUTION.md)和 [图鉴界面参考](vendor/21st-market/ATTRIBUTION.md)。
 
 图标使用 Lucide，遵循 ISC 许可；本地字体的许可说明随对应资源保留。
 

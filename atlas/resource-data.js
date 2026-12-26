@@ -40,6 +40,8 @@ export async function loadResourceDetails(resource) {
         !r ||
         r.id !== resource.id ||
         r.type !== resource.type ||
+        !r.description?.en ||
+        !r.description?.["zh-CN"] ||
         !r.prompt?.en ||
         !r.prompt?.["zh-CN"] ||
         !r.stylePrompt

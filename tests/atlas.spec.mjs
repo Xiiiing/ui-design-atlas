@@ -1,3 +1,5 @@
+import { batches } from "./resource-batches.mjs";
+import { expectFluentResults } from "./navigation.mjs";
 import { test, expect } from "@playwright/test";
 import {
   cases,
@@ -561,47 +563,63 @@ async function expectDawnDemo(page) {
   await noOverflow(page);
 }
 
-test("Independent upstream resources load locally with source, prompts and reduced motion", async ({
-  page,
-  context,
-}) => {
+// UI Moments integrations have their own DOM contract in ui-moments-react.spec.mjs.
+const market = resources.filter((r) => r.codeProject !== "ui-moments");
+
+async function watchLocalPreviews(page) {
   const errors = watch(page);
-  const independent = resources.filter((r) => !r.caseId && r.type !== "case");
   await page.route("**/*", (route) =>
     new URL(route.request().url()).origin === "http://127.0.0.1:4173"
       ? route.continue()
       : route.abort(),
   );
-  for (const r of independent) {
-    await page.goto(resourcePreview(r, "en"));
-    if (r.sourceId === "dawnui") {
-      await expectDawnDemo(page);
-      continue;
+  return errors;
+}
+
+async function expectStaticDemo(page) {
+  await expect(page.locator("#stage")).toBeVisible();
+  await expect
+    .poll(() =>
+      page
+        .locator("#stage")
+        .evaluate(
+          (stage) =>
+            stage.querySelectorAll(
+              "button, input, svg, canvas, [tabindex], [role=img]",
+            ).length,
+        ),
+    )
+    .toBeGreaterThan(0);
+}
+
+const independent = market.filter((r) => !r.caseId && r.type !== "case");
+for (const { batch, range } of batches(independent, 40)) {
+  test(`Independent upstream resources load locally (${range})`, async ({ page }) => {
+    const errors = await watchLocalPreviews(page);
+    for (const r of batch) {
+      await page.goto(resourcePreview(r, "en"));
+      if (r.sourceId === "dawnui") {
+        await expectDawnDemo(page);
+        continue;
+      }
+      if (r.codeFormat === "static") {
+        await expectStaticDemo(page);
+        continue;
+      }
+      await expect(page.locator(".demo-surface")).not.toContainText(
+        "Loading preview…",
+      );
+      await expect(page.locator(".demo-surface [role=alert]")).toHaveCount(0);
+      await expect(page.locator(".demo-surface")).not.toContainText(
+        "Resource not found.",
+      );
     }
-    if (r.codeFormat === "static") {
-      await expect(page.locator("#stage")).toBeVisible();
-      await expect
-        .poll(() =>
-          page
-            .locator("#stage")
-            .evaluate(
-              (stage) =>
-                stage.querySelectorAll(
-                  "button, input, svg, canvas, [tabindex], [role=img]",
-                ).length,
-            ),
-        )
-        .toBeGreaterThan(0);
-      continue;
-    }
-    await expect(page.locator(".demo-surface")).not.toContainText(
-      "Loading preview…",
-    );
-    await expect(page.locator(".demo-surface [role=alert]")).toHaveCount(0);
-    await expect(page.locator(".demo-surface")).not.toContainText(
-      "Resource not found.",
-    );
-  }
+    expect(errors).toEqual([]);
+  });
+}
+
+test("Independent upstream resources expose source, prompts and reduced motion", async ({ page }) => {
+  const errors = await watchLocalPreviews(page);
   await page.goto("#component/magicui-border-beam?lang=en");
   await expect(page.locator(".inspector-head h2")).toHaveText("Border Beam");
   await expect(page.locator(".inline-prompt")).toContainText(
@@ -611,7 +629,6 @@ test("Independent upstream resources load locally with source, prompts and reduc
   await page.getByRole("tab", { name: "Code", exact: true }).click();
   await expect(page.locator("#code-text")).toContainText("BorderBeam");
   await page.getByRole("tab", { name: "Preview", exact: true }).click();
-  const demo = page.frameLocator("#case-preview");
   await page
     .getByRole("spinbutton", { name: "Duration (seconds)", exact: true })
     .fill("4");
@@ -651,7 +668,7 @@ test("Library examples use real Ant Design and Fluent UI with working validation
   await expect(page.getByRole("row").nth(1)).not.toHaveText(first);
   await page.goto("#explore?lang=en");
   await page.locator("[name=q]").fill("微软");
-  await expect(page.locator(".asset-card")).toHaveCount(4);
+  await expectFluentResults(page, { query: "微软" });
   await page
     .locator('.asset-caption [data-open="component:fluent-dialog"]')
     .last()
@@ -675,85 +692,73 @@ test("Library examples use real Ant Design and Fluent UI with working validation
   expect(errors).toEqual([]);
 });
 
-for (const lang of ["en", "zh-CN"])
-  test(`New source previews: responsive, themed and self-contained (${lang})`, async ({
-    page,
-  }) => {
-    test.setTimeout(90000);
-    const errors = watch(page);
-    await page.route("**/*", (route) =>
-      new URL(route.request().url()).origin === "http://127.0.0.1:4173"
-        ? route.continue()
-        : route.abort(),
+const previewChecks = [];
+for (const r of market.filter((item) => item.preview.url)) {
+  previewChecks.push([r, 1440, "light"]);
+  if (r.codeFormat === "static") previewChecks.push([r, 375, "dark"]);
+}
+for (const id of [
+  "magicui-border-beam",
+  "magicui-dock",
+  "magicui-bento-grid",
+  "antd-search",
+  "antd-table",
+  "fluent-data-grid",
+  "fluent-dialog",
+  "shadcn-login-01",
+  "shadcn-sidebar-07",
+  "shadcn-dashboard-01",
+]) {
+  const resource = resources.find((r) => r.id === id);
+  for (const width of [768, 375])
+    for (const theme of ["light", "dark"])
+      previewChecks.push([resource, width, theme]);
+}
+
+async function checkPreview(page, r, lang, width, theme) {
+  await page.setViewportSize({ width, height: 900 });
+  await page.goto(resourcePreview(r, lang, theme));
+  if (r.sourceId === "dawnui") return expectDawnDemo(page);
+  if (r.preview.fixedAppearance) {
+    await expect(page.locator("#preview-root")).toBeVisible();
+    await expect(page.locator("html")).toHaveCSS("background-color", "rgb(246, 246, 245)");
+    await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
+    await noOverflow(page);
+    return;
+  }
+  if (r.codeFormat === "static") {
+    await expectStaticDemo(page);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+  } else {
+    await expect(page.locator(".demo-surface")).not.toContainText(
+      /Loading preview|正在加载演示/,
     );
-    const independent = resources.filter((r) => r.preview.url);
-    async function check(r, width, theme) {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto(resourcePreview(r, lang, theme));
-      if (r.sourceId === "dawnui") return expectDawnDemo(page);
-      if (r.preview.fixedAppearance) {
-        await expect(page.locator("#preview-root")).toBeVisible();
-        await expect(page.locator("html")).toHaveCSS("background-color", "rgb(246, 246, 245)");
-        await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
-        await noOverflow(page);
-        return;
-      }
-      if (r.codeFormat === "static") {
-        await expect(page.locator("#stage")).toBeVisible();
-        await expect
-          .poll(() =>
-            page
-              .locator("#stage")
-              .evaluate(
-                (stage) =>
-                  stage.querySelectorAll(
-                    "button, input, svg, canvas, [tabindex], [role=img]",
-                  ).length,
-              ),
-          )
-          .toBeGreaterThan(0);
-        await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
-      } else {
-        await expect(page.locator(".demo-surface")).not.toContainText(
-          /Loading preview|正在加载演示/,
-        );
-        await expect(page.locator(".demo-surface [role=alert]")).toHaveCount(0);
-        await expect
-          .poll(() =>
-            page
-              .locator("html")
-              .evaluate((el) => el.classList.contains("dark")),
-          )
-          .toBe(theme === "dark");
-      }
-      await expect(page.locator("html")).toHaveAttribute("lang", lang);
-      await noOverflow(page);
-    }
-    for (const r of independent) {
-      await check(r, 1440, "light");
-      if (r.codeFormat === "static") await check(r, 375, "dark");
-    }
-    for (const id of [
-      "magicui-border-beam",
-      "magicui-dock",
-      "magicui-bento-grid",
-      "antd-search",
-      "antd-table",
-      "fluent-data-grid",
-      "fluent-dialog",
-      "shadcn-login-01",
-      "shadcn-sidebar-07",
-      "shadcn-dashboard-01",
-    ])
-      for (const width of [768, 375])
-        for (const theme of ["light", "dark"])
-          await check(
-            resources.find((r) => r.id === id),
-            width,
-            theme,
-          );
-    expect(errors).toEqual([]);
-  });
+    await expect(page.locator(".demo-surface [role=alert]")).toHaveCount(0);
+    await expect
+      .poll(() =>
+        page
+          .locator("html")
+          .evaluate((el) => el.classList.contains("dark")),
+      )
+      .toBe(theme === "dark");
+  }
+  await expect(page.locator("html")).toHaveAttribute("lang", lang);
+  await noOverflow(page);
+}
+
+for (const lang of ["en", "zh-CN"]) {
+  for (const { batch, range } of batches(previewChecks, 60)) {
+    test(`New source previews are responsive, themed and self-contained (${lang}, ${range})`, async ({
+      page,
+    }) => {
+      test.setTimeout(90000);
+      const errors = await watchLocalPreviews(page);
+      for (const [r, width, theme] of batch)
+        await checkPreview(page, r, lang, width, theme);
+      expect(errors).toEqual([]);
+    });
+  }
+}
 
 test("Original shadcn blocks validate local forms and preserve native dashboard interactions", async ({
   page,

@@ -1,5 +1,29 @@
 import { lazy } from "react";
 export const demos = {
+  "input-otp-six-digits": lazy(() => import("./demos/essentials/input-otp")),
+  "number-flow-seat-total": lazy(
+    () => import("./demos/essentials/number-flow"),
+  ),
+  "embla-carousel-palettes": lazy(() => import("./demos/essentials/embla")),
+  "dnd-kit-agenda": lazy(() => import("./demos/essentials/sortable")),
+  "react-day-picker-review": lazy(
+    () => import("./demos/essentials/date-range"),
+  ),
+  "react-dropzone-cover": lazy(() => import("./demos/essentials/dropzone")),
+  "tanstack-table-projects": lazy(() => import("./demos/essentials/table")),
+  "floating-ui-quota": lazy(() => import("./demos/essentials/tooltip")),
+  "headless-ui-export-help": lazy(
+    () => import("./demos/essentials/disclosure"),
+  ),
+  "react-resizable-panels-reading": lazy(
+    () => import("./demos/essentials/panels"),
+  ),
+  "react-hook-form-invitation": lazy(() => import("./demos/essentials/form")),
+  "react-hot-toast-save": lazy(() => import("./demos/essentials/toast")),
+  "react-select-topics": lazy(() => import("./demos/essentials/select")),
+  "swiper-quick-start": lazy(() => import("./demos/essentials/swiper")),
+  "react-markdown-preview": lazy(() => import("./demos/essentials/markdown")),
+
   "radix-file-menu": lazy(() => import("./demos/ui-references/radix-menu")),
   "cmdk-workspace-command": lazy(
     () => import("./demos/ui-references/command-menu"),

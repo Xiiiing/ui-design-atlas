@@ -7,6 +7,8 @@ import {
   discovery,
   libraries,
   resourceSource,
+  loadDescriptions,
+  needsDescriptions,
 } from "../catalog.js";
 import { key, types } from "./resource-views.js";
 import { icon } from "../icons.js";
@@ -571,7 +573,12 @@ export function createBrowse({
     return `<div class="market-empty">${icon("search")}<h2 tabindex="-1">${t("调整搜索或筛选", "Adjust search or filters")}</h2><button class="button" data-reset-filters>${t("清空筛选", "Clear filters")}</button></div>`;
   }
 
-  function updateResults(updateURL = false) {
+  let resultRevision = 0;
+  // History can return to a list before the descriptions or workbench arrive.
+  // Restore its scroll and focus only after the corresponding cards mount.
+  /** @param {boolean} [updateURL] @param {() => void} [afterRender] */
+  function updateResults(updateURL = false, afterRender) {
+    const revision = ++resultRevision;
     if (!maybe("#results")) return;
     const values = currentValues();
     const choice = comparisonFor(appState.route, values);
@@ -658,6 +665,24 @@ export function createBrowse({
     if (layout === "library" && workbench && !searching)
       ordered = workbench.orderExamples(items, appState.favorites);
     const visible = ordered.slice(0, appState.limit);
+    const needsCaptions =
+      !isGallery(appState.route.view) && visible.some((item) => !item.description);
+    if (needsDescriptions() && (searching || needsCaptions)) {
+      const target = element("#results");
+      if (!target.childElementCount)
+        target.innerHTML = `<p role="status">${t("正在读取组件说明…", "Loading component descriptions…")}</p>`;
+      void loadDescriptions().then(
+        () => {
+          if (target.isConnected && revision === resultRevision)
+            updateResults(false, afterRender);
+        },
+        () => {
+          if (target.isConnected && revision === resultRevision)
+            target.innerHTML = `<p role="alert">${t("组件说明读取失败。", "Component descriptions could not be loaded.")}</p><button class="button" data-retry-descriptions>${t("重试", "Retry")}</button>`;
+        },
+      );
+      return;
+    }
     const extra =
       appState.route.view === "favorites"
         ? extraSaved(currentValues(), domain)
@@ -672,6 +697,7 @@ export function createBrowse({
       showExhibit(results, ordered);
       updateFilterChips();
       updateFacetCounts();
+      afterRender?.();
       return;
     }
     delete results.dataset.exhibit;
@@ -692,17 +718,20 @@ export function createBrowse({
       });
       updateFilterChips();
       updateFacetCounts(items);
+      afterRender?.();
       return;
     }
     if (layout === "library" && !workbench && !results.dataset.loading) {
       results.dataset.loading = "true";
-      void import("./component-workbench.js").then((module) => {
-        workbench = module;
-        if (results.isConnected) updateResults();
-      }).catch(() => {
-        results.dataset.loading = "failed";
-        if (results.isConnected) updateResults();
-      });
+      void import("./component-workbench.js")
+        .then(
+          (module) => { workbench = module; },
+          () => { results.dataset.loading = "failed"; },
+        )
+        .then(() => {
+          if (results.isConnected)
+            updateResults(false, revision === resultRevision ? afterRender : undefined);
+        });
     }
     if (layout === "library" && !workbench && results.dataset.loading === "true" && (items.length || shared)) {
       results.innerHTML = `<p role="status">${t("正在加载组件预览…", "Loading component previews…")}</p>`;
@@ -718,15 +747,17 @@ export function createBrowse({
     updateFilterChips();
     updateFacetCounts(layout === "library" ? items : undefined);
     observeCards();
+    afterRender?.();
   }
 
-  function restoreFilters() {
+  /** @param {() => void} afterRender */
+  function restoreFilters(afterRender) {
     for (const el of all(
       "#filters select, #filters input:is([name=category], [name=visual])",
     ))
       if (el instanceof HTMLInputElement || el instanceof HTMLSelectElement)
         el.value = appState.route.params.get(el.name) || "all";
-    updateResults();
+    updateResults(false, afterRender);
   }
   return { listing, filtered, updateResults, restoreFilters,
     stopMotionPreviews: () => workbench?.stopMotionPreviews(),

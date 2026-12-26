@@ -79,9 +79,9 @@ html[data-gallery-active="false"] *::after {
   animation-play-state: paused !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  .sample *,
+  .sample *::before,
+  .sample *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
@@ -92,9 +92,14 @@ html[data-poster],
 html[data-poster] body {
   background: transparent;
 }
-html[data-poster] #root {
+html[data-showcase] #root {
   grid-template-rows: minmax(0, 1fr);
 }
-html[data-poster] #root > footer {
+html[data-showcase] #root > footer {
   display: none;
+}
+#copy-status:not(.sr-only) {
+  font-size: 13px;
+  margin-top: 8px;
+  color: var(--ink);
 }

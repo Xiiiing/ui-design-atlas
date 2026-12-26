@@ -155,6 +155,11 @@
   white-space: nowrap;
 }
 
+.component-origin[data-integrated] {
+  white-space: normal;
+  text-wrap: balance;
+}
+
 .component-try-label {
   display: inline-flex;
   align-items: center;

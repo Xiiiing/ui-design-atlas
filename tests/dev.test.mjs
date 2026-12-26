@@ -73,12 +73,16 @@ async function fixture() {
         );
     }
   }
+  for (const gallery of ["fluent-ui", "astryx", "astryx/experimental"]) {
+    const deps = "examples/ui-moments/gallery/" + gallery + "/node_modules";
+    await symlink(path.join(root, deps), path.join(target, deps), "dir");
+  }
   return target;
 }
 
 // Mutation happens only in this disposable copy, never in the checkout.
 test(
-  "Development updates shell and both React examples, keeps raw delivery current and releases servers",
+  "Development serves the React galleries, updates the shell and demos, keeps raw delivery current and releases servers",
   { timeout: 180000 },
   async (t) => {
     const directory = await fixture();
@@ -127,6 +131,15 @@ test(
       assert.equal(duplicateCode, 1);
       assert.match(duplicateLog, /already in use|EADDRINUSE/);
       browser = await chromium.launch();
+      const moment = await browser.newPage();
+      await moment.goto(
+        base + "examples/ui-moments/gallery/fluent-ui/dist/index.html?embed=ui&sample=switch&theme=dark",
+      );
+      await expect(moment.locator("html")).toHaveAttribute("data-theme", "dark");
+      const toggle = moment.getByRole("switch", { name: "Preview mode" });
+      await toggle.press("Space");
+      await expect(toggle).toBeChecked();
+      await moment.close();
       const page = await browser.newPage();
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
@@ -251,6 +264,18 @@ test(
           break;
         }
       assert.equal(found, true);
+      const localFiles = await page.request.get(
+        base + "downloads/resources/component-ui-moments-astryx-lightbox.zip",
+      );
+      assert.equal(localFiles.status(), 200);
+      const lightbox = await localFiles.body();
+      for (const file of [
+        "LightboxShowcase.tsx",
+        "media/magnet-grid.jpg",
+        "THIRD_PARTY_NOTICES.md",
+        "ATLAS-REUSE.md",
+      ])
+        assert.ok(lightbox.includes(Buffer.from(file)), file);
       assert.equal((await page.request.get(base + "components.js?atlas-source")).status(), 404);
 
       // Guidance metadata, bodies and downloads use the same fresh development catalog.
@@ -427,7 +452,7 @@ test(
         )
         .toBe(200);
       // Harmless sentinels exercise the exact production/development delivery generator.
-      for (const name of ["ui-market", "shadcn-admin"]) {
+      for (const name of ["ui-market", "shadcn-admin", "ui-moments"]) {
         const project = path.join(directory, "examples", name);
         for (const file of [
           ".env.local",

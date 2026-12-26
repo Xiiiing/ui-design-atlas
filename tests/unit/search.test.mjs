@@ -25,6 +25,12 @@ test("Exact bilingual names outrank partial names, aliases and descriptions; tie
 });
 
 test("Catalog searches preserve aliases, all-word matching, candidate filters and no-query order", () => {
+  assert.deepEqual(
+    searchResources("表单校验").slice(0, 2).map((r) => r.id),
+    ["antd-form", "react-hook-form-invitation"],
+  );
+  for (const query of ["成员邀请表单", "Invitation validation"])
+    assert.equal(searchResources(query)[0].id, "react-hook-form-invitation");
   for (const query of ["流光边框", "Border Beam"])
     assert.equal(searchResources(query)[0].id, "magicui-border-beam");
   assert.ok(searchResources("微软").length > 0);

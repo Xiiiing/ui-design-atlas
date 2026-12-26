@@ -1,4 +1,4 @@
-import { openClassification } from "./navigation.mjs";
+import { expectFluentResults, openClassification } from "./navigation.mjs";
 import { test, expect } from "@playwright/test";
 import { resources } from "../catalog.js";
 
@@ -72,22 +72,22 @@ test("Filter chips remove individual conditions and collapsed filters retain the
   await page.locator("[data-category=feedback]").click();
   await choose(page, "#filter-library", "Fluent UI React v9");
   await choose(page, "#filter-source", "Open source");
-  await expect(page.locator(".asset-card")).toHaveCount(2);
+  await expectFluentResults(page, { category: "feedback" });
   await expect(page.locator("[data-remove-filter]")).toHaveCount(3);
   await page.locator("[data-advanced-filters]").click();
   await expect(page.locator("[data-facet=source]")).not.toBeVisible();
-  await expect(page.locator(".asset-card")).toHaveCount(2);
+  await expectFluentResults(page, { category: "feedback" });
   await page.locator("[data-remove-filter=category]").click();
-  await expect(page.locator(".asset-card")).toHaveCount(4);
+  await expectFluentResults(page);
   await expect(page).not.toHaveURL(/category=/);
   await page.reload();
   await expect(page.locator("[data-remove-filter]")).toHaveCount(2);
-  await expect(page.locator(".asset-card")).toHaveCount(4);
+  await expectFluentResults(page);
   await page.locator("[data-reset-filters]").click();
   await expect(page.locator(".asset-card")).toHaveCount(24);
   await expect(page.locator("[data-remove-filter]")).toHaveCount(0);
   await page.locator("[name=q]").fill("微软");
-  await expect(page.locator(".asset-card")).toHaveCount(4);
+  await expectFluentResults(page, { query: "微软" });
   await page.locator("[data-remove-filter=q]").click();
   await expect(page.locator("[name=q]")).toHaveValue("");
   await expect(page.locator(".asset-card")).toHaveCount(24);

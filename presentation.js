@@ -112,6 +112,7 @@ export function thumbnailURL(url) {
 
 /** @param {string} url */
 export function embeddedPreviewURL(url) {
+  if (/[?&]embed=ui(?:&|$)/.test(url)) return url;
   return appendPreviewParameter(url, "embed=1");
 }
 

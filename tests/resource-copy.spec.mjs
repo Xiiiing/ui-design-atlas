@@ -1,78 +1,83 @@
+import { batches } from "./resource-batches.mjs";
 import { copyCardPrompt } from "./navigation.mjs";
 import { test, expect } from "@playwright/test";
 import resources from "../content/resources.json" with { type: "json" };
 
 for (const lang of ["zh-CN", "en"]) {
-  test(`All resource descriptions and copied prompts use canonical ${lang} content`, async ({
-    page,
-    context,
-    request,
-  }) => {
-    test.setTimeout(240000);
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    // Check the production split, including case prompts not selected by a page preview.
-    for (const r of resources) {
-      const response = await request.get(`details/${r.type}-${r.id}.json`);
-      expect(response.ok(), r.id).toBe(true);
-      const full = await response.json();
-      for (const field of [
-        "description",
-        "prompt",
-        "stylePrompt",
-        "rules",
-        "useCases",
-        "principle",
-      ])
-        expect(full[field][lang], `${r.id}/${field}`).toEqual(r[field][lang]);
-    }
-    const styleSources = new Set();
-    for (const r of resources.filter((r) => r.type !== "case")) {
-      await page.goto(`#${r.type}/${r.id}?lang=${lang}&panel=details`);
-      await expect(page.locator(".inspector-head h2"), r.id).toHaveText(
-        r.name[lang],
-      );
-      await expect(page.locator(".inspector-head > p"), r.id).toHaveText(
-        r.description[lang],
-      );
-      await expect(page.locator(".full-prompt"), r.id).toHaveText(
-        r.prompt[lang],
-      );
-      await page.locator("#inspector [data-copy-prompt]").click();
-      await expect
-        .poll(() => page.evaluate(() => navigator.clipboard.readText()), {
-          message: r.id,
-        })
-        .toBe(r.prompt[lang]);
-      // Exercise the real custom selector and copy path for each implementation family.
-      if (!styleSources.has(r.sourceId)) {
-        styleSources.add(r.sourceId);
-        await page.locator("#prompt-scope").click();
-        await page
-          .getByRole("option", {
-            name: lang === "en" ? "Visual style only" : "只复用视觉风格",
-            exact: true,
-          })
-          .click();
-        await expect(page.locator(".full-prompt")).toHaveText(
-          r.stylePrompt[lang],
+  for (const { batch, range } of batches(resources, 100)) {
+    test(`All resource descriptions and copied prompts use canonical ${lang} content (${range})`, async ({
+      page,
+      context,
+      request,
+    }) => {
+      test.setTimeout(240000);
+      await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+      // Check the production split, including case prompts not selected by a page preview.
+      for (const r of batch) {
+        const response = await request.get(`details/${r.type}-${r.id}.json`);
+        expect(response.ok(), r.id).toBe(true);
+        const full = await response.json();
+        for (const field of [
+          "description",
+          "prompt",
+          "stylePrompt",
+          "rules",
+          "useCases",
+          "principle",
+        ])
+          expect(full[field][lang], `${r.id}/${field}`).toEqual(r[field][lang]);
+      }
+      const styleSources = new Set();
+      for (const r of batch.filter((r) => r.type !== "case")) {
+        await page.goto(`#${r.type}/${r.id}?lang=${lang}&panel=details`);
+        await expect(page.locator(".inspector-head h2"), r.id).toHaveText(
+          r.name[lang],
+        );
+        await expect(page.locator(".inspector-head > p"), r.id).toHaveText(
+          r.description[lang],
+        );
+        await expect(page.locator(".full-prompt"), r.id).toHaveText(
+          r.prompt[lang],
         );
         await page.locator("#inspector [data-copy-prompt]").click();
         await expect
-          .poll(() => page.evaluate(() => navigator.clipboard.readText()))
-          .toBe(r.stylePrompt[lang]);
+          .poll(() => page.evaluate(() => navigator.clipboard.readText()), {
+            message: r.id,
+          })
+          .toBe(r.prompt[lang]);
+        // Exercise the real custom selector and copy path for each implementation family.
+        const source = r.codeProject ? r.libraryIds[1] + r.styleId : r.sourceId;
+        if (!styleSources.has(source)) {
+          styleSources.add(source);
+          await page.locator("#prompt-scope").click();
+          await page
+            .getByRole("option", {
+              name: lang === "en" ? "Visual style only" : "只复用视觉风格",
+              exact: true,
+            })
+            .click();
+          await expect(page.locator(".full-prompt")).toHaveText(
+            r.stylePrompt[lang],
+          );
+          await page.locator("#inspector [data-copy-prompt]").click();
+          await expect
+            .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+            .toBe(r.stylePrompt[lang]);
+        }
       }
-    }
-    await page.goto(`#cases?lang=${lang}`);
-    for (const r of resources.filter((r) => r.type === "case")) {
-      await copyCardPrompt(
-        page,
-        page.locator(`[data-resource="case:${r.id}"]`),
-      );
-      await expect
-        .poll(() => page.evaluate(() => navigator.clipboard.readText()))
-        .toBe(r.prompt[lang]);
-    }
-  });
+      if (!batch.some((r) => r.type === "case")) return;
+      await page.goto(`#cases?lang=${lang}`);
+      for (const r of batch.filter((r) => r.type === "case")) {
+        await copyCardPrompt(
+          page,
+          page.locator(`[data-resource="case:${r.id}"]`),
+        );
+        await expect
+          .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+          .toBe(r.prompt[lang]);
+      }
+    });
+  }
 }
 
 test("Table and login claims correspond to actual columns and password fields", async ({

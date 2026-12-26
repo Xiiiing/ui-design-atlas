@@ -7,6 +7,7 @@ import sourceRecords from "./content/sources.json?registry" with { type: "json" 
 import libraryRecords from "./content/libraries.json" with { type: "json" };
 import discoveryContent from "./content/discovery.json?registry" with { type: "json" };
 import { createSearchIndex, rankSearch } from "./search.js";
+import { createRequestCache } from "./atlas/resource-data.js";
 
 // The same validated catalog feeds Node delivery and browser summaries. Build
 // adapters strip detail fields from this JSON only for the browser bundle.
@@ -111,6 +112,27 @@ const resourceSearchFields = (r) => ({
   ],
 });
 export const resourceSearchIndex = createSearchIndex(resources, resourceSearchFields);
+// Development and Node already have the complete summaries. Production
+// shares one retryable request between listing, quick search and home search.
+const pendingDescriptions = resources.filter((item) => !item.description);
+export const needsDescriptions = () => pendingDescriptions.length > 0;
+const descriptions = createRequestCache();
+export async function loadDescriptions() {
+  if (!needsDescriptions()) return;
+  await descriptions.get("./details/descriptions.json", (value) => {
+    const data = /** @type {Record<string, import("./atlas/types").Localized>} */ (value);
+    for (const { id } of pendingDescriptions)
+      if (!data?.[id]?.en || !data[id]["zh-CN"])
+        throw Error("Missing catalog description for " + id);
+    for (const item of pendingDescriptions) item.description = data[item.id];
+    // Cross-domain search retains references to the original index entries.
+    for (const [item, entry] of createSearchIndex(pendingDescriptions, resourceSearchFields)) {
+      const indexed = resourceSearchIndex.get(item);
+      if (indexed) Object.assign(indexed, entry);
+    }
+    pendingDescriptions.length = 0;
+  });
+}
 /** @param {string} query @param {import("./atlas/types").Resource[]} [items] */
 export const searchResources = (query, items = listedResources) =>
   rankSearch(items, query, resourceSearchIndex);

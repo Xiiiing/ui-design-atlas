@@ -1,3 +1,4 @@
+import { expectFluentResults } from "./navigation.mjs";
 import { test, expect } from "@playwright/test";
 import { resources } from "../catalog.js";
 
@@ -36,7 +37,7 @@ test("Marketplace selects preserve FormData, reset, dialog portals and focus", a
   const errors = watch(page);
   await page.goto("#explore?lang=en");
   await choose(page, "#filter-library", "Fluent UI React v9");
-  await expect(page.locator(".asset-card")).toHaveCount(4);
+  await expectFluentResults(page);
   expect(
     await page
       .locator("#filters")

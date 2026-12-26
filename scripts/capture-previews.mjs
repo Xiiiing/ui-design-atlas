@@ -9,6 +9,7 @@ import {
 import { resources, resourcePreview } from "../catalog.js";
 import { resourcePresentation } from "../presentation.js";
 import { wallRows } from "../atlas/wall-items.js";
+import { captureMoment } from "./capture-ui-moments.mjs";
 const wallItems = new Set(wallRows.flat().map((slug) => "galaxy-" + slug));
 const port = 4188;
 const server = spawn(process.execPath, ["scripts/serve.mjs", "--dist"], {
@@ -17,11 +18,19 @@ const server = spawn(process.execPath, ["scripts/serve.mjs", "--dist"], {
 });
 const browser = await chromium.launch();
 const failures = [];
+const essentialDemo = (r) => r.files?.[0]?.startsWith("src/demos/essentials/");
 const referenceDemo = (r) =>
   r.files?.[0]?.startsWith("src/demos/ui-references/");
 // Use the live control's own open state and a viewport suited to the example.
 // The viewer and its authored viewport stay unchanged.
 const galleryCovers = {
+  "dnd-kit-agenda": { width: 520, height: 424 },
+  "react-markdown-preview": { width: 520, height: 460 },
+  "tanstack-table-projects": { width: 520, height: 448 },
+  "react-day-picker-review": { width: 540, height: 534 },
+  "react-hot-toast-save": { width: 508, height: 406, button: "保存草稿", settle: 1350 },
+  "react-select-topics": { width: 520, height: 360 },
+  "floating-ui-quota": { width: 520, height: 360, button: "查看用量说明", focus: true },
   "antd-form": { width: 420, height: 344 },
   "fluent-toast": { width: 496, height: 400, button: "显示通知" },
   "fluent-toolbar": { width: 408, height: 334, button: "更多操作" },
@@ -39,6 +48,8 @@ const galleryCovers = {
     selector: ".radial-main",
   },
   "ui-moments-bloom-toggle": { width: 320, height: 240, selector: ".bloom" },
+  "ui-moments-pull-cord": { width: 320, height: 240, selector: ".lamp-bead" },
+  "ui-moments-like-burst": { width: 320, height: 240, selector: ".like", settle: 210 },
   "ui-moments-ripple-pad": {
     width: 320,
     height: 240,
@@ -69,6 +80,7 @@ try {
     (r) =>
       !process.argv[2] ||
       (wallOnly && wallItems.has(r.id)) ||
+      (process.argv[2] === "--essentials" && essentialDemo(r)) ||
       (process.argv[2] === "--gallery" &&
         (Object.hasOwn(galleryCovers, r.id) || r.sourceId === "ui-moments")) ||
       (process.argv[2] === "--canvas"
@@ -90,11 +102,22 @@ try {
       while (index < jobs.length) {
         const r = jobs[index++];
         try {
+          if (r.codeProject === "ui-moments") {
+            for (const theme of ["light", "dark"])
+              await captureMoment(page, r, "http://127.0.0.1:" + port + "/", theme);
+            console.log("Captured " + r.id);
+            continue;
+          }
           const framing = resourcePresentation(r);
-          const cover = galleryCovers[r.id];
+          const loader = r.id.startsWith("ui-moments-loader-");
+          const cover = loader ? {width: 320, height: 240, settle: 0} : galleryCovers[r.id];
           const action = cover?.button || referenceCoverActions[r.id];
           const { width, height } =
-            cover || (referenceDemo(r) ? { width: 640, height: 426 } : framing);
+            cover || (essentialDemo(r)
+              ? { width: 520, height: 382 }
+              : referenceDemo(r)
+                ? { width: 640, height: 426 }
+                : framing);
           for (const theme of ["light", "dark"]) {
             await page.setViewportSize({ width, height });
             await page.emulateMedia({ colorScheme: theme });
@@ -126,6 +149,15 @@ try {
               timeout: 20000,
             });
             await page.evaluate(() => document.fonts.ready);
+            // Match the same legible part of the cycle in both palettes.
+            if (loader) await page.evaluate(() => {
+              for (const animation of document.getAnimations()) {
+                animation.pause();
+                animation.currentTime = animation.effect.getTiming().duration * 0.4;
+              }
+            });
+            if (r.id === "ui-moments-code-shake")
+              await page.locator(".code input").first().pressSequentially("246");
             // The standalone pause button is interactive only in a live trial.
             if (r.sourceId === "ui-moments")
               await page.addStyleTag({
@@ -141,7 +173,8 @@ try {
               const target = action
                 ? page.getByRole("button", { name: action, exact: true })
                 : page.locator(cover.selector);
-              await target.click({ delay: cover?.hold });
+              if (cover?.focus) await target.focus();
+              else await target.click({ delay: cover?.hold });
               await page.mouse.move(0, 0);
             }
             await page.waitForTimeout(

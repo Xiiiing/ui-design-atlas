@@ -117,7 +117,8 @@ export function composePrompt(draft, locale, details, reference) {
     );
   }
   if (draft.reference) {
-    if (!reference?.stylePrompt) throw Error("Missing reference");
+    if (!reference?.stylePrompt || !reference.description)
+      throw Error("Missing reference");
     const text = design
       ? t(
           "以该界面的信息组织、布局关系和交互作为参考；色彩与字体服从上面的设计规范。",

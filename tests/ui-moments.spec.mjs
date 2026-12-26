@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 const additions = resources.filter((resource) =>
-  resource.id.startsWith("ui-moments-"),
+  resource.sourceId === "ui-moments" && resource.codeFormat === "static",
 );
 const preview = (slug, lang = "en", theme = "light") =>
   `examples/ui-market/ui-moments/${slug}/index.html?inline=1&lang=${lang}&theme=${theme}`;
@@ -107,11 +107,11 @@ test("Atlas pause freezes official progress and theme changes retain checkbox st
   await expect(page.locator(".todo :checked")).toHaveCount(2);
 });
 
-test("Only 23 official UI Moments resources, source and reusable packages are published", async ({
+test("All 54 original UI Moments sources ship and the 23 episode links stay stable", async ({
   page,
   request,
 }) => {
-  expect(additions).toHaveLength(23);
+  expect(additions).toHaveLength(54);
   await page.goto("#explore?lang=en&collection=ui-moments-04");
   await expect(page.locator(".asset-card")).toHaveCount(23);
   await expect(page.locator("[data-more]")).toHaveCount(0);
@@ -168,7 +168,7 @@ test("Only 23 official UI Moments resources, source and reusable packages are pu
   await expect(page.locator("[name=q]")).toHaveValue("纸飞机");
 });
 
-test("All video demos fit their interactive frames in both languages and themes", async ({
+test("All controls and loaders fit their interactive frames in both languages and themes", async ({
   page,
 }) => {
   test.setTimeout(90000);

@@ -19,7 +19,8 @@ const motionPreviews = new Set([
 ]);
 
 /** @param {string} id */
-export const hasMotionPreview = (id) => motionPreviews.has(id);
+export const hasMotionPreview = (id) =>
+  motionPreviews.has(id) || id.startsWith("ui-moments-loader-") || id === "ui-moments-breath-orb";
 
 /** @typedef {{cover:HTMLElement;enabled:()=>boolean;show:(active:boolean)=>void}} Preview */
 

@@ -46,6 +46,10 @@ Galaxy 的原始片段位于 `examples/ui-market/public/galaxy/upstream/`。更�
 
 `scripts/build.mjs` 打包入口，并将 `atlas/` 源文件随静态产物复制。`scripts/check.mjs` 自动检查该目录中的 JavaScript 文件，不必为每个新模块单独维护文件清单。
 
+生产摘要保留首批 24 个组件的双语说明。其余组件的说明按 ID 写入 `details/descriptions.json`，需要显示说明或全文搜索时统一读取，补全同一批对象和搜索索引。直接打开资源时仍按 ID 读取详情。开发环境和 Node 从完整目录读取说明。封面和示例项目的脚本独立于主站启动脚本。
+
+[UI Moments](content/ui-moments-intake.md) 原创控件和加载动效沿用 UI Market 静态交付。271 个集成示例通过 `codeProject` 指向 `examples/ui-moments`，共用上游来源，同时按 Fluent UI 或 Astryx 筛选。`scripts/ui-moments.mjs` 校验上游清单、入口、版本和许可，构建后从项目白名单生成资源包、完整项目和实际依赖的许可说明。
+
 ```sh
 npm run verify
 ```
@@ -65,9 +69,9 @@ npm run dev
 
 开发入口为 `http://127.0.0.1:4173/ui-design-atlas/`，可用 `PORT=4180 npm run dev` 改端口。一个进程管理主站和两个示例的 Vite 服务；示例使用自动分配的内部端口，经主站 HTTP/WebSocket 代理访问，保持 iframe 同源。端口占用时启动失败，不复用已有服务。退出时关闭所有服务和源码生成任务。
 
-主站 CSS 热更新；命令式入口、HTML 和目录数据变化自动刷新页面，避免重复注册事件。两个 React 示例使用 Fast Refresh，不能局部更新的边界会刷新。开发时直接修改源码即可，不需要重建生产目录。目录生成文件仍遵循原有内容生成流程。
+主站 CSS 热更新，命令式入口、HTML 和目录数据变化自动刷新页面，避免重复注册事件。UI Market 与 Shadcn Admin 使用 Fast Refresh，不能局部更新的边界会刷新。UI Moments 的三个独立构建在开发服务启动时生成，由主站通过同源子路径提供。修改该项目后可运行 `npm run build --prefix examples/ui-moments` 并刷新预览。
 
-源码清单、许可说明和 ZIP 由开发服务按需生成，使用与生产构建相同的 `delivery` 模块。修改后失效并合并生成请求；每代产物只在完整生成后可见，过期且不再读取的产物会回收。源码面板同步清除请求缓存，资源文件统一读取清单，避免引入 Vite 转换代码。
+开发服务用生产构建的 `delivery` 模块按需生成源码清单、许可说明和完整项目 ZIP。开发时只在请求下载单项资源时压缩该包，源码和许可来自同一代清单。生产构建会预先生成全部 ZIP。修改后旧清单失效，同一代的生成请求会合并。只有完整生成的新清单可见，过期且不再读取的产物会回收。源码面板同步清除请求缓存，资源文件统一读取清单，避免引入 Vite 转换代码。
 
 | 命令 | 用途 |
 | --- | --- |

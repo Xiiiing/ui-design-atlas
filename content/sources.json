@@ -236,13 +236,13 @@
     "name": "UI Moments",
     "author": "观默 / guanmo-ai",
     "repo": "https://github.com/guanmo-ai/ui-moments",
-    "docs": "https://github.com/guanmo-ai/ui-moments",
-    "commit": "cd49fd207d9333d3c442ffdbf39a9b3b055d358f",
+    "docs": "https://guanmo-ai.github.io/ui-moments/",
+    "commit": "a82d4693aa965034e676f0abf3bd4fcbdac8243c",
     "license": "MIT",
     "licenseFile": "./examples/ui-market/licenses/ui-moments-LICENSE",
     "notice": {
-      "zh-CN": "官方源码，本站适配预览、主题、语言和暂停。",
-      "en": "Official source with Atlas preview, theme, locale and pause integration."
+      "zh-CN": "沿用 UI Moments 官方源码，本站适配预览、主题与暂停。Fluent UI 和 Astryx 示例保留英文界面，分类、解读和提示词由本站整理。",
+      "en": "Official UI Moments source adapted for Atlas previews, themes and pause. Fluent UI and Astryx demos retain their English interface. Atlas curates categories, notes and prompts."
     }
   },
   "screenbench": {
@@ -281,6 +281,216 @@
     "notice": {
       "zh-CN": "仅限非商业使用，商用需另获作者授权。独立 HTML 保留原作语言、配色及署名。",
       "en": "Noncommercial use only. Commercial use requires separate permission from the author. Each standalone HTML file retains the original language, colors and credits."
+    }
+  },
+  "input-otp": {
+    "id": "input-otp",
+    "name": "input-otp",
+    "author": "Guilherme Rodz",
+    "repo": "https://github.com/guilhermerodz/input-otp",
+    "docs": "https://github.com/guilhermerodz/input-otp#readme",
+    "commit": "3daad8fc88c9a041dbce98e97185efd65b3d87de",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/input-otp-LICENSE",
+    "notice": {
+      "zh-CN": "图鉴示例使用上游组件与本地示例数据。界面组合、设计解读与提示词由 UI Design Atlas 编写。",
+      "en": "This Atlas example uses the upstream component and local sample data. The composition, design notes and prompts were written by UI Design Atlas."
+    }
+  },
+  "number-flow": {
+    "id": "number-flow",
+    "name": "NumberFlow",
+    "author": "Maxwell Barvian",
+    "repo": "https://github.com/barvian/number-flow",
+    "docs": "https://github.com/barvian/number-flow#readme",
+    "commit": "a7b78f5d4d4b1e2cd4cb53d09d7158461bad493a",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/number-flow-LICENSE",
+    "notice": {
+      "zh-CN": "图鉴示例使用上游组件与本地示例数据。界面组合、设计解读与提示词由 UI Design Atlas 编写。",
+      "en": "This Atlas example uses the upstream component and local sample data. The composition, design notes and prompts were written by UI Design Atlas."
+    }
+  },
+  "embla-carousel": {
+    "id": "embla-carousel",
+    "name": "Embla Carousel",
+    "author": "David Jerleke",
+    "repo": "https://github.com/davidjerleke/embla-carousel",
+    "docs": "https://github.com/davidjerleke/embla-carousel#readme",
+    "commit": "0fe65834136f1aa35e4c1a4a477e5ccb4bb5ee54",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/embla-carousel-LICENSE",
+    "notice": {
+      "zh-CN": "图鉴示例使用上游组件与本地示例数据。界面组合、设计解读与提示词由 UI Design Atlas 编写。",
+      "en": "This Atlas example uses the upstream component and local sample data. The composition, design notes and prompts were written by UI Design Atlas."
+    }
+  },
+  "dnd-kit": {
+    "id": "dnd-kit",
+    "name": "dnd kit",
+    "author": "Claudéric Demers",
+    "repo": "https://github.com/clauderic/dnd-kit",
+    "docs": "https://github.com/clauderic/dnd-kit#readme",
+    "commit": "2d862922975e5fa73e1a11845f8c781296f21d4b",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/dnd-kit-LICENSE",
+    "notice": {
+      "zh-CN": "图鉴示例使用上游组件与本地示例数据。界面组合、设计解读与提示词由 UI Design Atlas 编写。",
+      "en": "This Atlas example uses the upstream component and local sample data. The composition, design notes and prompts were written by UI Design Atlas."
+    }
+  },
+  "react-day-picker": {
+    "id": "react-day-picker",
+    "name": "React DayPicker",
+    "author": "Giampaolo Bellavite and contributors",
+    "repo": "https://github.com/gpbl/react-day-picker",
+    "docs": "https://github.com/gpbl/react-day-picker#readme",
+    "commit": "a5b0c43c0aec821d24d58ed7e274db54a9a38b11",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/react-day-picker-LICENSE",
+    "notice": {
+      "zh-CN": "图鉴示例使用上游组件与本地示例数据。界面组合、设计解读与提示词由 UI Design Atlas 编写。",
+      "en": "This Atlas example uses the upstream component and local sample data. The composition, design notes and prompts were written by UI Design Atlas."
+    }
+  },
+  "react-dropzone": {
+    "id": "react-dropzone",
+    "name": "React Dropzone",
+    "author": "Param Aggarwal and contributors",
+    "repo": "https://github.com/react-dropzone/react-dropzone",
+    "docs": "https://github.com/react-dropzone/react-dropzone#readme",
+    "commit": "acd72dd82bffeb5b921ec3bdbf8fe763c0538e79",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/react-dropzone-LICENSE",
+    "notice": {
+      "zh-CN": "图鉴示例使用上游组件与本地示例数据。界面组合、设计解读与提示词由 UI Design Atlas 编写。",
+      "en": "This Atlas example uses the upstream component and local sample data. The composition, design notes and prompts were written by UI Design Atlas."
+    }
+  },
+  "tanstack-table": {
+    "id": "tanstack-table",
+    "name": "TanStack Table",
+    "author": "Tanner Linsley and contributors",
+    "repo": "https://github.com/TanStack/table",
+    "docs": "https://github.com/TanStack/table#readme",
+    "commit": "95c4768496c07b45b1e65d8e33c3291ac66eae9b",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/tanstack-table-LICENSE",
+    "notice": {
+      "zh-CN": "图鉴示例使用上游组件与本地示例数据。界面组合、设计解读与提示词由 UI Design Atlas 编写。",
+      "en": "This Atlas example uses the upstream component and local sample data. The composition, design notes and prompts were written by UI Design Atlas."
+    }
+  },
+  "floating-ui": {
+    "id": "floating-ui",
+    "name": "Floating UI",
+    "author": "Floating UI contributors",
+    "repo": "https://github.com/floating-ui/floating-ui",
+    "docs": "https://github.com/floating-ui/floating-ui#readme",
+    "commit": "12d94738472e922e1b3fa31b02b2b61b9ed77e6a",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/floating-ui-LICENSE",
+    "notice": {
+      "zh-CN": "图鉴示例使用上游组件与本地示例数据。界面组合、设计解读与提示词由 UI Design Atlas 编写。",
+      "en": "This Atlas example uses the upstream component and local sample data. The composition, design notes and prompts were written by UI Design Atlas."
+    }
+  },
+  "headless-ui": {
+    "id": "headless-ui",
+    "name": "Headless UI",
+    "author": "Tailwind Labs",
+    "repo": "https://github.com/tailwindlabs/headlessui",
+    "docs": "https://github.com/tailwindlabs/headlessui#readme",
+    "commit": "d13526d02a2de92c4ad7b62c15cd980636543fe2",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/headless-ui-LICENSE",
+    "notice": {
+      "zh-CN": "图鉴示例使用上游组件与本地示例数据。界面组合、设计解读与提示词由 UI Design Atlas 编写。",
+      "en": "This Atlas example uses the upstream component and local sample data. The composition, design notes and prompts were written by UI Design Atlas."
+    }
+  },
+  "react-resizable-panels": {
+    "id": "react-resizable-panels",
+    "name": "React Resizable Panels",
+    "author": "Brian Vaughn",
+    "repo": "https://github.com/bvaughn/react-resizable-panels",
+    "docs": "https://github.com/bvaughn/react-resizable-panels#readme",
+    "commit": "37cbb5b1a011795b0cfa6cbf4f5506c63c96630d",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/react-resizable-panels-LICENSE",
+    "notice": {
+      "zh-CN": "图鉴示例使用上游组件与本地示例数据。界面组合、设计解读与提示词由 UI Design Atlas 编写。",
+      "en": "This Atlas example uses the upstream component and local sample data. The composition, design notes and prompts were written by UI Design Atlas."
+    }
+  },
+  "react-hook-form": {
+    "id": "react-hook-form",
+    "name": "React Hook Form",
+    "author": "Bill Luo and contributors",
+    "repo": "https://github.com/react-hook-form/react-hook-form",
+    "docs": "https://github.com/react-hook-form/react-hook-form#readme",
+    "commit": "c07991384f41f5534d64000dd160625f80a80075",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/react-hook-form-LICENSE",
+    "notice": {
+      "zh-CN": "图鉴示例使用上游组件与本地示例数据。界面组合、设计解读与提示词由 UI Design Atlas 编写。",
+      "en": "This Atlas example uses the upstream component and local sample data. The composition, design notes and prompts were written by UI Design Atlas."
+    }
+  },
+  "react-hot-toast": {
+    "id": "react-hot-toast",
+    "name": "React Hot Toast",
+    "author": "Timo Lins",
+    "repo": "https://github.com/timolins/react-hot-toast",
+    "docs": "https://github.com/timolins/react-hot-toast#readme",
+    "commit": "e725d38e0faec05f7b8fb10644b616ef978d2f4d",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/react-hot-toast-LICENSE",
+    "notice": {
+      "zh-CN": "图鉴示例使用上游组件与本地示例数据。界面组合、设计解读与提示词由 UI Design Atlas 编写。",
+      "en": "This Atlas example uses the upstream component and local sample data. The composition, design notes and prompts were written by UI Design Atlas."
+    }
+  },
+  "react-select": {
+    "id": "react-select",
+    "name": "React Select",
+    "author": "Jed Watson and contributors",
+    "repo": "https://github.com/JedWatson/react-select",
+    "docs": "https://github.com/JedWatson/react-select#readme",
+    "commit": "052e864b4990a67c4ee416851c34d1eb7b58267b",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/react-select-LICENSE",
+    "notice": {
+      "zh-CN": "图鉴示例使用上游组件与本地示例数据。界面组合、设计解读与提示词由 UI Design Atlas 编写。",
+      "en": "This Atlas example uses the upstream component and local sample data. The composition, design notes and prompts were written by UI Design Atlas."
+    }
+  },
+  "swiper": {
+    "id": "swiper",
+    "name": "Swiper",
+    "author": "Vladimir Kharlampidi",
+    "repo": "https://github.com/nolimits4web/swiper",
+    "docs": "https://github.com/nolimits4web/swiper#readme",
+    "commit": "34cb13c712aa3061651ce0056a73cfb29288ffa2",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/swiper-LICENSE",
+    "notice": {
+      "zh-CN": "图鉴示例使用上游组件与本地示例数据。界面组合、设计解读与提示词由 UI Design Atlas 编写。",
+      "en": "This Atlas example uses the upstream component and local sample data. The composition, design notes and prompts were written by UI Design Atlas."
+    }
+  },
+  "react-markdown": {
+    "id": "react-markdown",
+    "name": "React Markdown",
+    "author": "Espen Hovlandsdal and contributors",
+    "repo": "https://github.com/remarkjs/react-markdown",
+    "docs": "https://github.com/remarkjs/react-markdown#readme",
+    "commit": "44d2e4a44b37461ab7778d6870c1a9eb36393ad2",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/react-markdown-LICENSE",
+    "notice": {
+      "zh-CN": "图鉴示例使用上游组件与本地示例数据。界面组合、设计解读与提示词由 UI Design Atlas 编写。",
+      "en": "This Atlas example uses the upstream component and local sample data. The composition, design notes and prompts were written by UI Design Atlas."
     }
   }
 }

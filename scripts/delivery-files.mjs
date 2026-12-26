@@ -11,12 +11,13 @@ const rootFiles = new Set([
   "README.md",
   "LICENSE",
   "ATTRIBUTION.md",
+  "CREDITS.md",
   "sources.lock.json",
   "components.json",
   "eslint.config.js",
 ]);
 const sourceExtensions =
-  /\.(?:[cm]?[jt]sx?|css|json|html|svg|png|jpe?g|webp|avif|woff2?|ico|md|txt)$/i;
+  /\.(?:[cm]?[jt]sx?|css|json|html|svg|png|jpe?g|webp|avif|woff2?|ico|mp4|md|txt)$/i;
 const excluded = (name) =>
   name.startsWith(".") ||
   /(?:~|\.bak|\.backup|\.old|\.tmp|\.sw[op]|\.log|\.tsbuildinfo)$/i.test(name);
@@ -61,7 +62,7 @@ export async function deliveryFiles(root, allowList) {
     } else if (
       info.isFile() &&
       (rootFiles.has(relative) ||
-        path.basename(relative) === "LICENSE" ||
+        ["LICENSE", "UPSTREAM-LICENSE"].includes(path.basename(relative)) ||
         sourceExtensions.test(relative) ||
         relative.startsWith("licenses" + path.sep))
     )
@@ -70,7 +71,7 @@ export async function deliveryFiles(root, allowList) {
   for (const entry of await readdir(root, { withFileTypes: true })) {
     if (
       rootFiles.has(entry.name) ||
-      ["src", "public", "licenses"].includes(entry.name)
+      ["src", "public", "licenses", "gallery", "assets"].includes(entry.name)
     )
       await visit(entry.name);
   }

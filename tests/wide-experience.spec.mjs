@@ -203,8 +203,23 @@ test("Details entry, code deep link and back restore filters, load count and exa
   const url = page.url();
   await page.reload();
   await expect(page.locator("#code-text")).toBeVisible();
+  // A reloaded detail page has no list cache. Hold the request past the
+  // first frame to verify that restoration waits for the actual entry.
+  const captions = Promise.withResolvers();
+  await page.route("**/details/descriptions.json", async (route) => {
+    await captions.promise;
+    await route.continue();
+  });
   await page.locator("[data-close-viewer]").first().click();
-  await expect.poll(() => page.evaluate(() => location.hash)).toBe(hash);
+  try {
+    await expect.poll(() => page.evaluate(() => location.hash)).toBe(hash);
+    await expect(page.locator("#results > [role=status]")).toHaveText(
+      "Loading component descriptions…",
+    );
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+  } finally {
+    captions.resolve();
+  }
   await expect(page.locator(".asset-card")).toHaveCount(count);
   await expect(entry).toBeFocused();
   await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(scroll, 0);

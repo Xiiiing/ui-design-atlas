@@ -17,6 +17,64 @@
   const translations = {
     "Pause motion": "暂停动效",
     "Resume motion": "继续动效",
+    Loading: "加载中",
+    Size: "尺寸",
+    Duration: "周期",
+    Color: "颜色",
+    Reset: "重置",
+    "Slide to confirm": "滑动确认",
+    "Hold to delete": "长按删除",
+    "Keep holding to delete": "请持续按住以删除",
+    Deleted: "已删除",
+    "Copy link": "复制链接",
+    Copied: "已复制",
+    "Link copied": "已复制链接",
+    "Copy failed. Try again.": "复制失败，请重试。",
+    "Try 2468": "试试 2468",
+    "Wrong code, try again": "验证码错误，请重试",
+    Verified: "验证成功",
+    "Next step": "下一步",
+    "Previous step": "上一步",
+    Refreshing: "正在刷新",
+    Updated: "已更新",
+    "Pause breathing": "暂停呼吸练习",
+    "Resume breathing": "继续呼吸练习",
+    "New tag": "新标签",
+    "Press Enter": "按回车添加",
+    "Choose a plan": "选择方案",
+    "Show password": "显示密码",
+    "Hide password": "隐藏密码",
+    Strength: "强度",
+    "Too short": "长度不足",
+    Weak: "弱",
+    Fair: "一般",
+    Good: "良好",
+    Strong: "强",
+    "Daily trend": "每日趋势",
+    "Elastic string: drag it and let go, or press Space to pluck":
+      "拖动后松开弦线，或按空格键拨弦",
+    "Magnet grid: move the pointer or use the arrow keys and the dots gather toward it":
+      "移动指针或按方向键使点阵聚拢",
+    "Merge drops: drag the small drop into the big one and they merge":
+      "将小水滴拖向大水滴使其融合",
+    "Ripple pad: tap to make ripples; hold longer for bigger ones":
+      "点按产生涟漪，长按让涟漪变大",
+    "Tap to add 25%. Tap again when full to empty.":
+      "点按逐档升高水位，满后再点清空。",
+    "Weekly trend": "每周趋势",
+    "Monthly trend": "每月趋势",
+    "Yearly trend": "每年趋势",
+    "Ink Switch": "墨滴开关",
+    Daily: "每日",
+    Basic: "基础版",
+    Free: "免费",
+    Pro: "专业版",
+    Team: "团队版",
+    "$4/mo": "每月 $4",
+    "$12/mo": "每月 $12",
+    Like: "点赞",
+    Increase: "增加",
+    Decrease: "减少",
     Send: "发送",
     Sent: "已发送",
     Download: "下载",
@@ -76,9 +134,22 @@
   function translate(value) {
     if (locale === "en") return value;
     const trimmed = value.trim();
-    if (translations[trimmed])
+    if (Object.hasOwn(translations, trimmed))
       return value.replace(trimmed, translations[trimmed]);
     return value
+      .replace(/^Step (\d+) of (\d+)$/, "第 $1 步，共 $2 步")
+      .replace(/^Digit (\d+)$/, "第 $1 位数字")
+      .replace(/^Remove (.+)$/, "移除 $1")
+      .replace(/^Hue (\d+)°$/, "色相 $1°")
+      .replace(/^Tide Progress (\d+)%$/, "潮汐进度 $1%")
+      .replace(/^(\d) of 5$/, "$1 分，满分 5 分")
+      .replace(
+        /^(\d) \/ 5 · .+$/,
+        (_, score) =>
+          score +
+          " / 5 · " +
+          ["", "很差", "较差", "一般", "良好", "极好"][score],
+      )
       .replace(/^(\d+) percent$/, "$1%")
       .replace(/^Row (\d+), column (\d+)$/, "第 $1 行，第 $2 列")
       .replace(
@@ -98,7 +169,7 @@
       NodeFilter.SHOW_TEXT,
     );
     for (let node; (node = walker.nextNode()); ) {
-      if (node.parentElement.closest("[data-en],script,style")) continue;
+      if (node.parentElement.closest("[data-en],script,style,.chip")) continue;
       const saved = originals.get(node);
       const value =
         saved?.rendered === node.nodeValue ? saved.original : node.nodeValue;
@@ -107,11 +178,16 @@
       if (node.nodeValue !== rendered) node.nodeValue = rendered;
     }
     for (const node of document.querySelectorAll(
-      "[aria-label],[aria-valuetext]",
+      "[aria-label],[aria-valuetext],[placeholder]",
     )) {
-      for (const attr of ["aria-label", "aria-valuetext"]) {
+      for (const attr of ["aria-label", "aria-valuetext", "placeholder"]) {
         if (!node.hasAttribute(attr)) continue;
-        const key = attr === "aria-label" ? "atlasLabel" : "atlasValue";
+        const key =
+          attr === "aria-label"
+            ? "atlasLabel"
+            : attr === "placeholder"
+              ? "atlasPlaceholder"
+              : "atlasValue";
         const renderedKey = key + "Rendered";
         const value =
           node.dataset[renderedKey] === node.getAttribute(attr)
@@ -179,6 +255,13 @@
       frames.delete(id);
     },
     ready() {
+      // The original sections also use the hidden caption as their accessible name.
+      const caption = document.querySelector(".caption h2");
+      if (caption)
+        Object.assign(
+          caption.dataset,
+          document.querySelector("#root h1").dataset,
+        );
       localize();
       new MutationObserver(localize).observe(document.querySelector("#demo"), {
         subtree: true,
@@ -217,7 +300,10 @@
         );
       }
       // Match the open flower in the gallery cover without simulating a click.
-      if (root.hasAttribute("data-poster") && resourceId === "ui-moments-bloom-toggle")
+      if (
+        root.hasAttribute("data-poster") &&
+        resourceId === "ui-moments-bloom-toggle"
+      )
         document.querySelector(".bloom").setAttribute("aria-checked", "true");
       document.querySelector("#pause").addEventListener("click", (event) => {
         paused = !paused;
@@ -239,9 +325,18 @@
   };
   root.toggleAttribute(
     "data-compact",
-    params.has("inline") || params.has("thumb"),
+    params.has("inline") || params.has("thumb") || params.has("motion-preview"),
   );
-  root.toggleAttribute("data-poster", params.has("poster") && params.has("inline"));
+  root.toggleAttribute(
+    "data-poster",
+    params.has("poster") && params.has("inline"),
+  );
+  root.toggleAttribute(
+    "data-showcase",
+    params.has("thumb") ||
+      params.has("motion-preview") ||
+      root.hasAttribute("data-poster"),
+  );
   root.dataset.theme = params.get("theme") === "dark" ? "dark" : "light";
   root.lang = locale;
   root.dataset.galleryActive = "true";

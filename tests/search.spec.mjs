@@ -1,6 +1,58 @@
 import { test, expect } from "@playwright/test";
 import { searchResources, listedResources } from "../catalog.js";
 
+test("Deferred descriptions retry and feed the gallery and quick search only once", async ({
+  page,
+}) => {
+  let requests = 0;
+  await page.route("**/details/descriptions.json", (route) => {
+    requests++;
+    return requests === 1 ? route.fulfill({ status: 503 }) : route.continue();
+  });
+  await page.goto("#library?lang=en");
+  await expect(page.locator("[data-component-pick]").first()).toBeVisible();
+  expect(requests).toBe(0);
+  await page.locator('#filters input[name="q"]').fill("燃油效率");
+  await page.locator("[data-retry-descriptions]").click();
+  await expect(page.locator("#results [data-component-pick]")).toHaveCount(2);
+  await expect(
+    page.locator("#results [data-component-pick]").first(),
+  ).toHaveAttribute(
+    "data-component-pick",
+    "ui-moments-astryx-chart-brush-scatter",
+  );
+  await page.keyboard.press("Control+k");
+  await page.locator("#quick-search").fill("fuel economy");
+  await expect(page.locator("#search-results a").first()).toHaveAttribute(
+    "data-open",
+    "component:ui-moments-astryx-chart-brush-scatter",
+  );
+  expect(requests).toBe(2);
+});
+
+test("Home suggestions ignore an older query when the descriptions arrive late", async ({
+  page,
+}) => {
+  const { promise, resolve } = Promise.withResolvers();
+  await page.route("**/details/descriptions.json", async (route) => {
+    await promise;
+    await route.continue();
+  });
+  await page.goto("#home?lang=en");
+  const input = page.locator(".home-search input");
+  const pending = page.waitForRequest("**/details/descriptions.json");
+  await input.fill("Border Beam");
+  await pending;
+  await input.fill("fuel economy");
+  resolve();
+  await expect(page.locator(".home-matches a").first()).toHaveAttribute(
+    "href",
+    /ui-moments-astryx-chart-brush-scatter/,
+  );
+  await input.press("Enter");
+  await expect(page.locator("#results [data-component-pick]")).toHaveCount(2);
+});
+
 test("List and keyboard search rank exact names first and preserve filters and history", async ({
   page,
 }) => {

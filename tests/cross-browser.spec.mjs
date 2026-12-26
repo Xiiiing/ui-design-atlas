@@ -99,7 +99,12 @@ test("Card comparison opens four live examples, respects filters and restores fr
   await expect(page).not.toHaveURL(/compare=/);
   await expect(page.locator("[data-remove-filter=visual]")).toBeVisible();
   await expect(comparison).toHaveCount(0);
-  await expect(page.locator("#results .asset-card")).toHaveAttribute("data-resource", "component:galaxy-tilt-card");
+  // Swiper also matches the filters, but isn't part of the curated comparison.
+  await expect.poll(() =>
+    page.locator("#results .asset-card").evaluateAll((cards) =>
+      cards.map((card) => card.dataset.resource),
+    ),
+  ).toEqual(["component:galaxy-tilt-card", "component:swiper-quick-start"]);
   await toggle.click();
   await page.locator("[data-remove-filter=category]").click();
   await expect(toggle).toBeHidden();
@@ -361,4 +366,38 @@ test("Guidance reading, mixed saved state and composer work across engines", asy
     "Build a bilingual knowledge library.",
   );
   expect(errors).toEqual([]);
+});
+
+test("UI Moments filters icons and avatars on phones and runs a keyboard avatar trial", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 780 });
+  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  await page.goto("#library?lang=zh-CN&library=ui-moments&kind=icons");
+  const kind = page.locator('[data-kind="icons"]');
+  await expect(kind).toBeInViewport();
+  await expect(kind).toHaveAttribute("aria-pressed", "true");
+  await expect(kind).toContainText("图标与头像");
+  await expect(page.locator(".component-row")).toHaveCount(8);
+  const id = "ui-moments-fluent-avatar-group";
+  await page.locator(`[data-component-pick="${id}"]`).press("Enter");
+  const trial = page.locator("#component-try-" + id);
+  await expect(trial.locator(".component-trial-stage")).toHaveAttribute(
+    "data-state",
+    "ready",
+  );
+  const frame = trial.frameLocator("iframe");
+  const button = frame.getByRole("button", { name: "Show team" });
+  await button.press("Space");
+  await expect(frame.getByText("Leo", { exact: true })).toBeVisible();
+  await expect(frame.getByText("Mia", { exact: true })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(frame.getByText("Leo", { exact: true })).toBeHidden();
+  await expect(button).toBeFocused();
+  await expect(trial).toBeVisible();
+  await page.goto("#library?lang=en&library=ui-moments&kind=icons");
+  await expect(kind).toContainText("Icons & avatars");
+  await expect(page.locator(".component-row")).toHaveCount(8);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth))
+    .toBeLessThanOrEqual(375);
 });

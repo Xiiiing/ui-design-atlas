@@ -15,7 +15,8 @@ export interface Resource {
   type: ResourceType;
   key?: string;
   name: Localized;
-  description: Localized;
+  /** Production summaries may defer the caption until it is displayed or searched. */
+  description?: Localized;
   sourceId: string;
   libraryIds: string[];
   libraryVersions?: Record<string, string>;
@@ -53,6 +54,7 @@ export interface Resource {
   };
   files?: string[];
   codeFormat?: "static";
+  codeProject?: "ui-moments";
   supportFiles?: string[];
   pages?: CasePage[];
   principle?: Localized;

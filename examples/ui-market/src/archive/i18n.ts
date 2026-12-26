@@ -24,7 +24,8 @@ export function localizeDemo() {
     );
     let n: Node | null;
     while ((n = walker.nextNode())) {
-      if (n.parentElement?.closest("script,style,pre,code")) continue;
+      if (n.parentElement?.closest("script,style,pre,code,[data-localized]"))
+        continue;
       let entry = originals.get(n);
       const raw = n.textContent || "";
       if (!entry || raw !== entry.last) entry = { source: raw, last: raw };
@@ -42,6 +43,8 @@ export function localizeDemo() {
     for (const el of document.querySelectorAll(
       "[placeholder],[aria-label],[title]",
     )) {
+      // Bilingual React demos own their live labels and any user-entered text.
+      if (el.closest("[data-localized]")) continue;
       let entry = attrs.get(el);
       if (!entry) {
         entry = new Map();

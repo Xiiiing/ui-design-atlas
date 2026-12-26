@@ -78,7 +78,7 @@ export function createViewer({
   function inspector() {
     if (!appState.selected) return;
     const r = appState.selected;
-    const head = `<div class="inspector-head"><div class="detail-eyebrow"><span>${labelType(r)}${r.motion ? " · " + t("动效", "Motion") : ""}</span>${saveButton(r)}<button class="icon-button inspector-close" data-toggle-details aria-label="${t("收起说明", "Close details")}" title="${t("收起说明", "Close details")}">${icon("x")}</button></div><h2>${esc(l(r.name))}</h2><p>${esc(l(r.description))}</p></div>`;
+    const head = `<div class="inspector-head"><div class="detail-eyebrow"><span>${labelType(r)}${r.motion ? " · " + t("动效", "Motion") : ""}</span>${saveButton(r)}<button class="icon-button inspector-close" data-toggle-details aria-label="${t("收起说明", "Close details")}" title="${t("收起说明", "Close details")}">${icon("x")}</button></div><h2>${esc(l(r.name))}</h2><p>${esc(r.description ? l(r.description) : t("正在读取说明…", "Loading description…"))}</p></div>`;
     const promptExpanded = maybe(".prompt-disclosure")?.hasAttribute("open");
     const prompt = `<section class="detail-section"><div class="section-heading"><h3>${t("当前提示词", "Current prompt")}</h3></div><select data-shell-control id="prompt-scope" aria-label="${t("提示词层级", "Prompt scope")}"><option value="current">${t("当前资源", "Current resource")}</option><option value="style">${t("只复用视觉风格", "Visual style only")}</option></select><details class="prompt-disclosure" ${promptExpanded ? "open" : ""}><summary>${t("阅读提示词全文", "Read the full prompt")}</summary><pre class="inline-prompt full-prompt prompt-text">${esc(promptText(r))}</pre></details><button class="button primary" data-copy-prompt>${icon("copy")}${t("复制提示词", "Copy prompt")}</button></section>`;
     replaceShellHTML(

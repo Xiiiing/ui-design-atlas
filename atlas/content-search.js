@@ -10,7 +10,7 @@ export const contentEntries = [
     key: `${r.type}:${r.id}`,
     view: r.type,
     name: r.name,
-    description: r.description,
+    get description() { return r.description; },
     item: r,
   })),
   ...guidance.map((g) => ({
