@@ -1,3 +1,4 @@
+import { batches } from "./resource-batches.mjs";
 import { test, expect } from "@playwright/test";
 import { findResource, isListed, resources } from "../catalog.js";
 import { experienceMode } from "../presentation.js";
@@ -107,9 +108,8 @@ test("Tall demos use a compact overview and remain fully usable in the responsiv
 });
 
 const inline = resources.filter((r) => experienceMode(r) === "inline");
-for (let start = 0; start < inline.length; start += 50) {
-  const batch = inline.slice(start, start + 50);
-  test(`Inline resources retain their content and controls within phone squares (${start + 1}–${start + batch.length})`, async ({
+for (const { batch, range } of batches(inline, 25)) {
+  test(`Inline resources retain their content and controls within phone squares (${range})`, async ({
     page,
   }) => {
     test.setTimeout(90000);

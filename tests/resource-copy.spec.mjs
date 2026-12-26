@@ -1,11 +1,11 @@
+import { batches } from "./resource-batches.mjs";
 import { copyCardPrompt } from "./navigation.mjs";
 import { test, expect } from "@playwright/test";
 import resources from "../content/resources.json" with { type: "json" };
 
 for (const lang of ["zh-CN", "en"]) {
-  for (let start = 0; start < resources.length; start += 100) {
-    const batch = resources.slice(start, start + 100);
-    test(`All resource descriptions and copied prompts use canonical ${lang} content (${start + 1}–${start + batch.length})`, async ({
+  for (const { batch, range } of batches(resources, 100)) {
+    test(`All resource descriptions and copied prompts use canonical ${lang} content (${range})`, async ({
       page,
       context,
       request,

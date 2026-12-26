@@ -1,3 +1,4 @@
+import { batches } from "./resource-batches.mjs";
 import { test, expect } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
@@ -21,9 +22,8 @@ for (const [lang, theme, width, height] of [
   ["en", "light", 720, 520],
   ["zh-CN", "dark", 320, 380],
 ]) {
-  for (let start = 0; start < gallery.length; start += 40) {
-    const batch = gallery.slice(start, start + 40);
-    test(`React examples mount locally and fit the ${theme} viewport (${start + 1}–${start + batch.length})`, async ({
+  for (const { batch, range } of batches(gallery, 40)) {
+    test(`React examples mount locally and fit the ${theme} viewport (${range})`, async ({
       page,
       baseURL,
     }) => {

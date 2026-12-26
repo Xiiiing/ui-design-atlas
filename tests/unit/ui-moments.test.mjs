@@ -151,3 +151,31 @@ test("The icon and avatar index separates symbols from action buttons and retain
       "buttons",
     );
 });
+
+test("Every UI Moments and React selection remains discoverable by name with combined filters", () => {
+  const selected = [
+    ...collectionResources("react-essentials"),
+    ...resources.filter((item) => item.libraryIds.includes("ui-moments")),
+  ];
+  assert.equal(new Set(selected.map((item) => item.id)).size, 345);
+  for (const item of selected) {
+    for (const library of item.libraryIds) {
+      for (const q of [item.name["zh-CN"], item.name.en]) {
+        const params = new URLSearchParams({
+          q,
+          library,
+          kind: componentKind(item),
+          purpose: componentPurpose(item),
+          motion: item.motion ? "yes" : "no",
+        });
+        const hits = filterResources(
+          resources,
+          { view: "library", params },
+          new Set(),
+        );
+        // Names such as "Switch" also open an entire control type.
+        assert.ok(hits.includes(item), item.id + " / " + library + " / " + q);
+      }
+    }
+  }
+});
