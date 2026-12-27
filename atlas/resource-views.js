@@ -41,12 +41,71 @@ const packs = import.meta.env.ATLAS_COVER_PACKS;
 // Narrow screens and filtered galleries normally have no group to wait for.
 export let coverPackReady = Promise.resolve();
 
+/** @param {string} url @param {HTMLImageElement[]} group @param {import("./types").Theme} theme */
+async function loadCoverPack(url, group, theme) {
+  const request = new AbortController();
+  const startTimer = () => setTimeout(() => request.abort(), 4000);
+  const current = () => document.documentElement.dataset.theme === theme;
+  let timeout = startTimer();
+  let next = 0;
+  /** @param {unknown} data */
+  function show(data) {
+    if (typeof data !== "string" || !data) return false;
+    const image = group[next++];
+    if (current() && image.isConnected)
+      image.src = "data:image/webp;base64," + data;
+    return true;
+  }
+  try {
+    const response = await fetch(url, { priority: "low", signal: request.signal });
+    if (!response.ok || !response.body) return;
+    // Keep a native JSON consumer for the final batch. A stream reader alone
+    // can report a cancelled transfer in Chromium even after reading all bytes.
+    const complete = response.clone().json().catch(() => null);
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let pending = "";
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      // A progressing download can take longer than the idle timeout.
+      clearTimeout(timeout);
+      timeout = startTimer();
+      pending += decoder.decode(value);
+      if (pending.endsWith("]")) continue;
+      // writePacks emits only base64 strings, which cannot contain commas.
+      const parts = pending.split(",");
+      pending = parts.pop() || "";
+      for (const part of parts) {
+        if (next >= group.length - 1 || (next === 0 && part[0] !== "[")) return;
+        if (!show(JSON.parse(next ? part : part.slice(1)))) return;
+      }
+    }
+    const data = await complete;
+    if (Array.isArray(data) && data.length === group.length) {
+      for (const item of data.slice(next)) {
+        if (!show(item)) break;
+      }
+    }
+  } catch {
+    // Network errors, idle timeouts and invalid JSON share the same fallback.
+  } finally {
+    clearTimeout(timeout);
+    if (next < group.length) request.abort();
+    if (current()) {
+      for (const image of group.slice(next)) {
+        if (image.isConnected) loadCover(image, theme);
+      }
+    }
+  }
+}
+
 /** @param {HTMLImageElement[]} images @param {import("./types").Theme} theme */
 export function loadCovers(images, theme) {
   const group = packs?.members.map((cover) =>
     images.find((img) => img.dataset.coverVersion && img.dataset.cover === cover),
   );
-  if (!packs || !group || group.includes(undefined)) {
+  if (!packs || !group?.every((img) => img !== undefined)) {
     for (const img of images) loadCover(img, theme);
     return;
   }
@@ -54,19 +113,7 @@ export function loadCovers(images, theme) {
     if (group.includes(img)) img.removeAttribute("data-deferred");
     else loadCover(img, theme);
   }
-  // A filter, navigation or appearance change may finish before the response.
-  coverPackReady = fetch(packs[theme], { priority: "low", signal: AbortSignal.timeout(8000) })
-    .then((response) => response.ok ? response.json() : null)
-    .catch(() => null)
-    .then((data) => {
-      if (document.documentElement.dataset.theme !== theme) return;
-      group.forEach((img, index) => {
-        if (!img?.isConnected) return;
-        if (Array.isArray(data) && typeof data[index] === "string")
-          img.src = "data:image/webp;base64," + data[index];
-        else loadCover(img, theme);
-      });
-    });
+  coverPackReady = loadCoverPack(packs[theme], group, theme);
 }
 
 /** @param {HTMLElement} container */
