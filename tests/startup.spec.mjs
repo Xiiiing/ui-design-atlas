@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
+import { createServer } from "node:http";
 import { expect, test } from "@playwright/test";
 import { findResource, listedResources } from "../catalog.js";
 import { cardCoverURL } from "../preview-covers.js";
@@ -430,6 +431,91 @@ test("A wide gallery only combines needed images, after the two critical preload
   expect(preview).toBeGreaterThan(0);
   expect(controls).toBeGreaterThan(preview);
   expect(files.some((path) => path.endsWith("/logo-reverse.svg"))).toBe(false);
+});
+
+test("A slow cover pack paints in order and a stall retries only missing images", async ({
+  page,
+  request,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  const { packs, files } = await (await request.get("cover-budget.json")).json();
+  const values = await (await request.get(packs.light.file)).json();
+  const downloads = requests(page);
+  // Control delivery over a real socket so the browser reads an open response.
+  const connection = Promise.withResolvers();
+  const server = createServer((_, response) => {
+    response.writeHead(200, {
+      "Content-Type": "application/json",
+      "Access-Control-Allow-Origin": "*",
+    });
+    response.write("[");
+    connection.resolve(response);
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  try {
+    const url = `http://127.0.0.1:${server.address().port}/pack`;
+    await page.route("**/assets/previews/cards-*.json", (route) =>
+      route.fulfill({ status: 302, headers: { Location: url } }),
+    );
+    await page.clock.install();
+    await page.goto("#library?lang=en", { waitUntil: "commit" });
+    const response = await connection.promise;
+    const completed = page.locator(
+      '.component-cover img[src^="data:image/webp"]',
+    );
+    for (const [i, value] of values.slice(0, -1).entries()) {
+      response.write(JSON.stringify(value) + ",");
+      await expect(completed).toHaveCount(i + 1);
+      const image = page.locator(`img[data-cover="${packs.members[i]}"]`);
+      await image.evaluate((img) => img.decode());
+      expect(await image.getAttribute("src")).toBe(
+        "data:image/webp;base64," + value,
+      );
+      await page.clock.fastForward(2200);
+    }
+    // More than eight seconds total, but the last chunk is still recent.
+    const paths = packs.members.map((cover) =>
+      cardCoverURL(cover, "light", files[cover].version).slice(1),
+    );
+    const retries = () =>
+      downloads.flatMap((file) => paths.filter((path) => file.endsWith(path)));
+    expect(retries()).toEqual([]);
+    await page.clock.fastForward(4000);
+    await expect.poll(retries).toEqual([paths.at(-1)]);
+    await page.locator(".component-cover img[src]").evaluateAll((images) =>
+      Promise.all(images.map((img) => img.decode())),
+    );
+    await expect(completed).toHaveCount(values.length - 1);
+  } finally {
+    server.closeAllConnections();
+    server.close();
+  }
+});
+
+test("A truncated cover pack keeps its first image and discards the partial one", async ({
+  page,
+  request,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  const { packs } = await (await request.get("cover-budget.json")).json();
+  const body = await (await request.get(packs.light.file)).text();
+  await page.route("**/assets/previews/cards-*.json", (route) =>
+    route.fulfill({
+      contentType: "application/json",
+      body: body.slice(0, body.indexOf(",") + 50),
+    }),
+  );
+  await page.goto("#library?lang=zh-CN");
+  for (const [index, cover] of packs.members.entries()) {
+    const image = page.locator(`img[data-cover="${cover}"]`);
+    await expect(image).toHaveAttribute(
+      "src",
+      index ? /\.webp$/ : /^data:image\/webp/,
+    );
+    await image.evaluate((img) => img.decode());
+  }
 });
 
 test("Failed groups fall back to individual files, then PNGs without retry loops", async ({

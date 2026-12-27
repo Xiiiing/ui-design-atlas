@@ -147,7 +147,7 @@ Morrow、Bloom、Orbit 和 Forma 四套模板及派生资源已移除。旧的�
 
 构建按 Vite 静态依赖图计算脚本体积。主脚本 gzip 上限为 40,000 字节。主脚本与目录摘要合计未压缩时上限为 200,000 字节，gzip 上限为 65,000 字节，加上增强控件的 gzip 总上限为 170,000 字节。各入口的预加载清单和体积明细见 `dist/script-budget.json`。详见[启动流程](docs/architecture.md#页面启动与预览)和[早期加载对照记录](docs/ui/startup-performance.md)。
 
-组件卡片使用构建时生成的无损 WebP。首两张封面优先加载，其余封面按可见范围请求。宽屏同时需要多张大图时，浏览器可以向同一站点的 CDN 请求一个合并文件。原始 PNG 保留在原地址。体积清单见 `dist/cover-budget.json`，缓存策略、失败回退和实测方法见[组件封面分发](docs/ui/cover-delivery.md)。
+组件卡片使用构建时生成的无损 WebP。首两张封面优先加载，其余封面按可见范围请求。宽屏同时需要多张大图时，浏览器可以向同一站点的 CDN 请求一个合并文件。每收到一张完整图片就显示，传输中断时只补取剩余图片。原始 PNG 保留在原地址。体积清单见 `dist/cover-budget.json`，缓存策略、失败回退和实测方法见[组件封面分发](docs/ui/cover-delivery.md)。
 
 ### 详情预览适配
 
