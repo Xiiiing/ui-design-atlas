@@ -5,7 +5,7 @@ import { mkdir, cp, rm, readFile, writeFile } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { catalogBrowserPlugin } from "./catalog-data.mjs";
+import { catalogBrowserPlugin, compactCatalog, readCatalogSnapshot } from "./catalog-data.mjs";
 import { generateDelivery } from "./delivery.mjs";
 import { buildMoments } from "./ui-moments.mjs";
 import { bundleDirectPreviews } from "./preview-bundle.mjs";
@@ -67,6 +67,7 @@ await cp(path.join(root, "assets"), path.join(out, "assets"), {
 const { versions: coverVersions, packs } = process.argv.includes("--capture-previews")
   ? { versions: new Map(), packs: null }
   : await buildCardCovers(root, out, listedResources);
+const packed = compactCatalog(await readCatalogSnapshot(root), coverVersions);
 const bundle = await build({
   root,
   configFile: false,
@@ -79,7 +80,7 @@ const bundle = await build({
       members: packs.members,
     }),
   },
-  plugins: [catalogBrowserPlugin(root, { compact: true, coverVersions })],
+  plugins: [catalogBrowserPlugin(root, packed)],
   build: {
     outDir: out,
     emptyOutDir: false,
@@ -103,8 +104,13 @@ const bundle = await build({
         market: path.join(root, "market.css"),
       },
       output: {
-        entryFileNames: "[name].js",
-        chunkFileNames: "atlas-[name]-[hash].js",
+        // The asynchronous catalog fallback can make Rolldown emit an empty
+        // entry that only imports the app. Point HTML and lazy modules at
+        // the code itself so that wrapper never costs a network round trip.
+        entryFileNames: (chunk) =>
+          chunk.name === "atlas-shell" && !chunk.moduleIds.length ? "atlas-entry.js" : "[name].js",
+        chunkFileNames: (chunk) =>
+          chunk.name === "atlas-shell" ? "atlas-shell.js" : "atlas-[name]-[hash].js",
         assetFileNames: (asset) =>
           asset.names[0]?.endsWith(".css")
             ? "[name].css"
@@ -123,7 +129,7 @@ const bundle = await build({
     },
   },
 });
-const { routes } = await scriptBudget(bundle.output, root, out);
+const { routes } = await scriptBudget(bundle.output, root, out, packed.json);
 const leading = featuredComponents
   .map((id) => findResource(id, "component"))
   .filter((resource) => resource && isListed(resource))
@@ -149,11 +155,16 @@ const preview = trial && {
   ),
 };
 const index = await readFile(path.join(root, "index.html"), "utf8");
+await writeFile(path.join(out, packed.id + ".json"), packed.json);
 await writeFile(
   path.join(out, "index.html"),
-  index.replace("/* atlas-route-hints */ null", () =>
-    JSON.stringify({ routes, covers, preview }).replaceAll("<", "\\u003c"),
-  ),
+  index
+    .replace("/* atlas-route-hints */ null", () =>
+      JSON.stringify({ routes, covers, preview }).replaceAll("<", "\\u003c"),
+    )
+    .replace("<!-- atlas-catalog -->", () =>
+      `<script type="application/json" id="${packed.id}">${packed.json}</script>`,
+    ),
 );
 await cp(path.join(root, "vendor"), path.join(out, "vendor"), {
   recursive: true,

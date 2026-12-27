@@ -103,7 +103,7 @@ test("Startup budget measures every main-document script and records iframe scri
   const main = records.filter((r) => r.main),
     iframe = records.filter((r) => !r.main);
   expect(main.some((r) => /source-code|components-/.test(r.url))).toBe(false);
-  const { startup, controls, startupBytes, startupGzip, totalGzip } = await (
+  const { startup, controls, startupBytes, startupGzip, totalGzip, inlineCatalog } = await (
     await page.request.get("script-budget.json")
   ).json();
   await expect(page.locator('link[rel="modulepreload"]')).toHaveCount(0);
@@ -115,18 +115,31 @@ test("Startup budget measures every main-document script and records iframe scri
       { url, main: true, bytes, gzip },
     ]);
   }
+  const html = await (await page.request.get("index.html")).text();
+  const styles = await (await page.request.get("market.css")).body();
+  const data = html.match(/<script type="application\/json" id="atlas-catalog-[\w-]+">(.*?)<\/script>/s)?.[1];
+  expect(data).toBeTruthy();
+  expect(inlineCatalog).toEqual({
+    bytes: Buffer.byteLength(data),
+    gzip: gzipSync(data).length,
+  });
+  const criticalGzip = gzipSync(html).length + gzipSync(styles).length + startupGzip;
+  expect(criticalGzip).toBeLessThanOrEqual(85_000);
   expect(startupBytes).toBe(startup[0].bytes);
-  expect(startupBytes).toBeLessThanOrEqual(200_000);
+  expect(startupBytes + inlineCatalog.bytes).toBeLessThanOrEqual(200_000);
   expect(startupGzip).toBe(startup[0].gzip);
-  expect(startupGzip).toBeLessThanOrEqual(65_000);
+  expect(startupGzip).toBeLessThanOrEqual(40_000);
+  expect(startupGzip + inlineCatalog.gzip).toBeLessThanOrEqual(65_000);
   expect(main.reduce((sum, r) => sum + r.gzip, 0)).toBe(totalGzip);
-  expect(totalGzip).toBeLessThanOrEqual(170_000);
+  expect(totalGzip + inlineCatalog.gzip).toBeLessThanOrEqual(170_000);
   await info.attach("network-budget.json", {
     body: JSON.stringify(
       {
         startupBytes,
         startupGzip,
         totalGzip,
+        inlineCatalog,
+        criticalGzip,
         main,
         iframe,
         iframeGzip: iframe.reduce((sum, r) => sum + r.gzip, 0),

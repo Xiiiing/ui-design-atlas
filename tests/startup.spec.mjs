@@ -1,9 +1,10 @@
 import { readFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { expect, test } from "@playwright/test";
-import { findResource } from "../catalog.js";
+import { findResource, listedResources } from "../catalog.js";
 import { cardCoverURL } from "../preview-covers.js";
 import {
+  designScope,
   featuredComponents,
   directExamples,
   eagerCoverCount,
@@ -70,6 +71,7 @@ test("Direct library links start the correct posters without waiting for JS", as
   ).json();
   const files = requests(page);
   const resume = await hold(page, "**/atlas-shell.js");
+  const releaseCovers = await hold(page, "**/assets/previews/*.webp");
   const hint = page.locator('link[rel="prefetch"][as="document"]');
   const posters = () =>
     files.filter((file) => file.includes("/assets/previews/")).sort();
@@ -85,8 +87,12 @@ test("Direct library links start the correct posters without waiting for JS", as
     });
     await expect.poll(posters).toEqual(expected.sort());
     await expect(page.locator('link[rel="modulepreload"]')).toHaveCount(0);
+    await expect(page.locator('script[type="application/json"][id^="atlas-catalog-"]')).toHaveCount(1);
+    await expect(hint).toHaveCount(0);
+    releaseCovers();
     await expect(hint).toHaveAttribute("href", /bloom-toggle\/index.html\?lang=zh-CN&theme=dark&/);
   } finally {
+    releaseCovers();
     resume();
   }
   await expect(page.locator(".component-row")).toHaveCount(12);
@@ -109,6 +115,8 @@ test("Direct library links start the correct posters without waiting for JS", as
   expect(new Set(fonts).size).toBe(1);
   expect(fonts[0]).toMatch(/Geist-latin-wght\.woff2$/);
   expect(files.some((file) => file.includes("/details/"))).toBe(false);
+  expect(files.some((file) => /\/atlas-catalog-[\w-]+\.json$/.test(file))).toBe(false);
+  expect(files.some((file) => file.endsWith("/atlas-entry.js"))).toBe(false);
   await expect(page.locator(".component-trial iframe")).toHaveCount(1);
   const prefetched = await hint.evaluate((link) => link.href);
   await expect(page.locator(".component-trial iframe")).toHaveAttribute("src", prefetched);
@@ -128,9 +136,14 @@ test("Direct library links start the correct posters without waiting for JS", as
 test("The trial hint respects saved language, screen height and data saver", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("atlas-language", "en"));
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("#library");
+  const resume = await hold(page, "**/atlas-shell.js");
   const hint = page.locator('link[rel="prefetch"][as="document"]');
-  await expect(hint).toHaveAttribute("href", /bloom-toggle\/index.html\?lang=en&/);
+  try {
+    await page.goto("#library", { waitUntil: "commit" });
+    await expect(hint).toHaveAttribute("href", /bloom-toggle\/index.html\?lang=en&/);
+  } finally {
+    resume();
+  }
   await expect(page.locator(".component-trial iframe").first()).toHaveAttribute(
     "src", await hint.evaluate((link) => link.href),
   );
@@ -144,6 +157,68 @@ test("The trial hint respects saved language, screen height and data saver", asy
   await page.reload();
   await expect(hint).toHaveCount(0);
   await expect(page.locator(".component-trial [data-state=ready] iframe").first()).toBeVisible();
+});
+
+test("A late cover cannot block the list or re-fetch a working preview", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const release = await hold(page, "**/assets/previews/*.webp");
+  const hint = page.locator('link[rel="prefetch"]');
+  const toggle = page.frameLocator("#component-try-ui-moments-bloom-toggle iframe").getByRole("switch");
+  try {
+    await page.goto("#library?lang=en", { waitUntil: "commit" });
+    await expect(page.locator(".component-row")).toHaveCount(12);
+    await expect(toggle).toBeChecked();
+    await toggle.press("Space");
+    await expect(toggle).not.toBeChecked();
+    await expect(hint).toHaveCount(0);
+  } finally {
+    release();
+  }
+  await page.waitForLoadState("load");
+  await page.locator(".component-cover img").first().evaluate(img => img.decode());
+  await expect(hint).toHaveCount(0);
+  await expect(toggle).not.toBeChecked();
+});
+
+test("Navigating away while posters load discards the pending hint", async ({ page }) => {
+  const script = await hold(page, "**/atlas-shell.js");
+  const covers = await hold(page, "**/assets/previews/*.webp");
+  try {
+    await page.goto("#library?lang=zh-CN", { waitUntil: "commit" });
+    await expect(page.locator('link[rel="preload"][as="image"]')).toHaveCount(2);
+    await page.evaluate(() => history.replaceState(null, "", "#library?lang=en&library=galaxy"));
+  } finally {
+    script();
+    covers();
+  }
+  await page.waitForLoadState("load");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator('link[rel="prefetch"]')).toHaveCount(0);
+  await expect(page.locator(".component-row").first()).toBeVisible();
+});
+
+test("An older document gets only the matching catalog for the running module", async ({ page }) => {
+  const files = requests(page);
+  let expected;
+  await page.route("**/ui-design-atlas/", async route => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(
+      /<script type="application\/json" id="(atlas-catalog-[\w-]+)">.*?<\/script>/s,
+      (_, id) => {
+        expected = id + ".json";
+        return '<script type="application/json" id="atlas-catalog-stale">{}</script>';
+      },
+    );
+    await route.fulfill({ response, body });
+  });
+  await page.goto("#library?lang=zh-CN");
+  expect(expected).toBeTruthy();
+  const count = listedResources.filter((resource) => !designScope(resource)).length;
+  await expect(page.locator(".component-results-count")).toHaveText(`${count} 个组件`);
+  await expect(page.locator(".component-row")).toHaveCount(12);
+  await expect(page.frameLocator("#component-try-ui-moments-bloom-toggle iframe").getByRole("switch")).toBeChecked();
+  expect(files.filter(file => file.endsWith(".json"))).toContain(new URL(expected, page.url()).pathname);
+  expect(files.filter(file => file.includes("/atlas-catalog-"))).toHaveLength(1);
 });
 
 test("Home to library works before controls upgrade and preserves active fields and trials", async ({

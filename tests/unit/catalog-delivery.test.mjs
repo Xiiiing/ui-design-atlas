@@ -9,6 +9,7 @@ import {
   summaryOf,
   catalogSummaries,
   catalogBrowserPlugin,
+  compactCatalog,
 } from "../../scripts/catalog-data.mjs";
 import sources from "../../content/sources.json" with { type: "json" };
 import libraries from "../../content/libraries.json" with { type: "json" };
@@ -26,23 +27,58 @@ test("Deferred captions and search fields restore every bilingual summary withou
     assert.deepEqual({ ...summary, description, ...search[summary.id] }, summaryOf(rows[position]));
   }
 });
+const snapshot = { records: rows, sources, libraries, discovery };
+const moduleURL = (source) =>
+  "data:text/javascript;base64," + Buffer.from(source).toString("base64");
+async function browserCatalog(plugin, packed) {
+  const source = await plugin.load(plugin.resolveId("/content/resources.json"));
+  const recordURL = moduleURL(`
+    const document = {
+      getElementById(id) {
+        if (id !== "${packed.id}") throw Error("Incorrect catalog key");
+        return { textContent: ${JSON.stringify(packed.json)}, remove() {} };
+      }
+    };
+    ${source}
+  `);
+  const { default: records } = await import(recordURL);
+  const result = { records };
+  for (const key of ["discovery", "libraries", "sources"]) {
+    const registry = await plugin.load(`/content/${key}.json?registry`);
+    result[key] = (await import(
+      moduleURL(registry.replace("/content/resources.json", recordURL))
+    )).default;
+  }
+  return result;
+}
 test("Compact browser columns preserve every preview URL, cover version and collection order", async () => {
   const versions = new Map([[rows[0].cover, "test-version"]]);
-  const plugin = catalogBrowserPlugin(root, { compact: true, coverVersions: versions });
-  const moduleURL = (source) =>
-    "data:text/javascript;base64," + Buffer.from(source).toString("base64");
-  const recordURL = moduleURL(await plugin.load(plugin.resolveId("/content/resources.json")));
-  const { default: compact } = await import(recordURL);
+  const packed = compactCatalog(snapshot, versions);
+  const plugin = catalogBrowserPlugin(root, packed);
+  const compact = await browserCatalog(plugin, packed);
   const { rows: expected } = catalogSummaries(rows);
   for (const row of expected)
     if (versions.has(row.cover)) row.coverVersion = versions.get(row.cover);
-  assert.deepEqual(compact, expected);
-  const registry = await plugin.load("/content/discovery.json?registry");
-  const { default: editorial } = await import(
-    moduleURL(registry.replace("/content/resources.json", recordURL))
-  );
+  assert.deepEqual(compact.records, expected);
+  for (const key of ["discovery", "libraries", "sources"]) {
+    const registry = await catalogBrowserPlugin(root).load(`/content/${key}.json?registry`);
+    assert.deepEqual(compact[key], (await import(moduleURL(registry))).default);
+  }
+});
+test("A cached module reads reordered columns and registries from the same document", async () => {
+  const plugin = catalogBrowserPlugin(root, compactCatalog(snapshot));
+  const next = structuredClone(snapshot);
+  next.records.reverse();
+  const title = '</ScRiPt><!--<script>中文 & " $&';
+  next.records[0].name.en = title;
+  next.libraries["ui-moments"].name = "Renamed";
+  const packed = compactCatalog(next);
+  assert.equal(packed.json.includes("<"), false);
+  const restored = await browserCatalog(plugin, packed);
+  assert.equal(restored.records[0].name.en, title);
+  assert.equal(restored.libraries["ui-moments"].name, "Renamed");
   assert.deepEqual(
-    editorial.collections.map((c) => c.resources),
+    restored.discovery.collections.map((c) => c.resources),
     discovery.collections.map((c) => c.resources),
   );
 });

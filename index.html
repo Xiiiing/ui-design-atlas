@@ -2,6 +2,7 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
+    <script type="module" src="./atlas-shell.js" fetchpriority="high"></script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
@@ -25,7 +26,8 @@
         // The static host cannot see the hash. Start only the initial view's requests.
         const hints = /* atlas-route-hints */ null;
         if (!hints) return;
-        const [path, query] = location.hash.slice(1).split("?");
+        const initialHash = location.hash;
+        const [path, query] = initialHash.slice(1).split("?");
         const page = path.split("/")[0] || "home";
         const route = hints.routes.find(({ views }) => views.includes(page));
         for (const file of route?.styles || []) {
@@ -45,6 +47,7 @@
         const params = new URLSearchParams(query);
         if ([...params.keys()].some((key) => key !== "lang" && key !== "library")) return;
         const library = params.get("library");
+        const posters = [];
         for (const cover of hints.covers) {
           if (library && !cover.libraryIds.includes(library)) continue;
           const link = document.createElement("link");
@@ -52,6 +55,7 @@
           link.as = "image";
           link.href = cover[theme];
           link.fetchPriority = "high";
+          posters.push(link);
           document.head.append(link);
         }
         const preview = hints.preview;
@@ -68,11 +72,19 @@
             if (localStorage.getItem("atlas-language") === "en") lang = "en";
           } catch {}
         }
-        const link = document.createElement("link");
-        link.rel = "prefetch";
-        link.as = "document";
-        link.href = preview.urls[lang][theme];
-        document.head.append(link);
+        // Leave the first requests to the shell, styles and posters. Once
+        // either poster arrives, warm the frame only if the app still needs it.
+        function warmPreview() {
+          for (const poster of posters) poster.removeEventListener("load", warmPreview);
+          if (location.hash !== initialHash || document.getElementById("main")?.firstElementChild ||
+              document.documentElement.dataset.theme !== theme) return;
+          const link = document.createElement("link");
+          link.rel = "prefetch";
+          link.as = "document";
+          link.href = preview.urls[lang][theme];
+          document.head.append(link);
+        }
+        for (const poster of posters) poster.addEventListener("load", warmPreview);
       })();
     </script>
     <title>UI Design Atlas</title>
@@ -139,6 +151,6 @@
         UI Design Atlas <span>↵ Open · Esc Close</span>
       </div>
     </dialog>
-    <script type="module" src="./atlas-shell.js" fetchpriority="high"></script>
+    <!-- atlas-catalog -->
   </body>
 </html>
