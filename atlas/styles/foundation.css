@@ -15,34 +15,6 @@
     U+8d44, U+8f93, U+9009, U+90fd, U+9274, U+96c6, U+9700, U+9762, U+9875, U+9879,
     U+9988, U+ff0c;
 }
-@font-face {
-  font-family: Geist;
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("../../assets/fonts/geist-400.woff2") format("woff2");
-}
-@font-face {
-  font-family: Geist;
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../../assets/fonts/geist-500.woff2") format("woff2");
-}
-@font-face {
-  font-family: Geist;
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("../../assets/fonts/geist-600.woff2") format("woff2");
-}
-@font-face {
-  font-family: Geist;
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../../assets/fonts/geist-700.woff2") format("woff2");
-}
 /* Shared Atlas typography, surfaces and control foundations. */
 * {
   box-sizing: border-box;
@@ -757,6 +729,7 @@ kbd {
   min-height: 36px;
 }
 /* Accessible form controls, intentionally independent from archived UI libraries. */
+:where(select[data-shell-control]:not(.atlas-select-native)),
 .atlas-select-trigger {
   display: inline-flex;
   width: 100%;
@@ -896,8 +869,12 @@ dialog::backdrop {
   line-height: 18px;
   color: var(--muted-text);
 }
-.viewer-leading > [data-shell-mounted="select"] {
+.viewer-leading > :is([data-shell-mounted="select"], select[data-shell-control]) {
   max-width: 170px;
+}
+.viewer-leading > select[data-shell-control] {
+  field-sizing: content;
+  width: auto;
 }
 .viewer-tools {
   display: flex;
@@ -1512,6 +1489,7 @@ dialog {
   .button,
   .icon-button,
   .atlas-menu-trigger,
+  :where(select[data-shell-control]:not(.atlas-select-native)),
   .atlas-select-trigger {
     min-height: 44px;
   }
@@ -1611,7 +1589,7 @@ dialog {
     border-left: 0;
     border-top: 1px solid var(--line);
   }
-  .viewer-leading > [data-shell-mounted="select"] {
+  .viewer-leading > :is([data-shell-mounted="select"], select[data-shell-control]) {
     max-width: 160px;
   }
   .viewer-tools .icon-button {
@@ -1653,7 +1631,7 @@ dialog {
   .viewer-tools > .icon-button[data-preview-theme] {
     margin-left: auto;
   }
-  .viewer-leading > [data-shell-mounted="select"] {
+  .viewer-leading > :is([data-shell-mounted="select"], select[data-shell-control]) {
     margin-left: auto;
   }
   .market-preview-bottom {
@@ -1973,7 +1951,7 @@ dialog {
   .preview-toolbar {
     gap: 8px;
   }
-  .viewer-leading > [data-shell-mounted="select"] {
+  .viewer-leading > :is([data-shell-mounted="select"], select[data-shell-control]) {
     margin-left: 0;
   }
   .is-viewer .market-detail-layout {
@@ -1995,7 +1973,7 @@ dialog {
   .viewer-leading:has(#preview-page) .viewer-title {
     display: none;
   }
-  .viewer-leading > [data-shell-mounted="select"] {
+  .viewer-leading > :is([data-shell-mounted="select"], select[data-shell-control]) {
     max-width: 150px;
   }
   .viewer-tools {
@@ -2293,6 +2271,7 @@ dialog {
   min-height: 54px;
 }
 .full-viewer .viewer-tools > [data-shell-mounted="appearance"],
+.full-viewer .viewer-tools > select[data-locale],
 .full-viewer .viewer-tools > [data-shell-mounted="select"],
 .full-viewer .viewer-tools > [data-close-viewer],
 .full-viewer .viewer-leading > [data-close-viewer] {

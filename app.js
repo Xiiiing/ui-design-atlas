@@ -1,5 +1,6 @@
 // @ts-check
 import { element, maybe, all } from "./atlas/dom.js";
+import { cycleAppearance } from "./atlas/appearance.js";
 import {
   isComposing,
   beginComposition,
@@ -18,7 +19,7 @@ import {
   scrollBrowseTo,
   fieldValue,
   setFieldValue,
-} from "./shell/controls.tsx";
+} from "./shell/host.ts";
 import { parse, parseHash } from "./atlas/navigation.js";
 import {
   findResource,
@@ -196,7 +197,7 @@ function render() {
   main.classList.remove("has-guidance");
   listInput.cancel();
   stopAllLive();
-  stopMotionPreviews();
+  stopBrowsePreviews();
   clearTimeout(appState.previewLoadTimer);
   appState.previewResizeObserver?.disconnect();
   appState.renderedNavigation = location.href + JSON.stringify(history.state);
@@ -244,6 +245,9 @@ function render() {
         document.body.classList.add("is-gallery-experience");
       if (routeTheme !== "light" && routeTheme !== "dark")
         appState.theme = shellTheme();
+      // Reserve the compact toolbar while the viewer module is in flight.
+      document.body.classList.add("is-experience");
+      element("#footer").hidden = true;
       showViewer(r);
       return;
     }
@@ -365,7 +369,7 @@ const {
   tagURL,
   tagLinks,
   card,
-} = createResourceViews({ appState, t, href, syncNavigation, l, shellTheme });
+} = createResourceViews({ appState, t, href, l, shellTheme });
 
 /** @type {Promise<ReturnType<typeof import("./atlas/source-code.js").createSourceCode>>|undefined} */
 let sourceController;
@@ -445,7 +449,7 @@ const {
   render,
 });
 
-const { listing, filtered, updateResults, restoreFilters, pickExample, stopMotionPreviews } =
+const { listing, filtered, updateResults, restoreFilters, pickExample, stopBrowsePreviews } =
   createBrowse({
     appState,
     t,
@@ -545,8 +549,13 @@ document.addEventListener("submit", (e) => {
   listInput.cancel();
   updateResults(true);
 });
+const nativeMenus = "details[open]:is([data-shell-navigation], [data-shell-card-menu])";
 document.addEventListener("click", async (e) => {
   if (!(e.target instanceof Element)) return;
+  for (const menu of all(nativeMenus)) {
+    if (menu.querySelector("summary")?.contains(e.target)) continue;
+    if (menu instanceof HTMLDetailsElement) menu.open = false;
+  }
   if (e.target.closest("a, [data-open], [data-related]")) {
     listInput.flush();
     guidanceUI?.flush();
@@ -554,6 +563,7 @@ document.addEventListener("click", async (e) => {
   if (handleNavigationClick(e)) return;
   const b = e.target.closest("button");
   if (!b) return;
+  if (b.matches(".appearance-trigger")) return cycleAppearance();
   if (b.hasAttribute("data-component-pick")) {
     listInput.flush();
     pickExample(b);
@@ -811,6 +821,14 @@ window.addEventListener("message", (e) => {
 document.addEventListener("keydown", (e) => {
   if (!(e.target instanceof HTMLElement)) return;
   if (isComposing(e)) return;
+  if (e.key === "Escape") {
+    const menu = e.target.closest(nativeMenus);
+    if (menu instanceof HTMLDetailsElement) {
+      menu.open = false;
+      menu.querySelector("summary")?.focus({ preventScroll: true });
+      return;
+    }
+  }
   handleSearchKeys(e);
   if (
     e.key === "Escape" &&
@@ -891,6 +909,14 @@ document.addEventListener(
 );
 appState.previewResizeObserver = new ResizeObserver(scalePreview);
 render();
+// Read the initial scroll position after the whole view has been built.
+requestAnimationFrame(syncNavigation);
+
+// Native links, fields and menus work immediately. Enhance them independently
+// of the first view, including when it is still waiting on a route module.
+void import("./shell/controls.tsx").catch((error) => {
+  console.warn("Atlas is using native controls.", error);
+});
 
 window.addEventListener("atlas:shell-theme", () => {
   liveCards.configure();

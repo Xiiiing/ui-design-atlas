@@ -1,13 +1,14 @@
 // @ts-check
+import { appearance } from "./appearance.js";
 import { element, maybe, all } from "./dom.js";
 import { icon } from "../icons.js";
-import { replaceShellHTML } from "../shell/controls.tsx";
+import { replaceShellHTML } from "../shell/host.ts";
 import { escapeHTML as esc } from "./html.js";
 import { designScope, isGallery } from "./library-classification.js";
 import { parseHash } from "./navigation.js";
 import { resourceTags, interactions, visualStyles } from "../resource-tags.js";
 import { resourcePresentation } from "../presentation.js";
-import { responsiveCovers, coverSrcset } from "../preview-covers.js";
+import { responsiveCovers, coverSrcset, coverURL } from "../preview-covers.js";
 import {
   getCase,
   libraries,
@@ -24,9 +25,7 @@ export const types = {
   case: ["完整案例", "System"],
 };
 
-/** @param {string} cover @param {import("./types").Theme} theme */
-export const coverURL = (cover, theme) =>
-  theme === "dark" ? cover.replace(/\.png$/, "-dark.png") : cover;
+export { coverURL };
 
 /** @param {HTMLElement} container */
 export function observeCovers(container, rootMargin = "240px") {
@@ -46,12 +45,11 @@ export function observeCovers(container, rootMargin = "240px") {
 
 export { validFavorite } from "./favorite-data.js";
 
-/** @param {import("./types").BaseDependencies & {syncNavigation:()=>void;shellTheme:()=>import("./types").Theme}} dependencies */
+/** @param {import("./types").BaseDependencies & {shellTheme:()=>import("./types").Theme}} dependencies */
 export function createResourceViews({
   appState,
   t,
   href,
-  syncNavigation,
   l,
   shellTheme,
 }) {
@@ -83,9 +81,8 @@ export function createResourceViews({
     ).join("");
     replaceShellHTML(
       element("#topbar"),
-      `<div class="market-header"><a class="brand" href="${href("home")}" aria-label="${t("UI 设计图鉴首页", "UI Design Atlas home")}"><img class="brand-mark brand-light" src="./logo.svg" width="32" height="32" alt=""><img class="brand-mark brand-dark" src="./logo-reverse.svg" width="32" height="32" alt=""><span class="brand-name">atlas<span class="brand-dot">.</span></span></a><nav class="market-navigation" data-shell-group data-shell-key="primary-navigation" data-shell-variant="underline" aria-label="${t("主导航", "Main navigation")}">${nav}</nav><div class="market-header-actions"><a class="saved-shortcut icon-button ${appState.route.view === "favorites" ? "active" : ""}" data-primary-view="favorites" href="${href("favorites")}" aria-label="${t("我的收藏", "Saved")}" title="${t("我的收藏", "Saved")}" ${appState.route.view === "favorites" ? 'aria-current="page"' : ""}>${icon("bookmark")}<small data-favorite-count${appState.favorites.size ? "" : " hidden"}>${appState.favorites.size}</small></a><span data-shell-navigation><span hidden>${more}<a href="https://github.com/Xiiiing/ui-design-atlas" target="_blank" rel="noopener noreferrer">GitHub</a></span></span><span data-shell-appearance></span><button class="icon-button" data-search aria-label="${t("搜索设计", "Search designs")}" title="${t("搜索设计", "Search designs")}">${icon("search")}</button>${language()}</div></div>`,
+      `<div class="market-header"><a class="brand" href="${href("home")}" aria-label="${t("UI 设计图鉴首页", "UI Design Atlas home")}"><img class="brand-mark brand-light" src="./logo.svg" width="32" height="32" alt=""><img class="brand-mark brand-dark" src="./logo-reverse.svg" width="32" height="32" alt=""><span class="brand-name">atlas<span class="brand-dot">.</span></span></a><nav class="market-navigation" data-shell-group data-shell-key="primary-navigation" data-shell-variant="underline" aria-label="${t("主导航", "Main navigation")}">${nav}</nav><div class="market-header-actions"><a class="saved-shortcut icon-button ${appState.route.view === "favorites" ? "active" : ""}" data-primary-view="favorites" href="${href("favorites")}" aria-label="${t("我的收藏", "Saved")}" title="${t("我的收藏", "Saved")}" ${appState.route.view === "favorites" ? 'aria-current="page"' : ""}>${icon("bookmark")}<small data-favorite-count${appState.favorites.size ? "" : " hidden"}>${appState.favorites.size}</small></a><details data-shell-navigation><summary class="atlas-menu-trigger more-nav-trigger" aria-label="${t("更多资料", "More resources")}">•••</summary><span class="atlas-menu-content">${more}<a href="https://github.com/Xiiiing/ui-design-atlas" target="_blank" rel="noopener noreferrer">GitHub</a></span></details>${appearance(t)}<button class="icon-button" data-search aria-label="${t("搜索设计", "Search designs")}" title="${t("搜索设计", "Search designs")}">${icon("search")}</button>${language()}</div></div>`,
     );
-    syncNavigation();
     element("#footer").innerHTML =
       `<div class="market-footer"><a class="brand" href="${href("home")}" aria-label="${t("UI 设计图鉴首页", "UI Design Atlas home")}"><img class="brand-mark brand-light" src="./logo.svg" width="32" height="32" alt=""><img class="brand-mark brand-dark" src="./logo-reverse.svg" width="32" height="32" alt=""><span>atlas.</span></a><span>${t("找到喜欢的界面，把设计与代码一起带走。", "Find an interface. Take its ideas and code.")}</span><a href="${href("resources")}">${t("来源与许可", "Sources & licenses")}</a><a href="${href("guide")}">${t("使用指南", "How to reuse")}</a></div>`;
     element("#copy-title").textContent = t("复制内容", "Copy content");
@@ -193,7 +190,7 @@ export function createResourceViews({
   ${gallery ? "" : `<span class="asset-type">${labelType(r)}</span>`}<span class="asset-style">${t(...visualStyles[r.styleIds[0]])}</span>
   <div class="asset-caption"><a data-open="${key(r)}" ${gallery ? "" : "data-details"} href="${href(r.type, r.id, gallery ? {} : { panel: "details" })}">${esc(name)}</a>${gallery ? "" : `<span class="asset-libraries">${badges.map((id) => `<span class="library-badge" title="${esc(libraries[id].name)}">${esc(libraries[id].name)}</span>`).join("")}</span>`}</div>
   ${gallery ? "" : `<p class="asset-description" id="description-${r.id}" title="${esc(l(r.description))}">${esc(l(r.description))}</p>`}<div class="asset-footer">${gallery ? "" : tagLinks(r)}
-  <div class="asset-actions">${saveButton(r)}<span data-shell-card-menu></span><span hidden data-card-actions><button class="icon-button" data-card-prompt="${key(r)}" aria-label="${t("复制提示词", "Copy prompt")}" title="${t("复制提示词", "Copy prompt")}">${icon("copy")}</button><a class="icon-button" data-open="${key(r)}" data-details href="${href(r.type, r.id, { panel: "details" })}" aria-label="${t("查看详情", "Details")}" title="${t("查看详情", "Details")}">${icon("panel-right")}</a></span></div></div></article>`;
+  <div class="asset-actions">${saveButton(r)}<details data-shell-card-menu><summary class="atlas-menu-trigger card-menu-trigger" aria-label="${t("更多操作", "More actions")}">•••</summary><span data-card-actions><button class="icon-button" data-card-prompt="${key(r)}" aria-label="${t("复制提示词", "Copy prompt")}" title="${t("复制提示词", "Copy prompt")}">${icon("copy")}</button><a class="icon-button" data-open="${key(r)}" data-details href="${href(r.type, r.id, { panel: "details" })}" aria-label="${t("查看详情", "Details")}" title="${t("查看详情", "Details")}">${icon("panel-right")}</a></span></details></div></div></article>`;
   }
 
   return {

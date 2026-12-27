@@ -537,6 +537,7 @@
     grid-template-rows: 44px;
     border-bottom: 0;
   }
+  .is-experience #topbar .market-navigation[data-shell-group],
   .is-experience
     #topbar
     [data-shell-mounted="selection"]:has(.market-navigation) {
@@ -654,8 +655,8 @@
 }
 
 .kind-picker + #results { scroll-margin-top: 76px; }
-/* Reserve space before the gallery module arrives so the footer never flashes. */
-.kind-picker + #results[data-loading="true"]:has(> p[role="status"]) {
+/* Keep the footer below the fold while a search waits for descriptions. */
+.kind-picker + #results:has(> p[role="status"]) {
   min-height: 100svh;
 }
 

@@ -1,4 +1,8 @@
 // @ts-check
+/** @param {string} cover @param {import("./atlas/types").Theme} theme */
+export const coverURL = (cover, theme) =>
+  theme === "dark" ? cover.replace(/\.png$/, "-dark.png") : cover;
+
 // Wider covers near the top of the library get card-sized WebP variants.
 // The original PNGs remain the fallback and are still used in detail views.
 export const responsiveCovers = new Set([

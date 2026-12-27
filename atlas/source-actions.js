@@ -1,6 +1,6 @@
 // @ts-check
 import { element, maybe } from "./dom.js";
-import { fieldValue } from "../shell/controls.tsx";
+import { fieldValue } from "../shell/host.ts";
 /** @param {{appState:import('./types').AppState;loadCode:(r:import('./types').Resource,scope?:string)=>Promise<boolean|undefined>;copy:(text:string)=>Promise<unknown>;download:(text:string,name:string)=>void}} actions */
 export function createSourceActions({ appState, loadCode, copy, download }) {
   /** @param {HTMLButtonElement} b */

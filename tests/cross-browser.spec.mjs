@@ -401,3 +401,34 @@ test("UI Moments filters icons and avatars on phones and runs a keyboard avatar 
   expect(await page.evaluate(() => document.documentElement.scrollWidth))
     .toBeLessThanOrEqual(375);
 });
+
+test("An open native menu survives a late enhancement and releases on Escape", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  const gate = Promise.withResolvers();
+  await page.route("**/atlas-controls-*.js", async (route) => {
+    await gate.promise;
+    await route.continue();
+  });
+  const menu = page.locator("details[data-shell-navigation]");
+  const summary = menu.locator("summary");
+  const link = menu.locator("a").first();
+  try {
+    await page.goto("#library?lang=en", { waitUntil: "commit" });
+    await expect(page.locator(".component-row")).toHaveCount(12);
+    const logo = await page.locator(".market-header .brand-name").boundingBox();
+    const saved = await page.locator(".saved-shortcut").boundingBox();
+    expect(logo.x + logo.width).toBeLessThanOrEqual(saved.x);
+    await summary.press("Enter");
+    await expect(link).toBeVisible();
+    await link.focus();
+  } finally {
+    gate.resolve();
+  }
+  await expect(page.locator("#topbar .language-trigger")).toBeAttached();
+  await expect(link).toBeFocused();
+  await link.press("Escape");
+  await expect(link).toBeHidden();
+  await expect(summary).toBeFocused();
+  await page.locator("#filters [name=q]").focus();
+  await expect(page.locator("button.more-nav-trigger")).toBeVisible();
+});

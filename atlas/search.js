@@ -1,7 +1,7 @@
 // @ts-check
 import { element, maybe, all } from "./dom.js";
 import { isComposing } from "./input.js";
-import { showShellDialog } from "../shell/controls.tsx";
+import { showShellDialog } from "../shell/host.ts";
 import { componentKind, designScope } from "./library-classification.js";
 import { searchContent } from "./content-search.js";
 import { guidanceKinds, toolKinds } from "../guidance-catalog.js";

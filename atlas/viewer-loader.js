@@ -8,7 +8,7 @@ import {
   browseScroll,
   scrollBrowseTo,
   replaceShellHTML,
-} from "../shell/controls.tsx";
+} from "../shell/host.ts";
 
 /** @param {Parameters<typeof import("./viewer").createViewer>[0]} dependencies */
 export function createLazyViewer(dependencies) {
@@ -48,11 +48,15 @@ export function createLazyViewer(dependencies) {
         loaded.showViewer(resource);
       }
     } catch {
-      if (request === serial && location.href === url)
+      if (request === serial && location.href === url) {
+        document.body.classList.remove("is-experience");
+        const footer = maybe("#footer");
+        if (footer) footer.hidden = false;
         replaceShellHTML(
           main,
           `<p role="alert">${t("体验工具加载失败，请重新加载页面重试。", "The viewer could not be loaded. Reload the page to retry.")}</p><button class="button" data-reload-viewer>${t("重新加载页面", "Reload page")}</button>`,
         );
+      }
     }
   }
 

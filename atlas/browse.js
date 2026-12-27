@@ -1,6 +1,7 @@
 // @ts-check
 import { element, maybe, all } from "./dom.js";
 import { reconcileResults } from "./results.js";
+import * as workbench from "./component-workbench.js";
 import {
   sourceProjects,
   resources,
@@ -59,8 +60,8 @@ export function createBrowse({
   const order = ["component", "block", "page", "case"];
   /** @type {typeof import("./home.js").mountHome|undefined} */
   let mountExhibit;
-  /** @type {typeof import("./component-workbench.js")|undefined} */
-  let workbench;
+  /** @type {(() => void)|undefined} */
+  let disposeExhibit;
   const classificationLabels = { category: categories, visual: visualStyles };
   /** @type {Record<string,[string,string]>} */
   const classificationNames = {
@@ -451,10 +452,16 @@ export function createBrowse({
         button.disabled = !active && choice !== "all" && !count;
         element("span", button).textContent = String(count);
         if (active && picker && picker.dataset.active !== choice) {
+          const initial = !picker.dataset.active;
           picker.dataset.active = choice;
-          if (picker.scrollWidth > picker.clientWidth)
-            picker.scrollLeft += button.getBoundingClientRect().left -
-              picker.getBoundingClientRect().left - 12;
+          // "All" already starts at the left edge. Let the remaining counts
+          // settle before measuring the strip for a selection or a deep link.
+          if (!initial || choice !== "all") requestAnimationFrame(() => {
+            if (!button.isConnected || picker.dataset.active !== choice) return;
+            if (picker.scrollWidth > picker.clientWidth)
+              picker.scrollLeft += button.getBoundingClientRect().left -
+                picker.getBoundingClientRect().left - 12;
+          });
         }
       }
     }
@@ -534,7 +541,8 @@ export function createBrowse({
     target.dataset.exhibit = entries;
     const render = () => {
       if (!target.isConnected || target.dataset.exhibit !== entries || !mountExhibit) return;
-      mountExhibit(target, {
+      disposeExhibit?.();
+      disposeExhibit = mountExhibit(target, {
         t, l, href, items, params: appState.route.params,
         shellTheme: () => document.documentElement.dataset.theme === "dark" ? "dark" : "light",
         updateLocation(params) {
@@ -574,7 +582,7 @@ export function createBrowse({
   }
 
   let resultRevision = 0;
-  // History can return to a list before the descriptions or workbench arrive.
+  // History can return to a list before the descriptions arrive.
   // Restore its scroll and focus only after the corresponding cards mount.
   /** @param {boolean} [updateURL] @param {() => void} [afterRender] */
   function updateResults(updateURL = false, afterRender) {
@@ -642,7 +650,10 @@ export function createBrowse({
             Object.keys(filterParameters()).every((name) => name === "q")
           ? "mixed"
           : "";
-    const items = domain === "tool" || domain === "guidance"
+    // A full-text query needs the descriptions. Avoid building an incomplete
+    // index just to discard it as soon as that request finishes.
+    const searching = Boolean(values.q?.trim());
+    const items = (searching && needsDescriptions()) || domain === "tool" || domain === "guidance"
       ? []
       : filtered();
     let ordered = items;
@@ -661,8 +672,7 @@ export function createBrowse({
         ...items.filter((item) => designScope(item) !== "case"),
       ];
     }
-    const searching = Boolean(values.q?.trim());
-    if (layout === "library" && workbench && !searching)
+    if (layout === "library" && !searching)
       ordered = workbench.orderExamples(items, appState.favorites);
     const visible = ordered.slice(0, appState.limit);
     const needsCaptions =
@@ -692,7 +702,7 @@ export function createBrowse({
         extra.counts[link.dataset.savedDomain || "all"] || 0,
       );
     const results = element("#results");
-    if (appState.route.view === "library") workbench?.mountSearchSuggestions(t);
+    if (appState.route.view === "library") workbench.mountSearchSuggestions(t);
     if (layout === "designs" && ordered.length) {
       showExhibit(results, ordered);
       updateFilterChips();
@@ -700,11 +710,13 @@ export function createBrowse({
       afterRender?.();
       return;
     }
+    disposeExhibit?.();
+    disposeExhibit = undefined;
     delete results.dataset.exhibit;
     const more = items.length > appState.limit
       ? `<button class="button load-more" data-more>${t("再看一些", "Explore more")} ${icon("arrow-down")}</button>` : "";
     const shared = layout === "library" ? sharedTrial(values) : undefined;
-    if (layout === "library" && (items.length || shared) && workbench) {
+    if (layout === "library" && (items.length || shared)) {
       const batch = ordered.slice(0, appState.limit / 2);
       const linked = ordered.find((item) => item.id === values.demo);
       if (linked && !batch.includes(linked)) batch.push(linked);
@@ -721,25 +733,7 @@ export function createBrowse({
       afterRender?.();
       return;
     }
-    if (layout === "library" && !workbench && !results.dataset.loading) {
-      results.dataset.loading = "true";
-      void import("./component-workbench.js")
-        .then(
-          (module) => { workbench = module; },
-          () => { results.dataset.loading = "failed"; },
-        )
-        .then(() => {
-          if (results.isConnected)
-            updateResults(false, revision === resultRevision ? afterRender : undefined);
-        });
-    }
-    if (layout === "library" && !workbench && results.dataset.loading === "true" && (items.length || shared)) {
-      results.innerHTML = `<p role="status">${t("正在加载组件预览…", "Loading component previews…")}</p>`;
-      updateFilterChips();
-      updateFacetCounts(items);
-      return;
-    }
-    workbench?.stopMotionPreviews();
+    workbench.stopMotionPreviews();
     reconcileResults(
       results,
       `${resultsSummary(visible.length + extra.count, items.length + extra.count)}${comparing ? comparisonNav(values) : ""}${items.length + extra.count ? `${resultGroups(visible, layout)}${extra.html}${more}` : emptyResults()}`,
@@ -760,8 +754,12 @@ export function createBrowse({
     updateResults(false, afterRender);
   }
   return { listing, filtered, updateResults, restoreFilters,
-    stopMotionPreviews: () => workbench?.stopMotionPreviews(),
+    stopBrowsePreviews() {
+      disposeExhibit?.();
+      disposeExhibit = undefined;
+      workbench.stopMotionPreviews();
+    },
     /** @param {HTMLElement} button */
-    pickExample: (button) => workbench?.activate(button, updateResults),
+    pickExample: (button) => workbench.activate(button, updateResults),
   };
 }

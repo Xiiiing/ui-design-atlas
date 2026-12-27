@@ -1,6 +1,6 @@
 // @ts-check
 import { element, maybe, all } from "./dom.js";
-import { showShellDialog } from "../shell/controls.tsx";
+import { showShellDialog } from "../shell/host.ts";
 
 /** @param {{t:import("./types").Translate}} dependencies */
 export function createClipboard({ t }) {

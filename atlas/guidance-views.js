@@ -24,7 +24,7 @@ import {
   replaceShellHTML,
   browseScroll,
   scrollBrowseTo,
-} from "../shell/controls.tsx";
+} from "../shell/host.ts";
 import { promptTask, promptTasks } from "./library-classification.js";
 import { parse } from "./navigation.js";
 /** @param {import('./types').BaseDependencies & {copy:(text:string)=>Promise<void>;download:(text:string,name:string)=>void;notify:(text:string)=>void}} deps */

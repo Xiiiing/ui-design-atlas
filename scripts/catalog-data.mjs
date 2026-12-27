@@ -198,7 +198,8 @@ async function browserRegistry(root, name) {
     Object.entries(records).map(([key, { id, name, license }]) => [key, { id, name, license }]),
   );
 }
-export function catalogBrowserPlugin(root) {
+export function catalogBrowserPlugin(root, { compact = false } = {}) {
+  const catalog = "\0atlas-resources.js";
   return {
     name: "atlas-catalog-summary",
     enforce: "pre",
@@ -209,7 +210,11 @@ export function catalogBrowserPlugin(root) {
       ) || [])
         context.server.moduleGraph.invalidateModule(module);
     },
+    resolveId(id) {
+      if (compact && id.endsWith("/content/resources.json")) return catalog;
+    },
     async load(id) {
+      if (id === catalog) return compactCatalog(root);
       if (new URLSearchParams(id.split("?")[1] || "").has("registry")) {
         const name = path.basename(id.split("?")[0]);
         if (name === "sources.json" || name === "discovery.json")
@@ -234,76 +239,37 @@ export function catalogBrowserPlugin(root) {
     },
   };
 }
-export function catalogEsbuildPlugin(root) {
-  return {
-    name: "atlas-catalog-summary",
-    setup(build) {
-      build.onResolve({ filter: /content\/(sources|discovery)\.json\?registry$/ }, (args) => ({
-        path: path.basename(args.path.split("?")[0]),
-        namespace: "catalog-registry",
-      }));
-      build.onLoad({ filter: /.*/, namespace: "catalog-registry" }, async (args) => ({
-        contents: JSON.stringify(await browserRegistry(root, args.path)),
-        loader: "json",
-      }));
-      build.onResolve(
-        { filter: /content\/(?:guidance|tools)\.json\?registry$/ },
-        (args) => ({
-          path: path.resolve(args.resolveDir, args.path.split("?")[0]),
-          namespace: "guidance-registry",
-        }),
-      );
-      build.onLoad(
-        { filter: /.*/, namespace: "guidance-registry" },
-        async (args) => {
-          const data = await readGuidance(root);
-          return {
-            contents: JSON.stringify(
-              args.path.endsWith("guidance.json")
-                ? data.guidance.map(({ id }) => ({ id }))
-                : data.tools.map(({ id }) => ({ id })),
-            ),
-            loader: "json",
-          };
-        },
-      );
-      build.onLoad(
-        { filter: /[/\\]content[/\\]resources\.json$/ },
-        async () => {
-          const { rows } = catalogSummaries(await readCatalog(root));
-          for (const row of rows) {
-            if (row.cover === `./assets/previews/${row.type}-${row.id}.png`)
-              delete row.cover;
-            if (row.category === row.categories[0]) delete row.category;
-            if (row.preview.url === marketPreviewPrefix + row.id) {
-              row.preview = { ...row.preview, url: true };
-            }
-          }
-          // Keep repeated fields together for compression. Sparse slots
-          // preserve absent properties without changing the runtime records.
-          const fields = [...new Set(rows.flatMap(Object.keys))].sort();
-          const columns = fields.map((key) => {
-            const values = rows.map((row) => JSON.stringify(row[key])).join(",");
-            return `${JSON.stringify(key)}:[${values},]`;
-          });
-          return {
-            contents: `
-              const columns = {${columns.join(",")}};
-              const rows = Array.from({ length: ${rows.length} }, () => ({}));
-              for (const [key, column] of Object.entries(columns))
-                column.forEach((value, index) => { rows[index][key] = value; });
-              for (const row of rows) {
-                row.cover ??= "./assets/previews/" + row.type + "-" + row.id + ".png";
-                row.category ??= row.categories[0];
-                if (row.preview.url === true)
-                  row.preview.url = ${JSON.stringify(marketPreviewPrefix)} + row.id;
-              }
-              export default rows;
-            `,
-            loader: "js",
-          };
-        },
-      );
-    },
-  };
+
+// Production reuses the dev registry but ships its resource summaries as
+// compact columns. The virtual JS id keeps Vite's JSON loader out of this step.
+async function compactCatalog(root) {
+  const { rows } = catalogSummaries(await readCatalog(root));
+  for (const row of rows) {
+    if (row.cover === `./assets/previews/${row.type}-${row.id}.png`)
+      delete row.cover;
+    if (row.category === row.categories[0]) delete row.category;
+    if (row.preview.url === marketPreviewPrefix + row.id) {
+      row.preview = { ...row.preview, url: true };
+    }
+  }
+  // Keep repeated fields together for compression. Sparse slots
+  // preserve absent properties without changing the runtime records.
+  const fields = [...new Set(rows.flatMap(Object.keys))].sort();
+  const columns = fields.map((key) => {
+    const values = rows.map((row) => JSON.stringify(row[key])).join(",");
+    return `${JSON.stringify(key)}:[${values},]`;
+  });
+  return `
+    const columns = {${columns.join(",")}};
+    const rows = Array.from({ length: ${rows.length} }, () => ({}));
+    for (const [key, column] of Object.entries(columns))
+      column.forEach((value, index) => { rows[index][key] = value; });
+    for (const row of rows) {
+      row.cover ??= "./assets/previews/" + row.type + "-" + row.id + ".png";
+      row.category ??= row.categories[0];
+      if (row.preview.url === true)
+        row.preview.url = ${JSON.stringify(marketPreviewPrefix)} + row.id;
+    }
+    export default rows;
+  `;
 }

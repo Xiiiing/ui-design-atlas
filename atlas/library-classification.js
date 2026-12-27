@@ -1,5 +1,43 @@
 // @ts-check
 
+// Shared by the gallery and build-time image hints for a direct visit.
+export const eagerCoverCount = 2;
+export const featuredComponents = [
+  "ui-moments-detent-dial",
+  "ui-moments-bloom-toggle",
+  "galaxy-synthwave",
+  "bencho-context-meter",
+  "ui-moments-scrub-wave",
+  "galaxy-sky-switch",
+  "bencho-slide-confirm",
+  "cmdk-workspace-command",
+  "tabler-icon-browser",
+  "antd-form",
+  "galaxy-typewriter",
+  "beui-expandable-tabs",
+  "ui-moments-flip-coin",
+  "dawnui-tear-pass",
+  "effect-atlas-pixel-wipe-button",
+  "dawnui-liquid-glass",
+  "ui-moments-ink-switch",
+  "magicui-meteors",
+  "magicui-marquee",
+  "magicui-border-beam",
+  "antd-table",
+  "shadcn-admin-trend-chart",
+  "libraries-thinking-orb",
+  "magicui-word-rotate",
+];
+
+// These small native demos have no forms, navigation or external effects.
+export const directExamples = new Set([
+  "galaxy-sky-switch",
+  "galaxy-synthwave",
+  "ui-moments-bloom-toggle",
+  "ui-moments-flip-coin",
+  "ui-moments-scrub-wave",
+]);
+
 /** @type {Record<string, [string, string]>} */
 export const componentPurposes = {
   input: ["输入操作", "Input"],

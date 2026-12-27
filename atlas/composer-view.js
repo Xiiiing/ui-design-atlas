@@ -7,7 +7,7 @@ import { loadResourceDetails } from "./resource-data.js";
 import { readDraft, draftKey, composePrompt } from "./composer-model.js";
 import { escapeHTML as esc } from "./html.js";
 import { isComposing } from "./input.js";
-import { replaceShellHTML } from "../shell/controls.tsx";
+import { replaceShellHTML } from "../shell/host.ts";
 /** In-memory fallback also preserves drafts when browser storage is unavailable. */
 let memory = "";
 /** @param {import('./types').BaseDependencies & {root:HTMLElement;signal:AbortSignal;copy:(text:string)=>Promise<void>;download:(text:string,name:string)=>void;notify:(text:string)=>void}} deps */

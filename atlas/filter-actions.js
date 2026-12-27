@@ -1,7 +1,7 @@
 // @ts-check
 import { element, all, maybe } from "./dom.js";
 import { selections } from "./filter-model.js";
-import { setFieldValue } from "../shell/controls.tsx";
+import { setFieldValue } from "../shell/host.ts";
 /** @param {{appState:import('./types').AppState;updateResults:(updateURL?:boolean)=>void;cancelInput:()=>void}} dependencies */
 export function createFilterActions({ appState, updateResults, cancelInput }) {
   /** @param {HTMLButtonElement} b */

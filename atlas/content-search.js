@@ -38,7 +38,7 @@ export const contentEntries = [
 ];
 // Saved items use the complete index, including links from earlier editions.
 const publicEntries = contentEntries.filter(({item}) => !("preview" in item) || isListed(item));
-const index = createSearchIndex(
+const referenceIndex = createSearchIndex(
   contentEntries.filter((hit) => hit.domain !== "ui"),
   (hit) => ({
     names: hit.name,
@@ -48,11 +48,14 @@ const index = createSearchIndex(
   }),
 );
 // Keep the same normalized fields for the library and cross-domain results.
-for (const hit of contentEntries) {
-  if (hit.domain !== "ui" || !("sourceId" in hit.item)) continue;
-  const entry = resourceSearchIndex.get(hit.item);
-  if (entry) index.set(hit, entry);
-}
+const index = {
+  /** @param {import('./guidance-types').ContentHit} hit */
+  get(hit) {
+    return "preview" in hit.item
+      ? resourceSearchIndex.get(hit.item)
+      : referenceIndex.get(hit);
+  },
+};
 /** @param {string} q @param {typeof contentEntries} [items] */
 export const searchContent = (q, items = publicEntries) =>
   rankSearch(items, q, index);
