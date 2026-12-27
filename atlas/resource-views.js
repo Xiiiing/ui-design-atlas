@@ -38,6 +38,8 @@ export function loadCover(image, theme) {
 
 /** @type {{light:string, dark:string, members:string[]} | undefined} */
 const packs = import.meta.env.ATLAS_COVER_PACKS;
+// Narrow screens and filtered galleries normally have no group to wait for.
+export let coverPackReady = Promise.resolve();
 
 /** @param {HTMLImageElement[]} images @param {import("./types").Theme} theme */
 export function loadCovers(images, theme) {
@@ -53,7 +55,7 @@ export function loadCovers(images, theme) {
     else loadCover(img, theme);
   }
   // A filter, navigation or appearance change may finish before the response.
-  void fetch(packs[theme], { priority: "low", signal: AbortSignal.timeout(8000) })
+  coverPackReady = fetch(packs[theme], { priority: "low", signal: AbortSignal.timeout(8000) })
     .then((response) => response.ok ? response.json() : null)
     .catch(() => null)
     .then((data) => {

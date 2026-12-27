@@ -161,12 +161,7 @@ try {
           order: "pre",
           handler(html, context) {
             if (context.filename === path.join(root, "index.html"))
-              return html
-                .replace(
-                  '<link rel="stylesheet" href="./atlas-shell.css" />',
-                  "",
-                )
-                .replace('src="./atlas-shell.js"', 'src="./app.js"');
+              return html.replace('src="./atlas-shell.js"', 'src="./app.js"');
           },
         },
         configureServer(main) {

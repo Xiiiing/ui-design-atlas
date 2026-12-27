@@ -21,6 +21,9 @@
 }
 
 .component-order { margin-left: auto; min-width: 0; }
+/* Native selects add different inner spacing. Let the shared minimum height
+   size both versions so upgrading the menu does not move the first row. */
+.component-order select[data-shell-control]:not(.atlas-select-native) { padding-block: 3px; }
 @media (max-width: 480px) {
   .component-group-header { gap: 6px; flex-wrap: wrap; }
   .component-order :is(.atlas-select-trigger, select[data-shell-control]:not(.atlas-select-native)) { min-height: 40px; font-size: 12px; gap: 4px; padding-inline: 8px; }

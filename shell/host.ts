@@ -1,7 +1,5 @@
 import type { Root } from "react-dom/client";
 import { lockPageScroll } from "./scroll-lock";
-import "../vendor/yingxu-ui/reference/css/selection.css";
-import "./theme.css";
 
 // React islands reuse the production controls without replacing the catalog,
 // native form values, hash routing or the separately built archived interfaces.

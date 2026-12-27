@@ -31,8 +31,9 @@ test("Home starts just its own imports before the entry can execute", async ({
   const { routes } = await (
     await page.request.get("script-budget.json")
   ).json();
-  const expected = routes.find(({ views }) => views.includes("home")).files;
+  const { files: expected, styles } = routes.find(({ views }) => views.includes("home"));
   expect(expected.length).toBeGreaterThan(0);
+  expect(styles).toContain("home.css");
   const files = requests(page);
   const resume = await hold(page, "**/atlas-shell.js");
   try {
@@ -48,10 +49,13 @@ test("Home starts just its own imports before the entry can execute", async ({
     await expect(page.locator('link[rel="preload"][as="image"]')).toHaveCount(
       0,
     );
+    await expect.poll(() => files.some((file) => file.endsWith("/home.css"))).toBe(true);
+    await expect(page.locator('link[rel="prefetch"]')).toHaveCount(0);
   } finally {
     resume();
   }
   await expect(page.locator(".home-search input")).toBeVisible();
+  await expect(page.locator(".exhibit-gallery").first()).toHaveCSS("container-type", "inline-size");
   for (const name of expected)
     expect(files.filter((path) => path.endsWith("/" + name))).toHaveLength(1);
 });
@@ -66,6 +70,7 @@ test("Direct library links start the correct posters without waiting for JS", as
   ).json();
   const files = requests(page);
   const resume = await hold(page, "**/atlas-shell.js");
+  const hint = page.locator('link[rel="prefetch"][as="document"]');
   const posters = () =>
     files.filter((file) => file.includes("/assets/previews/")).sort();
   try {
@@ -80,6 +85,7 @@ test("Direct library links start the correct posters without waiting for JS", as
     });
     await expect.poll(posters).toEqual(expected.sort());
     await expect(page.locator('link[rel="modulepreload"]')).toHaveCount(0);
+    await expect(hint).toHaveAttribute("href", /bloom-toggle\/index.html\?lang=zh-CN&theme=dark&/);
   } finally {
     resume();
   }
@@ -104,6 +110,11 @@ test("Direct library links start the correct posters without waiting for JS", as
   expect(fonts[0]).toMatch(/Geist-latin-wght\.woff2$/);
   expect(files.some((file) => file.includes("/details/"))).toBe(false);
   await expect(page.locator(".component-trial iframe")).toHaveCount(1);
+  const prefetched = await hint.evaluate((link) => link.href);
+  await expect(page.locator(".component-trial iframe")).toHaveAttribute("src", prefetched);
+  expect(files.filter((file) => file.endsWith(".css"))).toEqual([
+    new URL("market.css", page.url()).pathname,
+  ]);
   await page
     .locator("#component-try-ui-moments-scrub-wave")
     .scrollIntoViewIfNeeded();
@@ -112,6 +123,27 @@ test("Direct library links start the correct posters without waiting for JS", as
       "#component-try-ui-moments-scrub-wave [data-state=ready] iframe",
     ),
   ).toBeVisible();
+});
+
+test("The trial hint respects saved language, screen height and data saver", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("atlas-language", "en"));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("#library");
+  const hint = page.locator('link[rel="prefetch"][as="document"]');
+  await expect(hint).toHaveAttribute("href", /bloom-toggle\/index.html\?lang=en&/);
+  await expect(page.locator(".component-trial iframe").first()).toHaveAttribute(
+    "src", await hint.evaluate((link) => link.href),
+  );
+  await page.setViewportSize({ width: 390, height: 440 });
+  await page.reload();
+  await expect(hint).toHaveCount(0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "connection", { value: { saveData: true } });
+  });
+  await page.reload();
+  await expect(hint).toHaveCount(0);
+  await expect(page.locator(".component-trial [data-state=ready] iframe").first()).toBeVisible();
 });
 
 test("Home to library works before controls upgrade and preserves active fields and trials", async ({
@@ -160,6 +192,7 @@ test("A filtered gallery skips default posters and remains usable if controls fa
   const files = requests(page);
   await page.goto("#library?lang=en&library=galaxy");
   await expect(page.locator('link[rel="preload"][as="image"]')).toHaveCount(0);
+  await expect(page.locator('link[rel="prefetch"]')).toHaveCount(0);
   await expect(page.locator(".component-row").first()).toBeVisible();
   expect(files.some((file) => file.includes("/component-ui-moments-"))).toBe(
     false,
@@ -222,6 +255,9 @@ test("Only hosted direct trials inline their adapters, with source views and ZIP
     expect(response.ok()).toBe(true);
     const preview = await response.text();
     expect(preview).toContain("atlas:inline-ready");
+    expect(preview).toContain("Copyright");
+    if (resource.sourceId === "ui-moments")
+      expect(preview).toContain("Derived from guanmo-ai/ui-moments");
     expect(preview).not.toMatch(/<script src=|<link rel="stylesheet"/);
     const code = await (
       await request.get("code/resources/" + file + ".json")
@@ -328,6 +364,8 @@ test("A delayed light response cannot replace the newly selected dark covers", a
   try {
     await page.goto("#library", { waitUntil: "commit" });
     await pending;
+    // A stalled poster group must not block native control enhancement.
+    await expect(page.locator("#topbar .language-trigger")).toBeAttached();
     await page.emulateMedia({ colorScheme: "dark" });
     await expect
       .poll(() =>

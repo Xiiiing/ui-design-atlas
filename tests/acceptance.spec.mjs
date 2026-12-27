@@ -103,7 +103,7 @@ test("Startup budget measures every main-document script and records iframe scri
   const main = records.filter((r) => r.main),
     iframe = records.filter((r) => !r.main);
   expect(main.some((r) => /source-code|components-/.test(r.url))).toBe(false);
-  const { startup, controls, startupGzip, totalGzip } = await (
+  const { startup, controls, startupBytes, startupGzip, totalGzip } = await (
     await page.request.get("script-budget.json")
   ).json();
   await expect(page.locator('link[rel="modulepreload"]')).toHaveCount(0);
@@ -115,13 +115,16 @@ test("Startup budget measures every main-document script and records iframe scri
       { url, main: true, bytes, gzip },
     ]);
   }
+  expect(startupBytes).toBe(startup[0].bytes);
+  expect(startupBytes).toBeLessThanOrEqual(200_000);
   expect(startupGzip).toBe(startup[0].gzip);
-  expect(startupGzip).toBeLessThanOrEqual(80000);
+  expect(startupGzip).toBeLessThanOrEqual(65_000);
   expect(main.reduce((sum, r) => sum + r.gzip, 0)).toBe(totalGzip);
-  expect(totalGzip).toBeLessThanOrEqual(190000);
+  expect(totalGzip).toBeLessThanOrEqual(170_000);
   await info.attach("network-budget.json", {
     body: JSON.stringify(
       {
+        startupBytes,
         startupGzip,
         totalGzip,
         main,

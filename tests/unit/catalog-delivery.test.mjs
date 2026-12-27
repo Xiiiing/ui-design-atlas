@@ -8,20 +8,43 @@ import {
   readCatalog,
   summaryOf,
   catalogSummaries,
+  catalogBrowserPlugin,
 } from "../../scripts/catalog-data.mjs";
 import sources from "../../content/sources.json" with { type: "json" };
 import libraries from "../../content/libraries.json" with { type: "json" };
 import discovery from "../../content/discovery.json" with { type: "json" };
 import { deliveryFiles } from "../../scripts/delivery-files.mjs";
-const rows = await readCatalog(new URL("../../", import.meta.url).pathname);
-test("Deferred descriptions restore every bilingual summary without changing source records", () => {
-  const { rows: summaries, descriptions } = catalogSummaries(rows);
+const root = new URL("../../", import.meta.url).pathname;
+const rows = await readCatalog(root);
+test("Deferred captions and search fields restore every bilingual summary without changing source records", () => {
+  const { rows: summaries, descriptions, search } = catalogSummaries(rows);
   assert.equal(summaries.filter((r) => r.type === "component" && r.description).length, 24);
   for (const [position, summary] of summaries.entries()) {
     const description = summary.description ?? descriptions[summary.id];
     assert.ok(description?.en && description["zh-CN"]);
-    assert.deepEqual({ ...summary, description }, summaryOf(rows[position]));
+    assert.ok(!("tags" in summary) && !("aliases" in summary));
+    assert.deepEqual({ ...summary, description, ...search[summary.id] }, summaryOf(rows[position]));
   }
+});
+test("Compact browser columns preserve every preview URL, cover version and collection order", async () => {
+  const versions = new Map([[rows[0].cover, "test-version"]]);
+  const plugin = catalogBrowserPlugin(root, { compact: true, coverVersions: versions });
+  const moduleURL = (source) =>
+    "data:text/javascript;base64," + Buffer.from(source).toString("base64");
+  const recordURL = moduleURL(await plugin.load(plugin.resolveId("/content/resources.json")));
+  const { default: compact } = await import(recordURL);
+  const { rows: expected } = catalogSummaries(rows);
+  for (const row of expected)
+    if (versions.has(row.cover)) row.coverVersion = versions.get(row.cover);
+  assert.deepEqual(compact, expected);
+  const registry = await plugin.load("/content/discovery.json?registry");
+  const { default: editorial } = await import(
+    moduleURL(registry.replace("/content/resources.json", recordURL))
+  );
+  assert.deepEqual(
+    editorial.collections.map((c) => c.resources),
+    discovery.collections.map((c) => c.resources),
+  );
 });
 test("Canonical catalog rejects invalid metadata and references; summaries omit details", () => {
   for (const change of [

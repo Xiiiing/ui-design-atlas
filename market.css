@@ -1,4 +1,6 @@
 /* Atlas shell layers, in cascade order. Upstream archive styles stay independent. */
+@import url("./vendor/yingxu-ui/reference/css/selection.css");
+@import url("./shell/theme.css");
 @import url("./atlas/styles/foundation.css");
 @import url("./atlas/styles/browse.css");
 @import url("./atlas/styles/preview.css");
@@ -7,4 +9,3 @@
 @import url("./atlas/styles/guidance.css");
 @import url("./atlas/styles/library.css");
 @import url("./atlas/styles/workbench.css");
-@import url("./atlas/styles/home.css");

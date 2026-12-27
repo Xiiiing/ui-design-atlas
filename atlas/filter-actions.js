@@ -21,6 +21,15 @@ export function createFilterActions({ appState, updateResults, cancelInput }) {
       }
       return true;
     }
+    // Expanding a panel does not commit new filter values. Keep any pending
+    // text input scheduled until a choice actually replaces that update.
+    if (b.hasAttribute("data-advanced-filters")) {
+      const expanded = b.getAttribute("aria-expanded") !== "true";
+      appState.browseFiltersExpanded = expanded;
+      b.setAttribute("aria-expanded", String(expanded));
+      element("#filters").dataset.expanded = String(expanded);
+      return true;
+    }
     cancelInput();
     const choice = b.dataset.kind || b.dataset.galleryChoice || b.dataset.platformChoice;
     if (choice) {
@@ -92,13 +101,6 @@ export function createFilterActions({ appState, updateResults, cancelInput }) {
       }
       appState.limit = 24;
       updateResults(true);
-      return true;
-    }
-    if (b.hasAttribute("data-advanced-filters")) {
-      const expanded = b.getAttribute("aria-expanded") !== "true";
-      appState.browseFiltersExpanded = expanded;
-      b.setAttribute("aria-expanded", String(expanded));
-      element("#filters").dataset.expanded = String(expanded);
       return true;
     }
     if (b.hasAttribute("data-reset-filters")) {

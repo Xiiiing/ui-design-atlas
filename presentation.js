@@ -120,3 +120,8 @@ export function embeddedPreviewURL(url) {
 export function inlinePreviewURL(url) {
   return appendPreviewParameter(embeddedPreviewURL(url), "inline=1");
 }
+
+/** @param {string} url */
+export function directPreviewURL(url) {
+  return appendPreviewParameter(inlinePreviewURL(url), "poster=1");
+}

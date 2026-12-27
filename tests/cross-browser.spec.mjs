@@ -433,13 +433,28 @@ test("An open native menu survives a late enhancement and releases on Escape", a
   await expect(page.locator("button.more-nav-trigger")).toBeVisible();
 });
 
-test("Desktop library decodes all visible posters in both themes", async ({ page }) => {
+test("Desktop library keeps visible posters in place through control and theme changes", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
-  await page.goto("#library?lang=en");
+  const gate = Promise.withResolvers();
+  await page.route("**/atlas-controls-*.js", async (route) => {
+    await gate.promise;
+    await route.continue();
+  });
   const covers = page.locator(".component-cover img");
   const sample = page.locator('[data-poster="bencho-context-meter"] img');
-  await expect(covers).toHaveCount(12);
+  let box;
+  try {
+    await page.goto("#library?lang=en", { waitUntil: "domcontentloaded" });
+    await expect(covers).toHaveCount(12);
+    // WebKit waits for window.load (including the held module) before
+    // resolving document.fonts.ready. Wait for the visible face directly.
+    await page.evaluate(() => document.fonts.load("13px Geist"));
+    box = await sample.boundingBox();
+  } finally {
+    gate.resolve();
+  }
+  await expect(page.locator("#topbar .language-trigger")).toBeAttached();
   async function decoded() {
     return covers.evaluateAll((images) => images.slice(0, 9).every((img) =>
       img.complete && img.naturalWidth > 0 && img.naturalHeight > 0,
@@ -448,7 +463,7 @@ test("Desktop library decodes all visible posters in both themes", async ({ page
   await expect.poll(decoded).toBe(true);
   const light = await sample.getAttribute("src");
   expect(light?.startsWith("data:image/webp;base64,")).toBe(true);
-  const box = await sample.boundingBox();
+  expect(await sample.boundingBox()).toEqual(box);
   await page.emulateMedia({ colorScheme: "dark" });
   await expect(covers.first()).toHaveAttribute("src", /-dark-[\w-]{12}\.webp$/);
   await expect.poll(async () => (await sample.getAttribute("src")) !== light).toBe(true);

@@ -4,13 +4,15 @@ import { escapeHTML as esc } from "./html.js";
 import { guidanceForResource } from "../guidance-catalog.js";
 import {
   getCase,
-  libraries,
   resources,
   listedResources,
   findResource,
 } from "../catalog.js";
 import sourceProjects from "../content/sources.json" with { type: "json" };
+import libraryRecords from "../content/libraries.json" with { type: "json" };
 import { key } from "./resource-views.js";
+/** @type {Record<string, import("./types").Library>} */
+const libraries = libraryRecords;
 
 /** @param {import("./types").BaseDependencies} dependencies */
 export function createResourceDetails({ appState, t, href, l }) {

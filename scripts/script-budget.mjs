@@ -50,25 +50,32 @@ export async function scriptBudget(output, root, out) {
     tool: "Vite static imports + node:zlib gzip (default)",
     startup,
     controls,
+    startupBytes: startup.reduce((total, file) => total + file.bytes, 0),
     startupGzip: sum(startup),
     totalGzip: sum(startup) + sum(controls),
-    startupBudget: 80000,
-    budget: 190000,
-    routes: Object.entries(routes).map(([name, views]) => ({
-      views,
-      files: filesFor(`atlas/${name}.js`, core),
-    })),
+    startupByteBudget: 200_000,
+    startupBudget: 65_000,
+    budget: 170_000,
+    routes: Object.entries(routes).map(([name, views]) => {
+      const files = filesFor(`atlas/${name}.js`, core);
+      const styles = new Set();
+      for (const file of files)
+        for (const style of chunks.get(file).viteMetadata?.importedCss || [])
+          styles.add(style);
+      return { views, files, ...(styles.size && { styles: [...styles] }) };
+    }),
   };
   await writeFile(
     path.join(out, "script-budget.json"),
     JSON.stringify(report, null, 2),
   );
   if (
+    report.startupBytes > report.startupByteBudget ||
     report.startupGzip > report.startupBudget ||
     report.totalGzip > report.budget
   )
     throw Error(
-      `Atlas scripts over budget: ${report.startupGzip} startup, ${report.totalGzip} including controls`,
+      `Atlas scripts over budget: ${report.startupBytes} startup bytes, ${report.startupGzip} gzip, ${report.totalGzip} gzip including controls`,
     );
   console.log(
     `Main document scripts: ${report.startupGzip} gzip bytes before controls, ${report.totalGzip} including controls (budget ${report.budget}).`,

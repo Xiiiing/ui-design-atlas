@@ -213,7 +213,13 @@ test(
       await expect(sourcePage.locator("#code-text")).toContainText(
         "<CardTitle>Login</CardTitle>",
       );
-      await writeFile(path.join(directory, source), updated);
+      // The source panel automatically fetches a regenerated manifest. Wait
+      // for that response separately from checking the browser's render.
+      const [refresh] = await Promise.all([
+        sourcePage.waitForResponse(endpoint, { timeout: 20000 }),
+        writeFile(path.join(directory, source), updated),
+      ]);
+      assert.equal(refresh.status(), 200);
       await expect(
         frame.getByText("Hot login marker", { exact: true }),
       ).toBeVisible({ timeout: 20000 });

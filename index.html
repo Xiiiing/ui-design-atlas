@@ -28,6 +28,13 @@
         const [path, query] = location.hash.slice(1).split("?");
         const page = path.split("/")[0] || "home";
         const route = hints.routes.find(({ views }) => views.includes(page));
+        for (const file of route?.styles || []) {
+          const link = document.createElement("link");
+          link.rel = "preload";
+          link.as = "style";
+          link.href = "./" + file;
+          document.head.append(link);
+        }
         for (const file of route?.files || []) {
           const link = document.createElement("link");
           link.rel = "modulepreload";
@@ -47,6 +54,25 @@
           link.fetchPriority = "high";
           document.head.append(link);
         }
+        const preview = hints.preview;
+        const connection = navigator.connection;
+        if (!preview || (library && !preview.libraryIds.includes(library)) ||
+            history.state?.browse?.scroll || connection?.saveData ||
+            connection?.effectiveType?.includes("2g") ||
+            !matchMedia("(min-width: 631px) and (min-height: 360px), (min-height: 720px)").matches)
+          return;
+        let lang = params.get("lang");
+        if (lang !== "zh-CN" && lang !== "en") {
+          lang = "zh-CN";
+          try {
+            if (localStorage.getItem("atlas-language") === "en") lang = "en";
+          } catch {}
+        }
+        const link = document.createElement("link");
+        link.rel = "prefetch";
+        link.as = "document";
+        link.href = preview.urls[lang][theme];
+        document.head.append(link);
       })();
     </script>
     <title>UI Design Atlas</title>
@@ -61,7 +87,6 @@
         src: url("./examples/ui-market/ui-moments/upstream/assets/fonts/Geist-latin-wght.woff2") format("woff2");
       }
     </style>
-    <link rel="stylesheet" href="./atlas-shell.css" />
     <link rel="stylesheet" href="./market.css" />
   </head>
   <body>
@@ -114,6 +139,6 @@
         UI Design Atlas <span>↵ Open · Esc Close</span>
       </div>
     </dialog>
-    <script type="module" src="./atlas-shell.js"></script>
+    <script type="module" src="./atlas-shell.js" fetchpriority="high"></script>
   </body>
 </html>

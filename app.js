@@ -12,7 +12,7 @@ import { readFavorites } from "./atlas/favorite-data.js";
 import { createFilterActions } from "./atlas/filter-actions.js";
 import { reconcileResults } from "./atlas/results.js";
 import { loadResourceDetails } from "./atlas/resource-data.js";
-import { types, key, loadCover, loadCovers } from "./atlas/resource-views.js";
+import { types, key, loadCover, loadCovers, coverPackReady } from "./atlas/resource-views.js";
 import {
   replaceShellHTML,
   scrollBrowseTo,
@@ -918,8 +918,8 @@ render();
 // Read the initial scroll position after the whole view has been built.
 requestAnimationFrame(syncNavigation);
 
-// The native controls already work. Let a leading interactive preview finish
-// before fetching the larger enhancement, but never depend on a working frame.
+// The native controls already work. Give the leading preview and any visible
+// poster group a head start, sharing a single deadline even if either stalls.
 function scheduleControls() {
   // Shared trials and restored searches may open far from the first cards.
   const simple = [...appState.route.params.keys()].every((key) => key === "lang" || key === "library");
@@ -929,11 +929,15 @@ function scheduleControls() {
       )
     : null;
   const deadline = stage ? setTimeout(enhance, 700) : undefined;
+  let started = false;
   /** @param {Event} event */
   function onLoad(event) {
-    if (event.target instanceof HTMLIFrameElement) enhance();
+    if (event.target instanceof HTMLIFrameElement)
+      void coverPackReady.then(enhance, enhance);
   }
   function enhance() {
+    if (started) return;
+    started = true;
     clearTimeout(deadline);
     stage?.removeEventListener("load", onLoad, true);
     void import("./shell/controls.tsx").catch((error) => {

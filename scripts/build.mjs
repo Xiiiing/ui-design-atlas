@@ -10,8 +10,10 @@ import { generateDelivery } from "./delivery.mjs";
 import { buildMoments } from "./ui-moments.mjs";
 import { bundleDirectPreviews } from "./preview-bundle.mjs";
 import { buildCardCovers } from "./cover-assets.mjs";
-import { findResource, isListed, listedResources } from "../catalog.js";
+import { findResource, isListed, listedResources, resourcePreview } from "../catalog.js";
+import { directPreviewURL } from "../presentation.js";
 import {
+  directExamples,
   featuredComponents,
   eagerCoverCount,
 } from "../atlas/library-classification.js";
@@ -122,20 +124,35 @@ const bundle = await build({
   },
 });
 const { routes } = await scriptBudget(bundle.output, root, out);
-const covers = featuredComponents
+const leading = featuredComponents
   .map((id) => findResource(id, "component"))
   .filter((resource) => resource && isListed(resource))
-  .slice(0, eagerCoverCount)
-  .map(({ cover, libraryIds }) => ({
-    light: cardCoverURL(cover, "light", coverVersions.get(cover)),
-    dark: cardCoverURL(cover, "dark", coverVersions.get(cover)),
-    libraryIds,
-  }));
+  .slice(0, eagerCoverCount);
+const covers = leading.map(({ cover, libraryIds }) => ({
+  light: cardCoverURL(cover, "light", coverVersions.get(cover)),
+  dark: cardCoverURL(cover, "dark", coverVersions.get(cover)),
+  libraryIds,
+}));
+const trial = leading.find((item) => directExamples.has(item.id));
+// Use the exact same local document and query order as the real iframe.
+// The browser may satisfy the later navigation from its ordinary HTTP cache.
+const preview = trial && {
+  libraryIds: trial.libraryIds,
+  urls: Object.fromEntries(
+    ["zh-CN", "en"].map((lang) => [
+      lang,
+      {
+        light: directPreviewURL(resourcePreview(trial, lang, "light")),
+        dark: directPreviewURL(resourcePreview(trial, lang, "dark")),
+      },
+    ]),
+  ),
+};
 const index = await readFile(path.join(root, "index.html"), "utf8");
 await writeFile(
   path.join(out, "index.html"),
   index.replace("/* atlas-route-hints */ null", () =>
-    JSON.stringify({ routes, covers }).replaceAll("<", "\\u003c"),
+    JSON.stringify({ routes, covers, preview }).replaceAll("<", "\\u003c"),
   ),
 );
 await cp(path.join(root, "vendor"), path.join(out, "vendor"), {
