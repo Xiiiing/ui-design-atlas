@@ -219,7 +219,7 @@
 }
 
 .exhibit-options [data-shell-mounted="select"] { max-width: 100%; min-width: 0; }
-.exhibit-options .atlas-select-trigger {
+.exhibit-options :is(.atlas-select-trigger, select[data-shell-control]:not(.atlas-select-native)) {
   max-inline-size: 100%;
   min-height: 44px;
   padding: 5px 9px;

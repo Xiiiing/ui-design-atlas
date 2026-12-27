@@ -1,48 +1,77 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 import path from "node:path";
-// Traverse only static imports. Dynamic source/HTML export chunks are measured separately.
-export async function scriptBudget(meta, root, out) {
-  const outputs = meta.outputs,
-    entry = Object.keys(outputs).find(
-      (key) =>
-        outputs[key].entryPoint === path.join(root, "app.js") ||
-        outputs[key].entryPoint === "app.js",
+
+// The hash is available to the browser but not to the static host.
+const routes = {
+  home: ["home", "designs"],
+  viewer: ["component", "block", "page", "case"],
+  "guidance-views": ["prompts", "guidance", "tools", "compose"],
+  "info-views": ["resources", "guide"],
+  "saved-content": ["favorites"],
+};
+
+export async function scriptBudget(output, root, out) {
+  const chunks = new Map(
+    output
+      .filter((file) => file.type === "chunk")
+      .map((file) => [file.fileName, file]),
+  );
+  // Eager imports only. Never follow a nested dynamic import such as the
+  // source inspector or the selection animation.
+  function filesFor(source, shared = []) {
+    const entry = output.find(
+      (file) =>
+        file.facadeModuleId &&
+        path.resolve(file.facadeModuleId) === path.join(root, source),
     );
-  const seen = new Set();
-  function visit(key) {
-    if (seen.has(key)) return;
-    seen.add(key);
-    for (const dependency of outputs[key]?.imports || [])
-      if (dependency.kind === "import-statement" && !dependency.external)
-        visit(dependency.path);
+    if (!entry) throw Error(`Missing browser entry: ${source}`);
+    const seen = new Set(shared);
+    const files = [];
+    function visit(name) {
+      if (seen.has(name)) return;
+      seen.add(name);
+      files.push(name);
+      chunks.get(name).imports.forEach(visit);
+    }
+    visit(entry.fileName);
+    return files;
   }
-  visit(entry);
-  const startup = [];
-  for (const file of seen) {
-    const bytes = await readFile(path.resolve(root, file));
-    startup.push({
-      file: path.basename(file),
-      bytes: bytes.length,
-      gzip: gzipSync(bytes).length,
-    });
+
+  function measure(file) {
+    const bytes = Buffer.from(chunks.get(file).code);
+    return { file, bytes: bytes.length, gzip: gzipSync(bytes).length };
   }
+  const core = filesFor("app.js");
+  const startup = core.map(measure);
+  const controls = filesFor("shell/controls.tsx", core).map(measure);
+  const sum = (files) => files.reduce((total, file) => total + file.gzip, 0);
   const report = {
-    tool: "esbuild static-import graph + node:zlib gzip (default)",
+    tool: "Vite static imports + node:zlib gzip (default)",
     startup,
-    startupGzip: startup.reduce((sum, file) => sum + file.gzip, 0),
+    controls,
+    startupGzip: sum(startup),
+    totalGzip: sum(startup) + sum(controls),
+    startupBudget: 80000,
     budget: 190000,
+    routes: Object.entries(routes).map(([name, views]) => ({
+      views,
+      files: filesFor(`atlas/${name}.js`, core),
+    })),
   };
   await writeFile(
     path.join(out, "script-budget.json"),
     JSON.stringify(report, null, 2),
   );
-  if (report.startupGzip > report.budget)
+  if (
+    report.startupGzip > report.startupBudget ||
+    report.totalGzip > report.budget
+  )
     throw Error(
-      `Main document startup gzip ${report.startupGzip} exceeds ${report.budget}`,
+      `Atlas scripts over budget: ${report.startupGzip} startup, ${report.totalGzip} including controls`,
     );
   console.log(
-    `Main document startup scripts: ${report.startupGzip} gzip bytes (budget ${report.budget}); iframe scripts measured separately.`,
+    `Main document scripts: ${report.startupGzip} gzip bytes before controls, ${report.totalGzip} including controls (budget ${report.budget}).`,
   );
   return report;
 }

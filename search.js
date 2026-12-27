@@ -39,7 +39,7 @@ function strength(word, values) {
   return best;
 }
 
-/** @template T @param {T[]} items @param {string} query @param {Map<T,{groups:string[][];text:string}>} index @returns {T[]} */
+/** @template T @param {T[]} items @param {string} query @param {Pick<Map<T,{groups:string[][];text:string}>, "get">} index @returns {T[]} */
 export function rankSearch(items, query, index) {
   const phrase = normalize(query || "");
   if (!phrase) return [...items];

@@ -6,6 +6,9 @@ import { escapeHTML as esc } from "./html.js";
 import {
   componentPurpose,
   componentPurposes,
+  featuredComponents,
+  directExamples,
+  eagerCoverCount,
 } from "./library-classification.js";
 import { coverURL, key, observeCovers } from "./resource-views.js";
 import { reconcileResults } from "./results.js";
@@ -15,41 +18,7 @@ import { createMotionPreviews, hasMotionPreview } from "./component-motion.js";
 /** @typedef {import("./types").Resource} Resource */
 /** @typedef {import("./types").BaseDependencies & {saveButton:(resource:Resource,showLabel?:boolean)=>string}} Dependencies */
 
-const examples = [
-  "ui-moments-detent-dial",
-  "ui-moments-bloom-toggle",
-  "galaxy-synthwave",
-  "bencho-context-meter",
-  "ui-moments-scrub-wave",
-  "galaxy-sky-switch",
-  "bencho-slide-confirm",
-  "cmdk-workspace-command",
-  "tabler-icon-browser",
-  "antd-form",
-  "galaxy-typewriter",
-  "beui-expandable-tabs",
-  "ui-moments-flip-coin",
-  "dawnui-tear-pass",
-  "effect-atlas-pixel-wipe-button",
-  "dawnui-liquid-glass",
-  "ui-moments-ink-switch",
-  "magicui-meteors",
-  "magicui-marquee",
-  "magicui-border-beam",
-  "antd-table",
-  "shadcn-admin-trend-chart",
-  "libraries-thinking-orb",
-  "magicui-word-rotate",
-];
-// These small native demos have no forms, navigation or external effects.
-const directExamples = new Set([
-  "galaxy-sky-switch",
-  "galaxy-synthwave",
-  "ui-moments-bloom-toggle",
-  "ui-moments-flip-coin",
-  "ui-moments-scrub-wave",
-]);
-const rank = new Map(examples.map((id, index) => [id, index]));
+const rank = new Map(featuredComponents.map((id, index) => [id, index]));
 /** @type {Set<string>} */
 const trials = new Set();
 /** @type {WeakMap<HTMLIFrameElement, {ready:()=>void;failed:()=>void}>} */
@@ -151,8 +120,10 @@ export function activate(button, update) {
 function exampleCover(resource, index) {
   const theme =
     document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-  const src = index < 3 ? `src="${esc(coverURL(resource.cover, theme))}"` : "data-deferred";
-  return `<img data-cover="${esc(resource.cover)}" ${src} alt="" loading="lazy" decoding="async" width="${resource.preview.width}" height="${resource.preview.height}">`;
+  const src = index < eagerCoverCount
+    ? `src="${esc(coverURL(resource.cover, theme))}" fetchpriority="high"`
+    : "data-deferred";
+  return `<img data-cover="${esc(resource.cover)}" ${src} alt="" decoding="async" width="${resource.preview.width}" height="${resource.preview.height}">`;
 }
 
 /** @param {HTMLElement} results @param {Dependencies} dependencies @param {Resource[]} items @param {{purpose:string;searching:boolean;platform:string;demo:string;total:number;more:string;updateResults:()=>void}} options */
@@ -231,7 +202,7 @@ export function renderGallery(
       updateResults();
     };
   }
-  covers = observeCovers(results);
+  covers = observeCovers(results, "100px");
 
   /** @type {Parameters<typeof motionPreviews.observe>[0]} */
   const previews = [];
@@ -351,7 +322,6 @@ window.addEventListener("message", (event) => {
 
 /** @param {HTMLElement} panel @param {Dependencies} dependencies @param {Resource} resource @param {boolean} [automatic] */
 function mountTrial(panel, { appState, l, href, t, saveButton }, resource, automatic = false) {
-  const name = esc(l(resource.name));
   // Compact hosts hide duplicate headings and fit fixed-height motion stages.
   const compact = resource.sourceId === "galaxy" || resource.sourceId === "ui-moments" ||
     resource.sourceId === "effect-atlas" || hasMotionPreview(resource.id);
@@ -383,11 +353,15 @@ function mountTrial(panel, { appState, l, href, t, saveButton }, resource, autom
       <div class="component-trial-status"><p role="status">${t("正在加载演示…", "Loading demo…")}</p>
         <button type="button" class="button" hidden>${t("重试", "Retry")}</button>
       </div>
-      <iframe title="${name}" data-resource="${resource.id}" ${automatic ? 'tabindex="-1"' : 'allow="clipboard-write"'}></iframe>
     </div>`;
   const stage = element(".component-trial-stage", panel);
-  const frame = stage.querySelector("iframe");
-  if (!frame) return;
+  // A connected iframe creates a document even without a src. Keep it
+  // detached until this trial actually approaches the viewport.
+  const frame = document.createElement("iframe");
+  frame.title = l(resource.name);
+  frame.dataset.resource = resource.id;
+  if (automatic) frame.tabIndex = -1;
+  else frame.allow = "clipboard-write";
   const status = element("[role=status]", stage);
   const retry = element("button", stage);
   /** @type {ReturnType<typeof setTimeout>|undefined} */
@@ -429,6 +403,7 @@ function mountTrial(panel, { appState, l, href, t, saveButton }, resource, autom
     status.textContent = t("正在加载演示…", "Loading demo…");
     timeout = setTimeout(failed, 15000);
     frame.src = url.href;
+    if (!frame.isConnected) stage.append(frame);
   };
   retry.addEventListener("click", start);
   if (panel.hasAttribute("data-direct")) deferred.set(stage, start);

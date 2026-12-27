@@ -1,6 +1,6 @@
 // @ts-check
 import { element, maybe, all } from "./dom.js";
-import { browseScroll, scrollBrowseTo } from "../shell/controls.tsx";
+import { browseScroll, scrollBrowseTo } from "../shell/host.ts";
 import { isGallery, platforms } from "./library-classification.js";
 
 /** @type {readonly import('./types').View[]} */

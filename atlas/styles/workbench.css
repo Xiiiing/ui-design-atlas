@@ -23,7 +23,7 @@
 .component-order { margin-left: auto; min-width: 0; }
 @media (max-width: 480px) {
   .component-group-header { gap: 6px; flex-wrap: wrap; }
-  .component-order .atlas-select-trigger { min-height: 40px; font-size: 12px; gap: 4px; padding-inline: 8px; }
+  .component-order :is(.atlas-select-trigger, select[data-shell-control]:not(.atlas-select-native)) { min-height: 40px; font-size: 12px; gap: 4px; padding-inline: 8px; }
 }
 
 .component-results-count {

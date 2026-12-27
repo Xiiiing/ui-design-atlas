@@ -1,6 +1,6 @@
 // @ts-check
 import { element, maybe, all } from "./dom.js";
-import { replaceShellHTML } from "../shell/controls.tsx";
+import { replaceShellHTML } from "../shell/host.ts";
 import { escapeHTML as esc } from "./html.js";
 import { icon } from "../icons.js";
 import { loadResourceDetails, createRequestCache } from "./resource-data.js";

@@ -111,7 +111,20 @@ const resourceSearchFields = (r) => ({
     r.styleIds.map((id) => visualStyles[id]),
   ],
 });
-export const resourceSearchIndex = createSearchIndex(resources, resourceSearchFields);
+// Browsing, counting facets and looking up an ID do not need normalized text.
+// rankSearch only reads the index for a non-empty query.
+function buildSearchIndex() {
+  return createSearchIndex(resources, resourceSearchFields);
+}
+/** @type {ReturnType<typeof buildSearchIndex> | undefined} */
+let searchIndex;
+export const resourceSearchIndex = {
+  /** @param {import("./atlas/types").Resource} item */
+  get(item) {
+    searchIndex ??= buildSearchIndex();
+    return searchIndex.get(item);
+  },
+};
 // Development and Node already have the complete summaries. Production
 // shares one retryable request between listing, quick search and home search.
 const pendingDescriptions = resources.filter((item) => !item.description);
@@ -125,11 +138,8 @@ export async function loadDescriptions() {
       if (!data?.[id]?.en || !data[id]["zh-CN"])
         throw Error("Missing catalog description for " + id);
     for (const item of pendingDescriptions) item.description = data[item.id];
-    // Cross-domain search retains references to the original index entries.
-    for (const [item, entry] of createSearchIndex(pendingDescriptions, resourceSearchFields)) {
-      const indexed = resourceSearchIndex.get(item);
-      if (indexed) Object.assign(indexed, entry);
-    }
+    // A filtered deep link may have searched the summaries before this request.
+    searchIndex = undefined;
     pendingDescriptions.length = 0;
   });
 }

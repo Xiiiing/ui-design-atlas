@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://xiiiing.github.io/ui-design-atlas/">
+  <a href="https://www.royee.xyz/ui-design-atlas/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="logo-reverse.svg">
       <img src="logo.svg" alt="UI Design Atlas 折角标识" width="176" height="176">
@@ -12,11 +12,11 @@
 <p align="center">找到喜欢的界面，体验交互，再读懂它的设计与代码。</p>
 
 <p align="center">
-  <strong>在线图鉴：</strong><a href="https://xiiiing.github.io/ui-design-atlas/">xiiiing.github.io/ui-design-atlas/</a>
+  <strong>在线图鉴：</strong><a href="https://www.royee.xyz/ui-design-atlas/">www.royee.xyz/ui-design-atlas/</a>
 </p>
 
 <p align="center">
-  <a href="https://xiiiing.github.io/ui-design-atlas/">打开图鉴</a> · <a href="https://xiiiing.github.io/ui-design-atlas/#explore?lang=zh-CN">探索资源</a> · <a href="https://xiiiing.github.io/ui-design-atlas/#cases?lang=zh-CN">完整案例</a>
+  <a href="https://www.royee.xyz/ui-design-atlas/">打开图鉴</a> · <a href="https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN">组件库</a> · <a href="https://www.royee.xyz/ui-design-atlas/#explore?lang=zh-CN">探索资源</a> · <a href="https://www.royee.xyz/ui-design-atlas/#cases?lang=zh-CN">完整案例</a>
 </p>
 
 ---
@@ -33,7 +33,7 @@
 
 首页搜索支持名称、作者和风格。输入完整且唯一的组件名（如「碎纸删除」）后按回车可直达详情，输入「开关」等关键词可浏览匹配的组件。用方向键选择匹配的组件、界面或提示词，按回车打开。也可以点击三行作品墙中的任意一件，直接试用。桌面悬停显示作者、收藏和源码入口，手机可横滑。下方可以浏览手机界面、宽屏案例、精选组件、五种风格和四个提示词模板。
 
-[DawnUI 精选](https://xiiiing.github.io/ui-design-atlas/#library?lang=zh-CN&library=dawnui) 收录清晨方白晓的 12 个独立 HTML 示例，包含液态导航、撕票核销、折扇色卡、碎纸删除和流体玻璃卡片。搜索 `DawnUI` 或按组件库来源筛选，点击试用后可打开大画布、查看源码和下载独立 ZIP。原作保留自身语言和配色。**仅限非商业使用，商用须另获作者授权**，详见 [DawnUI 许可](examples/ui-market/licenses/dawnui-LICENSE)。
+[DawnUI 精选](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN&library=dawnui) 收录清晨方白晓的 12 个独立 HTML 示例，包含液态导航、撕票核销、折扇色卡、碎纸删除和流体玻璃卡片。搜索 `DawnUI` 或按组件库来源筛选，点击试用后可打开大画布、查看源码和下载独立 ZIP。原作保留自身语言和配色。**仅限非商业使用，商用须另获作者授权**，详见 [DawnUI 许可](examples/ui-market/licenses/dawnui-LICENSE)。
 
 「Galaxy 精选」收录 27 位作者的 28 个 [Uiverse Galaxy](https://github.com/uiverse-io/galaxy) 作品。每个下载包都附有原稿、作者署名和 MIT 许可，解压后可直接打开其中的 index.html。组件库可按类型筛选，按收藏、最近试用或试用次数排序。试用时可直接复制提示词或将组件带入组合页。参见 [Atlas 界面设计规范](DESIGN.md) 和 [组件类型索引与加载实测](docs/ui/component-index/README.md)。
 
@@ -53,7 +53,7 @@ Morrow、Bloom、Orbit 和 Forma 四套模板及派生资源已移除。旧的�
 
 在「组件库」或「界面设计」中选择「网页」「桌面端」或「移动端 / iOS」。组件会按使用场景筛选，并提供该场景的案例入口。在「界面设计」中，可以直接打开完整案例中的某一屏，再查看相关组件。实际代码栈通过「筛选 → 实现技术」选择，当前支持 React 和 HTML / CSS / JavaScript。链接中的 `platform=web`、`platform=desktop` 或 `platform=mobile` 保存所选场景。
 
-[移动端案例 Pure AI Native](https://xiiiing.github.io/ui-design-atlas/#designs?lang=zh-CN&platform=mobile) 来自 ScreenBench 的 MIT 开源示例，包含工作空间、Agent 对话、变更审核和订阅四屏。左右滑动、鼠标拖动或用箭头切换手机预览，点击任一屏即可体验。预览保留原示例的中文和浅色外观，使用 HTML / CSS / JavaScript 模拟 iPhone 布局。源码 ZIP 含全部屏幕、共用 `tokens.css` 与许可，可离线打开。对话、审核和订阅是本地演示。
+[移动端案例 Pure AI Native](https://www.royee.xyz/ui-design-atlas/#designs?lang=zh-CN&platform=mobile) 来自 ScreenBench 的 MIT 开源示例，包含工作空间、Agent 对话、变更审核和订阅四屏。左右滑动、鼠标拖动或用箭头切换手机预览，点击任一屏即可体验。预览保留原示例的中文和浅色外观，使用 HTML / CSS / JavaScript 模拟 iPhone 布局。源码 ZIP 含全部屏幕、共用 `tokens.css` 与许可，可离线打开。对话、审核和订阅是本地演示。
 
 「更多资料」收纳设计指导、使用指南、资源导航、来源与许可。组件自己的复用提示词在资源详情中。原有资源链接、收藏和搜索入口继续有效。
 
@@ -77,13 +77,13 @@ Morrow、Bloom、Orbit 和 Forma 四套模板及派生资源已移除。旧的�
 | [Ant Design](https://github.com/ant-design/ant-design)   | 表格、表单、搜索与弹窗示例。     |
 | [shadcn/ui](https://github.com/shadcn-ui/ui)             | 登录、注册、侧栏与仪表盘区块。   |
 | [Shadcn Admin](https://github.com/satnaing/shadcn-admin) | 多页后台与共享组件。             |
-| [UI Moments](https://github.com/guanmo-ai/ui-moments) · 观默 | [36 个原创控件](https://xiiiing.github.io/ui-design-atlas/#explore?lang=zh-CN&collection=ui-moments-controls)、[18 个加载动效](https://xiiiing.github.io/ui-design-atlas/#explore?lang=zh-CN&collection=ui-moments-loaders)及下列 271 个集成示例。 |
-| [Fluent UI](https://github.com/microsoft/fluentui) · Microsoft | 数据表格、工具栏、对话框、通知及 [51 个 UI Moments 示例](https://xiiiing.github.io/ui-design-atlas/#explore?lang=zh-CN&collection=ui-moments-fluent)。 |
-| [Astryx](https://github.com/meta/astryx) · Meta | [165 个稳定版示例](https://xiiiing.github.io/ui-design-atlas/#explore?lang=zh-CN&collection=ui-moments-astryx)及 [55 个实验版示例](https://xiiiing.github.io/ui-design-atlas/#explore?lang=zh-CN&collection=ui-moments-experimental)，含 26 个图表。 |
+| [UI Moments](https://github.com/guanmo-ai/ui-moments) · 观默 | [36 个原创控件](https://www.royee.xyz/ui-design-atlas/#explore?lang=zh-CN&collection=ui-moments-controls)、[18 个加载动效](https://www.royee.xyz/ui-design-atlas/#explore?lang=zh-CN&collection=ui-moments-loaders)及下列 271 个集成示例。 |
+| [Fluent UI](https://github.com/microsoft/fluentui) · Microsoft | 数据表格、工具栏、对话框、通知及 [51 个 UI Moments 示例](https://www.royee.xyz/ui-design-atlas/#explore?lang=zh-CN&collection=ui-moments-fluent)。 |
+| [Astryx](https://github.com/meta/astryx) · Meta | [165 个稳定版示例](https://www.royee.xyz/ui-design-atlas/#explore?lang=zh-CN&collection=ui-moments-astryx)及 [55 个实验版示例](https://www.royee.xyz/ui-design-atlas/#explore?lang=zh-CN&collection=ui-moments-experimental)，含 26 个图表。 |
 
-在组件库筛选 [UI Moments](https://xiiiing.github.io/ui-design-atlas/#library?lang=zh-CN&library=ui-moments) 可浏览全部 325 项，包括原站「其他」分组。可以[只看含动效的示例](https://xiiiing.github.io/ui-design-atlas/#library?lang=zh-CN&library=ui-moments&motion=yes)，也可按[图标与头像](https://xiiiing.github.io/ui-design-atlas/#library?lang=zh-CN&library=ui-moments&kind=icons)、[开关](https://xiiiing.github.io/ui-design-atlas/#library?lang=zh-CN&library=ui-moments&kind=switches)等类型筛选。集成示例保留英文界面，图鉴提供中英文分类、设计解读、组件提示词和风格提示词。部分示例用于对照外观，菜单操作、表单提交等演示不连接业务服务。
+在组件库筛选 [UI Moments](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN&library=ui-moments) 可浏览全部 325 项，包括原站「其他」分组。可以[只看含动效的示例](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN&library=ui-moments&motion=yes)，也可按[图标与头像](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN&library=ui-moments&kind=icons)、[开关](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN&library=ui-moments&kind=switches)等类型筛选。集成示例保留英文界面，图鉴提供中英文分类、设计解读、组件提示词和风格提示词。部分示例用于对照外观，菜单操作、表单提交等演示不连接业务服务。
 
-[20 款 React 组件](https://xiiiing.github.io/ui-design-atlas/#explore?lang=zh-CN&collection=react-essentials)按 [Isk真白的清单](https://x.com/iskunzhenbai/status/2136039430058332257)整理。可在组件库按库名查找、试用，复制组件或风格提示词。也可以[筛出含动效的条目](https://xiiiing.github.io/ui-design-atlas/#explore?lang=zh-CN&collection=react-essentials&motion=yes)。
+[20 款 React 组件](https://www.royee.xyz/ui-design-atlas/#explore?lang=zh-CN&collection=react-essentials)按 [Isk真白的清单](https://x.com/iskunzhenbai/status/2136039430058332257)整理。可在组件库按库名查找、试用，复制组件或风格提示词。也可以[筛出含动效的条目](https://www.royee.xyz/ui-design-atlas/#explore?lang=zh-CN&collection=react-essentials&motion=yes)。
 
 | 用途 | 使用的项目 |
 | --- | --- |
@@ -97,15 +97,15 @@ Morrow、Bloom、Orbit 和 Forma 四套模板及派生资源已移除。旧的�
 
 ## 设计指导与提示词组合
 
-打开 [设计指导](https://xiiiing.github.io/ui-design-atlas/#guidance?lang=zh-CN)，按用途查找提示词、Skills、设计规范和检查清单；[资源导航](https://xiiiing.github.io/ui-design-atlas/#tools?lang=zh-CN) 提供组件库、Skills 集合和学习资料入口。它们可以与界面一起收藏，并通过关联内容互相查阅。
+打开 [设计指导](https://www.royee.xyz/ui-design-atlas/#guidance?lang=zh-CN)，按用途查找提示词、Skills、设计规范和检查清单；[资源导航](https://www.royee.xyz/ui-design-atlas/#tools?lang=zh-CN) 提供组件库、Skills 集合和学习资料入口。它们可以与界面一起收藏，并通过关联内容互相查阅。
 
 本轮从 BoardUI、Bencho、Libraries.dev、Watermelon UI 和 beUI 免费仓库收录六个可交互组件：思考指示器、滑动确认、上下文用量表、粒子光球、变形频率选择器和展开式标签导航。可直接体验、阅读设计解读与提示词，并查看和下载源码。六家站点的设计评估、Pro 内容边界与选型理由见[收录记录](docs/content/ui-intake.md)。
 
-[@0xclayo 的 UI 仓库清单](docs/content/clayo-ui-references.md)收录了 15 个项目。打开[组件库精选](https://xiiiing.github.io/ui-design-atlas/#explore?lang=zh-CN&collection=clayo-ui-references)体验命令面板、通知、底部抽屉、图标、指标和主题，或在[资源导航](https://xiiiing.github.io/ui-design-atlas/#tools?lang=zh-CN&q=0xclayo)查找上游仓库。
+[@0xclayo 的 UI 仓库清单](docs/content/clayo-ui-references.md)收录了 15 个项目。打开[组件库精选](https://www.royee.xyz/ui-design-atlas/#explore?lang=zh-CN&collection=clayo-ui-references)体验命令面板、通知、底部抽屉、图标、指标和主题，或在[资源导航](https://www.royee.xyz/ui-design-atlas/#tools?lang=zh-CN&q=0xclayo)查找上游仓库。
 
 另有四个 [Effect Atlas 动效精选](docs/content/effect-atlas.md)：像素擦除按钮、十字线揭图、共享元素转场和滚动小地图。每个均提供可离线打开的静态演示和原作者许可。
 
-[提示词组合器](https://xiiiing.github.io/ui-design-atlas/#compose?lang=zh-CN) 将需求、规范、界面参考、任务和交付检查组合成可编辑文本，支持复制、Markdown 导出与本地草稿。普通对话提供整理后的任务要点，编程助手模式另外提供完整 Skill 文件。收录和内容核对不等于生成效果已验证。使用、兼容及维护方法见 [设计指导说明](docs/guidance/README.md)。
+[提示词组合器](https://www.royee.xyz/ui-design-atlas/#compose?lang=zh-CN) 将需求、规范、界面参考、任务和交付检查组合成可编辑文本，支持复制、Markdown 导出与本地草稿。普通对话提供整理后的任务要点，编程助手模式另外提供完整 Skill 文件。收录和内容核对不等于生成效果已验证。使用、兼容及维护方法见 [设计指导说明](docs/guidance/README.md)。
 
 组合器按项目需求、方法与参考、交付要求分组，桌面双栏对照输入和输出，移动端纵向阅读。全站编辑式设计规范、前后截图和验收记录见 [改版说明](docs/ui/editorial-atlas/README.md)。
 
@@ -124,7 +124,7 @@ Morrow、Bloom、Orbit 和 Forma 四套模板及派生资源已移除。旧的�
 ---
 
 <p align="center">
-  <a href="https://xiiiing.github.io/">个人主页</a> · <a href="https://xiiiing.github.io/wiki/">学习笔记</a> · <a href="https://xiiiing.github.io/ui-design-atlas/">UI 图鉴</a>
+  <a href="https://xiiiing.github.io/">个人主页</a> · <a href="https://xiiiing.github.io/wiki/">学习笔记</a> · <a href="https://www.royee.xyz/ui-design-atlas/">UI 图鉴</a>
 </p>
 
 ### 目录与下载维护
@@ -143,7 +143,7 @@ Morrow、Bloom、Orbit 和 Forma 四套模板及派生资源已移除。旧的�
 
 验收浏览器安装使用 `npx playwright install --with-deps chromium firefox webkit`。`npm run verify` 执行严格检查、单元测试、一次生产构建、Chromium 全量流程、Firefox/WebKit 核心流程和隔离开发热更新测试；`npm test` 先构建，只有明确复用已知构建时才使用 `npm run test:built`。验收服务器由 Playwright 启动，不复用已有服务器。浏览器报告及截图保存在 `playwright-report/`，尺寸与请求证据随测试报告附加；CI 保存为 `atlas-acceptance` 产物。
 
-构建时按 esbuild 静态依赖图汇总主文档启动脚本的 gzip 体积，超过 190,000 字节会失败。动态源码模块与 iframe 请求分别记录，结果见 `dist/script-budget.json`。主站样式按基础、浏览、预览、导航和响应式区域组织于 `atlas/styles/`；上游归档样式继续独立保存。
+组件库优先显示列表并请求首屏封面，增强菜单和选择器加载期间可直接使用原生控件。生产构建按 Vite 的静态依赖图计算 gzip 体积。主入口上限为 80,000 字节，加上增强控件后的总上限为 190,000 字节。各入口的预加载清单和主站脚本体积见 `dist/script-budget.json`，预览页的独立脚本请求在浏览器报告中单独记录。详见[启动流程](docs/architecture.md#页面启动与预览)和[加载对照记录](docs/ui/startup-performance.md)。
 
 ### 详情预览适配
 

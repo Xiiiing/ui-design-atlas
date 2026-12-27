@@ -40,9 +40,17 @@
 .market-navigation.selection-group {
   --selection-stroke: var(--atlas-blue);
 }
-.market-header-actions [data-shell-mounted="select"] {
+.market-header-actions > :is([data-shell-mounted="select"], select[data-locale]) {
   width: 92px;
   margin-left: 6px;
+}
+.market-header-actions > select[data-locale] {
+  min-height: var(--touch-target);
+  border-radius: 99px;
+  padding-inline: 0;
+  text-align: center;
+  appearance: none;
+  cursor: pointer;
 }
 .market-header .appearance-trigger,
 .market-header .saved-shortcut,
@@ -148,7 +156,7 @@
 }
 .language-content svg { display: block; stroke-width: 2.5; }
 @media (max-width: 900px) {
-  .market-header-actions [data-shell-mounted="select"] {
+  .market-header-actions > :is([data-shell-mounted="select"], select[data-locale]) {
     width: 60px;
     margin-left: 2px;
   }
@@ -180,6 +188,28 @@
 #topbar [data-shell-mounted="navigation"] {
   display: inline-block;
 }
+/* The same destinations and actions work before the menu enhancement arrives. */
+:is([data-shell-navigation], [data-shell-card-menu]) {
+  position: relative;
+}
+:is([data-shell-navigation], [data-shell-card-menu]) > summary::-webkit-details-marker {
+  display: none;
+}
+[data-shell-navigation] .atlas-menu-content,
+[data-shell-card-menu] [data-card-actions] {
+  position: absolute;
+  right: 0;
+}
+[data-shell-navigation] .atlas-menu-content { top: 100%; }
+[data-shell-navigation] a { display: block; padding: 10px; }
+[data-shell-card-menu] [data-card-actions] {
+  bottom: 100%;
+  display: flex;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  box-shadow: var(--shadow-md);
+}
 .market-header .more-nav-trigger {
   width: 44px;
   height: 44px;
@@ -199,7 +229,8 @@
     padding: 0 16px;
     border-bottom: 1px solid var(--line);
   }
-  #topbar [data-shell-mounted="selection"]:has(.market-navigation) {
+  #topbar [data-shell-mounted="selection"]:has(.market-navigation),
+  #topbar .market-navigation[data-shell-group] {
     grid-area: 2 / 1 / 3 / -1;
   }
   #topbar .market-navigation {
@@ -226,6 +257,10 @@
   }
 }
 
+@media (max-width: 360px) {
+  #topbar .market-header { padding-inline: 8px; }
+  .market-header .brand { gap: 4px; font-size: 20px; }
+}
 .market-header-actions :is(button, a):hover {
   color: var(--atlas-blue);
 }

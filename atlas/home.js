@@ -1,6 +1,6 @@
 // @ts-check
 import { findResource, listedResources, resourceSource } from "../catalog.js";
-import { setFieldValue } from "../shell/controls.tsx";
+import { setFieldValue } from "../shell/host.ts";
 import { icon } from "../icons.js";
 import { all, element } from "./dom.js";
 import { escapeHTML as esc } from "./html.js";
@@ -142,7 +142,7 @@ export function mountHome(
               return `<li class="exhibit-slide" data-exhibit-slide="${index}" data-design-resource="${key(system.resource)}" inert>
               <button class="exhibit-device" type="button" data-exhibit-pick="${index}" data-form="${portrait ? "phone" : "window"}" aria-label="${esc(t("查看 ", "Inspect ") + title(system))}" draggable="false">
                 <span class="exhibit-device-frame">
-                  <img data-cover="${esc(page.cover)}" src="${esc(coverURL(page.cover, shellTheme()))}" width="${page.preview.width}" height="${page.preview.height}" ${index === active && (items || requested >= 0) ? 'fetchpriority="high"' : 'loading="lazy"'} alt="" draggable="false">
+                  <img data-cover="${esc(page.cover)}" data-deferred width="${page.preview.width}" height="${page.preview.height}" alt="" draggable="false">
                 </span>
               </button>
               ${secondary.map((entry) => `<img class="exhibit-side" data-cover="${esc(entry.cover)}" src="${esc(coverURL(entry.cover, shellTheme()))}" width="${entry.preview.width}" height="${entry.preview.height}" loading="lazy" decoding="async" alt="" draggable="false">`).join("")}
@@ -187,6 +187,8 @@ export function mountHome(
   const stage = element("[data-exhibit-stage]", root);
   const atmosphere = stage.querySelector("img.exhibit-atmosphere");
   const slides = [...all("[data-exhibit-slide]", stage)];
+  const images = slides.map((slide) => element("img", slide));
+  const narrow = matchMedia("(max-width: 620px)");
   /** @type {number[]} */
   const slidePositions = [];
   const inspection = element(".exhibit-inspection", root);
@@ -197,6 +199,9 @@ export function mountHome(
 
   /** @param {number} [displacement] */
   function positionSlides(displacement = 0) {
+    // Transforms and opacity alone do not keep native lazy loading from
+    // downloading the whole carousel. Include the incoming slide during drag.
+    const radius = items && narrow.matches ? 1 : 2;
     for (const [index, slide] of slides.entries()) {
       const delta =
         wrap(
@@ -205,6 +210,16 @@ export function mountHome(
         ) -
         systems.length / 2;
       const distance = Math.abs(delta);
+      const image = images[index];
+      if (root.hidden || (inspected ? index !== active : distance >= radius + 1)) {
+        if (!image.hasAttribute("data-deferred")) image.setAttribute("data-deferred", "");
+      } else if (image.hasAttribute("data-deferred")) {
+        const cover = image.dataset.cover || "";
+        image.fetchPriority = index === active ? "high" : "low";
+        const url = coverURL(cover, shellTheme());
+        if (image.getAttribute("src") !== url) image.src = url;
+        image.removeAttribute("data-deferred");
+      }
       const offset = items
         ? Math.sign(delta) * (distance - Math.max(0, distance - 1) * 0.23)
         : delta;
@@ -314,14 +329,14 @@ export function mountHome(
         : index !== active);
       const button = element("button", slide);
       button.tabIndex = index === active ? 0 : -1;
-      const image = element("img", slide);
+      const image = images[index];
       const cover =
         index === active && inspected
           ? page.cover
           : systems[index].pages[0].cover;
       if (image.dataset.cover !== cover) {
         image.dataset.cover = cover;
-        image.src = coverURL(cover, shellTheme());
+        image.setAttribute("data-deferred", "");
       }
     }
     const isCase = resource.type === "case";
@@ -509,18 +524,21 @@ export function mountHome(
   );
 
   sync();
-  if (!items) {
-    const lifecycle = new AbortController();
-    const canAnimate = matchMedia("(prefers-reduced-motion: no-preference)");
-    if (requested < 0) mountHomeChapters(main, canAnimate, lifecycle.signal);
-    mountWall(main, canAnimate, lifecycle.signal, {t,l,href,shellTheme});
-    mountHomeScenes(main, canAnimate, lifecycle.signal);
-    if (requested >= 0 && !history.state?.browse) {
-      root.scrollIntoView({ block: "start" });
-      const entry = inspected ? back : element("[data-active] button", stage);
-      entry.focus({ preventScroll: true });
-    }
-    mountHomeMotion(main, canAnimate, lifecycle.signal);
-    return () => lifecycle.abort();
+  if (items) {
+    const resize = () => positionSlides();
+    narrow.addEventListener("change", resize);
+    return () => narrow.removeEventListener("change", resize);
   }
+  const lifecycle = new AbortController();
+  const canAnimate = matchMedia("(prefers-reduced-motion: no-preference)");
+  if (requested < 0) mountHomeChapters(main, canAnimate, lifecycle.signal);
+  mountWall(main, canAnimate, lifecycle.signal, {t,l,href,shellTheme});
+  mountHomeScenes(main, canAnimate, lifecycle.signal);
+  if (requested >= 0 && !history.state?.browse) {
+    root.scrollIntoView({ block: "start" });
+    const entry = inspected ? back : element("[data-active] button", stage);
+    entry.focus({ preventScroll: true });
+  }
+  mountHomeMotion(main, canAnimate, lifecycle.signal);
+  return () => lifecycle.abort();
 }

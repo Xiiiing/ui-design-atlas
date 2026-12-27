@@ -1,13 +1,20 @@
 import "./check.mjs";
 import { scriptBudget } from "./script-budget.mjs";
-import { build } from "esbuild";
+import { build } from "vite";
 import { mkdir, cp, rm, readFile, writeFile } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { catalogEsbuildPlugin } from "./catalog-data.mjs";
+import { catalogBrowserPlugin } from "./catalog-data.mjs";
 import { generateDelivery } from "./delivery.mjs";
 import { buildMoments } from "./ui-moments.mjs";
+import { bundleDirectPreviews } from "./preview-bundle.mjs";
+import { findResource, isListed } from "../catalog.js";
+import {
+  featuredComponents,
+  eagerCoverCount,
+} from "../atlas/library-classification.js";
+import { coverURL } from "../preview-covers.js";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const example = path.join(root, "examples/shadcn-admin");
 const shellCheck = spawnSync("npm", ["run", "check:shell"], {
@@ -55,38 +62,70 @@ await cp(path.join(root, "assets"), path.join(out, "assets"), {
   recursive: true,
 });
 const bundle = await build({
-  entryPoints: {
-    "atlas-shell": path.join(root, "app.js"),
-    market: path.join(root, "market.css"),
+  root,
+  configFile: false,
+  publicDir: false,
+  base: "./",
+  plugins: [catalogBrowserPlugin(root, { compact: true })],
+  build: {
+    outDir: out,
+    emptyOutDir: false,
+    target: "es2022",
+    assetsInlineLimit: 0,
+    modulePreload: false,
+    license: { fileName: "atlas-licenses.md" },
+    rolldownOptions: {
+      onwarn(warning, warn) {
+        // This bundle runs entirely in the browser, including every Radix island.
+        if (
+          warning.code === "MODULE_LEVEL_DIRECTIVE" &&
+          warning.message.includes('"use client"') &&
+          warning.message.includes("@radix-ui/")
+        )
+          return;
+        warn(warning);
+      },
+      input: {
+        "atlas-shell": path.join(root, "app.js"),
+        market: path.join(root, "market.css"),
+      },
+      output: {
+        entryFileNames: "[name].js",
+        chunkFileNames: "atlas-[name]-[hash].js",
+        assetFileNames: (asset) =>
+          asset.names[0]?.endsWith(".css")
+            ? "[name].css"
+            : asset.originalFileNames[0] || "[name][extname]",
+        // Keep everything shared by the bootstrap in one request. Dynamic
+        // imports stay separate even when they reuse the catalog or DOM helpers.
+        codeSplitting: {
+          groups: [
+            {
+              name: "atlas-shell",
+              test: (id) => path.resolve(id) === path.join(root, "app.js"),
+            },
+          ],
+        },
+      },
+    },
   },
-  outbase: root,
-  assetNames: "[dir]/[name]",
-  loader: { ".woff2": "file", ".svg": "file", ".webp": "file" },
-  bundle: true,
-  charset: "utf8",
-  format: "esm",
-  target: "es2022",
-  jsx: "automatic",
-  minify: true,
-  outdir: out,
-  splitting: true,
-  metafile: true,
-  chunkNames: "atlas-[name]-[hash]",
-  define: { "process.env.NODE_ENV": '"production"' },
-  legalComments: "linked",
-  plugins: [catalogEsbuildPlugin(root)],
 });
-// Let the browser start static dependencies before parsing the entry module.
-// Keep viewer, code, and other route-specific imports on demand.
-const { startup } = await scriptBudget(bundle.metafile, root, out);
-const preloads = startup
-  .filter(({ file }) => file !== "atlas-shell.js")
-  .map(({ file }) => `    <link rel="modulepreload" href="./${file}" />`)
-  .join("\n");
+const { routes } = await scriptBudget(bundle.output, root, out);
+const covers = featuredComponents
+  .map((id) => findResource(id, "component"))
+  .filter((resource) => resource && isListed(resource))
+  .slice(0, eagerCoverCount)
+  .map(({ cover, libraryIds }) => ({
+    light: coverURL(cover, "light"),
+    dark: coverURL(cover, "dark"),
+    libraryIds,
+  }));
 const index = await readFile(path.join(root, "index.html"), "utf8");
 await writeFile(
   path.join(out, "index.html"),
-  index.replace("  </head>", `${preloads}\n  </head>`),
+  index.replace("/* atlas-route-hints */ null", () =>
+    JSON.stringify({ routes, covers }).replaceAll("<", "\\u003c"),
+  ),
 );
 await cp(path.join(root, "vendor"), path.join(out, "vendor"), {
   recursive: true,
@@ -110,6 +149,7 @@ if (marketBuild.status !== 0) process.exit(marketBuild.status || 1);
 const marketOut = path.join(out, "examples/ui-market");
 await mkdir(marketOut, { recursive: true });
 await cp(path.join(market, "dist"), marketOut, { recursive: true });
+await bundleDirectPreviews(marketOut);
 for (const file of [
   "licenses",
   "LICENSE",

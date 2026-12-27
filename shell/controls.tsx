@@ -4,85 +4,13 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { createRoot, type Root } from "react-dom/client";
+import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
-import { Monitor, Moon, Sun, Ellipsis } from "lucide-react";
+import { Ellipsis } from "lucide-react";
 import { MarketSelect, MarketMenu } from "./primitives";
-import { lockPageScroll } from "./scroll-lock";
+import { fields, islands, type Island } from "./host";
 import { SelectionGroup } from "./SelectionGroup";
-import "./theme.css";
 
-// React islands reuse the production controls without replacing the catalog,
-// native form values, hash routing or the separately built archived interfaces.
-type Island = {
-  root: Root;
-  kind: string;
-  update?: (source: HTMLElement) => void;
-};
-const islands = new Map<HTMLElement, Island>();
-const fields = new Map<string, (value: string) => void>();
-const preferenceKey = "atlas-shell-theme";
-type Preference = "system" | "light" | "dark";
-let currentPreference: Preference;
-const systemTheme = matchMedia("(prefers-color-scheme: dark)");
-function preference(): Preference {
-  try {
-    const value = localStorage.getItem(preferenceKey);
-    if (value === "light" || value === "dark") return value;
-  } catch {}
-  return "system";
-}
-function applyTheme(value: Preference) {
-  currentPreference = value;
-  document.documentElement.dataset.themePreference = value;
-  document.documentElement.dataset.theme =
-    value === "system" ? (systemTheme.matches ? "dark" : "light") : value;
-  window.dispatchEvent(new Event("atlas:shell-theme"));
-}
-applyTheme(preference());
-systemTheme.addEventListener("change", () => {
-  if (currentPreference === "system") applyTheme("system");
-});
-window.addEventListener("storage", (e) => {
-  if (e.key === preferenceKey) {
-    applyTheme(preference());
-  }
-});
-
-function Appearance({ english }: { english: boolean }) {
-  const [value, setValue] = useState(() => currentPreference);
-  useLayoutEffect(() => {
-    const update = () => setValue(currentPreference);
-    window.addEventListener("atlas:shell-theme", update);
-    return () => window.removeEventListener("atlas:shell-theme", update);
-  }, []);
-  const Icon = value === "system" ? Monitor : value === "light" ? Sun : Moon;
-  const modes: Preference[] = ["system", "light", "dark"];
-  const next = modes[(modes.indexOf(value) + 1) % modes.length];
-  const labels = english
-    ? { system: "Follow system", light: "Light", dark: "Dark" }
-    : { system: "跟随系统", light: "浅色", dark: "深色" };
-  const description = english
-    ? `${labels[value]}; switch to ${labels[next]}`
-    : `${labels[value]}；切换为${labels[next]}`;
-  return (
-    <button
-      type="button"
-      className="icon-button appearance-trigger"
-      data-mode={value}
-      aria-label={`${english ? "Atlas appearance" : "图鉴显示模式"}: ${description}`}
-      title={description}
-      onClick={() => {
-        try {
-          localStorage.setItem(preferenceKey, next);
-        } catch {}
-        applyTheme(next);
-      }}
-    >
-      <Icon size={18} aria-hidden="true" />
-    </button>
-  );
-}
 function MoreNavigation({ links }: { links: HTMLAnchorElement[] }) {
   const english = document.documentElement.lang === "en";
   return (
@@ -128,7 +56,7 @@ function SelectAdapter({ source }: { source: HTMLSelectElement }) {
   const [value, setValue] = useState(source.value);
   const id = source.id || `filter-${source.name}`;
   useLayoutEffect(() => {
-    fields.set(id, setValue);
+    fields.set(id, (next) => flushSync(() => setValue(next)));
     return () => {
       fields.delete(id);
     };
@@ -158,19 +86,6 @@ function SelectAdapter({ source }: { source: HTMLSelectElement }) {
       ))}
     </MarketSelect>
   );
-}
-export function fieldValue(id: string) {
-  return document.querySelector<HTMLSelectElement>(
-    `select[data-shell-field="${id}"], select#${id}`,
-  )?.value;
-}
-export function setFieldValue(id: string, value: string) {
-  const update = fields.get(id);
-  if (update) flushSync(() => update(value));
-  else {
-    const el = document.getElementById(id) as HTMLSelectElement | null;
-    if (el) el.value = value;
-  }
 }
 function selection(source: HTMLElement): ReactNode {
   const attributes = Object.fromEntries(
@@ -236,58 +151,30 @@ function island(source: HTMLElement, kind: string) {
   islands.set(host, record);
   return { host, root, record };
 }
-// Retain navigation roots across catalog updates so keyboard focus stays stable.
-export function replaceShellHTML(target: Element, html: string) {
-  const focused = target.contains(document.activeElement)
-    ? (document.activeElement as HTMLElement)
-    : null;
-  // A select can portal into a dialog or body, outside its own mount. Unmount
-  // those controls while their portal parent still exists. Clearing the dialog
-  // first would make React remove an already removed portal node.
-  for (const [host, record] of islands) {
-    if (record.kind !== "selection" && target.contains(host)) {
-      record.root.unmount();
-      islands.delete(host);
-    }
-  }
 
-  const retained = new Map(
-    Array.from(
-      target.querySelectorAll<HTMLElement>(
-        "[data-shell-key][data-shell-mounted=selection]",
-      ),
-    ).map((host) => [host.dataset.shellKey, host]),
-  );
-  const template = document.createElement("template");
-  template.innerHTML = html;
-  const updates: (() => void)[] = [];
-  for (const source of template.content.querySelectorAll<HTMLElement>(
-    "[data-shell-group]",
-  )) {
-    const host = retained.get(source.dataset.shellKey);
-    const record = host && islands.get(host);
-    if (host && record?.update) {
-      const copy = source.cloneNode(true) as HTMLElement;
-      source.replaceWith(host);
-      updates.push(() => record.update!(copy));
-    }
-  }
-  target.replaceChildren(template.content);
-  updates.forEach((update) => update());
-  // Moving a retained root through the template temporarily detaches it. Keep
-  // native link focus without moving the document or the horizontal scroller.
-  if (focused?.isConnected) focused.focus({ preventScroll: true });
-}
 const controlSelector = [
   "select[data-shell-control]",
   "[data-shell-group]",
-  "[data-shell-appearance]",
   "[data-shell-card-menu]",
   "[data-shell-navigation]",
 ].join(",");
 
 function mountControl(el: HTMLElement) {
   if (!el.isConnected || el.closest("[data-shell-mounted]")) return;
+  // A keyboard user may already be using a native control on a slow link.
+  // Never replace a focused field or a group containing the active link.
+  if (el instanceof HTMLDetailsElement && el.open) {
+    el.addEventListener("toggle", () => mountControl(el), { once: true });
+    return;
+  }
+  if (el.matches(":focus-within")) {
+    el.addEventListener(
+      "focusout",
+      () => queueMicrotask(() => mountControl(el)),
+      { once: true },
+    );
+    return;
+  }
   if (el instanceof HTMLSelectElement) {
     const { root } = island(el, "select");
     flushSync(() => root.render(<SelectAdapter source={el} />));
@@ -295,14 +182,13 @@ function mountControl(el: HTMLElement) {
     const { root, record } = island(el, "selection");
     record.update = (source) => flushSync(() => root.render(selection(source)));
     record.update(el);
-  } else if (el.hasAttribute("data-shell-appearance")) {
-    const { root } = island(el, "appearance");
-    flushSync(() =>
-      root.render(<Appearance english={document.documentElement.lang === "en"} />),
-    );
   } else if (el.hasAttribute("data-shell-card-menu")) {
+    // Keep native actions connected so delegated click handlers still run.
+    const panel = el.querySelector<HTMLElement>("[data-card-actions]")!;
+    panel.hidden = true;
+    el.after(panel);
     const actions = Array.from(
-      el.parentElement!.querySelectorAll<HTMLElement>("[data-card-actions] > *"),
+      panel.querySelectorAll<HTMLElement>(":scope > *"),
     );
     const { root } = island(el, "card-menu");
     flushSync(() => root.render(<CardMenu actions={actions} />));
@@ -321,10 +207,15 @@ const observer = new MutationObserver((mutations) => {
   for (const change of mutations) {
     if (change.removedNodes.length) removed = true;
     for (const node of change.addedNodes) {
-      if (!(node instanceof HTMLElement) || !node.isConnected ||
-          node.closest("[data-shell-mounted]")) continue;
+      if (
+        !(node instanceof HTMLElement) ||
+        !node.isConnected ||
+        node.closest("[data-shell-mounted]")
+      )
+        continue;
       if (node.matches(controlSelector)) pending.add(node);
-      for (const el of node.querySelectorAll<HTMLElement>(controlSelector)) pending.add(el);
+      for (const el of node.querySelectorAll<HTMLElement>(controlSelector))
+        pending.add(el);
     }
   }
   if (removed) {
@@ -337,32 +228,6 @@ const observer = new MutationObserver((mutations) => {
   for (const el of pending) mountControl(el);
 });
 observer.observe(document.body, { childList: true, subtree: true });
-const dialogLocks = new Map<HTMLDialogElement, () => void>();
-export function showShellDialog(dialog: HTMLDialogElement) {
-  if (dialog.open) return;
-  // A locale/route update can close and reopen the same dialog before its old
-  // close event runs. Release the old owner now; ignore that stale event while
-  // the new dialog is open, rather than releasing the new owner's lock.
-  dialogLocks.get(dialog)?.();
-  const release = lockPageScroll();
-  let disposed = false;
-  const dispose = () => {
-    if (disposed) return;
-    disposed = true;
-    release();
-    dialog.removeEventListener("close", onClose);
-    if (dialogLocks.get(dialog) === dispose) dialogLocks.delete(dialog);
-  };
-  const onClose = () => {
-    if (!dialog.open) dispose();
-  };
-  dialogLocks.set(dialog, dispose);
-  dialog.addEventListener("close", onClose);
-  dialog.showModal();
-}
-export function browseScroll() {
-  return scrollY;
-}
-export function scrollBrowseTo(top: number) {
-  scrollTo({ top, behavior: "instant" });
-}
+// The first view can render while this lower priority module is in flight.
+for (const el of document.querySelectorAll<HTMLElement>(controlSelector))
+  mountControl(el);
