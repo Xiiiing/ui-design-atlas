@@ -30,4 +30,5 @@ jobs:
             test-results/
             playwright-report/
             dist/script-budget.json
+            dist/cover-budget.json
           retention-days: 7

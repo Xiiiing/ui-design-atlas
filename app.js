@@ -12,8 +12,7 @@ import { readFavorites } from "./atlas/favorite-data.js";
 import { createFilterActions } from "./atlas/filter-actions.js";
 import { reconcileResults } from "./atlas/results.js";
 import { loadResourceDetails } from "./atlas/resource-data.js";
-import { coverSrcset } from "./preview-covers.js";
-import { types, key, coverURL } from "./atlas/resource-views.js";
+import { types, key, loadCover, loadCovers } from "./atlas/resource-views.js";
 import {
   replaceShellHTML,
   scrollBrowseTo,
@@ -38,7 +37,7 @@ import { createClipboard } from "./atlas/clipboard.js";
 import { createResourceViews } from "./atlas/resource-views.js";
 
 import { createLazyViewer } from "./atlas/viewer-loader.js";
-import { isGallery } from "./atlas/library-classification.js";
+import { eagerCoverCount, isGallery } from "./atlas/library-classification.js";
 import { createBrowse } from "./atlas/browse.js";
 
 /** @type {import("./atlas/types").AppState} */
@@ -908,25 +907,48 @@ document.addEventListener(
   true,
 );
 appState.previewResizeObserver = new ResizeObserver(scalePreview);
+// A stale page at a CDN edge may still name a previous build's WebP.
+// Retry the stable PNG once, including when the browser cannot decode WebP.
+document.addEventListener("error", ({ target }) => {
+  if (!(target instanceof HTMLImageElement) || !target.dataset.coverVersion) return;
+  delete target.dataset.coverVersion;
+  loadCover(target, shellTheme());
+}, true);
 render();
 // Read the initial scroll position after the whole view has been built.
 requestAnimationFrame(syncNavigation);
 
-// Native links, fields and menus work immediately. Enhance them independently
-// of the first view, including when it is still waiting on a route module.
-void import("./shell/controls.tsx").catch((error) => {
-  console.warn("Atlas is using native controls.", error);
-});
+// The native controls already work. Let a leading interactive preview finish
+// before fetching the larger enhancement, but never depend on a working frame.
+function scheduleControls() {
+  // Shared trials and restored searches may open far from the first cards.
+  const simple = [...appState.route.params.keys()].every((key) => key === "lang" || key === "library");
+  const stage = simple && !history.state?.browse?.scroll
+    ? document.querySelector(
+        `.component-rows > li:nth-child(-n+${eagerCoverCount}) [data-direct] .component-trial-stage`,
+      )
+    : null;
+  const deadline = stage ? setTimeout(enhance, 700) : undefined;
+  /** @param {Event} event */
+  function onLoad(event) {
+    if (event.target instanceof HTMLIFrameElement) enhance();
+  }
+  function enhance() {
+    clearTimeout(deadline);
+    stage?.removeEventListener("load", onLoad, true);
+    void import("./shell/controls.tsx").catch((error) => {
+      console.warn("Atlas is using native controls.", error);
+    });
+  }
+  if (stage) stage.addEventListener("load", onLoad, true);
+  else enhance();
+}
+scheduleControls();
 
 window.addEventListener("atlas:shell-theme", () => {
   liveCards.configure();
-  all("img[data-cover]").forEach((img) => {
-    if (img.hasAttribute("data-deferred")) return;
-    const url = coverURL(img.dataset.cover || "", shellTheme());
-    const source = img.parentElement?.querySelector("source");
-    if (source) source.srcset = coverSrcset(url);
-    img.src = url;
-  });
+  const active = [...all("img[data-cover]")].filter((img) => !img.hasAttribute("data-deferred"));
+  loadCovers(active, shellTheme());
   if (!appState.selected) return;
   const nextTheme = shellTheme();
   // Same-color mode changes do not produce an iframe acknowledgement.

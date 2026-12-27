@@ -9,12 +9,13 @@ import { catalogBrowserPlugin } from "./catalog-data.mjs";
 import { generateDelivery } from "./delivery.mjs";
 import { buildMoments } from "./ui-moments.mjs";
 import { bundleDirectPreviews } from "./preview-bundle.mjs";
-import { findResource, isListed } from "../catalog.js";
+import { buildCardCovers } from "./cover-assets.mjs";
+import { findResource, isListed, listedResources } from "../catalog.js";
 import {
   featuredComponents,
   eagerCoverCount,
 } from "../atlas/library-classification.js";
-import { coverURL } from "../preview-covers.js";
+import { cardCoverURL } from "../preview-covers.js";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const example = path.join(root, "examples/shadcn-admin");
 const shellCheck = spawnSync("npm", ["run", "check:shell"], {
@@ -61,12 +62,22 @@ await cp(path.join(root, "content"), path.join(out, "content"), {
 await cp(path.join(root, "assets"), path.join(out, "assets"), {
   recursive: true,
 });
+const { versions: coverVersions, packs } = process.argv.includes("--capture-previews")
+  ? { versions: new Map(), packs: null }
+  : await buildCardCovers(root, out, listedResources);
 const bundle = await build({
   root,
   configFile: false,
   publicDir: false,
   base: "./",
-  plugins: [catalogBrowserPlugin(root, { compact: true })],
+  define: {
+    "import.meta.env.ATLAS_COVER_PACKS": JSON.stringify(packs && {
+      light: packs.light.file,
+      dark: packs.dark.file,
+      members: packs.members,
+    }),
+  },
+  plugins: [catalogBrowserPlugin(root, { compact: true, coverVersions })],
   build: {
     outDir: out,
     emptyOutDir: false,
@@ -116,8 +127,8 @@ const covers = featuredComponents
   .filter((resource) => resource && isListed(resource))
   .slice(0, eagerCoverCount)
   .map(({ cover, libraryIds }) => ({
-    light: coverURL(cover, "light"),
-    dark: coverURL(cover, "dark"),
+    light: cardCoverURL(cover, "light", coverVersions.get(cover)),
+    dark: cardCoverURL(cover, "dark", coverVersions.get(cover)),
     libraryIds,
   }));
 const index = await readFile(path.join(root, "index.html"), "utf8");

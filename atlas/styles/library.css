@@ -497,6 +497,8 @@
     flex: 1;
     min-width: 0;
   }
+  /* The native group is its own host. Keep both rows in place during upgrade. */
+  .gallery-toolbar .gallery-choice-strip[data-shell-key="gallery-purpose"],
   .gallery-toolbar [data-shell-key="gallery-purpose"] > .gallery-choice-strip {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
