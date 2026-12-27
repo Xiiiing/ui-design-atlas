@@ -23,6 +23,8 @@ export interface Resource {
   author?: string;
   tags?: Localized<string[]>;
   cover: string;
+  /** Production cache key for the card's smaller, lossless WebP pair. */
+  coverVersion?: string;
   category: Category;
   categories: Category[];
   interactions: Interaction[];

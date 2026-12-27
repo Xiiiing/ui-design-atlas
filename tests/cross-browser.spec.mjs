@@ -432,3 +432,26 @@ test("An open native menu survives a late enhancement and releases on Escape", a
   await page.locator("#filters [name=q]").focus();
   await expect(page.locator("button.more-nav-trigger")).toBeVisible();
 });
+
+test("Desktop library decodes all visible posters in both themes", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.goto("#library?lang=en");
+  const covers = page.locator(".component-cover img");
+  const sample = page.locator('[data-poster="bencho-context-meter"] img');
+  await expect(covers).toHaveCount(12);
+  async function decoded() {
+    return covers.evaluateAll((images) => images.slice(0, 9).every((img) =>
+      img.complete && img.naturalWidth > 0 && img.naturalHeight > 0,
+    ));
+  }
+  await expect.poll(decoded).toBe(true);
+  const light = await sample.getAttribute("src");
+  expect(light?.startsWith("data:image/webp;base64,")).toBe(true);
+  const box = await sample.boundingBox();
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(covers.first()).toHaveAttribute("src", /-dark-[\w-]{12}\.webp$/);
+  await expect.poll(async () => (await sample.getAttribute("src")) !== light).toBe(true);
+  await expect.poll(decoded).toBe(true);
+  expect(await sample.boundingBox()).toEqual(box);
+});

@@ -151,7 +151,8 @@ test("A phone defers distant cover requests and loads the current theme on scrol
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(mosaic).not.toHaveAttribute("src", /.+/);
   await mosaic.scrollIntoViewIfNeeded();
-  await expect(mosaic).toHaveAttribute("src", /galaxy-mosaic-dark.png/);
+  await expect(mosaic).toHaveAttribute("src", /galaxy-mosaic-dark-[\w-]{12}\.webp$/);
+  await expect(mosaic).toHaveAttribute("fetchpriority", "low");
   await expect
     .poll(() => mosaic.evaluate((img) => img.naturalWidth))
     .toBeGreaterThan(0);

@@ -39,6 +39,7 @@ jobs:
             test-results/
             playwright-report/
             dist/script-budget.json
+            dist/cover-budget.json
           retention-days: 7
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

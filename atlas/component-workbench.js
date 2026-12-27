@@ -10,7 +10,8 @@ import {
   directExamples,
   eagerCoverCount,
 } from "./library-classification.js";
-import { coverURL, key, observeCovers } from "./resource-views.js";
+import { key, observeCovers } from "./resource-views.js";
+import { cardCoverURL } from "../preview-covers.js";
 import { reconcileResults } from "./results.js";
 import { element, maybe, all } from "./dom.js";
 import { createMotionPreviews, hasMotionPreview } from "./component-motion.js";
@@ -121,9 +122,9 @@ function exampleCover(resource, index) {
   const theme =
     document.documentElement.dataset.theme === "dark" ? "dark" : "light";
   const src = index < eagerCoverCount
-    ? `src="${esc(coverURL(resource.cover, theme))}" fetchpriority="high"`
-    : "data-deferred";
-  return `<img data-cover="${esc(resource.cover)}" ${src} alt="" decoding="async" width="${resource.preview.width}" height="${resource.preview.height}">`;
+    ? `src="${esc(cardCoverURL(resource.cover, theme, resource.coverVersion))}" fetchpriority="high"`
+    : 'data-deferred fetchpriority="low"';
+  return `<img data-cover="${esc(resource.cover)}" data-cover-version="${resource.coverVersion || ""}" ${src} alt="" decoding="async" width="${resource.preview.width}" height="${resource.preview.height}">`;
 }
 
 /** @param {HTMLElement} results @param {Dependencies} dependencies @param {Resource[]} items @param {{purpose:string;searching:boolean;platform:string;demo:string;total:number;more:string;updateResults:()=>void}} options */

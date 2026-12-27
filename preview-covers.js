@@ -3,6 +3,12 @@
 export const coverURL = (cover, theme) =>
   theme === "dark" ? cover.replace(/\.png$/, "-dark.png") : cover;
 
+/** @param {string} cover @param {import("./atlas/types").Theme} theme @param {string} [version] */
+export function cardCoverURL(cover, theme, version) {
+  const png = coverURL(cover, theme);
+  return version ? png.replace(/\.png$/, `-${version}.webp`) : png;
+}
+
 // Wider covers near the top of the library get card-sized WebP variants.
 // The original PNGs remain the fallback and are still used in detail views.
 export const responsiveCovers = new Set([

@@ -12,8 +12,8 @@ import { mountHomeScenes, renderHomeScenes } from "./home-scenes.js";
 import { mountHomeMotion } from "./home-motion.js";
 import { mountHomeChapters } from "./home-chapters.js";
 import { visualStyles } from "../resource-tags.js";
-import { componentKinds, componentPurpose, designScope } from "./library-classification.js";
-import { coverURL, key } from "./resource-views.js";
+import { componentKinds, componentPurpose, designScope, featuredComponents as galleryOrder } from "./library-classification.js";
+import { coverURL, key, loadCover } from "./resource-views.js";
 
 const featuredSystems = [
   "shadcn-admin",
@@ -117,7 +117,7 @@ export function mountHome(
       const purpose = componentPurpose(resource);
       const source = resourceSource(resource).name;
       return `<li data-poster="${id}"><a href="${href("library", "", { purpose, demo: id })}">
-        <span class="home-sample"><img data-cover="${esc(resource.cover)}" data-deferred width="${resource.preview.width}" height="${resource.preview.height}" alt="" loading="lazy" decoding="async"></span>
+        <span class="home-sample"><img data-cover="${esc(resource.cover)}" data-cover-version="${resource.coverVersion || ""}" data-deferred width="${resource.preview.width}" height="${resource.preview.height}" alt="" loading="lazy" decoding="async"></span>
         <span class="home-component-caption"><span><small>${esc(source)}</small><strong>${esc(l(resource.name))}</strong></span>${icon("arrow-up-right")}</span>
       </a></li>`;
     }).join("");
@@ -534,6 +534,24 @@ export function mountHome(
   if (requested < 0) mountHomeChapters(main, canAnimate, lifecycle.signal);
   mountWall(main, canAnimate, lifecycle.signal, {t,l,href,shellTheme});
   mountHomeScenes(main, canAnimate, lifecycle.signal);
+  // The home sample and the first library card share the same small image.
+  // Warm only that sample after load, while the browser is idle.
+  const sample = main.querySelector(`[data-poster="${galleryOrder[0]}"] img`);
+  function warmSample() {
+    if (!(sample instanceof HTMLImageElement) || !sample.isConnected ||
+        !sample.dataset.coverVersion || !sample.hasAttribute("data-deferred")) return;
+    const { connection } = /** @type {Navigator & {connection?: {saveData?: boolean, effectiveType?: string}}} */ (navigator);
+    if (connection?.saveData || connection?.effectiveType?.includes("2g")) return;
+    sample.fetchPriority = "low";
+    sample.loading = "eager";
+    loadCover(sample, shellTheme());
+  }
+  function whenIdle() {
+    if (window.requestIdleCallback) window.requestIdleCallback(warmSample);
+    else setTimeout(warmSample, 0);
+  }
+  if (document.readyState === "complete") whenIdle();
+  else window.addEventListener("load", whenIdle, { once: true, signal: lifecycle.signal });
   if (requested >= 0 && !history.state?.browse) {
     root.scrollIntoView({ block: "start" });
     const entry = inspected ? back : element("[data-active] button", stage);

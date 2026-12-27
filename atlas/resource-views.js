@@ -8,7 +8,7 @@ import { designScope, isGallery } from "./library-classification.js";
 import { parseHash } from "./navigation.js";
 import { resourceTags, interactions, visualStyles } from "../resource-tags.js";
 import { resourcePresentation } from "../presentation.js";
-import { responsiveCovers, coverSrcset, coverURL } from "../preview-covers.js";
+import { responsiveCovers, coverSrcset, coverURL, cardCoverURL } from "../preview-covers.js";
 import {
   getCase,
   libraries,
@@ -27,17 +27,57 @@ export const types = {
 
 export { coverURL };
 
+/** @param {HTMLImageElement} image @param {import("./types").Theme} theme */
+export function loadCover(image, theme) {
+  const url = cardCoverURL(image.dataset.cover || "", theme, image.dataset.coverVersion);
+  const source = image.parentElement?.querySelector("source");
+  if (source) source.srcset = coverSrcset(url);
+  if (image.getAttribute("src") !== url) image.src = url;
+  image.removeAttribute("data-deferred");
+}
+
+/** @type {{light:string, dark:string, members:string[]} | undefined} */
+const packs = import.meta.env.ATLAS_COVER_PACKS;
+
+/** @param {HTMLImageElement[]} images @param {import("./types").Theme} theme */
+export function loadCovers(images, theme) {
+  const group = packs?.members.map((cover) =>
+    images.find((img) => img.dataset.coverVersion && img.dataset.cover === cover),
+  );
+  if (!packs || !group || group.includes(undefined)) {
+    for (const img of images) loadCover(img, theme);
+    return;
+  }
+  for (const img of images) {
+    if (group.includes(img)) img.removeAttribute("data-deferred");
+    else loadCover(img, theme);
+  }
+  // A filter, navigation or appearance change may finish before the response.
+  void fetch(packs[theme], { priority: "low", signal: AbortSignal.timeout(8000) })
+    .then((response) => response.ok ? response.json() : null)
+    .catch(() => null)
+    .then((data) => {
+      if (document.documentElement.dataset.theme !== theme) return;
+      group.forEach((img, index) => {
+        if (!img?.isConnected) return;
+        if (Array.isArray(data) && typeof data[index] === "string")
+          img.src = "data:image/webp;base64," + data[index];
+        else loadCover(img, theme);
+      });
+    });
+}
+
 /** @param {HTMLElement} container */
 export function observeCovers(container, rootMargin = "240px") {
   // Native lazy loading fetches the next several screens even on a phone.
   const covers = new IntersectionObserver((entries) => {
+    const images = [];
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting || !target.isConnected || !(target instanceof HTMLImageElement)) continue;
-      const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-      target.src = coverURL(target.dataset.cover || "", theme);
-      target.removeAttribute("data-deferred");
       covers.unobserve(target);
+      if (target.hasAttribute("data-deferred")) images.push(target);
     }
+    if (images.length) loadCovers(images, document.documentElement.dataset.theme === "dark" ? "dark" : "light");
   }, { rootMargin });
   for (const image of all("img[data-deferred]", container)) covers.observe(image);
   return covers;
@@ -81,10 +121,10 @@ export function createResourceViews({
     ).join("");
     replaceShellHTML(
       element("#topbar"),
-      `<div class="market-header"><a class="brand" href="${href("home")}" aria-label="${t("UI 设计图鉴首页", "UI Design Atlas home")}"><img class="brand-mark brand-light" src="./logo.svg" width="32" height="32" alt=""><img class="brand-mark brand-dark" src="./logo-reverse.svg" width="32" height="32" alt=""><span class="brand-name">atlas<span class="brand-dot">.</span></span></a><nav class="market-navigation" data-shell-group data-shell-key="primary-navigation" data-shell-variant="underline" aria-label="${t("主导航", "Main navigation")}">${nav}</nav><div class="market-header-actions"><a class="saved-shortcut icon-button ${appState.route.view === "favorites" ? "active" : ""}" data-primary-view="favorites" href="${href("favorites")}" aria-label="${t("我的收藏", "Saved")}" title="${t("我的收藏", "Saved")}" ${appState.route.view === "favorites" ? 'aria-current="page"' : ""}>${icon("bookmark")}<small data-favorite-count${appState.favorites.size ? "" : " hidden"}>${appState.favorites.size}</small></a><details data-shell-navigation><summary class="atlas-menu-trigger more-nav-trigger" aria-label="${t("更多资料", "More resources")}">•••</summary><span class="atlas-menu-content">${more}<a href="https://github.com/Xiiiing/ui-design-atlas" target="_blank" rel="noopener noreferrer">GitHub</a></span></details>${appearance(t)}<button class="icon-button" data-search aria-label="${t("搜索设计", "Search designs")}" title="${t("搜索设计", "Search designs")}">${icon("search")}</button>${language()}</div></div>`,
+      `<div class="market-header"><a class="brand" href="${href("home")}" aria-label="${t("UI 设计图鉴首页", "UI Design Atlas home")}"><img class="brand-mark brand-light" src="./logo.svg" loading="lazy" fetchpriority="low" width="32" height="32" alt=""><img class="brand-mark brand-dark" src="./logo-reverse.svg" loading="lazy" fetchpriority="low" width="32" height="32" alt=""><span class="brand-name">atlas<span class="brand-dot">.</span></span></a><nav class="market-navigation" data-shell-group data-shell-key="primary-navigation" data-shell-variant="underline" aria-label="${t("主导航", "Main navigation")}">${nav}</nav><div class="market-header-actions"><a class="saved-shortcut icon-button ${appState.route.view === "favorites" ? "active" : ""}" data-primary-view="favorites" href="${href("favorites")}" aria-label="${t("我的收藏", "Saved")}" title="${t("我的收藏", "Saved")}" ${appState.route.view === "favorites" ? 'aria-current="page"' : ""}>${icon("bookmark")}<small data-favorite-count${appState.favorites.size ? "" : " hidden"}>${appState.favorites.size}</small></a><details data-shell-navigation><summary class="atlas-menu-trigger more-nav-trigger" aria-label="${t("更多资料", "More resources")}">•••</summary><span class="atlas-menu-content">${more}<a href="https://github.com/Xiiiing/ui-design-atlas" target="_blank" rel="noopener noreferrer">GitHub</a></span></details>${appearance(t)}<button class="icon-button" data-search aria-label="${t("搜索设计", "Search designs")}" title="${t("搜索设计", "Search designs")}">${icon("search")}</button>${language()}</div></div>`,
     );
     element("#footer").innerHTML =
-      `<div class="market-footer"><a class="brand" href="${href("home")}" aria-label="${t("UI 设计图鉴首页", "UI Design Atlas home")}"><img class="brand-mark brand-light" src="./logo.svg" width="32" height="32" alt=""><img class="brand-mark brand-dark" src="./logo-reverse.svg" width="32" height="32" alt=""><span>atlas.</span></a><span>${t("找到喜欢的界面，把设计与代码一起带走。", "Find an interface. Take its ideas and code.")}</span><a href="${href("resources")}">${t("来源与许可", "Sources & licenses")}</a><a href="${href("guide")}">${t("使用指南", "How to reuse")}</a></div>`;
+      `<div class="market-footer"><a class="brand" href="${href("home")}" aria-label="${t("UI 设计图鉴首页", "UI Design Atlas home")}"><img class="brand-mark brand-light" src="./logo.svg" loading="lazy" fetchpriority="low" width="32" height="32" alt=""><img class="brand-mark brand-dark" src="./logo-reverse.svg" loading="lazy" fetchpriority="low" width="32" height="32" alt=""><span>atlas.</span></a><span>${t("找到喜欢的界面，把设计与代码一起带走。", "Find an interface. Take its ideas and code.")}</span><a href="${href("resources")}">${t("来源与许可", "Sources & licenses")}</a><a href="${href("guide")}">${t("使用指南", "How to reuse")}</a></div>`;
     element("#copy-title").textContent = t("复制内容", "Copy content");
     element("#copy-help").textContent = t(
       "请选择并复制下方内容。",

@@ -198,7 +198,7 @@ async function browserRegistry(root, name) {
     Object.entries(records).map(([key, { id, name, license }]) => [key, { id, name, license }]),
   );
 }
-export function catalogBrowserPlugin(root, { compact = false } = {}) {
+export function catalogBrowserPlugin(root, { compact = false, coverVersions } = {}) {
   const catalog = "\0atlas-resources.js";
   return {
     name: "atlas-catalog-summary",
@@ -214,7 +214,7 @@ export function catalogBrowserPlugin(root, { compact = false } = {}) {
       if (compact && id.endsWith("/content/resources.json")) return catalog;
     },
     async load(id) {
-      if (id === catalog) return compactCatalog(root);
+      if (id === catalog) return compactCatalog(root, coverVersions);
       if (new URLSearchParams(id.split("?")[1] || "").has("registry")) {
         const name = path.basename(id.split("?")[0]);
         if (name === "sources.json" || name === "discovery.json")
@@ -242,9 +242,11 @@ export function catalogBrowserPlugin(root, { compact = false } = {}) {
 
 // Production reuses the dev registry but ships its resource summaries as
 // compact columns. The virtual JS id keeps Vite's JSON loader out of this step.
-async function compactCatalog(root) {
+async function compactCatalog(root, coverVersions) {
   const { rows } = catalogSummaries(await readCatalog(root));
   for (const row of rows) {
+    const version = coverVersions?.get(row.cover);
+    if (version) row.coverVersion = version;
     if (row.cover === `./assets/previews/${row.type}-${row.id}.png`)
       delete row.cover;
     if (row.category === row.categories[0]) delete row.category;

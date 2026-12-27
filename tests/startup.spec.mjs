@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { expect, test } from "@playwright/test";
 import { findResource } from "../catalog.js";
-import { coverURL } from "../preview-covers.js";
+import { cardCoverURL } from "../preview-covers.js";
 import {
   featuredComponents,
   directExamples,
@@ -61,6 +61,9 @@ test("Direct library links start the correct posters without waiting for JS", as
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  const { files: budget } = await (
+    await page.request.get("cover-budget.json")
+  ).json();
   const files = requests(page);
   const resume = await hold(page, "**/atlas-shell.js");
   const posters = () =>
@@ -69,13 +72,12 @@ test("Direct library links start the correct posters without waiting for JS", as
     await page.goto("#library?lang=zh-CN&library=ui-moments", {
       waitUntil: "commit",
     });
-    const expected = featuredComponents
-      .slice(0, eagerCoverCount)
-      .map(
-        (id) =>
-          new URL(coverURL(findResource(id).cover, "dark"), page.url())
-            .pathname,
-      );
+    const expected = featuredComponents.slice(0, eagerCoverCount).map((id) => {
+      const { cover } = findResource(id);
+      const { version } = budget[cover];
+      expect(version).toMatch(/^[\w-]{12}$/);
+      return new URL(cardCoverURL(cover, "dark", version), page.url()).pathname;
+    });
     await expect.poll(posters).toEqual(expected.sort());
     await expect(page.locator('link[rel="modulepreload"]')).toHaveCount(0);
   } finally {
@@ -94,6 +96,9 @@ test("Direct library links start the correct posters without waiting for JS", as
     page.locator(".component-trial [data-state=ready] iframe").first(),
   ).toBeVisible();
   expect(posters()).toHaveLength(eagerCoverCount);
+  await expect(
+    page.locator('.component-cover img[fetchpriority="high"]'),
+  ).toHaveCount(eagerCoverCount);
   const fonts = files.filter((path) => /geist.*woff2$/i.test(path));
   expect(new Set(fonts).size).toBe(1);
   expect(fonts[0]).toMatch(/Geist-latin-wght\.woff2$/);
@@ -159,6 +164,7 @@ test("A filtered gallery skips default posters and remains usable if controls fa
   expect(files.some((file) => file.includes("/component-ui-moments-"))).toBe(
     false,
   );
+  expect(files.some((file) => file.includes("/previews/cards-"))).toBe(false);
   await page.locator("#site-locale").selectOption("zh-CN");
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
   await page.locator(".appearance-trigger").first().press("Enter");
@@ -228,4 +234,235 @@ test("Only hosted direct trials inline their adapters, with source views and ZIP
     );
     expect(archived).toBe(original);
   }
+});
+
+test("A wide gallery only combines needed images, after the two critical preloads", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  const files = requests(page);
+  const covers = () =>
+    files.filter((file) => file.includes("/assets/previews/"));
+  const resume = await hold(page, "**/atlas-shell.js");
+  const images = page.locator(".component-cover img");
+  try {
+    await page.goto("#library?lang=en", { waitUntil: "commit" });
+    await expect.poll(covers).toHaveLength(2);
+    expect(covers().every((url) => url.endsWith(".webp"))).toBe(true);
+  } finally {
+    resume();
+  }
+  await expect
+    .poll(() =>
+      images.evaluateAll(
+        (items) =>
+          items.filter((img) => img.complete && img.naturalWidth).length,
+      ),
+    )
+    .toBe(9);
+  expect(covers().filter((file) => file.endsWith(".json"))).toHaveLength(1);
+  expect(covers().length).toBeLessThanOrEqual(5);
+  expect(
+    covers().some((file) => file.includes("-dark-") || file.endsWith(".png")),
+  ).toBe(false);
+  await expect(
+    page.locator('.component-cover img[fetchpriority="low"][src]'),
+  ).toHaveCount(7);
+  await expect(page.locator(".component-cover img[data-deferred]")).toHaveCount(
+    3,
+  );
+  await expect(page.locator("#topbar .language-trigger")).toBeAttached();
+  const preview = files.findIndex((file) =>
+    file.endsWith("/bloom-toggle/index.html"),
+  );
+  const controls = files.findIndex((file) => file.includes("/atlas-controls-"));
+  expect(preview).toBeGreaterThan(0);
+  expect(controls).toBeGreaterThan(preview);
+  expect(files.some((path) => path.endsWith("/logo-reverse.svg"))).toBe(false);
+});
+
+test("Failed groups fall back to individual files, then PNGs without retry loops", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const files = requests(page);
+  await page.route("**/assets/previews/cards-*.json", (route) =>
+    route.fulfill({ status: 404, body: "missing" }),
+  );
+  await page.route("**/assets/previews/component-*.webp", (route) =>
+    route.fulfill({ contentType: "image/webp", body: "corrupt" }),
+  );
+  await page.goto("#library?lang=zh-CN");
+  await expect
+    .poll(() =>
+      page
+        .locator(".component-cover img")
+        .evaluateAll(
+          (images) =>
+            images.filter(
+              (img) =>
+                img.complete && img.naturalWidth && img.src.endsWith(".png"),
+            ).length,
+        ),
+    )
+    .toBe(9);
+  expect(
+    files.filter((file) => file.includes("/previews/cards-")),
+  ).toHaveLength(1);
+  expect(files.filter((file) => file.endsWith(".png"))).toHaveLength(9);
+  await expect(
+    page.locator("#component-try-ui-moments-bloom-toggle [data-state=ready]"),
+  ).toBeVisible();
+});
+
+test("A delayed light response cannot replace the newly selected dark covers", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  const resume = await hold(page, "**/assets/previews/cards-light-*.json");
+  const pending = page.waitForRequest("**/assets/previews/cards-light-*.json");
+  const picture = page.locator('[data-poster="bencho-context-meter"] img');
+  let dark;
+  try {
+    await page.goto("#library", { waitUntil: "commit" });
+    await pending;
+    await page.emulateMedia({ colorScheme: "dark" });
+    await expect
+      .poll(() =>
+        picture.evaluate(
+          (img) =>
+            img.src.startsWith("data:image/webp") &&
+            img.complete &&
+            img.naturalWidth > 0,
+        ),
+      )
+      .toBe(true);
+    dark = await picture.getAttribute("src");
+  } finally {
+    resume();
+  }
+  await (await pending).response().then((response) => response.finished());
+  await page.evaluate(
+    () =>
+      new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      ),
+  );
+  expect((await picture.getAttribute("src")) === dark).toBe(true);
+  await expect(page.locator(".component-cover img").first()).toHaveAttribute(
+    "src",
+    /-dark-[\w-]+\.webp$/,
+  );
+});
+
+test("Native controls upgrade even when the first preview never arrives", async ({
+  page,
+}) => {
+  const resume = await hold(page, "**/bloom-toggle/index.html*");
+  try {
+    await page.goto("#library", { waitUntil: "commit" });
+    await expect(page.locator(".component-row")).toHaveCount(12);
+    await expect(page.locator("#topbar .language-trigger")).toBeAttached();
+    await expect(
+      page.locator(
+        "#component-try-ui-moments-bloom-toggle [data-state=loading]",
+      ),
+    ).toBeAttached();
+  } finally {
+    resume();
+  }
+  await expect(
+    page.locator("#component-try-ui-moments-bloom-toggle [data-state=ready]"),
+  ).toBeVisible();
+});
+
+test("Home warms only the shared first cover and respects data saver", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  await page.goto("#home?lang=zh-CN");
+  const dial = page.locator('[data-poster="ui-moments-detent-dial"] img');
+  await expect(dial).toHaveAttribute("src", /-dark-[\w-]+\.webp$/);
+  await expect(dial).toHaveAttribute("fetchpriority", "low");
+  await expect(page.locator(".home-sample img[src]")).toHaveCount(1);
+  const src = await dial.getAttribute("src");
+  await page
+    .locator('.market-navigation [data-primary-view="library"]')
+    .press("Enter");
+  await expect(page.locator(".component-cover img").first()).toHaveAttribute(
+    "src",
+    src,
+  );
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "connection", {
+      value: { saveData: true },
+    });
+    window.requestIdleCallback = (callback) => setTimeout(callback, 0);
+  });
+  await page.goto("about:blank");
+  await page.goto("#home?lang=zh-CN");
+  await expect(dial).toBeAttached();
+  await page.evaluate(
+    () => new Promise((resolve) => requestIdleCallback(resolve)),
+  );
+  await expect(page.locator(".home-sample img[src]")).toHaveCount(0);
+});
+
+test("A short desktop does not request a group containing distant posters", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 580 });
+  const files = requests(page);
+  await page.goto("#library?lang=zh-CN");
+  const meter = page.locator('[data-poster="bencho-context-meter"] img');
+  await expect(meter).toHaveAttribute("src", /\.webp$/);
+  await expect
+    .poll(() => meter.evaluate((img) => img.naturalWidth))
+    .toBeGreaterThan(0);
+  const distant = page.locator('[data-poster="tabler-icon-browser"] img');
+  await expect(distant).toHaveAttribute("data-deferred", "");
+  expect(files.some((file) => file.includes("/previews/cards-"))).toBe(false);
+  await distant.scrollIntoViewIfNeeded();
+  await expect(distant).toHaveAttribute("src", /\.webp$/);
+  await expect
+    .poll(() => distant.evaluate((img) => img.naturalWidth))
+    .toBeGreaterThan(0);
+  expect(files.some((file) => file.includes("/previews/cards-"))).toBe(false);
+});
+
+test("A late enhancement keeps both rows of phone filters and the reading position", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const resume = await hold(page, "**/atlas-controls-*.js");
+  const toolbar = page.locator(".gallery-toolbar");
+  let height;
+  try {
+    await page.goto(
+      "#library?lang=zh-CN&source=open-source&style=motion-neutral",
+      { waitUntil: "commit" },
+    );
+    const buttons = page.locator(".gallery-choice-strip [data-gallery-choice]");
+    await expect(buttons).toHaveCount(6);
+    await page.evaluate(() => document.fonts.ready);
+    const rows = await buttons.evaluateAll(
+      (buttons) => new Set(buttons.map((button) => button.offsetTop)).size,
+    );
+    expect(rows).toBe(2);
+    height = (await toolbar.boundingBox()).height;
+    await page.evaluate(() => scrollTo(0, 550));
+    await expect(page.locator("#topbar")).toHaveClass("is-compact");
+  } finally {
+    resume();
+  }
+  await expect(
+    page.locator(
+      '[data-shell-mounted="selection"][data-shell-key="gallery-purpose"]',
+    ),
+  ).toBeVisible();
+  expect((await toolbar.boundingBox()).height).toBe(height);
+  expect(await page.evaluate(() => scrollY)).toBe(550);
 });
