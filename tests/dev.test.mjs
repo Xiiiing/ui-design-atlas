@@ -392,18 +392,22 @@ test(
                 )
               ).json()
             ).name.en,
+          { timeout: 20000 },
         )
         .toBe("Catalog hot name");
-      const index = async () =>
-        JSON.parse(
-          (await (await page.request.get(base + "code/ui-market.json")).json())
-            .files["atlas-catalog.json"],
+      // The live page and the source manifest refresh independently. The
+      // latter waits for the same delivery build as the download endpoints.
+      const sourceEntry = (id) =>
+        expect.poll(
+          async () => {
+            const response = await page.request.get(base + "code/ui-market.json");
+            assert.equal(response.status(), 200);
+            const { files } = await response.json();
+            return JSON.parse(files["atlas-catalog.json"]).find((r) => r.id === id);
+          },
+          { timeout: 20000 },
         );
-      await expect
-        .poll(
-          async () => (await index()).find((r) => r.id === record.id)?.name.en,
-        )
-        .toBe("Catalog hot name");
+      await sourceEntry(record.id).toMatchObject({ name: record.name });
       const clone = {
         ...record,
         id: "audit-catalog-added",
@@ -413,9 +417,8 @@ test(
       await writeFile(catalogPath, JSON.stringify(catalog));
       await page.goto(base + "#components?lang=en&q=Catalog%20addition");
       await expect(page.locator(".asset-card")).toHaveCount(1);
-      await expect
-        .poll(async () => (await index()).some((r) => r.id === clone.id))
-        .toBe(true);
+      await expect(page.locator(".asset-caption [data-open]")).toHaveText(clone.name.en);
+      await sourceEntry(clone.id).toMatchObject({ name: clone.name });
       assert.equal(
         (
           await page.request.get(
@@ -427,9 +430,7 @@ test(
       catalog.pop();
       await writeFile(catalogPath, JSON.stringify(catalog));
       await expect(page.locator(".market-empty")).toBeVisible();
-      await expect
-        .poll(async () => (await index()).some((r) => r.id === clone.id))
-        .toBe(false);
+      await sourceEntry(clone.id).toBeUndefined();
       assert.equal(
         (
           await page.request.get(

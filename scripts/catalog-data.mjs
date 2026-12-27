@@ -157,6 +157,9 @@ export function validateCatalog(
   return resources;
 }
 export async function readCatalog(root) {
+  return (await readCatalogSnapshot(root)).records;
+}
+export async function readCatalogSnapshot(root) {
   const read = (name) =>
     readFile(path.join(root, "content", name + ".json"), "utf8").then(
       JSON.parse,
@@ -165,9 +168,10 @@ export async function readCatalog(root) {
     await Promise.all(
       ["resources", "sources", "libraries", "discovery", "taxonomy"].map(read),
     );
-  return resolveCasePages(
+  const records = resolveCasePages(
     validateCatalog(resources, sources, libraries, discovery, vocabulary),
   );
+  return { records, sources, libraries, discovery };
 }
 // The legacy explorer needs captions on its first page. Gallery cards use
 // titles. Full-text queries already wait for the same deferred payload.
@@ -211,8 +215,7 @@ export async function writeDetails(root, out) {
       JSON.stringify(r),
     );
 }
-async function browserRegistry(root, name) {
-  const records = JSON.parse(await readFile(path.join(root, "content", name), "utf8"));
+function browserRegistry(name, records) {
   if (name === "libraries.json")
     return Object.fromEntries(
       Object.entries(records).map(([key, { id, name, aliases }]) => [key, { id, name, aliases }]),
@@ -228,12 +231,8 @@ async function browserRegistry(root, name) {
     Object.entries(records).map(([key, { id, name, license }]) => [key, { id, name, license }]),
   );
 }
-export function catalogBrowserPlugin(root, { compact = false, coverVersions } = {}) {
+export function catalogBrowserPlugin(root, packed) {
   const catalog = "\0atlas-resources.js";
-  // The compact collection indices and the columns must use the same snapshot.
-  // Development reads through on edits instead.
-  let snapshot;
-  const records = () => (snapshot ??= readCatalog(root));
   return {
     name: "atlas-catalog-summary",
     enforce: "pre",
@@ -245,31 +244,18 @@ export function catalogBrowserPlugin(root, { compact = false, coverVersions } = 
         context.server.moduleGraph.invalidateModule(module);
     },
     resolveId(id) {
-      if (compact && id.endsWith("/content/resources.json")) return catalog;
+      if (packed && id.endsWith("/content/resources.json")) return catalog;
     },
     async load(id) {
-      if (id === catalog) return compactCatalog(await records(), coverVersions);
+      if (id === catalog) return catalogModule(packed);
       if (new URLSearchParams(id.split("?")[1] || "").has("registry")) {
         const name = path.basename(id.split("?")[0]);
-        if (compact && name === "discovery.json") {
-          // Collection members reference IDs already present in the same
-          // bundle. Restore the public ID arrays, including editorial order.
-          const discovery = await browserRegistry(root, name);
-          const positions = new Map((await records()).map((r, i) => [r.id, i]));
-          for (const collection of discovery.collections)
-            if (collection.resources)
-              collection.resources = collection.resources.map(id => positions.get(id));
-          return `
-            import records from "/content/resources.json";
-            const discovery = ${JSON.stringify(discovery)};
-            for (const collection of discovery.collections)
-              if (collection.resources)
-                collection.resources = collection.resources.map(i => records[i].id);
-            export default discovery;
-          `;
+        if (["sources.json", "libraries.json", "discovery.json"].includes(name)) {
+          if (packed)
+            return `export { ${path.basename(name, ".json")} as default } from "/content/resources.json";`;
+          const records = JSON.parse(await readFile(path.join(root, "content", name), "utf8"));
+          return "export default " + JSON.stringify(browserRegistry(name, records));
         }
-        if (["sources.json", "libraries.json", "discovery.json"].includes(name))
-          return "export default " + JSON.stringify(await browserRegistry(root, name));
         const data = await readGuidance(root);
         if (id.split("?")[0] === path.join(root, "content/guidance.json"))
           return (
@@ -291,22 +277,42 @@ export function catalogBrowserPlugin(root, { compact = false, coverVersions } = 
   };
 }
 
-// Repeated values (e.g. library lists, style labels) can dwarf the unique
-// ones. Emit a lookup table only when it removes at least 1 KB of JS.
-// A missing value stays a sparse slot, including at the end of a column.
-function compactColumn(values) {
-  const raw = `[${values.join(",")},]`;
-  const unique = [...new Set(values)].filter((value) => value !== undefined);
-  const positions = new Map(unique.map((value, index) => [value, index]));
-  const indices = values.map((value) => positions.get(value));
-  const encoded = `expand([${unique.join(",")}],[${indices.join(",")},])`;
-  return Buffer.byteLength(encoded) + 1000 < Buffer.byteLength(raw) ? encoded : raw;
+// JSON has no array holes. For sparse columns either store row numbers or
+// use a null dictionary index. A real null field is still a valid value.
+function compactColumn(rows, key) {
+  const values = [];
+  const at = [];
+  rows.forEach((row, index) => {
+    if (row[key] === undefined) return;
+    values.push(row[key]);
+    at.push(index);
+  });
+  const sparse = at.length === rows.length ? {} : { at };
+  if ((key === "name" || key === "description") &&
+      values.every(v => Object.keys(v).length === 2 && "zh-CN" in v && "en" in v))
+    return { ...sparse, values: values.map(v => v["zh-CN"]), en: values.map(v => v.en) };
+  const raw = { ...sparse, values };
+  const positions = new Map();
+  const dictionary = [];
+  const indices = Array(rows.length).fill(null);
+  values.forEach((value, i) => {
+    const token = JSON.stringify(value);
+    if (!positions.has(token)) {
+      positions.set(token, dictionary.length);
+      dictionary.push(value);
+    }
+    indices[at[i]] = positions.get(token);
+  });
+  const encoded = { dictionary, values: indices };
+  const bytes = column => Buffer.byteLength(JSON.stringify(column));
+  return bytes(encoded) + 1000 < bytes(raw) ? encoded : raw;
 }
 
-// Production reuses the dev registry but ships its resource summaries as
-// compact columns. The virtual JS id keeps Vite's JSON loader out of this step.
-function compactCatalog(records, coverVersions) {
-  const { rows } = catalogSummaries(records);
+// Change this key only when the reader and the data format become
+// incompatible. The document carries the entire matching registry snapshot.
+const catalogKey = "atlas-catalog-v1";
+export function compactCatalog(snapshot, coverVersions) {
+  const { rows } = catalogSummaries(snapshot.records);
   for (const row of rows) {
     const version = coverVersions?.get(row.cover);
     if (version) row.coverVersion = version;
@@ -319,23 +325,41 @@ function compactCatalog(records, coverVersions) {
     if (route >= 0) row.preview = { ...row.preview, url: route };
   }
   const fields = [...new Set(rows.flatMap(Object.keys))].sort();
-  const columns = fields.map((key) => {
-    const values = rows.map((row) => JSON.stringify(row[key]));
-    return `${JSON.stringify(key)}:${compactColumn(values)}`;
-  });
+  const columns = Object.fromEntries(fields.map(key => [key, compactColumn(rows, key)]));
+  const positions = new Map(rows.map((row, i) => [row.id, i]));
+  const sources = browserRegistry("sources.json", snapshot.sources);
+  const libraries = browserRegistry("libraries.json", snapshot.libraries);
+  const discovery = browserRegistry("discovery.json", snapshot.discovery);
+  for (const collection of discovery.collections)
+    if (collection.resources)
+      collection.resources = collection.resources.map(id => positions.get(id));
+  // An inert script is still parsed as HTML raw text. Protect closing tags
+  // and comment openers in upstream names and descriptions.
+  const data = { count: rows.length, columns, paths: previewPaths, sources, libraries, discovery };
+  const json = JSON.stringify(data).replaceAll("<", "\\u003c");
+  return { id: catalogKey, json };
+}
+
+// Even if the document and JS came from different cache generations,
+// column indices, preview paths and collection membership always agree.
+function catalogModule({ id }) {
   return `
-    function expand(values, indices) {
-      return indices.map(i => {
-        const value = values[i];
-        if (Array.isArray(value)) return value.slice();
-        return value && typeof value === "object" ? { ...value } : value;
+    const inline = document.getElementById("${id}");
+    const { count, columns, paths, sources, libraries, discovery } = inline
+      ? JSON.parse(inline.textContent)
+      : await fetch("./${id}.json").then(response => response.json());
+    inline?.remove();
+    const rows = Array.from({ length: count }, () => ({}));
+    for (const [key, { values, dictionary, at, en }] of Object.entries(columns)) {
+      values.forEach((entry, i) => {
+        if (dictionary && entry === null) return;
+        let value = dictionary ? dictionary[entry] : entry;
+        if (en) value = { "zh-CN": entry, en: en[i] };
+        if (dictionary && value && typeof value === "object")
+          value = Array.isArray(value) ? value.slice() : { ...value };
+        rows[at ? at[i] : i][key] = value;
       });
     }
-    const paths = ${JSON.stringify(previewPaths)};
-    const columns = {${columns.join(",")}};
-    const rows = Array.from({ length: ${rows.length} }, () => ({}));
-    for (const [key, column] of Object.entries(columns))
-      column.forEach((value, index) => { rows[index][key] = value; });
     for (const row of rows) {
       row.cover ??= "./assets/previews/" + row.type + "-" + row.id + ".png";
       row.category ??= row.categories[0];
@@ -344,6 +368,10 @@ function compactCatalog(records, coverVersions) {
         row.preview.url = base + row.id.slice(prefix.length) + suffix;
       }
     }
+    for (const collection of discovery.collections)
+      if (collection.resources)
+        collection.resources = collection.resources.map(i => rows[i].id);
+    export { sources, libraries, discovery };
     export default rows;
   `;
 }

@@ -143,9 +143,9 @@ Morrow、Bloom、Orbit 和 Forma 四套模板及派生资源已移除。旧的�
 
 验收浏览器安装使用 `npx playwright install --with-deps chromium firefox webkit`。`npm run verify` 执行严格检查、单元测试、一次生产构建、Chromium 全量流程、Firefox/WebKit 核心流程和隔离开发热更新测试；`npm test` 先构建，只有明确复用已知构建时才使用 `npm run test:built`。验收服务器由 Playwright 启动，不复用已有服务器。浏览器报告及截图保存在 `playwright-report/`，尺寸与请求证据随测试报告附加；CI 保存为 `atlas-acceptance` 产物。
 
-直接打开[组件库](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN)时，浏览器优先请求主脚本和当前主题的前两张封面。屏幕能容纳首个交互演示时，可提前下载对应的预览页。搜索资料和首页展廊样式按需加载，增强菜单和选择器下载期间可直接使用原生控件。
+直接打开[组件库](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN)时，浏览器接收页面内的目录摘要，同时下载主脚本和当前主题的前两张封面。任一封面到达后，如果列表仍在加载且屏幕能容纳首个交互演示，浏览器可以提前下载对应的预览页。列表和演示都不必等封面。搜索资料和首页展廊样式按需加载，增强菜单和选择器下载期间可直接使用原生控件。
 
-构建按 Vite 静态依赖图计算脚本体积。主入口未压缩时上限为 200,000 字节，gzip 上限为 65,000 字节，包含增强控件的总上限为 170,000 字节。各入口的预加载清单和主站脚本体积见 `dist/script-budget.json`。详见[启动流程](docs/architecture.md#页面启动与预览)和[早期加载对照记录](docs/ui/startup-performance.md)。
+构建按 Vite 静态依赖图计算脚本体积。主脚本 gzip 上限为 40,000 字节。主脚本与目录摘要合计未压缩时上限为 200,000 字节，gzip 上限为 65,000 字节，加上增强控件的 gzip 总上限为 170,000 字节。各入口的预加载清单和体积明细见 `dist/script-budget.json`。详见[启动流程](docs/architecture.md#页面启动与预览)和[早期加载对照记录](docs/ui/startup-performance.md)。
 
 组件卡片使用构建时生成的无损 WebP。首两张封面优先加载，其余封面按可见范围请求。宽屏同时需要多张大图时，浏览器可以向同一站点的 CDN 请求一个合并文件。原始 PNG 保留在原地址。体积清单见 `dist/cover-budget.json`，缓存策略、失败回退和实测方法见[组件封面分发](docs/ui/cover-delivery.md)。
 

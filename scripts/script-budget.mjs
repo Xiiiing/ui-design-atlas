@@ -11,7 +11,7 @@ const routes = {
   "saved-content": ["favorites"],
 };
 
-export async function scriptBudget(output, root, out) {
+export async function scriptBudget(output, root, out, catalog) {
   const chunks = new Map(
     output
       .filter((file) => file.type === "chunk")
@@ -20,12 +20,13 @@ export async function scriptBudget(output, root, out) {
   // Eager imports only. Never follow a nested dynamic import such as the
   // source inspector or the selection animation.
   function filesFor(source, shared = []) {
-    const entry = output.find(
-      (file) =>
-        file.facadeModuleId &&
-        path.resolve(file.facadeModuleId) === path.join(root, source),
-    );
+    const id = path.join(root, source);
+    const entry = source === "app.js"
+      ? chunks.get("atlas-shell.js")
+      : output.find((file) => file.facadeModuleId && path.resolve(file.facadeModuleId) === id);
     if (!entry) throw Error(`Missing browser entry: ${source}`);
+    if (source === "app.js" && !entry.moduleIds.includes(id))
+      throw Error("atlas-shell.js must contain the application entry");
     const seen = new Set(shared);
     const files = [];
     function visit(name) {
@@ -46,13 +47,21 @@ export async function scriptBudget(output, root, out) {
   const startup = core.map(measure);
   const controls = filesFor("shell/controls.tsx", core).map(measure);
   const sum = (files) => files.reduce((total, file) => total + file.gzip, 0);
+  // Keep the same budgets when moving data out of the script. Count the
+  // catalog even though the browser receives it inside the HTML response.
+  const inlineCatalog = {
+    bytes: Buffer.byteLength(catalog),
+    gzip: gzipSync(catalog).length,
+  };
   const report = {
     tool: "Vite static imports + node:zlib gzip (default)",
     startup,
     controls,
+    inlineCatalog,
     startupBytes: startup.reduce((total, file) => total + file.bytes, 0),
     startupGzip: sum(startup),
     totalGzip: sum(startup) + sum(controls),
+    scriptBudget: 40_000,
     startupByteBudget: 200_000,
     startupBudget: 65_000,
     budget: 170_000,
@@ -69,16 +78,20 @@ export async function scriptBudget(output, root, out) {
     path.join(out, "script-budget.json"),
     JSON.stringify(report, null, 2),
   );
+  const bytes = report.startupBytes + inlineCatalog.bytes;
+  const gzip = report.startupGzip + inlineCatalog.gzip;
+  const total = report.totalGzip + inlineCatalog.gzip;
   if (
-    report.startupBytes > report.startupByteBudget ||
-    report.startupGzip > report.startupBudget ||
-    report.totalGzip > report.budget
+    report.startupGzip > report.scriptBudget ||
+    bytes > report.startupByteBudget ||
+    gzip > report.startupBudget ||
+    total > report.budget
   )
     throw Error(
-      `Atlas scripts over budget: ${report.startupBytes} startup bytes, ${report.startupGzip} gzip, ${report.totalGzip} gzip including controls`,
+      `Atlas over budget: ${report.startupGzip} script gzip, ${bytes} startup bytes including catalog, ${gzip} gzip, ${total} gzip with controls`,
     );
   console.log(
-    `Main document scripts: ${report.startupGzip} gzip bytes before controls, ${report.totalGzip} including controls (budget ${report.budget}).`,
+    `Main document scripts: ${report.startupGzip} gzip bytes plus ${inlineCatalog.gzip} inline catalog, ${total} including controls (budget ${report.budget}).`,
   );
   return report;
 }
