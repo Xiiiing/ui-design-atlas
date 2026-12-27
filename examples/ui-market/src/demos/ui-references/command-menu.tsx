@@ -11,6 +11,9 @@ import { copy, ReferencePanel } from "./shared";
 
 export default function CommandMenu() {
   const input = useRef<HTMLInputElement>(null);
+  // cmdk scrolls the initial option into view, even through an iframe.
+  // Keep it unselected at mount, then highlight the usual first command.
+  const [active, setActive] = useState("pending");
   const [selection, setSelection] = useState("");
   const [query, setQuery] = useState("");
   const actions = [
@@ -33,6 +36,8 @@ export default function CommandMenu() {
       icon: IconSettings,
     },
   ];
+
+  useEffect(() => setActive("create"), []);
 
   useEffect(() => {
     const shortcut = (event: KeyboardEvent) => {
@@ -57,6 +62,8 @@ export default function CommandMenu() {
       <Command
         label={copy("工作区命令", "Workspace commands")}
         className="refs-command"
+        value={active}
+        onValueChange={setActive}
       >
         <div className="refs-command-input">
           <IconSearch aria-hidden="true" size={19} />

@@ -89,6 +89,12 @@ test("Radix and cmdk support keyboard selection and localized search", async ({
   await expect(search).toBeVisible();
   await page.keyboard.press("ControlOrMeta+k");
   await expect(search).toBeFocused();
+  await expect(page.getByRole("option", { selected: true })).toHaveText(
+    "新建文档",
+  );
+  await search.press("ArrowDown");
+  await search.press("Enter");
+  await expect(page.getByRole("status")).toHaveText("已选择「浏览项目」");
   await search.fill("settings");
   await expect(page.getByRole("option")).toHaveCount(1);
   await search.press("Enter");

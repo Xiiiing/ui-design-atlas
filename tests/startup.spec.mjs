@@ -347,6 +347,45 @@ test("Only hosted direct trials inline their adapters, with source views and ZIP
   }
 });
 
+test("A late command preview cannot scroll a search suggestion out from under the pointer", async ({
+  page,
+}) => {
+  const url = "**/ui-market/index.html?item=cmdk-workspace-command&*";
+  const resume = await hold(page, url);
+  const requested = page.waitForRequest(url);
+  const trial = page.locator("#component-try-cmdk-workspace-command");
+  try {
+    await page.goto("#library?lang=en&demo=cmdk-workspace-command", {
+      waitUntil: "commit",
+    });
+    await requested;
+    await expect(page.locator("#topbar .language-trigger")).toBeAttached();
+    await page.locator("#filters input[name=q]").focus();
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+    const suggestion = page.getByRole("button", {
+      name: "Validated form",
+      exact: true,
+    });
+    await suggestion.hover();
+    await page.mouse.down();
+  } finally {
+    resume();
+  }
+  await expect(trial.locator("[data-state=ready]")).toBeVisible();
+  const menu = trial.frameLocator("iframe");
+  await expect(menu.getByRole("option", { selected: true })).toHaveText(
+    "New document",
+  );
+  const position = await page.evaluate(() => window.scrollY);
+  await page.mouse.up();
+  expect(position).toBe(0);
+  await expect(page).toHaveURL(/q=Validated\+form/);
+  await expect(page.locator("#filters input[name=q]")).toBeFocused();
+});
+
 test("A wide gallery only combines needed images, after the two critical preloads", async ({
   page,
 }) => {
