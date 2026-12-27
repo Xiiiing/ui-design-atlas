@@ -24,6 +24,8 @@ test("The public catalogue has one primary home per resource", async ({
   await page.locator("[name=q]").fill("流光边框");
   await page.locator("[data-advanced-filters]").click();
   await page.locator("[data-gallery-choice=effects]").click();
+  // The previous cards remain usable while search metadata is in flight.
+  await expect(page.locator("#results .asset-card")).toHaveCount(1);
   await expect(page.locator("#results .asset-card")).toHaveAttribute(
     "data-resource",
     "component:magicui-border-beam",

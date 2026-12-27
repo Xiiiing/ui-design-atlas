@@ -1,5 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { transform } from "esbuild";
 import { directExamples } from "../atlas/library-classification.js";
 import { findResource } from "../catalog.js";
 
@@ -14,6 +15,32 @@ const adapters = {
     "shared/interaction.js",
   ],
 };
+
+// These five static documents contain plain, attribute-free classic scripts
+// and styles. Keep the surrounding markup, including upstream credits, intact.
+async function compactPreview(html, id) {
+  const blocks = /<(script|style)>([\s\S]*?)<\/\1>/g;
+  let result = "";
+  let offset = 0;
+  for (const match of html.matchAll(blocks)) {
+    const [block, tag, source] = match;
+    const { code, warnings } = await transform(
+      source.replace(/^\/\/ (Derived from|Copyright)/gm, "//! $1"),
+      {
+        loader: tag === "script" ? "js" : "css",
+        target: "es2022",
+        minify: true,
+        charset: "utf8",
+        legalComments: "inline",
+      },
+    );
+    if (warnings.length || /<\/(script|style)/i.test(code))
+      throw Error(`Review ${tag} in ${id}: ${warnings[0]?.text || "closing tag"}`);
+    result += html.slice(offset, match.index) + `<${tag}>${code}</${tag}>`;
+    offset = match.index + block.length;
+  }
+  return result + html.slice(offset);
+}
 
 export async function bundleDirectPreviews(marketOut) {
   for (const id of directExamples) {
@@ -47,6 +74,6 @@ export async function bundleDirectPreviews(marketOut) {
         );
       html = html.replace(reference, () => `<${tag}>${content}</${tag}>`);
     }
-    await writeFile(entry, html);
+    await writeFile(entry, await compactPreview(html, id));
   }
 }

@@ -206,7 +206,7 @@ test("Details entry, code deep link and back restore filters, load count and exa
   // A reloaded detail page has no list cache. Hold the request past the
   // first frame to verify that restoration waits for the actual entry.
   const captions = Promise.withResolvers();
-  await page.route("**/details/descriptions.json", async (route) => {
+  await page.route("**/details/descriptions.json*", async (route) => {
     await captions.promise;
     await route.continue();
   });

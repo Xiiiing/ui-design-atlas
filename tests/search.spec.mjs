@@ -5,7 +5,7 @@ test("Deferred descriptions retry and feed the gallery and quick search only onc
   page,
 }) => {
   let requests = 0;
-  await page.route("**/details/descriptions.json", (route) => {
+  await page.route("**/details/descriptions.json*", (route) => {
     requests++;
     return requests === 1 ? route.fulfill({ status: 503 }) : route.continue();
   });
@@ -21,6 +21,9 @@ test("Deferred descriptions retry and feed the gallery and quick search only onc
     "data-component-pick",
     "ui-moments-astryx-chart-brush-scatter",
   );
+  await page.locator('#filters input[name="q"]').fill("表单校验");
+  await expect(page.locator("#results [data-component-pick]").first())
+    .toHaveAttribute("data-component-pick", "antd-form");
   await page.keyboard.press("Control+k");
   await page.locator("#quick-search").fill("fuel economy");
   await expect(page.locator("#search-results a").first()).toHaveAttribute(
@@ -30,17 +33,48 @@ test("Deferred descriptions retry and feed the gallery and quick search only onc
   expect(requests).toBe(2);
 });
 
+test("Opening filters during the first query preserves the input and uses one deferred request", async ({
+  page,
+}) => {
+  const gate = Promise.withResolvers();
+  let requests = 0;
+  await page.route("**/details/descriptions.json*", async (route) => {
+    requests++;
+    await gate.promise;
+    await route.continue();
+  });
+  await page.goto("#library?lang=zh-CN");
+  const cards = page.locator("#results .asset-card");
+  await expect(cards).toHaveCount(12);
+  try {
+    // Run these events in one task, before the input scheduler can fire.
+    await page.locator('#filters input[name="q"]').evaluate((input) => {
+      input.value = "流光边框";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      document.querySelector("[data-advanced-filters]").click();
+    });
+    await expect.poll(() => requests).toBe(1);
+    await expect(cards).toHaveCount(12);
+    await page.locator("[data-gallery-choice=effects]").click();
+  } finally {
+    gate.resolve();
+  }
+  await expect(cards).toHaveCount(1);
+  await expect(cards).toHaveAttribute("data-resource", "component:magicui-border-beam");
+  expect(requests).toBe(1);
+});
+
 test("Home suggestions ignore an older query when the descriptions arrive late", async ({
   page,
 }) => {
   const { promise, resolve } = Promise.withResolvers();
-  await page.route("**/details/descriptions.json", async (route) => {
+  await page.route("**/details/descriptions.json*", async (route) => {
     await promise;
     await route.continue();
   });
   await page.goto("#home?lang=en");
   const input = page.locator(".home-search input");
-  const pending = page.waitForRequest("**/details/descriptions.json");
+  const pending = page.waitForRequest("**/details/descriptions.json*");
   await input.fill("Border Beam");
   await pending;
   await input.fill("fuel economy");

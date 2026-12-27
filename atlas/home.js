@@ -1,4 +1,5 @@
 // @ts-check
+import "./styles/home.css";
 import { findResource, listedResources, resourceSource } from "../catalog.js";
 import { setFieldValue } from "../shell/host.ts";
 import { icon } from "../icons.js";

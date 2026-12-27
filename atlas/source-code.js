@@ -4,7 +4,9 @@ import { replaceShellHTML } from "../shell/host.ts";
 import { escapeHTML as esc } from "./html.js";
 import { icon } from "../icons.js";
 import { loadResourceDetails, createRequestCache } from "./resource-data.js";
-import { libraries } from "../catalog.js";
+import libraryRecords from "../content/libraries.json" with { type: "json" };
+/** @type {Record<string, import("./types").Library>} */
+const libraries = libraryRecords;
 
 /** @param {Pick<import("./types").BaseDependencies,"appState"|"t"> & {external:(url:string,label:string)=>string}} dependencies */
 export function createSourceCode({ appState, t, external }) {

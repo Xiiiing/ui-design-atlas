@@ -4,7 +4,7 @@ import { categories, interactions, visualStyles } from "./resource-tags.js";
 import { resolveCasePages } from "./catalog-pages.js";
 import records from "./content/resources.json" with { type: "json" };
 import sourceRecords from "./content/sources.json?registry" with { type: "json" };
-import libraryRecords from "./content/libraries.json" with { type: "json" };
+import libraryRecords from "./content/libraries.json?registry" with { type: "json" };
 import discoveryContent from "./content/discovery.json?registry" with { type: "json" };
 import { createSearchIndex, rankSearch } from "./search.js";
 import { createRequestCache } from "./atlas/resource-data.js";
@@ -34,7 +34,7 @@ export const listedResources = resources.filter(isListed);
 
 /** @type {Record<string,import("./atlas/types").Source>} */
 export const sourceProjects = sourceRecords;
-/** @type {Record<string,import("./atlas/types").Library>} */
+/** @type {Record<string,Pick<import("./atlas/types").Library,"id"|"name"|"aliases">>} */
 export const libraries = libraryRecords;
 /** @param {string} zh @param {string} en */
 export const localized = (zh, en) => ({ "zh-CN": zh, en });
@@ -130,14 +130,24 @@ export const resourceSearchIndex = {
 const pendingDescriptions = resources.filter((item) => !item.description);
 export const needsDescriptions = () => pendingDescriptions.length > 0;
 const descriptions = createRequestCache();
+/** @typedef {Pick<import("./atlas/types").Resource, "tags"|"aliases">} SearchFields */
 export async function loadDescriptions() {
   if (!needsDescriptions()) return;
-  await descriptions.get("./details/descriptions.json", (value) => {
+  // The first version of this response only contained descriptions. A cached
+  // v1 response cannot be used for searches with this smaller browser index.
+  await descriptions.get("./details/descriptions.json?v=2", (value) => {
     const data = /** @type {Record<string, import("./atlas/types").Localized>} */ (value);
+    const { _search: fields } = /** @type {{_search:Record<string,SearchFields>}} */ (value);
+    if (!fields || typeof fields !== "object") throw Error("Missing catalog search fields");
     for (const { id } of pendingDescriptions)
       if (!data?.[id]?.en || !data[id]["zh-CN"])
         throw Error("Missing catalog description for " + id);
     for (const item of pendingDescriptions) item.description = data[item.id];
+    for (const item of resources) {
+      const extra = fields[item.id];
+      if (extra?.aliases) item.aliases = extra.aliases;
+      if (extra?.tags) item.tags = extra.tags;
+    }
     // A filtered deep link may have searched the summaries before this request.
     searchIndex = undefined;
     pendingDescriptions.length = 0;

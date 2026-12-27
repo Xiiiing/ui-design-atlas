@@ -8,7 +8,6 @@ import {
   type HTMLAttributes,
   type ReactNode,
 } from "react";
-import "../vendor/yingxu-ui/reference/css/selection.css";
 
 export type Box = { x: number; y: number; width: number; height: number };
 /** A single visual selection follows the active control without moving its text. */

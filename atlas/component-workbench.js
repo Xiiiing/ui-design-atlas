@@ -1,6 +1,6 @@
 // @ts-check
 import { isListed, resourcePreview, resourceSource } from "../catalog.js";
-import { dawnPreviewReady, embeddedPreviewURL, inlinePreviewURL } from "../presentation.js";
+import { dawnPreviewReady, directPreviewURL, embeddedPreviewURL, inlinePreviewURL } from "../presentation.js";
 import { icon } from "../icons.js";
 import { escapeHTML as esc } from "./html.js";
 import {
@@ -326,7 +326,9 @@ function mountTrial(panel, { appState, l, href, t, saveButton }, resource, autom
   // Compact hosts hide duplicate headings and fit fixed-height motion stages.
   const compact = resource.sourceId === "galaxy" || resource.sourceId === "ui-moments" ||
     resource.sourceId === "effect-atlas" || hasMotionPreview(resource.id);
-  const preview = compact ? inlinePreviewURL : embeddedPreviewURL;
+  const preview = panel.hasAttribute("data-direct")
+    ? directPreviewURL
+    : compact ? inlinePreviewURL : embeddedPreviewURL;
   const url = new URL(
     preview(
       resourcePreview(
@@ -338,7 +340,6 @@ function mountTrial(panel, { appState, l, href, t, saveButton }, resource, autom
     location.href,
   );
   if (automatic) url.searchParams.set("motion-preview", "1");
-  if (panel.hasAttribute("data-direct")) url.searchParams.set("poster", "1");
   const waitsForDemo = url.searchParams.has("item") || url.searchParams.get("embed") === "ui";
   const tools = automatic ? "" : `<div class="component-trial-tools">
     <div class="component-trial-actions" role="group" aria-label="${t("组件操作", "Component actions")}">

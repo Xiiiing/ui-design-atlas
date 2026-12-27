@@ -29,7 +29,19 @@ const detailFields = new Set([
   "libraries",
   "notes",
 ]);
-const marketPreviewPrefix = "./examples/ui-market/index.html?item=";
+// Encode only exact matches. A new upstream URL or a one-off adapter keeps
+// its full string until explicitly recognized. Each rule is [id prefix,
+// document prefix, document suffix].
+const previewPaths = [
+  ["", "./examples/ui-market/index.html?item=", ""],
+  ...["ui-moments", "galaxy", "dawnui", "effect-atlas"].map(source => [
+    source + "-", "./examples/ui-market/" + source + "/", "/index.html",
+  ]),
+  ...["fluent-ui", "astryx", "astryx/experimental"].map(folder => [
+    folder === "fluent-ui" ? "ui-moments-fluent-" : "ui-moments-astryx-",
+    "./examples/ui-moments/gallery/" + folder + "/dist/index.html?embed=ui&sample=", "",
+  ]),
+];
 export const summaryOf = (resource) => ({
   ...Object.fromEntries(
     Object.entries(resource).filter(
@@ -157,27 +169,41 @@ export async function readCatalog(root) {
     validateCatalog(resources, sources, libraries, discovery, vocabulary),
   );
 }
-// Only the first page of component cards needs its captions at startup.
-// The gallery uses titles, and a detail view loads its own complete record.
+// The legacy explorer needs captions on its first page. Gallery cards use
+// titles. Full-text queries already wait for the same deferred payload.
 export function catalogSummaries(resources) {
   let components = 0;
+  const initialCount = 24;
+  // A catalog small enough to ship every caption has no deferred request.
+  const deferSearch = resources.filter((r) => r.type === "component").length > initialCount;
   const descriptions = {};
+  const search = {};
   const rows = resources.map((resource) => {
     const row = summaryOf(resource);
-    if (row.type === "component" && ++components > 24) {
+    if (deferSearch && (row.tags || row.aliases)) {
+      search[row.id] = {
+        ...(row.tags && { tags: row.tags }),
+        ...(row.aliases && { aliases: row.aliases }),
+      };
+      delete row.tags;
+      delete row.aliases;
+    }
+    if (row.type === "component" && ++components > initialCount) {
       descriptions[row.id] = row.description;
       delete row.description;
     }
     return row;
   });
-  return { rows, descriptions };
+  return { rows, descriptions, search };
 }
 export async function writeDetails(root, out) {
   const resources = await readCatalog(root);
+  const { descriptions, search } = catalogSummaries(resources);
   await mkdir(path.join(out, "details"), { recursive: true });
   await writeFile(
     path.join(out, "details/descriptions.json"),
-    JSON.stringify(catalogSummaries(resources).descriptions),
+    // Keep the top-level id -> caption mapping readable by cached shells.
+    JSON.stringify({ ...descriptions, _search: search }),
   );
   for (const r of resources)
     await writeFile(
@@ -187,6 +213,10 @@ export async function writeDetails(root, out) {
 }
 async function browserRegistry(root, name) {
   const records = JSON.parse(await readFile(path.join(root, "content", name), "utf8"));
+  if (name === "libraries.json")
+    return Object.fromEntries(
+      Object.entries(records).map(([key, { id, name, aliases }]) => [key, { id, name, aliases }]),
+    );
   if (name === "discovery.json") {
     const { collections, previewThemes } = records;
     return {
@@ -200,6 +230,10 @@ async function browserRegistry(root, name) {
 }
 export function catalogBrowserPlugin(root, { compact = false, coverVersions } = {}) {
   const catalog = "\0atlas-resources.js";
+  // The compact collection indices and the columns must use the same snapshot.
+  // Development reads through on edits instead.
+  let snapshot;
+  const records = () => (snapshot ??= readCatalog(root));
   return {
     name: "atlas-catalog-summary",
     enforce: "pre",
@@ -214,10 +248,27 @@ export function catalogBrowserPlugin(root, { compact = false, coverVersions } = 
       if (compact && id.endsWith("/content/resources.json")) return catalog;
     },
     async load(id) {
-      if (id === catalog) return compactCatalog(root, coverVersions);
+      if (id === catalog) return compactCatalog(await records(), coverVersions);
       if (new URLSearchParams(id.split("?")[1] || "").has("registry")) {
         const name = path.basename(id.split("?")[0]);
-        if (name === "sources.json" || name === "discovery.json")
+        if (compact && name === "discovery.json") {
+          // Collection members reference IDs already present in the same
+          // bundle. Restore the public ID arrays, including editorial order.
+          const discovery = await browserRegistry(root, name);
+          const positions = new Map((await records()).map((r, i) => [r.id, i]));
+          for (const collection of discovery.collections)
+            if (collection.resources)
+              collection.resources = collection.resources.map(id => positions.get(id));
+          return `
+            import records from "/content/resources.json";
+            const discovery = ${JSON.stringify(discovery)};
+            for (const collection of discovery.collections)
+              if (collection.resources)
+                collection.resources = collection.resources.map(i => records[i].id);
+            export default discovery;
+          `;
+        }
+        if (["sources.json", "libraries.json", "discovery.json"].includes(name))
           return "export default " + JSON.stringify(await browserRegistry(root, name));
         const data = await readGuidance(root);
         if (id.split("?")[0] === path.join(root, "content/guidance.json"))
@@ -240,28 +291,47 @@ export function catalogBrowserPlugin(root, { compact = false, coverVersions } = 
   };
 }
 
+// Repeated values (e.g. library lists, style labels) can dwarf the unique
+// ones. Emit a lookup table only when it removes at least 1 KB of JS.
+// A missing value stays a sparse slot, including at the end of a column.
+function compactColumn(values) {
+  const raw = `[${values.join(",")},]`;
+  const unique = [...new Set(values)].filter((value) => value !== undefined);
+  const positions = new Map(unique.map((value, index) => [value, index]));
+  const indices = values.map((value) => positions.get(value));
+  const encoded = `expand([${unique.join(",")}],[${indices.join(",")},])`;
+  return Buffer.byteLength(encoded) + 1000 < Buffer.byteLength(raw) ? encoded : raw;
+}
+
 // Production reuses the dev registry but ships its resource summaries as
 // compact columns. The virtual JS id keeps Vite's JSON loader out of this step.
-async function compactCatalog(root, coverVersions) {
-  const { rows } = catalogSummaries(await readCatalog(root));
+function compactCatalog(records, coverVersions) {
+  const { rows } = catalogSummaries(records);
   for (const row of rows) {
     const version = coverVersions?.get(row.cover);
     if (version) row.coverVersion = version;
     if (row.cover === `./assets/previews/${row.type}-${row.id}.png`)
       delete row.cover;
     if (row.category === row.categories[0]) delete row.category;
-    if (row.preview.url === marketPreviewPrefix + row.id) {
-      row.preview = { ...row.preview, url: true };
-    }
+    const route = previewPaths.findIndex(([prefix, base, suffix]) =>
+      row.id.startsWith(prefix) && row.preview.url === base + row.id.slice(prefix.length) + suffix,
+    );
+    if (route >= 0) row.preview = { ...row.preview, url: route };
   }
-  // Keep repeated fields together for compression. Sparse slots
-  // preserve absent properties without changing the runtime records.
   const fields = [...new Set(rows.flatMap(Object.keys))].sort();
   const columns = fields.map((key) => {
-    const values = rows.map((row) => JSON.stringify(row[key])).join(",");
-    return `${JSON.stringify(key)}:[${values},]`;
+    const values = rows.map((row) => JSON.stringify(row[key]));
+    return `${JSON.stringify(key)}:${compactColumn(values)}`;
   });
   return `
+    function expand(values, indices) {
+      return indices.map(i => {
+        const value = values[i];
+        if (Array.isArray(value)) return value.slice();
+        return value && typeof value === "object" ? { ...value } : value;
+      });
+    }
+    const paths = ${JSON.stringify(previewPaths)};
     const columns = {${columns.join(",")}};
     const rows = Array.from({ length: ${rows.length} }, () => ({}));
     for (const [key, column] of Object.entries(columns))
@@ -269,8 +339,10 @@ async function compactCatalog(root, coverVersions) {
     for (const row of rows) {
       row.cover ??= "./assets/previews/" + row.type + "-" + row.id + ".png";
       row.category ??= row.categories[0];
-      if (row.preview.url === true)
-        row.preview.url = ${JSON.stringify(marketPreviewPrefix)} + row.id;
+      if (typeof row.preview.url === "number") {
+        const [prefix, base, suffix] = paths[row.preview.url];
+        row.preview.url = base + row.id.slice(prefix.length) + suffix;
+      }
     }
     export default rows;
   `;
