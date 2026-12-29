@@ -1,0 +1,401 @@
+<!doctype html>
+<!-- UI Design Atlas · MIT · Interaction reference: https://x.com/Tanghulu188/status/2137089245647114537 -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-en="Expanding film player">展开式影像控制器</title>
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      body {
+        color: #f7eede;
+        background: #f2e6de;
+        --night: radial-gradient(
+          ellipse 66% 120% at 47% 15%,
+          #765141,
+          #3b251e 57%,
+          #291c19 100%
+        );
+      }
+      main {
+        position: relative;
+        isolation: isolate;
+      }
+      #shell {
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(140deg, #302222, #1d1617);
+        border-radius: 33px;
+        height: 184px;
+        box-shadow:
+          inset 1px 1px 0 0 #ffffff4a,
+          0 2px 4px #07030055,
+          0 42px 45px -23px #070300c7;
+      }
+      #art {
+        flex: none;
+        position: relative;
+        margin: 10px 0 10px 10px;
+        height: 164px;
+        width: 164px;
+        border-radius: 25px;
+        overflow: hidden;
+        outline-offset: -4px;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #art span {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        background: #18110e88;
+        backdrop-filter: blur(12px);
+        box-shadow: inset 0 0 0 1px #ffedda45;
+      }
+      section {
+        padding: 0 25px 0 22px;
+        flex: none;
+        width: 290px;
+      }
+      section h1 {
+        font:
+          normal 32px/1.2 Georgia,
+          "Times New Roman",
+          serif;
+        letter-spacing: -0.05em;
+        margin: 4px 0 15px;
+      }
+      small {
+        font-size: 10px;
+        color: #e1b494;
+        letter-spacing: 0.16em;
+      }
+      #rail {
+        position: relative;
+      }
+      #trace {
+        display: flex;
+        align-items: center;
+        height: 32px;
+        gap: 2px;
+      }
+      #trace i {
+        height: 30px;
+        flex: 1;
+        border-radius: 8px;
+        background: #ffffff40;
+      }
+      #trace .lit {
+        background: #ec9855;
+      }
+      input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        width: 100%;
+        margin: 0;
+        cursor: ew-resize;
+      }
+      #rail:focus-within {
+        outline: 2px solid #e6f4ff;
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+      nav {
+        margin-top: 9px;
+        gap: 14px;
+      }
+      nav button {
+        height: 35px;
+        width: 35px;
+        border-radius: 50%;
+      }
+      #start {
+        background: #ffe4bf;
+        color: #332114;
+      }
+      #time {
+        margin-right: auto;
+        letter-spacing: 0.05em;
+        color: #ffd4b3;
+      }
+      #replay {
+        margin-left: -8px;
+      }
+      @media (max-width: 499px) {
+        section {
+          width: 210px;
+          padding: 0 17px 0 12px;
+        }
+        section h1 {
+          font-size: 24px;
+        }
+        #shell {
+          height: 150px;
+          border-radius: 25px;
+        }
+        #art {
+          width: 130px;
+          height: 130px;
+          border-radius: 17px;
+        }
+        #trace {
+          gap: 1px;
+          height: 24px;
+        }
+        nav {
+          gap: 8px;
+        }
+        small {
+          font-size: 9px;
+        }
+      }
+      @media (max-width: 367px) {
+        section {
+          width: 177px;
+          padding: 0 10px 0 11px;
+        }
+        #art {
+          width: 106px;
+          height: 106px;
+        }
+        section h1 {
+          margin: 4px 0 7px;
+        }
+        .mono {
+          font-size: 10px;
+        }
+        nav {
+          gap: 5px;
+        }
+      }
+      @media (max-width: 300px) {
+        #art {
+          width: 90px;
+          height: 90px;
+        }
+        section {
+          width: calc(100vw - 104px);
+        }
+        section h1 {
+          font-size: 20px;
+        }
+        small {
+          letter-spacing: 0;
+        }
+        nav {
+          gap: 3px;
+        }
+      }
+      @media (max-width: 355px) {
+        small {
+          letter-spacing: 0.04em;
+        }
+      }
+    </style>
+  </head>
+  <body id="root" data-resource="motion-studies-player">
+    <main id="stage">
+      <div id="shell">
+        <button
+          id="art"
+          aria-label="展开图形控制"
+          data-label="Show controls"
+          aria-expanded="false"
+          aria-controls="details"
+        >
+          <canvas width="480" height="480"></canvas
+          ><span data-icon="expand"></span>
+        </button>
+        <section id="details">
+          <small><span data-en="SILENT FILM / 01">无声影像　/　01</span></small>
+          <h1>Copper Sun</h1>
+          <div id="rail">
+            <div id="trace"></div>
+            <input
+              type="range"
+              id="scrub"
+              aria-label="动画进度（秒）"
+              data-label="Position in seconds"
+              min="0"
+              step=".05"
+              max="12"
+              value="4"
+            />
+          </div>
+          <nav class="spread">
+            <button
+              id="start"
+              data-icon="play"
+              class="flex"
+              aria-label="播放影像"
+              data-label="Play film"
+            ></button>
+            <span id="time" class="mono"></span>
+            <button
+              id="replay"
+              aria-label="回到开始"
+              data-label="Rewind"
+              data-icon="refresh"
+              data-size="16"
+            ></button>
+          </nav>
+        </section>
+      </div>
+    </main>
+    <script src="../motion.js"></script>
+    <script src="../preview.js"></script>
+    <script>
+      const shell = $("#shell"),
+        art = $("#art"),
+        details = $("#details"),
+        slider = $("#scrub"),
+        start = $("#start");
+      const pen = $("canvas").getContext("2d");
+      function orb(seconds) {
+        const phase = (seconds * Math.PI) / 6;
+        const bg = pen.createRadialGradient(280, 246, 0, 240, 240, 335);
+        bg.addColorStop(0, "#f28c36");
+        bg.addColorStop(0.28, "#d8460f");
+        bg.addColorStop(0.61, "#68140f");
+        bg.addColorStop(0.89, "#180c0c");
+        pen.fillStyle = bg;
+        pen.fillRect(0, 0, 480, 480);
+        pen.save();
+        pen.translate(240, 240);
+        pen.rotate(-0.58 + 0.24 * Math.cos(phase));
+        pen.globalCompositeOperation = "screen";
+        for (let j = 0; j < 78; j++) {
+          const t = j / 78,
+            k = t * 2 * Math.PI + phase;
+          pen.save();
+          pen.rotate(0.63 * Math.sin(k) + 0.3 * t);
+          pen.translate(30 * Math.sin(k), 75 * Math.cos(k));
+          const g = pen.createLinearGradient(-220, -100, 214, 142);
+          g.addColorStop(0, "#ff60244b");
+          g.addColorStop(0.4, "#ffc48cdb");
+          g.addColorStop(0.62, "#fa63411c");
+          g.addColorStop(1, "#ffb26ba8");
+          pen.strokeStyle = g;
+          pen.lineWidth = 1 + 0.7 * Math.cos(k);
+          pen.beginPath();
+          pen.ellipse(
+            0,
+            0,
+            205 + 27 * Math.cos(k),
+            66 + 40 * Math.sin(k),
+            0,
+            0,
+            Math.PI * 2,
+          );
+          pen.stroke();
+          pen.restore();
+        }
+        pen.restore();
+      }
+      const ticks = [];
+      for (let i = 0; i < 45; i++) {
+        const bar = document.createElement("i");
+        bar.style.height =
+          15 +
+          Math.abs(
+            Math.sin(i / 8) * Math.cos(i / 1.9) + 0.15 * Math.sin(i * 4.1),
+          ) *
+            72 +
+          "%";
+        $("#trace").append(bar);
+        ticks.push(bar);
+      }
+      let on = false,
+        open = false,
+        position = 4,
+        frame = 0,
+        prev = 0;
+      function seek(v) {
+        position = v;
+        slider.value = v;
+        $("#time").textContent =
+          "0:" + String(Math.floor(v)).padStart(2, "0") + " / 0:12";
+        ticks.forEach((n, i) =>
+          n.classList.toggle("lit", i < (v / 12) * ticks.length),
+        );
+        orb(v);
+      }
+      function playback(flag) {
+        on = flag;
+        cancelAnimationFrame(frame);
+        start.innerHTML = icon(on ? "pause" : "play", 18);
+        start.setAttribute(
+          "aria-label",
+          on
+            ? localize("暂停影像", "Pause film")
+            : localize("播放影像", "Play film"),
+        );
+        if (on) {
+          if (position >= 12) seek(0);
+          prev = performance.now();
+          frame = requestAnimationFrame(tick);
+        }
+      }
+      function tick(now) {
+        const dt = (now - prev) / 1000;
+        if (dt > 1 / 32) {
+          seek(Math.min(12, position + dt));
+          prev = now;
+        }
+        if (position >= 12) playback(false);
+        else frame = requestAnimationFrame(tick);
+      }
+      function draw(t) {
+        details.hidden = t === 0 && !open;
+        const width = art.offsetWidth + 20,
+          height = art.offsetHeight + 20;
+        const k = ramp(t, 0.01, 0.97);
+        shell.style.width = px(mix(width, width + details.offsetWidth - 10, k));
+        shell.style.height = px(mix(height, Math.max(height, 150), k));
+        details.style.opacity = ramp(t, 0.1, 0.4);
+      }
+      const reveal = track(draw, 710);
+      function toggle(flag) {
+        open = flag;
+        details.inert = !open;
+        art.setAttribute("aria-expanded", open);
+        art.setAttribute(
+          "aria-label",
+          open
+            ? localize("收起图形控制", "Hide controls")
+            : localize("展开图形控制", "Show controls"),
+        );
+        $("#art span").innerHTML = icon(open ? "shrink" : "expand", 17);
+        reveal.to(open ? 1 : 0);
+        if (!open) playback(false);
+      }
+      art.onclick = () => toggle(!open);
+      start.onclick = () => playback(!on);
+      $("#replay").onclick = () => seek(0);
+      slider.oninput = () => seek(+slider.value);
+      addEventListener("resize", () => draw(reveal.phase));
+      addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && open) {
+          e.preventDefault();
+          toggle(false);
+          art.focus();
+        }
+      });
+      seek(4);
+      toggle(false);
+      draw(0);
+      addEventListener("replay", () => toggle(!open));
+    </script>
+  </body>
+</html>

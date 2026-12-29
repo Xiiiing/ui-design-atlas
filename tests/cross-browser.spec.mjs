@@ -99,12 +99,17 @@ test("Card comparison opens four live examples, respects filters and restores fr
   await expect(page).not.toHaveURL(/compare=/);
   await expect(page.locator("[data-remove-filter=visual]")).toBeVisible();
   await expect(comparison).toHaveCount(0);
-  // Swiper also matches the filters, but isn't part of the curated comparison.
+  // Exiting comparison restores every matching card, including the two motion studies.
   await expect.poll(() =>
     page.locator("#results .asset-card").evaluateAll((cards) =>
       cards.map((card) => card.dataset.resource),
     ),
-  ).toEqual(["component:galaxy-tilt-card", "component:swiper-quick-start"]);
+  ).toEqual([
+    "component:galaxy-tilt-card",
+    "component:swiper-quick-start",
+    "component:motion-studies-player",
+    "component:motion-studies-pass",
+  ]);
   await toggle.click();
   await page.locator("[data-remove-filter=category]").click();
   await expect(toggle).toBeHidden();

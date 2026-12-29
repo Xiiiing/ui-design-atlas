@@ -163,3 +163,7 @@ Required Notice: Copyright 2026 清晨方白晓 (Fang Baixiao in the morning)
 [DawnUI at 2b27e01](https://github.com/csuyincs-creator/dawnui/tree/2b27e01584b688fb4bef31a63a028d6524c5a272/registry/components) · [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/). Noncommercial use only. Contact the author for permission before commercial use.
 
 Atlas displays twelve standalone demos and captures of their original interfaces. Each upstream HTML file is stored unchanged under `public/dawnui/<id>/index.html`, with its embedded copyright and third-party notices intact. The individual resource ZIPs include the HTML, reuse notes and a copy of the terms. The general UI Market project download excludes these demos. See `sources.lock.json` for exact upstream paths and checksums.
+
+## Motion Studies
+
+The HTML, CSS, JavaScript, SVG illustrations and example data in `public/motion-studies/` are Atlas implementations covered by [the Atlas Compositions MIT license](licenses/atlas-compositions-LICENSE). The alpine scenes and tape recorder are generated sample images. The previews use local assets and include no source videos or screenshots. Each HTML entry identifies the post that inspired its interaction. The reference credits apply to those demonstrations. They do not assign authorship of the Atlas code to the posters.

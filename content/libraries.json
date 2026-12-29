@@ -450,5 +450,15 @@
       "@astryxdesign/core",
       "Astryx Design System"
     ]
+  },
+  "motion-studies": {
+    "id": "motion-studies",
+    "name": "Motion Studies",
+    "version": "HTML · CSS · JavaScript",
+    "docs": "https://github.com/Xiiiing/ui-design-atlas/tree/main/examples/ui-market/public/motion-studies",
+    "aliases": [
+      "交互拆解",
+      "动效拆解"
+    ]
   }
 }

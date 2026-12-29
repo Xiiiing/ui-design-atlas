@@ -1,0 +1,404 @@
+<!doctype html>
+<!-- UI Design Atlas · MIT · Interaction reference: https://x.com/POLMdeno/status/2137499071677919475 -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-en="Curved poster gallery">弧面海报索引</title>
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      body {
+        background: #f4f3ee;
+        color: #1b1b18;
+        display: block;
+      }
+      main {
+        width: 100%;
+        height: 100svh;
+        min-height: 458px;
+        display: grid;
+        grid-template-rows: 75px 1fr 75px;
+        overflow: hidden;
+        position: relative;
+      }
+      header,
+      footer {
+        padding: 0 clamp(20px, 4vw, 60px);
+        position: relative;
+        z-index: 100;
+      }
+      header h1 {
+        font-size: 24px;
+        letter-spacing: -0.065em;
+        margin: 0;
+        gap: 8px;
+        font-weight: 800;
+      }
+      header h1 svg {
+        width: 23px;
+        height: 23px;
+      }
+      header p {
+        font-size: 13px;
+      }
+      #canvas {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        touch-action: pan-y;
+        user-select: none;
+        --pw: 100px;
+        perspective: 1260px;
+      }
+      .poster {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: var(--pw);
+        display: block;
+        aspect-ratio: 5/7;
+        transform-style: preserve-3d;
+        transform-origin: center;
+        box-shadow: 0 2px 2px #13130d11;
+        backface-visibility: hidden;
+      }
+      .poster svg {
+        display: block;
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+      }
+      .poster[aria-pressed="true"]:after {
+        position: absolute;
+        content: "";
+        inset: -4px;
+        opacity: var(--frame);
+        z-index: 2;
+        border: 1.5px solid #141514;
+      }
+      .poster:hover svg {
+        filter: brightness(1.06);
+      }
+      .poster:focus-visible {
+        outline-width: 2px;
+        outline-offset: 4px;
+      }
+      #label {
+        position: absolute;
+        text-align: center;
+        bottom: calc(50% + var(--lift));
+        left: 50%;
+        transform: translate(-50%, 50%);
+        font:
+          520 14px/1.2 Arial,
+          sans-serif;
+        letter-spacing: -0.03em;
+        pointer-events: none;
+      }
+      footer {
+        font-size: 14px;
+      }
+      footer > div {
+        gap: 13px;
+      }
+      footer button {
+        min-height: 40px;
+        gap: 6px;
+        color: #6b6b62;
+        font-size: 13px;
+      }
+      footer button[aria-pressed="true"] {
+        color: #111;
+        font-weight: bold;
+      }
+      footer button[aria-pressed="true"] svg {
+        color: #2e43ff;
+      }
+      #where {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        letter-spacing: 0.2em;
+      }
+      #prev,
+      #next {
+        width: 40px;
+        border-radius: 50%;
+        background: #e8e7e0;
+        color: #161616;
+      }
+      #prev:hover,
+      #next:hover {
+        background: #deddd5;
+      }
+      @media (max-width: 550px) {
+        #where {
+          display: none;
+        }
+        header h1 {
+          font-size: 21px;
+        }
+        footer > div {
+          gap: 9px;
+        }
+        header p {
+          font-size: 12px;
+        }
+      }
+      [data-theme="dark"] body {
+        color: #fff;
+      }
+      [data-theme="dark"] footer button {
+        color: #bbb;
+      }
+      [data-theme="dark"] footer button[aria-pressed="true"] {
+        color: white;
+      }
+      [data-theme="dark"] footer button[aria-pressed="true"] svg {
+        color: #95acff;
+      }
+      .poster[aria-pressed="true"]:after {
+        border-color: currentColor;
+      }
+      @media (max-width: 340px) {
+        header,
+        footer {
+          padding-inline: 12px;
+        }
+        footer > div {
+          gap: 6px;
+        }
+      }
+      @media (max-height: 480px) {
+        main {
+          min-height: 360px;
+          grid-template-rows: 54px 1fr 54px;
+        }
+      }
+    </style>
+  </head>
+  <body id="root" data-resource="motion-studies-posters">
+    <main id="stage">
+      <header class="spread">
+        <h1 class="flex">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            aria-hidden="true"
+          >
+            <path d="M12 0v24M0 12h24M3 3l18 18M3 21 21 3" /></svg
+          >Pli Studio
+        </h1>
+        <p><span data-en="Posters / 12">海报年选　/　12</span></p>
+      </header>
+      <section
+        id="canvas"
+        aria-label="海报，可用方向键选择"
+        data-label="Posters, use arrow keys to select"
+      ></section>
+      <script src="./artwork.js"></script>
+      <div id="label" role="status"></div>
+      <footer class="spread">
+        <div class="flex">
+          <button class="flex" id="arc" aria-pressed="true">
+            <span data-icon="stack" data-size="16"></span
+            ><span data-en="Arc">弧面</span></button
+          ><button class="flex" id="index" aria-pressed="false">
+            <span data-icon="grid" data-size="16"></span
+            ><span data-en="Grid">索引</span>
+          </button>
+        </div>
+        <span class="mono" id="where"></span>
+        <div class="flex">
+          <button
+            class="flex"
+            id="prev"
+            aria-label="上一张"
+            data-label="Previous poster"
+            data-icon="left"
+          ></button
+          ><button
+            class="flex"
+            id="next"
+            aria-label="下一张"
+            data-label="Next poster"
+            data-icon="right"
+          ></button>
+        </div>
+      </footer>
+    </main>
+    <script src="../motion.js"></script>
+    <script src="../preview.js"></script>
+    <script>
+      const stage = $("#canvas"),
+        posters = $$(".poster"),
+        count = posters.length;
+      const mod = (x) => ((x % count) + count) % count;
+      let active = 2,
+        flat = false,
+        dragged = false,
+        origin = 0,
+        travel = 0;
+      function position(t, slide) {
+        const w = stage.clientWidth,
+          h = stage.clientHeight;
+        const cols = w > 700 ? 6 : w >= 510 ? 4 : 3,
+          rows = count / cols;
+        const gap = clamp(w * 0.011, 8, 18);
+        const tile = Math.min(
+          (w * 0.941 - gap * (cols - 1)) / cols,
+          (h * 0.96 - gap * (rows - 1)) / rows / 1.4,
+        );
+        const size = Math.min(w < 570 ? w * 0.476 : w * 0.234, h * 0.574, 390);
+        const scale = tile / size;
+        const centerY = h * 0.467;
+        stage.style.setProperty("--pw", px(size));
+        stage.style.setProperty("--frame", ramp(t, 0.84, 1));
+        $("main").style.setProperty("--lift", px(-size * 0.7 - 32));
+        $("#label").style.opacity = 1 - ramp(t, 0, 0.21);
+        posters.forEach((el, i) => {
+          const d = mod(i - slide + count / 2) - count / 2;
+          const abs = Math.abs(d),
+            dir = Math.sign(d);
+          const reduce = Math.exp(-0.17 * abs);
+          const x = w * 0.5 + dir * size * ((1 - reduce) * 6.68);
+          const y = centerY + Math.pow(abs, 1.2) * size * 0.018;
+          const col = i % cols,
+            row = Math.floor(i / cols);
+          const pxEnd = w * 0.5 + (col - (cols - 1) / 2) * (tile + gap);
+          const pyEnd = h * 0.5 + (row - (rows - 1) / 2) * (tile * 1.4 + gap);
+          const delay = (row / (rows - 1)) * 0.19 + (col / cols) * 0.054;
+          const a = ramp(t, 0.02 + delay, 0.76 + delay);
+          const s = mix(
+            0.97 - 0.048 * Math.min(abs, 5),
+            scale,
+            ramp(t, delay * 0.5, 0.68 + delay),
+          );
+          const zy = mix(
+            -dir * Math.min(abs, 2.4) * 23,
+            0,
+            ramp(t, 0.02, 0.76),
+          );
+          const sx = mix(x, pxEnd, a),
+            sy = mix(y, pyEnd, ramp(t, 0.01 + delay, 0.69 + delay));
+          const fade = 1 - (1 - ramp(t, 0.18, 0.68)) * ramp(abs, 3.12, 4);
+          css(el, {
+            zIndex: String(50 - Math.round(abs * 6)),
+            opacity: fade,
+            transform:
+              "translate3d(" +
+              px(sx - size / 2) +
+              "," +
+              px(sy - size * 0.7) +
+              ",0) perspective(" +
+              px(size * 4) +
+              ") rotateY(" +
+              zy +
+              "deg) scale(" +
+              s +
+              ")",
+            pointerEvents: fade > 0.1 ? "auto" : "none",
+          });
+        });
+      }
+      const spread = track((t) => position(t, focusPos.value), 940);
+      const focusPos = spring((x) => position(spread.phase, x), 2, {
+        strength: 185,
+        drag: 25,
+      });
+      function select(i, velocity = 0) {
+        active = i;
+        const n = mod(i);
+        $("#label").textContent = posters[n].getAttribute("aria-label");
+        $("#where").textContent =
+          String(n + 1).padStart(2, "0") + " / " + count;
+        posters.forEach((p, j) => {
+          p.tabIndex = n === j ? 0 : -1;
+          p.setAttribute("aria-pressed", n === j);
+        });
+        focusPos.to(i, velocity);
+      }
+      function layout(grid) {
+        flat = grid;
+        $("#arc").setAttribute("aria-pressed", !flat);
+        $("#index").setAttribute("aria-pressed", flat);
+        spread.to(flat ? 1 : 0);
+      }
+      $("#arc").onclick = () => layout(false);
+      $("#index").onclick = () => layout(true);
+      $("#prev").onclick = () => select(active - 1);
+      $("#next").onclick = () => select(active + 1);
+      posters.forEach(
+        (p, i) =>
+          (p.onclick = (e) => {
+            if (dragged && e.detail) {
+              dragged = false;
+              return;
+            }
+            select(active + mod(i - active + 6) - 6);
+            if (flat) layout(false);
+          }),
+      );
+      // Delay pointer capture on the stage until a drag begins so a click reaches its poster.
+      let down = null;
+      stage.onpointerdown = (e) => {
+        if (flat || e.button !== 0 || !e.isPrimary) return;
+        down = {
+          id: e.pointerId,
+          x: e.clientX,
+          time: e.timeStamp,
+          prev: e.clientX,
+          v: 0,
+        };
+        origin = focusPos.value;
+        dragged = false;
+      };
+      stage.onpointermove = (e) => {
+        if (!down || down.id !== e.pointerId) return;
+        const dx = e.clientX - down.x;
+        if (!dragged && Math.abs(dx) < 5) return;
+        if (!dragged) stage.setPointerCapture(e.pointerId);
+        dragged = true;
+        const unit = posters[0].offsetWidth;
+        const dt = Math.max(6, e.timeStamp - down.time);
+        down.v = clamp((((down.prev - e.clientX) / unit) * 1000) / dt, -5, 5);
+        down.prev = e.clientX;
+        down.time = e.timeStamp;
+        travel = origin - dx / unit;
+        focusPos.set(travel);
+      };
+      addEventListener("pointerup", (e) => {
+        if (!down || down.id !== e.pointerId) return;
+        if (dragged) {
+          const v = e.timeStamp - down.time > 80 ? 0 : down.v;
+          select(Math.round(travel + v * 0.12), v);
+        }
+        down = null;
+      });
+      stage.onpointercancel = () => {
+        down = null;
+        select(active);
+      };
+      addEventListener("keydown", (e) => {
+        const cols =
+          stage.clientWidth > 700 ? 6 : stage.clientWidth >= 510 ? 4 : 3;
+        const keys = flat
+          ? { ArrowUp: -cols, ArrowDown: cols, ArrowLeft: -1, ArrowRight: 1 }
+          : { ArrowLeft: -1, ArrowRight: 1 };
+        if (Object.hasOwn(keys, e.key)) {
+          e.preventDefault();
+          const keep = document.activeElement.classList.contains("poster");
+          select(active + keys[e.key]);
+          if (keep) posters[mod(active)].focus({ preventScroll: true });
+        }
+      });
+      addEventListener("resize", () => position(spread.phase, focusPos.value));
+      select(2);
+      focusPos.set(2);
+
+      addEventListener("replay", () => layout(!flat));
+    </script>
+  </body>
+</html>

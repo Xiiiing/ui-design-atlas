@@ -1,0 +1,183 @@
+<!doctype html>
+<!-- UI Design Atlas · MIT · Interaction reference: https://x.com/UxDamini_/status/2136863080235868256 -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-en="Floating type toolbar">浮动排版工具栏</title>
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      body {
+        background: #eae4df;
+      }
+      .preview-card {
+        width: min(445px, 96vw);
+        padding: 20px;
+      }
+      label {
+        display: block;
+        margin-top: 10px;
+      }
+      textarea {
+        display: block;
+        resize: vertical;
+        min-height: 126px;
+        margin: 6px 0 16px;
+        width: 100%;
+        border: 0;
+        background: none;
+        color: inherit;
+        font:
+          24px/1.4 Georgia,
+          serif;
+        padding: 12px 2px;
+        transition: font-size 0.2s;
+      }
+      #reset {
+        font-size: 14px;
+        color: var(--accent);
+      }
+      .tools {
+        background: var(--track);
+        padding: 5px;
+        gap: 2px;
+        border-radius: 16px;
+        box-shadow: 0 4px 10px #1717170b;
+      }
+      select {
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font-size: 14px;
+        padding: 6px 0;
+        max-width: 65px;
+      }
+      option {
+        background: var(--track);
+      }
+      .tools button {
+        flex: 1;
+        font:
+          18px Georgia,
+          serif;
+        display: grid;
+        place-items: center;
+      }
+      .tools svg {
+        width: 21px;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+      }
+      @media (max-width: 360px) {
+        .preview-card {
+          padding: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body id="root" data-resource="motion-studies-type">
+    <main id="stage" class="preview-card">
+      <header class="spread">
+        <h1 data-en="Postcard">明信片</h1>
+        <button id="reset" data-en="Reset">重置</button>
+      </header>
+      <label for="caption" class="muted" data-en="Edit your message"
+        >编辑寄语</label
+      >
+      <textarea
+        id="caption"
+        maxlength="140"
+        rows="3"
+        data-en="See you at the summit."
+      >
+相约在山顶。</textarea
+      >
+      <div
+        class="tools flex"
+        role="group"
+        aria-label="排版"
+        data-label="Typography"
+      >
+        <select aria-label="字号" data-label="Size">
+          <option>18px</option>
+          <option selected>24px</option>
+          <option>32px</option>
+        </select>
+        <button aria-label="加粗" data-label="Bold" data-style="bold">
+          <b>B</b>
+        </button>
+        <button
+          aria-label="下划线"
+          data-label="Underline"
+          data-style="underline"
+        >
+          <u>U</u>
+        </button>
+        <button
+          aria-label="左对齐"
+          data-label="Left"
+          data-align="left"
+        ></button>
+        <button
+          aria-label="居中"
+          data-label="Center"
+          data-align="center"
+        ></button>
+        <button
+          aria-label="右对齐"
+          data-label="Right"
+          data-align="right"
+        ></button>
+      </div>
+    </main>
+    <script src="../motion.js"></script>
+    <script src="../preview.js"></script>
+    <script>
+      const caption = $("#caption"),
+        size = $("select");
+      function align(value) {
+        caption.style.textAlign = value;
+        for (const button of $$("[data-align]"))
+          button.setAttribute("aria-pressed", button.dataset.align === value);
+      }
+      for (const [i, button] of $$("[data-align]").entries()) {
+        const x = 3 + i * 4;
+        button.innerHTML =
+          '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M' +
+          x +
+          " 10h10M3 15h18M" +
+          x +
+          ' 20h10"/></svg>';
+        button.onclick = () => align(button.dataset.align);
+      }
+      function apply(button, on) {
+        button.setAttribute("aria-pressed", on);
+        if (button.dataset.style === "bold")
+          caption.style.fontWeight = on ? "bold" : "normal";
+        else caption.style.textDecoration = on ? "underline" : "none";
+      }
+      for (const b of $$("[data-style]"))
+        b.onclick = () => apply(b, b.getAttribute("aria-pressed") !== "true");
+      size.onchange = () => (caption.style.fontSize = size.value);
+      function reset() {
+        size.selectedIndex = 1;
+        size.onchange();
+        for (const b of $$("[data-style]")) apply(b, false);
+        align("left");
+      }
+      $("#reset").onclick = reset;
+      addEventListener("replay", () => {
+        if (!media.matches)
+          $(".tools").animate(
+            [
+              { transform: "translateY(8px)", opacity: 0.2 },
+              { transform: "translateY(0)", opacity: 1 },
+            ],
+            { duration: 240 },
+          );
+      });
+      reset();
+    </script>
+  </body>
+</html>

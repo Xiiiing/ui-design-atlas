@@ -40869,5 +40869,1547 @@
     ],
     "originalUrl": "https://guanmo-ai.github.io/ui-moments/#astryx-lab-transfer-list-selector",
     "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/astryx/experimental/vendor/astryx/apps/storybook/stories/TransferListSelector.stories.tsx"
+  },
+  {
+    "id": "motion-studies-members",
+    "type": "component",
+    "sourceId": "atlas-compositions",
+    "libraryIds": [
+      "motion-studies"
+    ],
+    "category": "avatars",
+    "categories": [
+      "avatars"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "natural",
+    "style": {
+      "zh-CN": "自然柔和",
+      "en": "Natural"
+    },
+    "styleIds": [
+      "natural"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2b",
+    "provenance": "original",
+    "name": {
+      "zh-CN": "展开式成员簿",
+      "en": "Expanding roster"
+    },
+    "description": {
+      "zh-CN": "点开重叠头像查看七位成员。选择一人，收起后仍能认出选中的头像。",
+      "en": "Open a stack of seven avatars, pick a member and collapse the roster to keep that face in view."
+    },
+    "useCases": {
+      "zh-CN": "共享画室、协作成员和参与者列表。",
+      "en": "Shared studios, collaborators and participants."
+    },
+    "principle": {
+      "zh-CN": "保持底边固定，头像分成两排后再显出名字，双圈跟随选中者。",
+      "en": "Anchor the bottom edge. Reveal names as portraits separate into two rows and keep a double ring on the selection."
+    },
+    "rules": {
+      "zh-CN": [
+        "按 Escape 收起并归还焦点。加入和退出只在当前演示内生效。",
+        "交互参考 @UxDamini_ 的演示。图鉴独立实现，使用本地示例数据。"
+      ],
+      "en": [
+        "Escape collapses the roster and returns focus. Membership changes last only for this demo.",
+        "Interaction reference from @UxDamini_. Atlas built this example independently with local data."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML、CSS 和 JavaScript 实现「展开式成员簿」。点开重叠头像查看七位成员。选择一人，收起后仍能认出选中的头像。保持底边固定，头像分成两排后再显出名字，双圈跟随选中者。按 Escape 收起并归还焦点。加入和退出只在当前演示内生效。支持键盘操作和减少动态效果设置，保留本地素材、参考出处和 MIT 许可。",
+      "en": "Build Expanding roster in HTML, CSS and JavaScript. Open a stack of seven avatars, pick a member and collapse the roster to keep that face in view. Anchor the bottom edge. Reveal names as portraits separate into two rows and keep a double ring on the selection. Escape collapses the roster and returns focus. Membership changes last only for this demo. Support keyboard input and reduced motion. Keep local assets, references and the MIT license."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「展开式成员簿」的视觉层次。保持底边固定，头像分成两排后再显出名字，双圈跟随选中者。沿用当前页面的内容和操作，在窄屏、深浅色和静止状态下保持主次清晰。",
+      "en": "Adapt the visual hierarchy of Expanding roster. Anchor the bottom edge. Reveal names as portraits separate into two rows and keep a double ring on the selection. Preserve the existing content and controls. Keep the hierarchy clear at narrow widths, in both themes and at rest."
+    },
+    "tags": {
+      "zh-CN": [
+        "头像组",
+        "协作",
+        "成员列表",
+        "UxDamini_"
+      ],
+      "en": [
+        "avatars",
+        "team",
+        "member list",
+        "UxDamini_"
+      ]
+    },
+    "cover": "./assets/previews/component-motion-studies-members.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/motion-studies/members/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/motion-studies/members/index.html"
+    ],
+    "supportFiles": [
+      "public/motion-studies/base.css",
+      "public/motion-studies/motion.js",
+      "public/motion-studies/preview.js",
+      "licenses/atlas-compositions-LICENSE"
+    ],
+    "originalUrl": "https://x.com/UxDamini_/status/2136863080235868256",
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/public/motion-studies/members/index.html"
+  },
+  {
+    "id": "motion-studies-slides",
+    "type": "component",
+    "sourceId": "atlas-compositions",
+    "libraryIds": [
+      "motion-studies"
+    ],
+    "category": "cards",
+    "categories": [
+      "cards"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "editorial",
+    "style": {
+      "zh-CN": "编辑式",
+      "en": "Editorial"
+    },
+    "styleIds": [
+      "editorial"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "provenance": "original",
+    "name": {
+      "zh-CN": "双轴照片放映",
+      "en": "Two-axis slideshow"
+    },
+    "description": {
+      "zh-CN": "切换四张山景照片，单独收藏每一张，也可以连续放映。",
+      "en": "Step through four alpine views, star individual photos or play the silent slideshow."
+    },
+    "useCases": {
+      "zh-CN": "相册预览和媒体切换。",
+      "en": "Album previews and media controls."
+    },
+    "principle": {
+      "zh-CN": "封面横移，标题纵移，主色跟随照片变化。收藏星标保留独立颜色。",
+      "en": "Slide artwork horizontally and titles vertically. Follow the photograph’s palette while reserving a distinct color for favorites."
+    },
+    "rules": {
+      "zh-CN": [
+        "封面、标题和进度条共用一个索引。每四秒换图，允许暂停。",
+        "交互参考 @sanzhijimo 的演示。图鉴独立实现，使用本地示例数据。"
+      ],
+      "en": [
+        "Drive the artwork, title and progress from one index. Advance every four seconds and allow pausing.",
+        "Interaction reference from @sanzhijimo. Atlas built this example independently with local data."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML、CSS 和 JavaScript 实现「双轴照片放映」。切换四张山景照片，单独收藏每一张，也可以连续放映。封面横移，标题纵移，主色跟随照片变化。收藏星标保留独立颜色。封面、标题和进度条共用一个索引。每四秒换图，允许暂停。支持键盘操作和减少动态效果设置，保留本地素材、参考出处和 MIT 许可。",
+      "en": "Build Two-axis slideshow in HTML, CSS and JavaScript. Step through four alpine views, star individual photos or play the silent slideshow. Slide artwork horizontally and titles vertically. Follow the photograph’s palette while reserving a distinct color for favorites. Drive the artwork, title and progress from one index. Advance every four seconds and allow pausing. Support keyboard input and reduced motion. Keep local assets, references and the MIT license."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「双轴照片放映」的视觉层次。封面横移，标题纵移，主色跟随照片变化。收藏星标保留独立颜色。沿用当前页面的内容和操作，在窄屏、深浅色和静止状态下保持主次清晰。",
+      "en": "Adapt the visual hierarchy of Two-axis slideshow. Slide artwork horizontally and titles vertically. Follow the photograph’s palette while reserving a distinct color for favorites. Preserve the existing content and controls. Keep the hierarchy clear at narrow widths, in both themes and at rest."
+    },
+    "tags": {
+      "zh-CN": [
+        "放映",
+        "相册",
+        "播放器",
+        "收藏",
+        "sanzhijimo"
+      ],
+      "en": [
+        "slides",
+        "photo carousel",
+        "player",
+        "favorite",
+        "sanzhijimo"
+      ]
+    },
+    "cover": "./assets/previews/component-motion-studies-slides.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/motion-studies/slides/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/motion-studies/slides/index.html"
+    ],
+    "supportFiles": [
+      "public/motion-studies/base.css",
+      "public/motion-studies/motion.js",
+      "public/motion-studies/preview.js",
+      "public/motion-studies/alps.webp",
+      "licenses/atlas-compositions-LICENSE"
+    ],
+    "originalUrl": "https://x.com/sanzhijimo/status/2137004286836109424",
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/public/motion-studies/slides/index.html"
+  },
+  {
+    "id": "motion-studies-search",
+    "type": "component",
+    "sourceId": "atlas-compositions",
+    "libraryIds": [
+      "motion-studies"
+    ],
+    "category": "search",
+    "categories": [
+      "search",
+      "navigation"
+    ],
+    "interactions": [
+      "click",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "natural",
+    "style": {
+      "zh-CN": "自然柔和",
+      "en": "Natural"
+    },
+    "styleIds": [
+      "natural"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "provenance": "original",
+    "name": {
+      "zh-CN": "收拢式相册搜索",
+      "en": "Collapsing photo search"
+    },
+    "description": {
+      "zh-CN": "点放大镜或按 / 让缩略图为搜索框腾出空间。输入“索道”试试。",
+      "en": "Press / or click the magnifier to make room for search. Try typing “cable”."
+    },
+    "useCases": {
+      "zh-CN": "小屏图库的就地检索。",
+      "en": "In-place search for small galleries."
+    },
+    "principle": {
+      "zh-CN": "工具条保持总宽，用一枚选中缩略图标记当前位置，输入框向左展开。",
+      "en": "Keep a fixed toolbar width and retain the selected thumbnail as the input grows to the left."
+    },
+    "rules": {
+      "zh-CN": [
+        "只查四张本地照片，回车选首项，Escape 清空输入并回到放大镜。",
+        "交互参考 @neropursue 的演示。图鉴独立实现，使用本地示例数据。"
+      ],
+      "en": [
+        "Filter four local photos. Enter chooses the first match. Escape clears the input and returns focus to the magnifier.",
+        "Interaction reference from @neropursue. Atlas built this example independently with local data."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML、CSS 和 JavaScript 实现「收拢式相册搜索」。点放大镜或按 / 让缩略图为搜索框腾出空间。输入“索道”试试。工具条保持总宽，用一枚选中缩略图标记当前位置，输入框向左展开。只查四张本地照片，回车选首项，Escape 清空输入并回到放大镜。支持键盘操作和减少动态效果设置，保留本地素材、参考出处和 MIT 许可。",
+      "en": "Build Collapsing photo search in HTML, CSS and JavaScript. Press / or click the magnifier to make room for search. Try typing “cable”. Keep a fixed toolbar width and retain the selected thumbnail as the input grows to the left. Filter four local photos. Enter chooses the first match. Escape clears the input and returns focus to the magnifier. Support keyboard input and reduced motion. Keep local assets, references and the MIT license."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「收拢式相册搜索」的视觉层次。工具条保持总宽，用一枚选中缩略图标记当前位置，输入框向左展开。沿用当前页面的内容和操作，在窄屏、深浅色和静止状态下保持主次清晰。",
+      "en": "Adapt the visual hierarchy of Collapsing photo search. Keep a fixed toolbar width and retain the selected thumbnail as the input grows to the left. Preserve the existing content and controls. Keep the hierarchy clear at narrow widths, in both themes and at rest."
+    },
+    "tags": {
+      "zh-CN": [
+        "搜索框",
+        "相册",
+        "玻璃导航",
+        "neropursue"
+      ],
+      "en": [
+        "search bar",
+        "album",
+        "glass navigation",
+        "neropursue"
+      ]
+    },
+    "cover": "./assets/previews/component-motion-studies-search.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/motion-studies/search/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/motion-studies/search/index.html"
+    ],
+    "supportFiles": [
+      "public/motion-studies/base.css",
+      "public/motion-studies/motion.js",
+      "public/motion-studies/preview.js",
+      "public/motion-studies/alps.webp",
+      "licenses/atlas-compositions-LICENSE"
+    ],
+    "originalUrl": "https://x.com/neropursue/status/2136770507726872718",
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/public/motion-studies/search/index.html"
+  },
+  {
+    "id": "motion-studies-player",
+    "type": "component",
+    "sourceId": "atlas-compositions",
+    "libraryIds": [
+      "motion-studies"
+    ],
+    "category": "cards",
+    "categories": [
+      "cards"
+    ],
+    "interactions": [
+      "click",
+      "drag",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "provenance": "original",
+    "name": {
+      "zh-CN": "展开式影像控制器",
+      "en": "Expanding film player"
+    },
+    "description": {
+      "zh-CN": "点击方形封面展开控制器，播放、拖动或重置十二秒的无声图形动画。",
+      "en": "Expand the square cover to play, scrub or rewind a twelve-second silent animation."
+    },
+    "useCases": {
+      "zh-CN": "紧凑型预览和片段定位。",
+      "en": "Compact previews and clip navigation."
+    },
+    "principle": {
+      "zh-CN": "封面保持正方形，外框从中央向两侧展开，逐步露出波形和播放键。",
+      "en": "Keep the cover square. Widen its shell around the center to uncover the waveform and playback controls."
+    },
+    "rules": {
+      "zh-CN": [
+        "进度条与画面共享时间。收起时停止播放，隐藏操作退出键盘顺序。",
+        "交互参考 @Tanghulu188 的演示。图鉴独立实现，使用本地示例数据。"
+      ],
+      "en": [
+        "Share time between the slider and animation. Stop playback and remove hidden controls from the tab order when collapsed.",
+        "Interaction reference from @Tanghulu188. Atlas built this example independently with local data."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML、CSS 和 JavaScript 实现「展开式影像控制器」。点击方形封面展开控制器，播放、拖动或重置十二秒的无声图形动画。封面保持正方形，外框从中央向两侧展开，逐步露出波形和播放键。进度条与画面共享时间。收起时停止播放，隐藏操作退出键盘顺序。支持键盘操作和减少动态效果设置，保留本地素材、参考出处和 MIT 许可。",
+      "en": "Build Expanding film player in HTML, CSS and JavaScript. Expand the square cover to play, scrub or rewind a twelve-second silent animation. Keep the cover square. Widen its shell around the center to uncover the waveform and playback controls. Share time between the slider and animation. Stop playback and remove hidden controls from the tab order when collapsed. Support keyboard input and reduced motion. Keep local assets, references and the MIT license."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「展开式影像控制器」的视觉层次。封面保持正方形，外框从中央向两侧展开，逐步露出波形和播放键。沿用当前页面的内容和操作，在窄屏、深浅色和静止状态下保持主次清晰。",
+      "en": "Adapt the visual hierarchy of Expanding film player. Keep the cover square. Widen its shell around the center to uncover the waveform and playback controls. Preserve the existing content and controls. Keep the hierarchy clear at narrow widths, in both themes and at rest."
+    },
+    "tags": {
+      "zh-CN": [
+        "播放器",
+        "波形",
+        "进度条",
+        "展开",
+        "Tanghulu188"
+      ],
+      "en": [
+        "player",
+        "waveform",
+        "scrubber",
+        "expand",
+        "Tanghulu188"
+      ]
+    },
+    "cover": "./assets/previews/component-motion-studies-player.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/motion-studies/player/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/motion-studies/player/index.html"
+    ],
+    "supportFiles": [
+      "public/motion-studies/base.css",
+      "public/motion-studies/motion.js",
+      "public/motion-studies/preview.js",
+      "licenses/atlas-compositions-LICENSE"
+    ],
+    "originalUrl": "https://x.com/Tanghulu188/status/2137089245647114537",
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/public/motion-studies/player/index.html"
+  },
+  {
+    "id": "motion-studies-pass",
+    "type": "component",
+    "sourceId": "atlas-compositions",
+    "libraryIds": [
+      "motion-studies"
+    ],
+    "category": "feedback",
+    "categories": [
+      "feedback",
+      "cards"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "provenance": "original",
+    "name": {
+      "zh-CN": "流光入场证",
+      "en": "Iridescent pass"
+    },
+    "description": {
+      "zh-CN": "在浏览器里保存或移除一张入场证。保存成功后，彩色光带扫过票面。",
+      "en": "Save a pass in the browser or remove it. A band of iridescent light sweeps across a successful save."
+    },
+    "useCases": {
+      "zh-CN": "可撤销的本地保存确认。",
+      "en": "Reversible local save feedback."
+    },
+    "principle": {
+      "zh-CN": "细线纹样和扫光置于信息下层，勾号与状态文字单独显示。",
+      "en": "Layer fine linework and the light sweep behind the ticket text. Separate the check mark from the status message."
+    },
+    "rules": {
+      "zh-CN": [
+        "写入本地存储后再确认。拒绝存储时显示重试，不签发真实票券。",
+        "交互参考 @stopslopai 的演示。图鉴独立实现，使用本地示例数据。"
+      ],
+      "en": [
+        "Confirm only after local storage succeeds. Offer retry on failure. No actual ticket is issued.",
+        "Interaction reference from @stopslopai. Atlas built this example independently with local data."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML、CSS 和 JavaScript 实现「流光入场证」。在浏览器里保存或移除一张入场证。保存成功后，彩色光带扫过票面。细线纹样和扫光置于信息下层，勾号与状态文字单独显示。写入本地存储后再确认。拒绝存储时显示重试，不签发真实票券。支持键盘操作和减少动态效果设置，保留本地素材、参考出处和 MIT 许可。",
+      "en": "Build Iridescent pass in HTML, CSS and JavaScript. Save a pass in the browser or remove it. A band of iridescent light sweeps across a successful save. Layer fine linework and the light sweep behind the ticket text. Separate the check mark from the status message. Confirm only after local storage succeeds. Offer retry on failure. No actual ticket is issued. Support keyboard input and reduced motion. Keep local assets, references and the MIT license."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「流光入场证」的视觉层次。细线纹样和扫光置于信息下层，勾号与状态文字单独显示。沿用当前页面的内容和操作，在窄屏、深浅色和静止状态下保持主次清晰。",
+      "en": "Adapt the visual hierarchy of Iridescent pass. Layer fine linework and the light sweep behind the ticket text. Separate the check mark from the status message. Preserve the existing content and controls. Keep the hierarchy clear at narrow widths, in both themes and at rest."
+    },
+    "tags": {
+      "zh-CN": [
+        "确认",
+        "保存",
+        "扫光",
+        "票券",
+        "stopslopai"
+      ],
+      "en": [
+        "confirmation",
+        "save",
+        "shine",
+        "ticket",
+        "stopslopai"
+      ]
+    },
+    "cover": "./assets/previews/component-motion-studies-pass.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/motion-studies/pass/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/motion-studies/pass/index.html"
+    ],
+    "supportFiles": [
+      "public/motion-studies/base.css",
+      "public/motion-studies/motion.js",
+      "public/motion-studies/preview.js",
+      "licenses/atlas-compositions-LICENSE"
+    ],
+    "originalUrl": "https://x.com/stopslopai/status/2137158565773091016",
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/public/motion-studies/pass/index.html"
+  },
+  {
+    "id": "motion-studies-dial",
+    "type": "component",
+    "sourceId": "atlas-compositions",
+    "libraryIds": [
+      "motion-studies"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms",
+      "settings"
+    ],
+    "interactions": [
+      "drag",
+      "input",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "minimal",
+    "style": {
+      "zh-CN": "中性极简",
+      "en": "Neutral minimal"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "provenance": "original",
+    "name": {
+      "zh-CN": "颗粒强度旋钮",
+      "en": "Grain dial"
+    },
+    "description": {
+      "zh-CN": "拖动旋钮或按方向键调整颗粒强度，复制按下按钮时的百分比。",
+      "en": "Drag or use arrow keys to adjust grain. Copy the percentage captured when the button was pressed."
+    },
+    "useCases": {
+      "zh-CN": "影像参数调节与数值分享。",
+      "en": "Image adjustments and sharing parameter values."
+    },
+    "principle": {
+      "zh-CN": "橙色指针与刻度同步，数字逐位进位，复制按钮收成等待圈再展开。",
+      "en": "Align the orange pointer and ticks. Roll digits at the carry boundary and morph the copy button through a waiting ring."
+    },
+    "rules": {
+      "zh-CN": [
+        "数值限制在 0 到 100。剪贴板不可用时提供可选中文本。",
+        "交互参考 @halfxai 的演示。图鉴独立实现，使用本地示例数据。"
+      ],
+      "en": [
+        "Clamp values to 0–100. Provide selectable text when clipboard access fails.",
+        "Interaction reference from @halfxai. Atlas built this example independently with local data."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML、CSS 和 JavaScript 实现「颗粒强度旋钮」。拖动旋钮或按方向键调整颗粒强度，复制按下按钮时的百分比。橙色指针与刻度同步，数字逐位进位，复制按钮收成等待圈再展开。数值限制在 0 到 100。剪贴板不可用时提供可选中文本。支持键盘操作和减少动态效果设置，保留本地素材、参考出处和 MIT 许可。",
+      "en": "Build Grain dial in HTML, CSS and JavaScript. Drag or use arrow keys to adjust grain. Copy the percentage captured when the button was pressed. Align the orange pointer and ticks. Roll digits at the carry boundary and morph the copy button through a waiting ring. Clamp values to 0–100. Provide selectable text when clipboard access fails. Support keyboard input and reduced motion. Keep local assets, references and the MIT license."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「颗粒强度旋钮」的视觉层次。橙色指针与刻度同步，数字逐位进位，复制按钮收成等待圈再展开。沿用当前页面的内容和操作，在窄屏、深浅色和静止状态下保持主次清晰。",
+      "en": "Adapt the visual hierarchy of Grain dial. Align the orange pointer and ticks. Roll digits at the carry boundary and morph the copy button through a waiting ring. Preserve the existing content and controls. Keep the hierarchy clear at narrow widths, in both themes and at rest."
+    },
+    "tags": {
+      "zh-CN": [
+        "旋钮",
+        "数字滚动",
+        "复制",
+        "滑块",
+        "halfxai"
+      ],
+      "en": [
+        "knob",
+        "number roll",
+        "copy",
+        "slider",
+        "halfxai"
+      ]
+    },
+    "cover": "./assets/previews/component-motion-studies-dial.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/motion-studies/dial/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/motion-studies/dial/index.html"
+    ],
+    "supportFiles": [
+      "public/motion-studies/base.css",
+      "public/motion-studies/motion.js",
+      "public/motion-studies/preview.js",
+      "licenses/atlas-compositions-LICENSE"
+    ],
+    "originalUrl": "https://x.com/halfxai/status/2137719526162858209",
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/public/motion-studies/dial/index.html"
+  },
+  {
+    "id": "motion-studies-posters",
+    "type": "component",
+    "sourceId": "atlas-compositions",
+    "libraryIds": [
+      "motion-studies"
+    ],
+    "category": "cards",
+    "categories": [
+      "cards",
+      "portfolio"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "editorial",
+    "style": {
+      "zh-CN": "编辑式",
+      "en": "Editorial"
+    },
+    "styleIds": [
+      "editorial"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "provenance": "original",
+    "name": {
+      "zh-CN": "弧面海报索引",
+      "en": "Curved poster gallery"
+    },
+    "description": {
+      "zh-CN": "拖动浏览十二张海报，切到索引对照，再点一张返回弧面。",
+      "en": "Drag through twelve posters, compare them in a grid and select one to return to the arc."
+    },
+    "useCases": {
+      "zh-CN": "作品集和图片索引。",
+      "en": "Portfolios and image indexes."
+    },
+    "principle": {
+      "zh-CN": "侧边作品转正后分行铺开。焦点、标题和索引跟随同一件作品。",
+      "en": "Rotate the sides toward the viewer as the rows spread. Keep focus, caption and position tied to the same poster."
+    },
+    "rules": {
+      "zh-CN": [
+        "保留同一组节点。按窗口宽度排成三、四或六列，方向键按当前列数换行。",
+        "交互参考 @POLMdeno 的演示。图鉴独立实现，使用本地示例数据。"
+      ],
+      "en": [
+        "Reuse the same nodes. Use three, four or six columns by width and move vertically by the current column count.",
+        "Interaction reference from @POLMdeno. Atlas built this example independently with local data."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML、CSS 和 JavaScript 实现「弧面海报索引」。拖动浏览十二张海报，切到索引对照，再点一张返回弧面。侧边作品转正后分行铺开。焦点、标题和索引跟随同一件作品。保留同一组节点。按窗口宽度排成三、四或六列，方向键按当前列数换行。支持键盘操作和减少动态效果设置，保留本地素材、参考出处和 MIT 许可。",
+      "en": "Build Curved poster gallery in HTML, CSS and JavaScript. Drag through twelve posters, compare them in a grid and select one to return to the arc. Rotate the sides toward the viewer as the rows spread. Keep focus, caption and position tied to the same poster. Reuse the same nodes. Use three, four or six columns by width and move vertically by the current column count. Support keyboard input and reduced motion. Keep local assets, references and the MIT license."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「弧面海报索引」的视觉层次。侧边作品转正后分行铺开。焦点、标题和索引跟随同一件作品。沿用当前页面的内容和操作，在窄屏、深浅色和静止状态下保持主次清晰。",
+      "en": "Adapt the visual hierarchy of Curved poster gallery. Rotate the sides toward the viewer as the rows spread. Keep focus, caption and position tied to the same poster. Preserve the existing content and controls. Keep the hierarchy clear at narrow widths, in both themes and at rest."
+    },
+    "tags": {
+      "zh-CN": [
+        "海报",
+        "画廊",
+        "轮播",
+        "网格",
+        "POLMdeno"
+      ],
+      "en": [
+        "poster",
+        "carousel",
+        "cover flow",
+        "grid",
+        "POLMdeno"
+      ]
+    },
+    "cover": "./assets/previews/component-motion-studies-posters.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "canvas",
+      "url": "./examples/ui-market/motion-studies/posters/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/motion-studies/posters/index.html"
+    ],
+    "supportFiles": [
+      "public/motion-studies/base.css",
+      "public/motion-studies/motion.js",
+      "public/motion-studies/preview.js",
+      "public/motion-studies/alps.webp",
+      "public/motion-studies/posters/artwork.js",
+      "licenses/atlas-compositions-LICENSE"
+    ],
+    "originalUrl": "https://x.com/POLMdeno/status/2137499071677919475",
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/public/motion-studies/posters/index.html"
+  },
+  {
+    "id": "motion-studies-prints",
+    "type": "component",
+    "sourceId": "atlas-compositions",
+    "libraryIds": [
+      "motion-studies"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading",
+      "files"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "editorial",
+    "style": {
+      "zh-CN": "编辑式",
+      "en": "Editorial"
+    },
+    "styleIds": [
+      "editorial"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "provenance": "original",
+    "name": {
+      "zh-CN": "色版出图进度",
+      "en": "Print sheet progress"
+    },
+    "description": {
+      "zh-CN": "在本机绘制 25 张色版，可暂停和继续，完成后导出一张 PNG。",
+      "en": "Render 25 proofs locally. Pause and resume the batch, then export a single PNG."
+    },
+    "useCases": {
+      "zh-CN": "有明确总量的批量处理。",
+      "en": "Batch jobs with a known total."
+    },
+    "principle": {
+      "zh-CN": "样张从扇形逐渐收拢，张数、百分比和横条同步前进。",
+      "en": "Gather fanned prints into a stack as the count, percentage and progress bar advance together."
+    },
+    "rules": {
+      "zh-CN": [
+        "仅在样张绘制成功后计数。暂停或失败时保留进度，不上传文件。",
+        "交互参考 @lucass0x 的演示。图鉴独立实现，使用本地示例数据。"
+      ],
+      "en": [
+        "Count only completed drawings. Preserve progress on pause or failure and keep all files local.",
+        "Interaction reference from @lucass0x. Atlas built this example independently with local data."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML、CSS 和 JavaScript 实现「色版出图进度」。在本机绘制 25 张色版，可暂停和继续，完成后导出一张 PNG。样张从扇形逐渐收拢，张数、百分比和横条同步前进。仅在样张绘制成功后计数。暂停或失败时保留进度，不上传文件。支持键盘操作和减少动态效果设置，保留本地素材、参考出处和 MIT 许可。",
+      "en": "Build Print sheet progress in HTML, CSS and JavaScript. Render 25 proofs locally. Pause and resume the batch, then export a single PNG. Gather fanned prints into a stack as the count, percentage and progress bar advance together. Count only completed drawings. Preserve progress on pause or failure and keep all files local. Support keyboard input and reduced motion. Keep local assets, references and the MIT license."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「色版出图进度」的视觉层次。样张从扇形逐渐收拢，张数、百分比和横条同步前进。沿用当前页面的内容和操作，在窄屏、深浅色和静止状态下保持主次清晰。",
+      "en": "Adapt the visual hierarchy of Print sheet progress. Gather fanned prints into a stack as the count, percentage and progress bar advance together. Preserve the existing content and controls. Keep the hierarchy clear at narrow widths, in both themes and at rest."
+    },
+    "tags": {
+      "zh-CN": [
+        "进度条",
+        "暂停",
+        "批量",
+        "导出",
+        "lucass0x"
+      ],
+      "en": [
+        "progress bar",
+        "pause",
+        "batch",
+        "export",
+        "lucass0x"
+      ]
+    },
+    "cover": "./assets/previews/component-motion-studies-prints.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/motion-studies/prints/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/motion-studies/prints/index.html"
+    ],
+    "supportFiles": [
+      "public/motion-studies/base.css",
+      "public/motion-studies/motion.js",
+      "public/motion-studies/preview.js",
+      "licenses/atlas-compositions-LICENSE"
+    ],
+    "originalUrl": "https://x.com/lucass0x/status/2137330096063029525",
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/public/motion-studies/prints/index.html"
+  },
+  {
+    "id": "motion-studies-product",
+    "type": "component",
+    "sourceId": "atlas-compositions",
+    "libraryIds": [
+      "motion-studies"
+    ],
+    "category": "cards",
+    "categories": [
+      "cards",
+      "commerce"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "editorial",
+    "style": {
+      "zh-CN": "编辑式",
+      "en": "Editorial"
+    },
+    "styleIds": [
+      "editorial"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "provenance": "original",
+    "name": {
+      "zh-CN": "双视图商品卡",
+      "en": "Dual-view product card"
+    },
+    "description": {
+      "zh-CN": "在规格与大图之间切换，保留录音机套装、价格和本机清单状态。",
+      "en": "Switch between specs and a full image while keeping the recorder package, price and saved state."
+    },
+    "useCases": {
+      "zh-CN": "商品选型和详情预览。",
+      "en": "Product configuration and detail previews."
+    },
+    "principle": {
+      "zh-CN": "从小幅商品图展开至整幅近景，标题进入暗部，底部操作保持原位。",
+      "en": "Expand the product image into a close-up. Move the title onto a shaded area and anchor the bottom actions."
+    },
+    "rules": {
+      "zh-CN": [
+        "两个套装分别保存到本地存储。遇到限制时说明原因，不连接订单服务。",
+        "交互参考 @Dionisselamii 的演示。图鉴独立实现，使用本地示例数据。"
+      ],
+      "en": [
+        "Save each package separately in local storage. Explain storage failures and keep the demo disconnected from order services.",
+        "Interaction reference from @Dionisselamii. Atlas built this example independently with local data."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML、CSS 和 JavaScript 实现「双视图商品卡」。在规格与大图之间切换，保留录音机套装、价格和本机清单状态。从小幅商品图展开至整幅近景，标题进入暗部，底部操作保持原位。两个套装分别保存到本地存储。遇到限制时说明原因，不连接订单服务。支持键盘操作和减少动态效果设置，保留本地素材、参考出处和 MIT 许可。",
+      "en": "Build Dual-view product card in HTML, CSS and JavaScript. Switch between specs and a full image while keeping the recorder package, price and saved state. Expand the product image into a close-up. Move the title onto a shaded area and anchor the bottom actions. Save each package separately in local storage. Explain storage failures and keep the demo disconnected from order services. Support keyboard input and reduced motion. Keep local assets, references and the MIT license."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「双视图商品卡」的视觉层次。从小幅商品图展开至整幅近景，标题进入暗部，底部操作保持原位。沿用当前页面的内容和操作，在窄屏、深浅色和静止状态下保持主次清晰。",
+      "en": "Adapt the visual hierarchy of Dual-view product card. Expand the product image into a close-up. Move the title onto a shaded area and anchor the bottom actions. Preserve the existing content and controls. Keep the hierarchy clear at narrow widths, in both themes and at rest."
+    },
+    "tags": {
+      "zh-CN": [
+        "商品卡",
+        "电商",
+        "规格",
+        "大图",
+        "Dionisselamii"
+      ],
+      "en": [
+        "product",
+        "commerce",
+        "variants",
+        "hero",
+        "Dionisselamii"
+      ]
+    },
+    "cover": "./assets/previews/component-motion-studies-product.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "canvas",
+      "url": "./examples/ui-market/motion-studies/product/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/motion-studies/product/index.html"
+    ],
+    "supportFiles": [
+      "public/motion-studies/base.css",
+      "public/motion-studies/motion.js",
+      "public/motion-studies/preview.js",
+      "public/motion-studies/tape.webp",
+      "licenses/atlas-compositions-LICENSE"
+    ],
+    "originalUrl": "https://x.com/Dionisselamii/status/2137502629487956463",
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/public/motion-studies/product/index.html"
+  },
+  {
+    "id": "motion-studies-easing",
+    "type": "component",
+    "sourceId": "atlas-compositions",
+    "libraryIds": [
+      "motion-studies"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "drag",
+      "click",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "technology",
+    "style": {
+      "zh-CN": "科技感",
+      "en": "Technology"
+    },
+    "styleIds": [
+      "technology"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2b",
+    "provenance": "original",
+    "name": {
+      "zh-CN": "缓动曲线编辑器",
+      "en": "Easing curve editor"
+    },
+    "description": {
+      "zh-CN": "拖动两个控制柄或用方向键微调，预览小球运动并读取 CSS 曲线值。",
+      "en": "Drag either handle or fine-tune with arrow keys. Preview the moving dot and read the CSS easing value."
+    },
+    "useCases": {
+      "zh-CN": "调试过渡节奏。",
+      "en": "Tuning transition timing."
+    },
+    "principle": {
+      "zh-CN": "细虚线连接控制柄和端点，橙色标记对应上方试跑轨道。",
+      "en": "Connect handles and endpoints with dashed guides. Match orange handles to the preview dot above."
+    },
+    "rules": {
+      "zh-CN": [
+        "两个坐标都限制在 0 到 1，重置恢复初始曲线。",
+        "交互参考 @halfxai 的演示。图鉴独立实现，使用本地示例数据。"
+      ],
+      "en": [
+        "Limit both coordinates to 0–1 and restore the starting curve on reset.",
+        "Interaction reference from @halfxai. Atlas built this example independently with local data."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML、CSS 和 JavaScript 实现「缓动曲线编辑器」。拖动两个控制柄或用方向键微调，预览小球运动并读取 CSS 曲线值。细虚线连接控制柄和端点，橙色标记对应上方试跑轨道。两个坐标都限制在 0 到 1，重置恢复初始曲线。支持键盘操作和减少动态效果设置，保留本地素材、参考出处和 MIT 许可。",
+      "en": "Build Easing curve editor in HTML, CSS and JavaScript. Drag either handle or fine-tune with arrow keys. Preview the moving dot and read the CSS easing value. Connect handles and endpoints with dashed guides. Match orange handles to the preview dot above. Limit both coordinates to 0–1 and restore the starting curve on reset. Support keyboard input and reduced motion. Keep local assets, references and the MIT license."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「缓动曲线编辑器」的视觉层次。细虚线连接控制柄和端点，橙色标记对应上方试跑轨道。沿用当前页面的内容和操作，在窄屏、深浅色和静止状态下保持主次清晰。",
+      "en": "Adapt the visual hierarchy of Easing curve editor. Connect handles and endpoints with dashed guides. Match orange handles to the preview dot above. Preserve the existing content and controls. Keep the hierarchy clear at narrow widths, in both themes and at rest."
+    },
+    "tags": {
+      "zh-CN": [
+        "贝塞尔",
+        "缓动",
+        "曲线",
+        "halfxai"
+      ],
+      "en": [
+        "cubic-bezier",
+        "easing",
+        "animation",
+        "halfxai"
+      ]
+    },
+    "cover": "./assets/previews/component-motion-studies-easing.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/motion-studies/easing/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/motion-studies/easing/index.html"
+    ],
+    "supportFiles": [
+      "public/motion-studies/base.css",
+      "public/motion-studies/motion.js",
+      "public/motion-studies/preview.js",
+      "licenses/atlas-compositions-LICENSE"
+    ],
+    "originalUrl": "https://x.com/halfxai/status/2137719526162858209",
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/public/motion-studies/easing/index.html"
+  },
+  {
+    "id": "motion-studies-week",
+    "type": "component",
+    "sourceId": "atlas-compositions",
+    "libraryIds": [
+      "motion-studies"
+    ],
+    "category": "data",
+    "categories": [
+      "data"
+    ],
+    "interactions": [
+      "click",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "minimal",
+    "style": {
+      "zh-CN": "中性极简",
+      "en": "Neutral minimal"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "provenance": "original",
+    "name": {
+      "zh-CN": "每周专注时长",
+      "en": "Weekly focus"
+    },
+    "description": {
+      "zh-CN": "选择一周中的某一天，同时查看日期、柱高和专注时长。",
+      "en": "Select a day of the week to inspect its date, bar and focus duration."
+    },
+    "useCases": {
+      "zh-CN": "每日统计与习惯追踪。",
+      "en": "Daily summaries and habit tracking."
+    },
+    "principle": {
+      "zh-CN": "高亮柱和日期使用同一强调色，其他六天保持低对比。",
+      "en": "Give the selected bar and date a shared accent. Keep the other six days visually quiet."
+    },
+    "rules": {
+      "zh-CN": [
+        "以分钟为单位计算柱高，左右方向键循环选择日期。",
+        "交互参考 @lucass0x 的演示。图鉴独立实现，使用本地示例数据。"
+      ],
+      "en": [
+        "Use minutes for bar heights. Wrap through the days with the left and right arrow keys.",
+        "Interaction reference from @lucass0x. Atlas built this example independently with local data."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML、CSS 和 JavaScript 实现「每周专注时长」。选择一周中的某一天，同时查看日期、柱高和专注时长。高亮柱和日期使用同一强调色，其他六天保持低对比。以分钟为单位计算柱高，左右方向键循环选择日期。支持键盘操作和减少动态效果设置，保留本地素材、参考出处和 MIT 许可。",
+      "en": "Build Weekly focus in HTML, CSS and JavaScript. Select a day of the week to inspect its date, bar and focus duration. Give the selected bar and date a shared accent. Keep the other six days visually quiet. Use minutes for bar heights. Wrap through the days with the left and right arrow keys. Support keyboard input and reduced motion. Keep local assets, references and the MIT license."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「每周专注时长」的视觉层次。高亮柱和日期使用同一强调色，其他六天保持低对比。沿用当前页面的内容和操作，在窄屏、深浅色和静止状态下保持主次清晰。",
+      "en": "Adapt the visual hierarchy of Weekly focus. Give the selected bar and date a shared accent. Keep the other six days visually quiet. Preserve the existing content and controls. Keep the hierarchy clear at narrow widths, in both themes and at rest."
+    },
+    "tags": {
+      "zh-CN": [
+        "柱状图",
+        "日历",
+        "专注",
+        "lucass0x"
+      ],
+      "en": [
+        "bar chart",
+        "calendar",
+        "focus",
+        "lucass0x"
+      ]
+    },
+    "cover": "./assets/previews/component-motion-studies-week.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/motion-studies/week/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/motion-studies/week/index.html"
+    ],
+    "supportFiles": [
+      "public/motion-studies/base.css",
+      "public/motion-studies/motion.js",
+      "public/motion-studies/preview.js",
+      "licenses/atlas-compositions-LICENSE"
+    ],
+    "originalUrl": "https://x.com/lucass0x/status/2137330096063029525",
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/public/motion-studies/week/index.html"
+  },
+  {
+    "id": "motion-studies-controls",
+    "type": "component",
+    "sourceId": "atlas-compositions",
+    "libraryIds": [
+      "motion-studies"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms",
+      "settings"
+    ],
+    "interactions": [
+      "click",
+      "input",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "minimal",
+    "style": {
+      "zh-CN": "中性极简",
+      "en": "Neutral minimal"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "provenance": "original",
+    "name": {
+      "zh-CN": "快捷控制面板",
+      "en": "Quick controls"
+    },
+    "description": {
+      "zh-CN": "切换四个快捷开关，拖动两根竖向滑杆调节模拟音量和亮度。",
+      "en": "Toggle four shortcuts and drag two vertical sliders to simulate volume and brightness."
+    },
+    "useCases": {
+      "zh-CN": "紧凑设置面板。",
+      "en": "Compact settings panels."
+    },
+    "principle": {
+      "zh-CN": "两列开关与两根滑杆等高，蓝色填充与上方读数对应。",
+      "en": "Align the two columns of switches with both vertical sliders. Match the blue fill to the reading above."
+    },
+    "rules": {
+      "zh-CN": [
+        "开启飞行模式会关闭两个无线选项。仅修改演示状态，不改设备设置。",
+        "交互参考 @UxDamini_ 的演示。图鉴独立实现，使用本地示例数据。"
+      ],
+      "en": [
+        "Flight mode turns off both wireless options. Only demo state changes. Device settings stay untouched.",
+        "Interaction reference from @UxDamini_. Atlas built this example independently with local data."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML、CSS 和 JavaScript 实现「快捷控制面板」。切换四个快捷开关，拖动两根竖向滑杆调节模拟音量和亮度。两列开关与两根滑杆等高，蓝色填充与上方读数对应。开启飞行模式会关闭两个无线选项。仅修改演示状态，不改设备设置。支持键盘操作和减少动态效果设置，保留本地素材、参考出处和 MIT 许可。",
+      "en": "Build Quick controls in HTML, CSS and JavaScript. Toggle four shortcuts and drag two vertical sliders to simulate volume and brightness. Align the two columns of switches with both vertical sliders. Match the blue fill to the reading above. Flight mode turns off both wireless options. Only demo state changes. Device settings stay untouched. Support keyboard input and reduced motion. Keep local assets, references and the MIT license."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「快捷控制面板」的视觉层次。两列开关与两根滑杆等高，蓝色填充与上方读数对应。沿用当前页面的内容和操作，在窄屏、深浅色和静止状态下保持主次清晰。",
+      "en": "Adapt the visual hierarchy of Quick controls. Align the two columns of switches with both vertical sliders. Match the blue fill to the reading above. Preserve the existing content and controls. Keep the hierarchy clear at narrow widths, in both themes and at rest."
+    },
+    "tags": {
+      "zh-CN": [
+        "控制中心",
+        "音量",
+        "亮度",
+        "开关",
+        "UxDamini_"
+      ],
+      "en": [
+        "control center",
+        "volume",
+        "brightness",
+        "toggles",
+        "UxDamini_"
+      ]
+    },
+    "cover": "./assets/previews/component-motion-studies-controls.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/motion-studies/controls/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/motion-studies/controls/index.html"
+    ],
+    "supportFiles": [
+      "public/motion-studies/base.css",
+      "public/motion-studies/motion.js",
+      "public/motion-studies/preview.js",
+      "licenses/atlas-compositions-LICENSE"
+    ],
+    "originalUrl": "https://x.com/UxDamini_/status/2136863080235868256",
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/public/motion-studies/controls/index.html"
+  },
+  {
+    "id": "motion-studies-revenue",
+    "type": "component",
+    "sourceId": "atlas-compositions",
+    "libraryIds": [
+      "motion-studies"
+    ],
+    "category": "data",
+    "categories": [
+      "data"
+    ],
+    "interactions": [
+      "click",
+      "input"
+    ],
+    "motion": true,
+    "styleId": "minimal",
+    "style": {
+      "zh-CN": "中性极简",
+      "en": "Neutral minimal"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2b",
+    "provenance": "original",
+    "name": {
+      "zh-CN": "点阵营收图",
+      "en": "Dot matrix revenue"
+    },
+    "description": {
+      "zh-CN": "切换周报和月报，点选一列查看金额和相对上一期的变化。",
+      "en": "Switch between weekly and monthly samples. Pick a column to see the amount and change from the previous period."
+    },
+    "useCases": {
+      "zh-CN": "紧凑型营收分析。",
+      "en": "Compact revenue summaries."
+    },
+    "principle": {
+      "zh-CN": "用等距点阵形成柱体，让强调色从列底延伸到数值变化。",
+      "en": "Form the bars from evenly spaced dots and carry the accent from the selected column to the delta."
+    },
+    "rules": {
+      "zh-CN": [
+        "切换周期后选末列。首列没有前一期，省略变化率。",
+        "交互参考 @UxDamini_ 的演示。图鉴独立实现，使用本地示例数据。"
+      ],
+      "en": [
+        "Select the last column after changing periods. Omit the delta for the first column.",
+        "Interaction reference from @UxDamini_. Atlas built this example independently with local data."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML、CSS 和 JavaScript 实现「点阵营收图」。切换周报和月报，点选一列查看金额和相对上一期的变化。用等距点阵形成柱体，让强调色从列底延伸到数值变化。切换周期后选末列。首列没有前一期，省略变化率。支持键盘操作和减少动态效果设置，保留本地素材、参考出处和 MIT 许可。",
+      "en": "Build Dot matrix revenue in HTML, CSS and JavaScript. Switch between weekly and monthly samples. Pick a column to see the amount and change from the previous period. Form the bars from evenly spaced dots and carry the accent from the selected column to the delta. Select the last column after changing periods. Omit the delta for the first column. Support keyboard input and reduced motion. Keep local assets, references and the MIT license."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「点阵营收图」的视觉层次。用等距点阵形成柱体，让强调色从列底延伸到数值变化。沿用当前页面的内容和操作，在窄屏、深浅色和静止状态下保持主次清晰。",
+      "en": "Adapt the visual hierarchy of Dot matrix revenue. Form the bars from evenly spaced dots and carry the accent from the selected column to the delta. Preserve the existing content and controls. Keep the hierarchy clear at narrow widths, in both themes and at rest."
+    },
+    "tags": {
+      "zh-CN": [
+        "点阵图",
+        "柱状图",
+        "统计",
+        "UxDamini_"
+      ],
+      "en": [
+        "dot chart",
+        "bar chart",
+        "statistics",
+        "UxDamini_"
+      ]
+    },
+    "cover": "./assets/previews/component-motion-studies-revenue.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/motion-studies/revenue/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/motion-studies/revenue/index.html"
+    ],
+    "supportFiles": [
+      "public/motion-studies/base.css",
+      "public/motion-studies/motion.js",
+      "public/motion-studies/preview.js",
+      "licenses/atlas-compositions-LICENSE"
+    ],
+    "originalUrl": "https://x.com/UxDamini_/status/2136863080235868256",
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/public/motion-studies/revenue/index.html"
+  },
+  {
+    "id": "motion-studies-storage",
+    "type": "component",
+    "sourceId": "atlas-compositions",
+    "libraryIds": [
+      "motion-studies"
+    ],
+    "category": "data",
+    "categories": [
+      "data"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "minimal",
+    "style": {
+      "zh-CN": "中性极简",
+      "en": "Neutral minimal"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2b",
+    "provenance": "original",
+    "name": {
+      "zh-CN": "分区容量环",
+      "en": "Storage by category"
+    },
+    "description": {
+      "zh-CN": "在全部、文件和共享之间切换，比较各类占总容量的比例。",
+      "en": "Switch between all, files and shared to compare each share of total storage."
+    },
+    "useCases": {
+      "zh-CN": "云端配额和分区用量。",
+      "en": "Cloud quotas and category usage."
+    },
+    "principle": {
+      "zh-CN": "圆弧端点与中心百分比同步变化，选中底色滑向对应分区。",
+      "en": "Synchronize the arc endpoint with the central percentage. Slide the highlight beneath the selected category."
+    },
+    "rules": {
+      "zh-CN": [
+        "三个读数共用 200 GB 的分母，连续切换时从当前进度接续。",
+        "交互参考 @lucass0x 的演示。图鉴独立实现，使用本地示例数据。"
+      ],
+      "en": [
+        "Use the same 200 GB denominator for all three readings. Continue from the current position on rapid changes.",
+        "Interaction reference from @lucass0x. Atlas built this example independently with local data."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML、CSS 和 JavaScript 实现「分区容量环」。在全部、文件和共享之间切换，比较各类占总容量的比例。圆弧端点与中心百分比同步变化，选中底色滑向对应分区。三个读数共用 200 GB 的分母，连续切换时从当前进度接续。支持键盘操作和减少动态效果设置，保留本地素材、参考出处和 MIT 许可。",
+      "en": "Build Storage by category in HTML, CSS and JavaScript. Switch between all, files and shared to compare each share of total storage. Synchronize the arc endpoint with the central percentage. Slide the highlight beneath the selected category. Use the same 200 GB denominator for all three readings. Continue from the current position on rapid changes. Support keyboard input and reduced motion. Keep local assets, references and the MIT license."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「分区容量环」的视觉层次。圆弧端点与中心百分比同步变化，选中底色滑向对应分区。沿用当前页面的内容和操作，在窄屏、深浅色和静止状态下保持主次清晰。",
+      "en": "Adapt the visual hierarchy of Storage by category. Synchronize the arc endpoint with the central percentage. Slide the highlight beneath the selected category. Preserve the existing content and controls. Keep the hierarchy clear at narrow widths, in both themes and at rest."
+    },
+    "tags": {
+      "zh-CN": [
+        "分段控件",
+        "圆环进度",
+        "容量",
+        "lucass0x"
+      ],
+      "en": [
+        "segmented control",
+        "ring",
+        "capacity",
+        "lucass0x"
+      ]
+    },
+    "cover": "./assets/previews/component-motion-studies-storage.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/motion-studies/storage/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/motion-studies/storage/index.html"
+    ],
+    "supportFiles": [
+      "public/motion-studies/base.css",
+      "public/motion-studies/motion.js",
+      "public/motion-studies/preview.js",
+      "licenses/atlas-compositions-LICENSE"
+    ],
+    "originalUrl": "https://x.com/lucass0x/status/2137330096063029525",
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/public/motion-studies/storage/index.html"
+  },
+  {
+    "id": "motion-studies-type",
+    "type": "component",
+    "sourceId": "atlas-compositions",
+    "libraryIds": [
+      "motion-studies"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms",
+      "text"
+    ],
+    "interactions": [
+      "input",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "editorial",
+    "style": {
+      "zh-CN": "编辑式",
+      "en": "Editorial"
+    },
+    "styleIds": [
+      "editorial"
+    ],
+    "technologyIds": [
+      "native"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "provenance": "original",
+    "name": {
+      "zh-CN": "浮动排版工具栏",
+      "en": "Floating type toolbar"
+    },
+    "description": {
+      "zh-CN": "改写明信片寄语，试用字号、加粗、下划线和对齐。重置只清除格式。",
+      "en": "Edit a postcard message. Try type sizes, bold, underline and alignment. Reset clears only formatting."
+    },
+    "useCases": {
+      "zh-CN": "短文本样式预览。",
+      "en": "Short text styling."
+    },
+    "principle": {
+      "zh-CN": "编辑区与浅底工具栏分层，按下的按钮用强调色标记。",
+      "en": "Separate the editable area from the tinted toolbar. Use accent fills on pressed controls."
+    },
+    "rules": {
+      "zh-CN": [
+        "样式应用到整段文字。加粗和下划线独立，对齐方式互斥。",
+        "交互参考 @UxDamini_ 的演示。图鉴独立实现，使用本地示例数据。"
+      ],
+      "en": [
+        "Style the entire text. Keep bold and underline independent and alignment mutually exclusive.",
+        "Interaction reference from @UxDamini_. Atlas built this example independently with local data."
+      ]
+    },
+    "prompt": {
+      "zh-CN": "用原生 HTML、CSS 和 JavaScript 实现「浮动排版工具栏」。改写明信片寄语，试用字号、加粗、下划线和对齐。重置只清除格式。编辑区与浅底工具栏分层，按下的按钮用强调色标记。样式应用到整段文字。加粗和下划线独立，对齐方式互斥。支持键盘操作和减少动态效果设置，保留本地素材、参考出处和 MIT 许可。",
+      "en": "Build Floating type toolbar in HTML, CSS and JavaScript. Edit a postcard message. Try type sizes, bold, underline and alignment. Reset clears only formatting. Separate the editable area from the tinted toolbar. Use accent fills on pressed controls. Style the entire text. Keep bold and underline independent and alignment mutually exclusive. Support keyboard input and reduced motion. Keep local assets, references and the MIT license."
+    },
+    "stylePrompt": {
+      "zh-CN": "借鉴「浮动排版工具栏」的视觉层次。编辑区与浅底工具栏分层，按下的按钮用强调色标记。沿用当前页面的内容和操作，在窄屏、深浅色和静止状态下保持主次清晰。",
+      "en": "Adapt the visual hierarchy of Floating type toolbar. Separate the editable area from the tinted toolbar. Use accent fills on pressed controls. Preserve the existing content and controls. Keep the hierarchy clear at narrow widths, in both themes and at rest."
+    },
+    "tags": {
+      "zh-CN": [
+        "文本编辑",
+        "字号",
+        "格式",
+        "UxDamini_"
+      ],
+      "en": [
+        "typography",
+        "text editor",
+        "formatting",
+        "UxDamini_"
+      ]
+    },
+    "cover": "./assets/previews/component-motion-studies-type.png",
+    "preview": {
+      "width": 480,
+      "height": 360,
+      "mode": "inline",
+      "url": "./examples/ui-market/motion-studies/type/index.html"
+    },
+    "codeFormat": "static",
+    "files": [
+      "public/motion-studies/type/index.html"
+    ],
+    "supportFiles": [
+      "public/motion-studies/base.css",
+      "public/motion-studies/motion.js",
+      "public/motion-studies/preview.js",
+      "licenses/atlas-compositions-LICENSE"
+    ],
+    "originalUrl": "https://x.com/UxDamini_/status/2136863080235868256",
+    "sourceUrl": "https://github.com/Xiiiing/ui-design-atlas/blob/main/examples/ui-market/public/motion-studies/type/index.html"
   }
 ]

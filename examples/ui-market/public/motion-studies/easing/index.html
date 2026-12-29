@@ -1,0 +1,235 @@
+<!doctype html>
+<!-- UI Design Atlas · MIT · Interaction reference: https://x.com/halfxai/status/2137719526162858209 -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-en="Easing curve editor">缓动曲线编辑器</title>
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      .preview-card {
+        --accent: #067761;
+        --handle: #ef6844;
+        --track: #e9efed;
+      }
+      [data-theme="dark"] .preview-card {
+        --accent: #6ee0c0;
+        --handle: #ffa480;
+        --track: #454947;
+      }
+      #play {
+        width: 42px;
+        background: var(--track);
+        border-radius: 50%;
+        color: var(--accent);
+      }
+      #rail {
+        margin: 12px 8px 30px;
+        background: var(--track);
+        height: 5px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+      }
+      #rail span {
+        display: block;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--handle);
+        margin-left: -8px;
+      }
+      #graph {
+        position: relative;
+        height: 172px;
+        margin: 0 8px 27px;
+        background: radial-gradient(var(--quiet) 0.55px, transparent 0.9px) 0
+          0 / 15px 15px;
+      }
+      #graph svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        stroke: var(--accent);
+        stroke-width: 3;
+        stroke-linecap: round;
+        fill: none;
+      }
+      #guides {
+        stroke-width: 1.5;
+        stroke-dasharray: 4 5;
+      }
+      #graph button {
+        position: absolute;
+        width: 42px;
+        transform: translate(-50%, -50%);
+        touch-action: none;
+        cursor: grab;
+        display: grid;
+        place-items: center;
+      }
+      #graph button:before {
+        content: "";
+        width: 14px;
+        height: 14px;
+        background: var(--handle);
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 3px white,
+          0 4px 9px #131c3038;
+      }
+      output {
+        display: block;
+        background: var(--track);
+        border-radius: 12px;
+        font: clamp(11px, 3.4vw, 14px) monospace;
+        text-align: center;
+        padding: 12px 0;
+      }
+      footer {
+        margin-top: 6px;
+      }
+      #reset {
+        color: var(--accent);
+        font-size: 14px;
+        padding: 0 6px;
+      }
+      @media (max-height: 350px) {
+        .preview-card {
+          padding: 12px 18px;
+        }
+        #graph {
+          height: 96px;
+          margin-bottom: 18px;
+        }
+        #rail {
+          margin: 8px 8px 21px;
+        }
+      }
+    </style>
+  </head>
+  <body id="root" data-resource="motion-studies-easing">
+    <main id="stage" class="preview-card">
+      <header class="spread">
+        <h1 data-en="Easing">缓动曲线</h1>
+        <button
+          id="play"
+          class="flex"
+          data-label="Preview"
+          aria-label="预览"
+          data-icon="play"
+        ></button>
+      </header>
+      <div id="rail"><span></span></div>
+      <div id="graph">
+        <svg
+          viewBox="0 0 300 172"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path id="guides" />
+          <path id="curve" />
+        </svg>
+        <button aria-label="起点控制柄" data-label="Start handle"></button>
+        <button aria-label="终点控制柄" data-label="End handle"></button>
+      </div>
+      <output></output>
+      <footer class="spread">
+        <span class="muted" data-en="Drag or use arrow keys"
+          >拖动控制柄或按方向键</span
+        ><button id="reset" data-en="Reset">重置</button>
+      </footer>
+    </main>
+    <script src="../motion.js"></script>
+    <script src="../preview.js"></script>
+    <script>
+      const graph = $("#graph"),
+        handles = $$("#graph button");
+      let points, preview;
+      function draw() {
+        const [a, b] = points.map(([x, y]) =>
+          [300 * x, 172 * (1 - y)].join(" "),
+        );
+        $("#curve").setAttribute("d", "M0 172 C" + a + " " + b + " 300 0");
+        $("#guides").setAttribute("d", "M0 172 L" + a + " M300 0 L" + b);
+        handles.forEach((handle, i) => {
+          const [x, y] = points[i];
+          css(handle, { left: x * 100 + "%", top: (1 - y) * 100 + "%" });
+          handle.setAttribute(
+            "aria-description",
+            "x " + x.toFixed(2) + ", y " + y.toFixed(2),
+          );
+        });
+        $("output").textContent =
+          "cubic-bezier(" +
+          points
+            .flat()
+            .map((n) => n.toFixed(2))
+            .join(",") +
+          ")";
+      }
+      function play() {
+        preview?.cancel();
+        const end = "translateX(" + $("#rail").clientWidth + "px)";
+        if (media.matches) {
+          $("#rail span").style.transform = end;
+          return;
+        }
+        preview = $("#rail span").animate(
+          [{ transform: "translateX(0)" }, { transform: end }],
+          { duration: 950, easing: $("output").textContent, fill: "forwards" },
+        );
+      }
+      function reset() {
+        points = [
+          [0.24, 0.12],
+          [0.46, 0.92],
+        ];
+        draw();
+      }
+      handles.forEach((el, i) => {
+        let before;
+        function move(e) {
+          const r = graph.getBoundingClientRect();
+          points[i] = [
+            clamp((e.clientX - r.left) / r.width),
+            clamp(1 - (e.clientY - r.top) / r.height),
+          ];
+          draw();
+        }
+        grab(el, {
+          start: () => {
+            before = points[i];
+          },
+          move,
+          finish: play,
+          cancel: () => {
+            points[i] = before;
+            draw();
+          },
+        });
+        el.onkeydown = (e) => {
+          if (
+            !["ArrowDown", "ArrowLeft", "ArrowRight", "ArrowUp"].includes(e.key)
+          )
+            return;
+          e.preventDefault();
+          const axis = Number(["ArrowDown", "ArrowUp"].includes(e.key));
+          points[i][axis] = clamp(
+            points[i][axis] +
+              (["ArrowLeft", "ArrowDown"].includes(e.key) ? -0.05 : 0.05),
+          );
+          draw();
+          play();
+        };
+      });
+      $("#play").onclick = play;
+      $("#reset").onclick = () => {
+        reset();
+        play();
+      };
+      addEventListener("replay", play);
+      reset();
+    </script>
+  </body>
+</html>

@@ -127,8 +127,8 @@ test("The icon and avatar index separates symbols from action buttons and retain
       new Set(),
     );
   const group = find();
-  assert.equal(group.length, 8);
-  assert.equal(group.filter((r) => r.category === "avatars").length, 5);
+  assert.equal(group.length, 9);
+  assert.equal(group.filter((r) => r.category === "avatars").length, 6);
   assert.equal(group.filter((r) => r.category === "icons").length, 3);
   assert.deepEqual(
     find("&library=fluent").map((r) => r.id),

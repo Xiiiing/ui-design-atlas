@@ -600,6 +600,34 @@
         "ui-moments-astryx-lab-tab-bar-overflow",
         "ui-moments-astryx-lab-transfer-list-selector"
       ]
+    },
+    {
+      "id": "motion-studies",
+      "name": {
+        "zh-CN": "交互拆解",
+        "en": "Motion Studies"
+      },
+      "description": {
+        "zh-CN": "从九条演示中拆出十五个可操作的组件，观察展开、切换、读数与反馈。",
+        "en": "Fifteen interactive components from nine demos exploring expansion, transitions, readouts and feedback."
+      },
+      "resources": [
+        "motion-studies-members",
+        "motion-studies-slides",
+        "motion-studies-search",
+        "motion-studies-player",
+        "motion-studies-pass",
+        "motion-studies-dial",
+        "motion-studies-posters",
+        "motion-studies-prints",
+        "motion-studies-product",
+        "motion-studies-easing",
+        "motion-studies-week",
+        "motion-studies-controls",
+        "motion-studies-revenue",
+        "motion-studies-storage",
+        "motion-studies-type"
+      ]
     }
   ],
   "cases": [
