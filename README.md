@@ -47,7 +47,7 @@
 
 首页搜索支持名称、作者和风格。输入完整且唯一的组件名（如「碎纸删除」）后按回车可直达详情，输入「开关」等关键词可浏览匹配的组件。用方向键选择匹配的组件、界面或提示词，按回车打开。也可以点击三行作品墙中的任意一件，直接试用。桌面悬停显示作者、收藏和源码入口，手机可横滑。下方可以浏览手机界面、宽屏案例、精选组件、五种风格和四个提示词模板。
 
-[iOS 27 液态玻璃](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN&library=ios27) 收录突出标签栏、通知开关、着色滑块、分段标签、玻璃按钮、搜索栏、排序面板和确认提醒。网页可试用 Dcode Labs 的 MIT React 控件。打开「源码 → SwiftUI」可复制或下载对应的原生调用示例，在 Xcode 27 中预览。[逐项学习与复现范围](docs/content/ios27.md)。
+[iOS 27 液态玻璃](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN&library=ios27) 收录突出标签栏、通知开关、着色滑块、分段标签、玻璃按钮、搜索栏、排序面板和确认提醒。网页分段标签采用 glassy-liquid，其他七项采用 Dcode Labs 的 React 控件，两者均为 MIT 许可。打开「源码 → SwiftUI」可复制或下载对应的原生调用示例，在 Xcode 27 中预览。[逐项学习与复现范围](docs/content/ios27.md)。
 
 [DawnUI 精选](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN&library=dawnui) 收录清晨方白晓的 12 个独立 HTML 示例，包含液态导航、撕票核销、折扇色卡、碎纸删除和流体玻璃卡片。搜索 `DawnUI` 或按组件库来源筛选，点击试用后可打开大画布、查看源码和下载独立 ZIP。原作保留自身语言和配色。**仅限非商业使用，商用须另获作者授权**，详见 [DawnUI 许可](examples/ui-market/licenses/dawnui-LICENSE)。
 

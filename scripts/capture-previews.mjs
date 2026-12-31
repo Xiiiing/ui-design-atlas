@@ -24,6 +24,7 @@ const referenceDemo = (r) =>
 // Use the live control's own open state and a viewport suited to the example.
 // The viewer and its authored viewport stay unchanged.
 const galleryCovers = {
+  "ios27-segments": { width: 400, height: 300, pressedTab: "周", settle: 420 },
   "ios27-alert": { width: 420, height: 315, button: "删除草稿" },
   "ios27-sheet": { width: 420, height: 330, button: "最新优先" },
   "dnd-kit-agenda": { width: 520, height: 424 },
@@ -145,7 +146,7 @@ try {
               if (wallOnly) continue;
               await page.setViewportSize({ width, height });
             }
-            url.searchParams.set(action && !admin ? "embed" : "thumb", "1");
+            url.searchParams.set((action || cover?.pressedTab) && !admin ? "embed" : "thumb", "1");
             await page.goto(url.href, {
               waitUntil: "networkidle",
               timeout: 20000,
@@ -165,7 +166,10 @@ try {
               await page.addStyleTag({
                 content: "#root > footer:has(#pause) { display: none; }",
               });
-            if (action || cover?.selector) {
+            if (cover?.pressedTab) {
+              await page.getByRole("tab", { name: cover.pressedTab, exact: true }).hover();
+              await page.mouse.down();
+            } else if (action || cover?.selector) {
               // Admin's standalone thumbnail hides its outer site controls
               // and starts inert. Enable interaction in this capture only.
               if (admin)
@@ -193,6 +197,8 @@ try {
             const image = await page.screenshot({
               path: png,
               animations: "allow",
+            }).finally(async () => {
+              if (cover?.pressedTab) await page.mouse.up();
             });
             if (responsiveCovers.has(r.cover)) {
               for (const width of coverWidths) {

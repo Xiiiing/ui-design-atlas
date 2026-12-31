@@ -46,6 +46,10 @@ test("iOS 27 mobile trials, bilingual search and SwiftUI downloads", async ({
   const search = page.locator('#filters [name="q"]');
   await search.fill("SwiftUI");
   await expect(page.locator(".component-row")).toHaveCount(8);
+  await search.fill("glassy-liquid");
+  await expect(page.locator(".component-name")).toHaveText([
+    "iOS 27 Segmented tabs",
+  ]);
   await search.fill("突出标签栏");
   await expect(page.locator(".component-name")).toHaveText([
     "iOS 27 Prominent tab bar",
@@ -73,7 +77,7 @@ test("iOS 27 mobile trials, bilingual search and SwiftUI downloads", async ({
 });
 
 test("iOS 27 paired sources match the licensed entries delivered in each ZIP", async () => {
-  for (const { id, files } of items) {
+  for (const { id, files, sourceId } of items) {
     const slug = "component-" + id;
     const manifest = JSON.parse(
       await readFile("dist/code/resources/" + slug + ".json", "utf8"),
@@ -82,11 +86,27 @@ test("iOS 27 paired sources match the licensed entries delivered in each ZIP", a
     expect(files[2]).toMatch(/\.swift$/);
     expect(manifest.files[files[2]]).toContain("import SwiftUI");
     expect(manifest.files["ATLAS-REUSE.md"]).toContain(files[2]);
-    expect(manifest.files["licenses/ios27-LICENSE"]).toContain("Dcode Labs");
+    const license = "licenses/" + sourceId + "-LICENSE";
+    const segmented = id === "ios27-segments";
+    expect(manifest.files[license]).toContain(
+      segmented ? "thirtynine" : "Dcode Labs",
+    );
+    if (segmented) {
+      expect(sourceId).toBe("glassy-liquid");
+      expect(manifest.files[files[0]]).toContain('"glass-segmented"');
+      expect(manifest.files[files[1]]).toContain("class GlassSegmentedElement");
+    }
     for (const file of [
       ...files,
       "src/demos/ios27/glass.css",
-      "licenses/ios27-LICENSE",
+      license,
+      ...(segmented
+        ? [
+            "src/vendor/glassy-liquid/core/spring.ts",
+            "src/vendor/glassy-liquid/core/optics.ts",
+            "src/vendor/glassy-liquid/engine/svg-filter.ts",
+          ]
+        : []),
     ]) {
       const fromZip = execFileSync(
         "unzip",
@@ -161,33 +181,38 @@ test("Segmented tabs lift and track the mouse before committing a period in the 
   const week = demo.getByRole("tab", { name: "周" });
   const year = demo.getByRole("tab", { name: "年" });
   const chart = demo.getByRole("tabpanel");
-  const lens = (property) =>
-    track.evaluate(
-      (el, name) => getComputedStyle(el, "::before")[name],
-      property,
-    );
+  const lens = track.locator('[part="lens"]');
+  const pill = track.locator('[part="indicator"]');
+  const center = async (locator) => {
+    const bounds = await locator.boundingBox();
+    return bounds.x + bounds.width / 2;
+  };
   await week.hover();
   const box = await week.boundingBox();
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
   await page.mouse.down();
   await expect
-    .poll(async () => parseFloat(await lens("scale")))
-    .toBeGreaterThan(1.1);
-  await expect(week).toHaveCSS("outline-style", "none");
+    .poll(async () => (await lens.boundingBox()).height)
+    .toBeGreaterThan(box.height + 6);
+  await expect(pill).toHaveCSS("opacity", "0");
+  await expect(week).toHaveCSS("box-shadow", "none");
   await page.mouse.move(x + box.width * 0.4, y, { steps: 6 });
   await expect
-    .poll(async () => parseFloat(await lens("translate")))
-    .toBeCloseTo(140, -1);
-  await page.mouse.move(x + box.width * 0.8, y, { steps: 6 });
+    .poll(async () => Math.abs((await center(lens)) - x - box.width * 0.4))
+    .toBeLessThan(3);
   await expect(week).toHaveAttribute("aria-selected", "true");
   await expect(chart).toContainText("46,100");
+  // Release before the display spring has time to catch up.
+  await page.mouse.move(x + box.width * 0.8, y);
   await page.mouse.up();
   await expect(year).toBeFocused();
   await expect(year).toHaveAttribute("aria-selected", "true");
   await expect(chart).toContainText("2,309,000");
-  await expect.poll(() => lens("translate")).toBe("200%");
-  await expect.poll(() => lens("scale")).toBe("none");
+  await expect(pill).toHaveCSS("opacity", "1");
+  await expect
+    .poll(async () => Math.abs((await center(pill)) - (await center(year))))
+    .toBeLessThan(2);
 
   await week.hover();
   await page.mouse.down();
@@ -200,7 +225,7 @@ test("Segmented tabs lift and track the mouse before committing a period in the 
   await expect(chart).toContainText("46,100");
   await page.keyboard.press("ArrowRight");
   await expect(year).toBeFocused();
-  await expect(year).toHaveCSS("outline-style", "solid");
+  await expect(year).not.toHaveCSS("box-shadow", "none");
 });
 
 test("Segmented tabs handle touch cancellation and release with reduced motion", async ({
@@ -215,6 +240,9 @@ test("Segmented tabs handle touch cancellation and release with reduced motion",
     await page.goto(preview("segments") + "&theme=dark");
     const track = page.getByRole("tablist");
     const chart = page.getByRole("tabpanel");
+    await expect(track).toHaveAttribute("data-appearance", "dark");
+    const pill = track.locator('[part="indicator"]');
+    const day = await page.getByRole("tab", { name: "Day" }).boundingBox();
     const box = await track.boundingBox();
     const y = box.y + box.height / 2;
     const client = await page.context().newCDPSession(page);
@@ -225,18 +253,28 @@ test("Segmented tabs handle touch cancellation and release with reduced motion",
       });
     for (const end of ["touchCancel", "touchEnd"]) {
       await touch("touchStart", box.x + box.width / 2);
+      await touch("touchMove", day.x + day.width / 2);
+      await expect
+        .poll(async () => Math.abs((await pill.boundingBox()).x - day.x))
+        .toBeLessThan(2);
+      await expect(pill).toHaveCSS("opacity", "1");
+      expect((await pill.boundingBox()).height).toBeCloseTo(day.height, 0);
+      // Pull past the end of the track. The lens should resist at the edge.
       await touch("touchMove", box.x - 4);
       await expect
-        .poll(() =>
-          track.evaluate((el) => {
-            const lens = getComputedStyle(el, "::before");
-            return [lens.translate, lens.scale, lens.transitionProperty];
-          }),
-        )
-        .toEqual(["0%", "1", "none"]);
+        .poll(async () => (await pill.boundingBox()).x)
+        .toBeLessThan(day.x);
+      expect((await pill.boundingBox()).x).toBeGreaterThan(0);
       await expect(chart).toContainText("46,100");
       await touch(end);
-      await expect(track).not.toHaveAttribute("data-dragging", "");
+      await expect(track).toHaveAttribute(
+        "value",
+        end === "touchCancel" ? "1" : "0",
+      );
+      const targetX = end === "touchCancel" ? day.x + day.width : day.x;
+      await expect
+        .poll(async () => Math.abs((await pill.boundingBox()).x - targetX))
+        .toBeLessThan(2);
       await expect(track.locator(":focus")).toHaveCount(0);
       await expect(chart).toContainText(
         end === "touchCancel" ? "46,100" : "6,280",

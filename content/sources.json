@@ -506,5 +506,19 @@
       "zh-CN": "Dcode Labs 提供 MIT 许可的 React 控件。图鉴编写网页样式与 SwiftUI 调用示例。浏览器模拟 iOS 27，原生效果由系统绘制。",
       "en": "React controls by Dcode Labs under MIT. Atlas provides web styling and SwiftUI usage examples. The browser approximates iOS 27. Native rendering comes from the OS."
     }
+  },
+  "glassy-liquid": {
+    "id": "glassy-liquid",
+    "name": "glassy-liquid",
+    "author": "thirtynine (9und30)",
+    "repo": "https://github.com/9und30/glassy-liquid",
+    "docs": "https://github.com/9und30/glassy-liquid/tree/2361eb1f03979703db988180028ccc6d5fc23fe5#glasssegmented",
+    "commit": "2361eb1f03979703db988180028ccc6d5fc23fe5",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/glassy-liquid-LICENSE",
+    "notice": {
+      "zh-CN": "网页分段控件来自 thirtynine 的 glassy-liquid（MIT），参考 iOS 26。图鉴适配快速滑动、取消、焦点与减少动态效果，另附 iOS 27 SwiftUI 示例。",
+      "en": "The web selector uses thirtynine’s MIT-licensed glassy-liquid, inspired by iOS 26. Atlas adapted quick swipes, cancellation, focus and reduced motion and added an iOS 27 SwiftUI example."
+    }
   }
 }

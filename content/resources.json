@@ -41192,8 +41192,9 @@
     "id": "ios27-segments",
     "key": "ios27-segments",
     "type": "component",
-    "sourceId": "ios27",
+    "sourceId": "glassy-liquid",
     "libraryIds": [
+      "glassy-liquid",
       "ios27"
     ],
     "category": "forms",
@@ -41221,13 +41222,15 @@
         "苹果",
         "液态玻璃",
         "SwiftUI",
-        "SegmentedControl"
+        "glassy-liquid",
+        "GlassSegmented"
       ],
       "en": [
         "Apple",
         "Liquid Glass",
         "SwiftUI",
-        "SegmentedControl"
+        "glassy-liquid",
+        "GlassSegmented"
       ]
     },
     "useCases": {
@@ -41235,30 +41238,30 @@
       "en": "Time periods for trends and reports."
     },
     "principle": {
-      "zh-CN": "三段等宽。按下时，选中胶囊放大成带高光的半透明玻璃气泡，沿轨道跟随指针。松手后气泡缩回最近一项，步数与柱形图一起更新。",
-      "en": "Give the three labels equal width. On press, expand the capsule into a translucent glass bubble with a bright rim. Follow the pointer along the track, then shrink onto the nearest label and update the total and bars on release."
+      "zh-CN": "按住标签，胶囊会变成一枚透明放大镜。快速横滑时镜片拉长，停下时恢复圆润，松手后吸附到最近一项并更新步数。",
+      "en": "Hold a label to lift the pill into a clear lens. Slide quickly to stretch it, pause to let it round out, then release to snap to the nearest period and update the step chart."
     },
     "rules": {
       "zh-CN": [
         "支持滑动、点击、方向键、Home 和 End。拖动时按 Esc 或中断触摸可保留原选择。SwiftUI 用 Picker 的 .tabs 切换视图。数据为本地示意，不读取健康记录。",
-        "Dcode Labs 提供 MIT 许可的 React 控件。图鉴编写网页样式与 SwiftUI 调用示例。浏览器模拟 iOS 27，原生效果由系统绘制。"
+        "网页分段控件来自 thirtynine 的 glassy-liquid（MIT），参考 iOS 26。图鉴适配快速滑动、取消、焦点与减少动态效果，另附 iOS 27 SwiftUI 示例。"
       ],
       "en": [
         "Drag, click or use the arrow keys, Home or End. Escape or a touch cancellation keeps the previous selection. SwiftUI uses Picker with .tabs to switch views. All data is local and no health records are read.",
-        "React controls by Dcode Labs under MIT. Atlas provides web styling and SwiftUI usage examples. The browser approximates iOS 27. Native rendering comes from the OS."
+        "The web selector uses thirtynine’s MIT-licensed glassy-liquid, inspired by iOS 26. Atlas adapted quick swipes, cancellation, focus and reduced motion and added an iOS 27 SwiftUI example."
       ]
     },
     "files": [
       "src/demos/ios27/segments.tsx",
-      "src/vendor/ios27/components/SegmentedControl/SegmentedControl.tsx",
+      "src/vendor/glassy-liquid/components/selector.ts",
       "src/demos/ios27/ActivityPeriods.swift"
     ],
     "supportFiles": [
       "src/demos/ios27/shared.ts",
       "src/demos/ios27/glass.css"
     ],
-    "originalUrl": "https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react",
-    "sourceUrl": "https://github.com/seunghan91/ios27-design-system/blob/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react/src/components/SegmentedControl/SegmentedControl.tsx",
+    "originalUrl": "https://github.com/9und30/glassy-liquid/tree/2361eb1f03979703db988180028ccc6d5fc23fe5#glasssegmented",
+    "sourceUrl": "https://github.com/9und30/glassy-liquid/blob/2361eb1f03979703db988180028ccc6d5fc23fe5/src/components/selector.ts",
     "cover": "./assets/previews/component-ios27-segments.png",
     "preview": {
       "width": 400,
@@ -41267,12 +41270,12 @@
       "mode": "inline"
     },
     "prompt": {
-      "zh-CN": "复用「iOS 27 分段标签」。支持滑动、点击、方向键、Home 和 End。拖动时按 Esc 或中断触摸可保留原选择。SwiftUI 用 Picker 的 .tabs 切换视图。数据为本地示意，不读取健康记录。三段等宽。按下时，选中胶囊放大成带高光的半透明玻璃气泡，沿轨道跟随指针。松手后气泡缩回最近一项，步数与柱形图一起更新。网页采用随附 React 源码和样式，iOS 项目参考 ActivityPeriods.swift。保留署名与 MIT 许可，检查深浅色、键盘和减少动态效果。",
-      "en": "Reuse the iOS 27 Segmented tabs. Drag, click or use the arrow keys, Home or End. Escape or a touch cancellation keeps the previous selection. SwiftUI uses Picker with .tabs to switch views. All data is local and no health records are read. Give the three labels equal width. On press, expand the capsule into a translucent glass bubble with a bright rim. Follow the pointer along the track, then shrink onto the nearest label and update the total and bars on release. Use the included React source and styles for web or ActivityPeriods.swift for iOS. Keep attribution and MIT terms. Check themes, keyboard access and reduced motion."
+      "zh-CN": "复用「iOS 27 分段标签」。支持滑动、点击、方向键、Home 和 End。拖动时按 Esc 或中断触摸可保留原选择。SwiftUI 用 Picker 的 .tabs 切换视图。数据为本地示意，不读取健康记录。按住标签，胶囊会变成一枚透明放大镜。快速横滑时镜片拉长，停下时恢复圆润，松手后吸附到最近一项并更新步数。网页采用随附的 glassy-liquid 分段控件和 React 示例，iOS 项目参考 ActivityPeriods.swift。保留署名与 MIT 许可，检查深浅色、键盘和减少动态效果。",
+      "en": "Reuse the iOS 27 Segmented tabs. Drag, click or use the arrow keys, Home or End. Escape or a touch cancellation keeps the previous selection. SwiftUI uses Picker with .tabs to switch views. All data is local and no health records are read. Hold a label to lift the pill into a clear lens. Slide quickly to stretch it, pause to let it round out, then release to snap to the nearest period and update the step chart. Use the bundled glassy-liquid control and React example for web or ActivityPeriods.swift for iOS. Keep attribution and MIT terms. Check themes, keyboard access and reduced motion."
     },
     "stylePrompt": {
-      "zh-CN": "将「分段标签」的视觉语言用于现有界面。三段等宽。按下时，选中胶囊放大成带高光的半透明玻璃气泡，沿轨道跟随指针。松手后气泡缩回最近一项，步数与柱形图一起更新。保留现有内容与业务行为，兼顾深浅色和减少动态效果。",
-      "en": "Adapt the visual treatment of Segmented tabs. Give the three labels equal width. On press, expand the capsule into a translucent glass bubble with a bright rim. Follow the pointer along the track, then shrink onto the nearest label and update the total and bars on release. Preserve existing content and behavior, light and dark themes, and reduced motion."
+      "zh-CN": "将「分段标签」的视觉语言用于现有界面。按住标签，胶囊会变成一枚透明放大镜。快速横滑时镜片拉长，停下时恢复圆润，松手后吸附到最近一项并更新步数。保留现有内容与业务行为，兼顾深浅色和减少动态效果。",
+      "en": "Adapt the visual treatment of Segmented tabs. Hold a label to lift the pill into a clear lens. Slide quickly to stretch it, pause to let it round out, then release to snap to the nearest period and update the step chart. Preserve existing content and behavior, light and dark themes, and reduced motion."
     },
     "categories": [
       "forms"
@@ -41291,7 +41294,8 @@
       "分段控件",
       "滑动选择",
       "玻璃气泡",
-      "drag to select"
+      "drag to select",
+      "SegmentedControl"
     ],
     "platformIds": [
       "web",

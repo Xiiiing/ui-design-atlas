@@ -168,4 +168,10 @@ Atlas displays twelve standalone demos and captures of their original interfaces
 
 Copyright (c) 2026 Dcode Labs (Seunghan Kim) · [MIT](licenses/ios27-LICENSE) · [React sources at 55fb967](https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react/src)
 
-The eight TSX controls under `src/vendor/ios27/components` are unchanged. See `sources.lock.json` for the original paths and hashes of the controls, five shared helpers and the license. Atlas supplies the local exports and adapts the focus hook for nullable React 19 refs and Escape inside the preview. Atlas also supplies the styles, Lucide-based examples and SwiftUI views in `src/demos/ios27`. The browser renders a CSS approximation. The Swift files call public system APIs in an iOS 27 app target and are independent of the React project.
+The seven TSX controls under `src/vendor/ios27/components` are unchanged. See `sources.lock.json` for the original paths and hashes of the controls, five shared helpers and the license. Atlas supplies the local exports and adapts the focus hook for nullable React 19 refs and Escape inside the preview. Atlas also supplies the styles, Lucide-based examples and SwiftUI views in `src/demos/ios27`. The Swift files call public system APIs in an iOS 27 app target and are independent of the React project.
+
+## glassy-liquid
+
+Copyright (c) 2026 thirtynine · [MIT](licenses/glassy-liquid-LICENSE) · [Upstream selection controls at 2361eb1](https://github.com/9und30/glassy-liquid/blob/2361eb1f03979703db988180028ccc6d5fc23fe5/src/components/selector.ts)
+
+The period picker uses the iOS 26-inspired `glass-segmented` Web Component. The rendering engine, springs and shared modules in `src/vendor/glassy-liquid` are unchanged. Atlas adapted `components/selector.ts` for pointer capture, quick releases, cancellation, focus, assistive clicks, initial layout and reduced motion. The repository keeps the original selector in `upstream/glassy-liquid/selector.ts` and pins all original hashes in `sources.lock.json`. Atlas supplies the React chart and the independent iOS 27 SwiftUI example.

@@ -22,9 +22,11 @@ export function localFile(from, specifier, files) {
         )
       : null;
   if (base === null) return null;
-  const found = extensions
-    .map((ext) => base + ext)
-    .find((file) => Object.hasOwn(files, file));
+  const candidates = extensions.map((ext) => base + ext);
+  // ESM TypeScript sources often name the emitted .js file in relative imports.
+  if (base.endsWith(".js") && /\.tsx?$/.test(from))
+    candidates.push(base.slice(0, -3) + ".ts", base.slice(0, -3) + ".tsx");
+  const found = candidates.find((file) => Object.hasOwn(files, file));
   if (!found)
     throw new Error(`Missing local dependency: ${from} -> ${specifier}`);
   return found;

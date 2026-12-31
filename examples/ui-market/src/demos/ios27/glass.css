@@ -218,87 +218,15 @@
 }
 
 /* Period selection and local sample data. */
-.ios27-segmented {
-  position: relative;
-  display: flex;
-  padding: 3px;
-  background: #76768026;
-  border-radius: 99px;
+.ios-study.activity glass-segmented {
+  --glass-appearance: light;
+  --glass-segmented-height: 40px;
+  width: 100%;
+  /* Restore the component's track inset after the host's CSS reset. */
+  padding: var(--glass-selector-padding);
   margin-bottom: 14px;
-  isolation: isolate;
-  touch-action: pan-y pinch-zoom;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-  -webkit-tap-highlight-color: transparent;
-  --pill: var(--group);
-  --lens: #ffffff54;
-  --rim: #fff;
 }
-.dark .ios27-segmented {
-  --pill: #636366;
-  --lens: #d5e2ff29;
-  --rim: #ffffffc9;
-}
-.ios27-segmented::before, .ios27-segmented::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  inset: 3px auto 3px 3px;
-  width: calc((100% - 6px) / 3);
-  border-radius: 99px;
-  translate: calc(100% * var(--selection)) 0;
-  transition: translate var(--snap), scale var(--snap), opacity .18s, background-color .18s;
-}
-.ios27-segmented::before {
-  background-color: var(--pill);
-  box-shadow: 0 2px 5px #0002, inset 0 1px 1px #fff8;
-}
-/* The frosted body sits behind the type. A separate clear rim passes over it. */
-.ios27-segmented::after {
-  opacity: 0;
-  background:
-    radial-gradient(ellipse at 28% 0%, #ffffff78, transparent 42%),
-    radial-gradient(ellipse at 76% 105%, #ffffff54, transparent 38%);
-  box-shadow:
-    0 0 0 .6px #1e293b36,
-    inset 0 1.5px 1px var(--rim),
-    inset 0 -1px 1px var(--rim),
-    inset 2px 0 2px #fff9, inset -2px 0 2px #fff9,
-    inset 0 -3px 5px #66799447,
-    0 6px 12px -3px #19233947, 0 1px 3px #1923391c;
-}
-.ios27-segmented[data-dragging]::before,
-.ios27-segmented[data-dragging]::after {
-  scale: 1.22 1.56;
-  transition: translate .045s linear, scale .2s cubic-bezier(.2,.9,.32,1.25), opacity .1s, background-color .12s;
-}
-.ios27-segmented[data-dragging]::before {
-  background-color: var(--lens);
-  -webkit-backdrop-filter: saturate(145%) blur(3px);
-  backdrop-filter: saturate(145%) blur(3px);
-}
-.ios27-segmented[data-dragging]::after { opacity: 1; }
-.ios27-segmented-item {
-  position: relative;
-  flex: 1;
-  height: 34px;
-  border-radius: 99px;
-  font-size: 14px;
-  font-weight: 580;
-  transition: scale .16s ease-out;
-}
-.ios27-segmented-item:first-child { --index: 0; }
-.ios27-segmented-item:nth-child(2) { --index: 1; }
-.ios27-segmented-item:last-child { --index: 2; }
-.ios27-segmented-item.is-active { cursor: grab; }
-.ios27-segmented[data-dragging] { cursor: grabbing; }
-.ios27-segmented[data-dragging] .ios27-segmented-item {
-  --distance: max(var(--selection) - var(--index), var(--index) - var(--selection));
-  scale: clamp(1, 1.16 - var(--distance) * .28, 1.16);
-  transition-duration: .06s;
-  cursor: grabbing;
-}
+.dark .ios-study.activity glass-segmented { --glass-appearance: dark; }
 .ios-study.activity .grouped { padding-block: 16px; position: relative; }
 .ios-study.activity h1 { font-size: 16px; color: #d54800; margin-bottom: 4px; }
 .dark .ios-study.activity h1 { color: #ff974d; }
@@ -503,15 +431,8 @@
   .ios27-slider-input:active { --lift: 1; }
   .ios27-btn:active, .ios27-tabbar-item:active { transform: none; }
   .ios27-toggle:enabled:active .ios27-toggle-thumb { scale: 1; }
-  .ios27-segmented[data-dragging]::before,
-  .ios27-segmented[data-dragging]::after,
-  .ios27-segmented[data-dragging] .ios27-segmented-item {
-    transition: none;
-    scale: 1;
-  }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .ios27-segmented[data-dragging]::before { background-color: var(--pill); }
   .ios-study .lens, .ios27-alert, .ios27-sheet, .ios-study.tint .grouped, .ios27-tabbar::before,
   .ios27-tabbar-item:last-child:not(.is-active), .ios27-btn--liquid-glass { background: var(--group); }
 }

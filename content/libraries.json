@@ -464,5 +464,17 @@
       "苹果",
       "液态玻璃"
     ]
+  },
+  "glassy-liquid": {
+    "id": "glassy-liquid",
+    "name": "glassy-liquid",
+    "version": "2361eb1",
+    "docs": "https://github.com/9und30/glassy-liquid/tree/2361eb1f03979703db988180028ccc6d5fc23fe5#glasssegmented",
+    "aliases": [
+      "GlassSegmented",
+      "glass-segmented",
+      "9und30",
+      "thirtynine"
+    ]
   }
 }

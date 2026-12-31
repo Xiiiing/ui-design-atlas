@@ -1134,11 +1134,6 @@
           "sha256": "e069c0bf366932d4d2056ed498a473b4fac2b290429bcd927860ed62643d01a6"
         },
         {
-          "upstream": "packages/react/src/components/SegmentedControl/SegmentedControl.tsx",
-          "original": "src/vendor/ios27/components/SegmentedControl/SegmentedControl.tsx",
-          "sha256": "34d4ee6b0e26899c70208fcaa6c1e83dfb6b32d988b921a5e0a0868177956368"
-        },
-        {
           "upstream": "packages/react/src/components/Sheet/Sheet.tsx",
           "original": "src/vendor/ios27/components/Sheet/Sheet.tsx",
           "sha256": "50ba4c10e3bdcb0f4bb818f2d935c1acf3f77cde435ccb9ae7fdcff1b6030aef"
@@ -1182,6 +1177,99 @@
           "upstream": "packages/react/src/lib/useControllableState.ts",
           "original": "src/vendor/ios27/lib/useControllableState.ts",
           "sha256": "ec64cdbf95734fb5068854f317e98bed12c53f9d9b8b2f58067252ea8b8d4913"
+        }
+      ]
+    },
+    "glassy-liquid": {
+      "repo": "https://github.com/9und30/glassy-liquid",
+      "commit": "2361eb1f03979703db988180028ccc6d5fc23fe5",
+      "license": "MIT",
+      "sourceRoot": "src",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/glassy-liquid-LICENSE",
+          "sha256": "e1530db16f0929722dbb6df958d2f68d2df220fcdfdef01e558ce0bec712c289"
+        },
+        {
+          "upstream": "src/components/base.ts",
+          "original": "src/vendor/glassy-liquid/components/base.ts",
+          "sha256": "f2276de666bc3825f0a425c0dbe2b8d79dd17f7eb0faf3de80bd0cd90e051b31"
+        },
+        {
+          "upstream": "src/components/selector.ts",
+          "original": "upstream/glassy-liquid/selector.ts",
+          "sha256": "fe71a4936d2097432124dc0e6637b399ffac0896f6a53306b5d617c6b70e1ec7"
+        },
+        {
+          "upstream": "src/core/env.ts",
+          "original": "src/vendor/glassy-liquid/core/env.ts",
+          "sha256": "2ff1d1ae5e9715a074bb7d780ff31358c85e4a6418eda1842280f6a583582b78"
+        },
+        {
+          "upstream": "src/core/maps.ts",
+          "original": "src/vendor/glassy-liquid/core/maps.ts",
+          "sha256": "286f8689aa671671cde95e45d38b7e3799832c55679f750324a53ce5351e09c5"
+        },
+        {
+          "upstream": "src/core/optics.ts",
+          "original": "src/vendor/glassy-liquid/core/optics.ts",
+          "sha256": "df5e918c41afc21e3199373996011e7e0200523048aabd30377b19e8727b2a73"
+        },
+        {
+          "upstream": "src/core/png.ts",
+          "original": "src/vendor/glassy-liquid/core/png.ts",
+          "sha256": "588886234b4e1ed5c2c200f931ce8c9cd535bbe5cfca339a49ab560d14ff4d73"
+        },
+        {
+          "upstream": "src/core/shape.ts",
+          "original": "src/vendor/glassy-liquid/core/shape.ts",
+          "sha256": "75c92bed0baaeb370ed7d7132da7a618281322ccaee14edfe5050a0e8c4f60a2"
+        },
+        {
+          "upstream": "src/core/spring.ts",
+          "original": "src/vendor/glassy-liquid/core/spring.ts",
+          "sha256": "5004f203bf75d52382657f0c274a63cd855985cf5eec323b5e8098c873149dec"
+        },
+        {
+          "upstream": "src/core/ticker.ts",
+          "original": "src/vendor/glassy-liquid/core/ticker.ts",
+          "sha256": "0089ec8da8019e1ef6f91f0169f7bb214573f4ce7d237e2c8930e8a065616dc5"
+        },
+        {
+          "upstream": "src/engine/appearance.ts",
+          "original": "src/vendor/glassy-liquid/engine/appearance.ts",
+          "sha256": "4344ce20fed18fbe90c044e2a7ab07646870bc1f6ead3fdc6b1ebe3b4864b50c"
+        },
+        {
+          "upstream": "src/engine/materials.ts",
+          "original": "src/vendor/glassy-liquid/engine/materials.ts",
+          "sha256": "a423215f06fdc0f9457a18d2ecd1714c889d8537e64650cf69334cb3e728e468"
+        },
+        {
+          "upstream": "src/engine/observe.ts",
+          "original": "src/vendor/glassy-liquid/engine/observe.ts",
+          "sha256": "76525f954afb71c8062913ca9fd5487bdf21d59dd7028e54c2c87f702cbaa60b"
+        },
+        {
+          "upstream": "src/engine/styles.ts",
+          "original": "src/vendor/glassy-liquid/engine/styles.ts",
+          "sha256": "23943211df4a09593e5cb5da480028be72535b180556c7bf8a253337a8c07623"
+        },
+        {
+          "upstream": "src/engine/surface.ts",
+          "original": "src/vendor/glassy-liquid/engine/surface.ts",
+          "sha256": "408ae2685116d346788380bb290ef269a5a3ddd02a556f5ca91166124688b914"
+        },
+        {
+          "upstream": "src/engine/svg-filter.ts",
+          "original": "src/vendor/glassy-liquid/engine/svg-filter.ts",
+          "sha256": "8f769c94cf0d186d8c815b410b3e2f883ae7c315b8e9f729711f2e5c085402f6"
+        },
+        {
+          "upstream": "src/interaction/press.ts",
+          "original": "src/vendor/glassy-liquid/interaction/press.ts",
+          "sha256": "510029ac85d6b9aa10ea57032503a2e91c51dcadcc3b36477925d2d07ff3864e"
         }
       ]
     }
