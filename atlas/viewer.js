@@ -14,7 +14,7 @@ import {
   setFieldValue,
 } from "../shell/host.ts";
 import {
-  resourcePrompt,
+  isListed,
   findResource,
   getCase,
   resourceSource,
@@ -22,6 +22,7 @@ import {
 } from "../catalog.js";
 import { dawnPreviewReady, resourcePresentation, embeddedPreviewURL } from "../presentation.js";
 import { key } from "./resource-views.js";
+import { reusePrompt, tasks, constraints } from "./reuse-prompts.js";
 import { parse } from "./navigation.js";
 
 /** @param {import("./types").BaseDependencies & Pick<ReturnType<typeof import("./resource-views").createResourceViews>, "labelType"|"saveButton"|"tagLinks"|"language"> & {loadCode:import("./types").LoadCode;stopAllLive:()=>void;main:HTMLElement;copy:(text:string)=>Promise<unknown>;download:(text:string,name:string)=>void;shellTheme:()=>import("./types").Theme;render:()=>void}} dependencies */
@@ -80,8 +81,25 @@ export function createViewer({
     if (!appState.selected) return;
     const r = appState.selected;
     const head = `<div class="inspector-head"><div class="detail-eyebrow"><span>${labelType(r)}${r.motion ? " · " + t("动效", "Motion") : ""}</span>${saveButton(r)}<button class="icon-button inspector-close" data-toggle-details aria-label="${t("收起说明", "Close details")}" title="${t("收起说明", "Close details")}">${icon("x")}</button></div><h2>${esc(l(r.name))}</h2><p>${esc(r.description ? l(r.description) : t("正在读取说明…", "Loading description…"))}</p></div>`;
-    const promptExpanded = maybe(".prompt-disclosure")?.hasAttribute("open");
-    const prompt = `<section class="detail-section"><div class="section-heading"><h3>${t("当前提示词", "Current prompt")}</h3></div><select data-shell-control id="prompt-scope" aria-label="${t("提示词层级", "Prompt scope")}"><option value="current">${t("当前资源", "Current resource")}</option><option value="style">${t("只复用视觉风格", "Visual style only")}</option></select><details class="prompt-disclosure" ${promptExpanded ? "open" : ""}><summary>${t("阅读提示词全文", "Read the full prompt")}</summary><pre class="inline-prompt full-prompt prompt-text">${esc(promptText(r))}</pre></details><button class="button primary" data-copy-prompt>${icon("copy")}${t("复制提示词", "Copy prompt")}</button></section>`;
+    const same = maybe("[data-prompt-id]")?.dataset.promptId === r.id;
+    const task = same && fieldValue("prompt-scope") || "current";
+    const values = same ? projectConstraints() : {};
+    const prompt = `<section class="detail-section" data-prompt-id="${r.id}">
+      <div class="section-heading"><h3>${t("当前提示词", "Current prompt")}</h3></div>
+      <select data-shell-control id="prompt-scope" aria-label="${t("提示词层级", "Prompt scope")}">
+        ${Object.entries(tasks).map(([id, [zh,en]]) => `<option value="${id}" ${id===task?"selected":""}>${t(zh,en)}</option>`).join("")}
+      </select>
+      <details class="project-options" ${same && maybe(".project-options[open]") ? "open" : ""}>
+        <summary>${t("项目约束（可选）", "Project constraints (optional)")}</summary>
+        ${Object.entries(constraints).map(([key,[zh,en,hint]]) => `<label>${t(zh,en)}
+          <input data-constraint="${key}" maxlength="160" placeholder="${hint || t("沿用现有项目", "Keep existing")}" value="${esc(values[key] || "")}"></label>`).join("")}
+      </details>
+      <details class="prompt-disclosure" ${same && maybe(".prompt-disclosure[open]") ? "open" : ""}>
+        <summary>${t("阅读提示词全文", "Read the full prompt")}</summary>
+        <pre class="inline-prompt full-prompt prompt-text">${esc(promptText(r,task,values))}</pre>
+      </details>
+      <button class="button primary" data-copy-prompt>${icon("copy")}${t("复制提示词", "Copy prompt")}</button>
+    </section>`;
     replaceShellHTML(
       element("#inspector"),
       `${head}<div class="inspector-content">${resourceDetails(r, prompt)}${caseDirectory()}${related(r)}<details class="detail-section detail-tags"><summary>${t("分类与标签", "Categories & tags")}</summary>${tagLinks(r, true)}</details></div>`,
@@ -118,10 +136,15 @@ export function createViewer({
     return config;
   }
 
-  /** @param {import("./types").Resource} r @param {string} [scope] */
-  function promptText(r, scope = r.type) {
+  function projectConstraints() {
+    return Object.fromEntries(Array.from(document.querySelectorAll("input[data-constraint]"),
+      field => [field.getAttribute("data-constraint"), /** @type {HTMLInputElement} */ (field).value]));
+  }
+
+  /** @param {import("./types").Resource} r @param {string} [scope] @param {Record<string,string>} [values] */
+  function promptText(r, scope = fieldValue("prompt-scope"), values = projectConstraints()) {
     const text = r.prompt
-        ? resourcePrompt(r, appState.locale, scope)
+        ? reusePrompt(r, appState.locale, scope || "current", values, isListed(r) ? new URL("./ai/components/" + r.id + ".md", location.href).href : "")
         : t("正在读取详情…", "Loading details…"),
       config = previewParameters(r);
     const input = maybe("[data-preview-setting]");
@@ -165,7 +188,7 @@ export function createViewer({
     if (parameter && appState.previewValues.has(chosen.id))
       parameter[4] = appState.previewValues.get(chosen.id) ?? parameter[4];
     return `<article class="resource-page"><div class="market-viewer full-viewer experience-viewer" data-preview-kind="${chosen.type}"><header class="market-viewer-toolbar"><div class="viewer-leading"><button class="icon-button" data-close-viewer aria-label="${t("返回资源市场", "Back to market")}">${icon("arrow-left")}</button><div class="viewer-title"><h1 tabindex="-1">${esc(l(r.type === "case" ? r.name : chosen.name))}</h1></div>${c && r.type !== "component" ? `<select data-shell-control id="preview-page" aria-label="${t("预览页面", "Preview page")}">${c.pages.map((p) => `<option value="${p.id}" ${p.id === chosen.id ? "selected" : ""}>${esc(l(p.name))}</option>`).join("")}</select>` : ""}</div><div class="viewer-tools"><div class="market-preview-bottom viewer-resource-nav"><div><button class="icon-button" data-neighbor="-1" aria-label="${t("上一个资源", "Previous resource")}">${icon("chevron-left")}</button><button class="icon-button" data-neighbor="1" aria-label="${t("下一个资源", "Next resource")}">${icon("chevron-right")}</button><span class="sr-only">${labelType(chosen)} · ${esc(resourceSource(chosen).license)}</span></div><button class="icon-button" data-focus-prompt aria-label="${t("查看提示词", "View prompt")}" title="${t("查看提示词", "View prompt")}">${icon("code-xml")}</button></div><button class="icon-button" data-share aria-label="${t("复制分享链接", "Copy share link")}">${icon("link")}</button>${appearance(t)}${language(true)}<button class="icon-button" data-close-viewer aria-label="${t("关闭预览", "Close preview")}">${icon("x")}</button></div></header>
-  <div class="experience-actions"><div class="full-resource-tabs" role="tablist" aria-label="${t("资源内容", "Resource content")}"><button data-full-tab data-tab="notes" role="tab" aria-selected="${appState.tab !== "code"}" aria-controls="preview-panel">${t("预览", "Preview")}</button><button data-full-tab data-tab="code" role="tab" aria-selected="${appState.tab === "code"}" aria-controls="full-code">${t("代码", "Code")}</button></div><button class="button" data-toggle-details aria-controls="inspector" aria-expanded="false">${t("详情", "Details")}</button><button class="button" data-copy-resource-prompt>${icon("copy")}${t("复制提示词", "Copy prompt")}</button></div><div class="market-detail-layout"><div class="full-preview-column"><section class="market-preview-panel" id="preview-panel" data-layout="${framing.layout}" style="--stage-height:${framing.stageHeight}px"><div class="fullscreen-hud" role="group" aria-label="${t("全屏控制", "Fullscreen controls")}"><button class="button" data-fullscreen-controls aria-expanded="false" aria-controls="preview-tools">${icon("sliders-horizontal")}${t("控制", "Controls")}</button><button class="button" data-exit-fullscreen>${icon("minimize")}${t("退出全屏", "Exit fullscreen")}</button></div><div class="preview-toolbar" id="preview-tools"><div class="viewer-devices" role="group" aria-label="${t("预览尺寸", "Preview size")}">${[
+  <div class="experience-actions"><div class="full-resource-tabs" role="tablist" aria-label="${t("资源内容", "Resource content")}"><button data-full-tab data-tab="notes" role="tab" aria-selected="${appState.tab !== "code"}" aria-controls="preview-panel">${t("预览", "Preview")}</button><button data-full-tab data-tab="code" role="tab" aria-selected="${appState.tab === "code"}" aria-controls="full-code">${t("代码", "Code")}</button></div><button class="button" data-toggle-details aria-controls="inspector" aria-expanded="false">${t("详情", "Details")}</button><button class="button" data-copy-resource-prompt aria-label="${t("复制提示词", "Copy prompt")}">${icon("copy")}<span>${t("复制提示词", "Copy prompt")}</span></button>${isListed(chosen)?`<button class="button ai-trigger" data-ai="current" aria-label="${t("分享给 AI", "Share with AI")}">AI</button>`:""}</div><div class="market-detail-layout"><div class="full-preview-column"><section class="market-preview-panel" id="preview-panel" data-layout="${framing.layout}" style="--stage-height:${framing.stageHeight}px"><div class="fullscreen-hud" role="group" aria-label="${t("全屏控制", "Fullscreen controls")}"><button class="button" data-fullscreen-controls aria-expanded="false" aria-controls="preview-tools">${icon("sliders-horizontal")}${t("控制", "Controls")}</button><button class="button" data-exit-fullscreen>${icon("minimize")}${t("退出全屏", "Exit fullscreen")}</button></div><div class="preview-toolbar" id="preview-tools"><div class="viewer-devices" role="group" aria-label="${t("预览尺寸", "Preview size")}">${[
     ["0", "monitor", t("自动画布", "Automatic canvas")],
     ["768", "tablet", "768px"],
     ["375", "smartphone", "375px"],
@@ -328,10 +351,7 @@ export function createViewer({
 
   function currentPrompt() {
     if (!appState.selected) return "";
-    return promptText(
-      appState.selected,
-      fieldValue("prompt-scope") === "style" ? "style" : appState.selected.type,
-    );
+    return promptText(appState.selected);
   }
 
   /** @param {string} id */

@@ -665,3 +665,46 @@ html:has(body.is-experience) {
     padding-left: 0;
   }
 }
+
+.project-options summary {
+  cursor: pointer;
+  margin-top: 14px;
+  font-size: var(--text-ui);
+}
+.project-options label {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--muted-text);
+  font-size: 13px;
+}
+.project-options input {
+  min-width: 0;
+  padding: 8px;
+  min-height: 40px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+}
+.code-versions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 12px;
+}
+.code-versions [aria-pressed="true"] {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on-primary);
+}
+.variant-help {
+  max-width: var(--reading-width);
+  color: var(--muted-text);
+  font-size: var(--text-ui);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}

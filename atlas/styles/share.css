@@ -1,0 +1,127 @@
+#share-ai {
+  width: min(560px, calc(100vw - 24px));
+  max-height: 90dvh;
+  padding: clamp(16px, 4vw, 28px);
+  margin: auto;
+  border-radius: 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: var(--text-ui);
+  line-height: 1.55;
+}
+#share-ai :is(header, footer, .share-buttons, .share-address, .share-scopes) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#share-ai header {
+  justify-content: space-between;
+}
+#share-ai h2 {
+  margin: 0;
+  font-size: 23px;
+  letter-spacing: -0.02em;
+}
+#share-ai .share-scopes {
+  margin: 18px 0 24px;
+  padding: 4px;
+  background: var(--canvas);
+  border-radius: 12px;
+  gap: 4px;
+}
+#share-ai .share-scopes button {
+  flex: 1 1 auto;
+  min-height: 40px;
+  padding-inline: 10px;
+  border: none;
+  border-radius: var(--control-radius);
+  color: var(--muted-text);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+#share-ai .share-scopes button[aria-pressed="true"] {
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+#share-ai h3 {
+  font-size: 18px;
+  margin: 0;
+}
+#share-ai p {
+  color: var(--muted-text);
+  margin: 6px 0 16px;
+}
+#share-ai input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 10px;
+  font:
+    13px ui-monospace,
+    monospace;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  color: var(--ink);
+  background: var(--canvas);
+}
+#share-ai .button {
+  min-height: 44px;
+}
+#share-ai .share-buttons {
+  margin-top: 10px;
+}
+#share-ai .share-buttons .button {
+  flex: 1 1 auto;
+}
+#share-ai .share-status {
+  color: var(--atlas-blue);
+  min-height: 26px;
+  padding-top: 4px;
+}
+#share-ai summary {
+  cursor: pointer;
+  padding-block: 8px;
+  font-weight: 550;
+}
+#share-ai ul {
+  padding: 0;
+  max-height: 26dvh;
+  overflow: auto;
+  margin: 8px 0;
+}
+#share-ai li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+}
+#share-ai a:not(.button) {
+  color: var(--atlas-blue);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+#share-ai footer {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  column-gap: 18px;
+  font-size: 13px;
+}
+@media (max-width: 480px) {
+  #share-ai .share-scopes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #share-ai .share-scopes button {
+    min-height: 44px;
+  }
+  #share-ai footer {
+    column-gap: 12px;
+  }
+}

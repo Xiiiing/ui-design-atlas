@@ -16,7 +16,6 @@ import { types, key, loadCover, loadCovers, coverPackReady } from "./atlas/resou
 import {
   replaceShellHTML,
   scrollBrowseTo,
-  fieldValue,
   setFieldValue,
 } from "./shell/host.ts";
 import { parse, parseHash } from "./atlas/navigation.js";
@@ -562,6 +561,29 @@ document.addEventListener("click", async (e) => {
   if (handleNavigationClick(e)) return;
   const b = e.target.closest("button");
   if (!b) return;
+  if (b.dataset.ai) {
+    listInput.flush();
+    try {
+      const { shareAI } = await import("./atlas/share-ai.js");
+      if (!b.isConnected) return;
+      const [type, id] = (b.dataset.item || "").split(":");
+      const current = id ? findResource(id, type) : appState.selected;
+      const filters = maybe("#filters");
+      if (filters && appState.route.params.get("q")?.trim())
+        await loadDescriptions();
+      const domain = appState.route.params.get("domain");
+      shareAI({
+        appState, t, trigger: b, copy, download, current,
+        results: filters && domain !== "tool" && domain !== "guidance"
+          ? filtered() : [],
+        prompt: current && current === appState.selected
+          ? promptText(await loadResourceDetails(current)) : "",
+      });
+    } catch {
+      notify(t("分享内容读取失败，请重试。", "Sharing failed. Try again."));
+    }
+    return;
+  }
   if (b.matches(".appearance-trigger")) return cycleAppearance();
   if (b.hasAttribute("data-component-pick")) {
     listInput.flush();
@@ -591,7 +613,7 @@ document.addEventListener("click", async (e) => {
       }
     return;
   }
-  if (b.hasAttribute("data-copy-resource-prompt") && appState.selected)
+  if (b.matches("[data-copy-prompt], [data-copy-resource-prompt]") && appState.selected)
     try {
       return copy(promptText(await loadResourceDetails(appState.selected)));
     } catch {
@@ -637,23 +659,6 @@ document.addEventListener("click", async (e) => {
     maybe("#prompt-scope")?.scrollIntoView({ block: "center" });
     return;
   }
-  if (b.hasAttribute("data-copy-prompt") && appState.selected) {
-    try {
-      return copy(
-        promptText(
-          await loadResourceDetails(appState.selected),
-          fieldValue("prompt-scope") === "style"
-            ? "style"
-            : appState.selected.type,
-        ),
-      );
-    } catch {
-      notify(
-        t("提示词读取失败，请重试。", "Could not load prompt. Please retry."),
-      );
-      return;
-    }
-  }
   if (b.dataset.neighbor) {
     const list = appState.originBrowse?.items?.length
       ? appState.originBrowse.items
@@ -696,6 +701,10 @@ document.addEventListener("click", async (e) => {
 });
 document.addEventListener("input", (e) => {
   if (!(e.target instanceof HTMLInputElement)) return;
+  if (e.target.hasAttribute("data-constraint")) {
+    element(".full-prompt").textContent = currentPrompt();
+    return;
+  }
   if (e.target.matches("[data-preview-setting]")) {
     if (!appState.selected) return;
     const field = e.target,

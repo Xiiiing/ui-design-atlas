@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>共享选集 · UI Design Atlas</title>
+    <link rel="stylesheet" href="theme.css" />
+    <style>
+      body {
+        margin: auto;
+        padding: clamp(16px, 5vw, 64px);
+        max-width: 900px;
+        color: var(--ink);
+        background: var(--canvas);
+        font: 16px/1.6 var(--display-font);
+      }
+      h1 {
+        font-size: var(--display-page);
+        margin: 28px 0 4px;
+        line-height: 1.2;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 0;
+        line-height: 1.4;
+      }
+      p {
+        margin: 8px 0;
+        color: var(--muted-text);
+      }
+      article {
+        padding: 22px 0;
+        border-top: 1px solid var(--line);
+        overflow-wrap: anywhere;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+        align-items: center;
+      }
+      a {
+        color: var(--atlas-blue);
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        text-underline-offset: 4px;
+      }
+      main {
+        margin-top: 24px;
+      }
+      small {
+        color: var(--muted-text);
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="../#library">UI Design Atlas</a
+      ><a href="DESIGN.md">设计规范 / Design</a
+      ><a href="design-tokens.json">变量 / Tokens</a>
+    </nav>
+    <h1>共享选集 / Shared selection</h1>
+    <p id="summary" role="status">
+      读取链接中 ids 指定的条目，按逗号分隔。长链接的 keys 每四个字符匹配一个
+      shortKey。仅选用匹配的资源。<br />
+      Read only the comma-separated ids in the URL, or split keys into groups of
+      four and match shortKey in <a href="catalog.json">catalog.json</a>. Follow
+      each selected notes link. If the query is unavailable, request the
+      exported Markdown.
+    </p>
+    <main></main>
+    <script type="module">
+      import { resolveSelection } from "../atlas/ai-selection.js";
+      const params = new URLSearchParams(location.search);
+      const lang = params.get("lang") === "en" ? "en" : "zh-CN";
+      const t = (zh, en) => (lang === "en" ? en : zh);
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.theme = matchMedia(
+        "(prefers-color-scheme: dark)",
+      ).matches
+        ? "dark"
+        : "light";
+      document.querySelector("h1").textContent = t(
+        "共享选集",
+        "Shared selection",
+      );
+      const status = document.querySelector("#summary");
+      function add(parent, tag, text, url) {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        if (url) el.href = url;
+        parent.append(el);
+        return el;
+      }
+      try {
+        const response = await fetch("catalog.json");
+        if (!response.ok) throw Error();
+        const selected = resolveSelection(params, await response.json());
+        status.textContent = selected.length
+          ? t(
+              "共 " + selected.length + " 项可用资源。此选集不会更改你的收藏。",
+              selected.length +
+                " available resources. Your saved items stay unchanged.",
+            )
+          : t(
+              "链接无效或资源已移除。",
+              "Invalid selection or items no longer available.",
+            );
+        const main = document.querySelector("main");
+        for (const row of selected) {
+          const article = add(main, "article", "");
+          add(article, "h2", row.name[lang]);
+          add(article, "p", row.description[lang]);
+          add(
+            article,
+            "small",
+            [row.author, row.license, ...row.stack].join(" · "),
+          );
+          const nav = add(article, "nav", "");
+          add(
+            nav,
+            "a",
+            t("图鉴预览", "Preview"),
+            "../#" + row.type + "/" + row.id + "?lang=" + lang,
+          );
+          add(nav, "a", t("AI 说明", "AI notes"), row.notes);
+          add(nav, "a", t("查看源码", "Source"), row.code);
+          add(nav, "a", "ZIP", row.download).download = "";
+        }
+      } catch {
+        status.textContent = t(
+          "读取选集失败，请刷新重试。",
+          "Failed to load selection. Reload to retry.",
+        );
+      }
+    </script>
+  </body>
+</html>
