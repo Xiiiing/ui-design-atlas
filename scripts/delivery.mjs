@@ -1,3 +1,4 @@
+import { exportDesign } from "./design-export.mjs";
 import { addVariants } from "./component-variants.mjs";
 import { createAICatalog } from "./ai-catalog.mjs";
 import { fileURLToPath } from "node:url";
@@ -270,6 +271,7 @@ export async function generateDelivery(
     } else await createZip("resources/" + slug, manifest, notice);
   }
   await ai.finish();
+  await exportDesign(root, out);
   if (deferResources)
     await writeFile(
       path.join(out, ".resource-notices.json"),

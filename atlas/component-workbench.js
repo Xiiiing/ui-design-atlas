@@ -346,7 +346,8 @@ function mountTrial(panel, { appState, l, href, t, saveButton }, resource, autom
       <a data-open="${key(resource)}" href="${href(resource.type, resource.id)}" aria-label="${t("打开大画布", "Open full preview")}">${icon("maximize")}${t("大画布", "Open")}</a>
       <a data-open="${key(resource)}" data-viewer-tab="code" href="${href(resource.type, resource.id, { tab: "code" })}" aria-label="${t("查看源码", "View source")}">${icon("code-xml")}${t("源码", "Code")}</a>
       ${saveButton(resource, true)}
-      <button type="button" data-card-prompt="${key(resource)}" aria-label="${t("复制提示词", "Copy prompt")}" title="${t("复制提示词", "Copy prompt")}">${icon("copy")}${t("复制提示词", "Copy")}</button>
+      <button type="button" data-card-prompt="${key(resource)}" aria-label="${t("复制提示词", "Copy prompt")}" title="${t("复制提示词", "Copy prompt")}">${icon("copy")}${t("提示词", "Copy")}</button>
+      <button type="button" data-ai="current" data-item="${key(resource)}" aria-label="${t("分享给 AI", "Share with AI")}">${icon("link")}AI</button>
       <a href="${href("compose", "", { reference: key(resource) })}" aria-label="${t("组合提示词", "Use in a prompt")}">${icon("layers")}${t("组合", "Compose")}</a>
     </div>
     <a class="text-link" data-trial-context hidden>${t("同场景案例", "Designs for this platform")}${icon("arrow-up-right")}</a>

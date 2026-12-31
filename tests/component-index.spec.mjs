@@ -133,7 +133,7 @@ test("Trial actions stay together on the smallest phone and support keyboard use
   await page.goto("#library?lang=en&library=galaxy&demo=galaxy-saturn");
   const actions = page.getByRole("group", { name: "Component actions" });
   const controls = actions.locator("a,button");
-  await expect(controls).toHaveCount(5);
+  await expect(controls).toHaveCount(6);
   const bounds = await controls.evaluateAll((all) => all.map((el) => el.getBoundingClientRect().toJSON()));
   for (const box of bounds) {
     expect(box.y).toBe(bounds[0].y);
@@ -146,6 +146,13 @@ test("Trial actions stay together on the smallest phone and support keyboard use
   await expect(save).toHaveAttribute("aria-pressed", "true");
   await page.keyboard.press("Tab");
   await expect(actions.getByRole("button", { name: "Copy prompt" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  const share = actions.getByRole("button", { name: "Share with AI" });
+  await expect(share).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#share-ai input")).toHaveValue(/galaxy-saturn\.md$/);
+  await page.keyboard.press("Escape");
+  await expect(share).toBeFocused();
   await actions.getByRole("link", { name: "Use in a prompt" }).click();
   await expect(page.locator("#compose-reference")).toContainText("Explore Saturn");
   const mode = page.getByRole("combobox", { name: "Usage environment" });
@@ -163,7 +170,7 @@ test("Chinese trial labels fit on one line at 320px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 680 });
   await page.goto("#library?lang=zh-CN&library=galaxy&demo=galaxy-saturn");
   const controls = page.getByRole("group", { name: "组件操作" }).locator("a,button");
-  await expect(controls).toHaveCount(5);
+  await expect(controls).toHaveCount(6);
   await page.evaluate(() => document.fonts.ready);
   const sizes = await controls.evaluateAll((items) => items.map((item) => {
     const range = document.createRange();

@@ -62,13 +62,22 @@ test("All listed standalone sources, downloads and AI references agree and React
   );
   expect(rows.map((r) => r.id).sort()).toEqual(items.map((r) => r.id).sort());
   const paths = [];
+  const index = await read("ai/standalone.md");
+  expect(await read("llms.txt")).toContain("](ai/standalone.md)");
   for (const r of rows) {
     const manifest = JSON.parse(await read("ai/" + r.code));
     const md = await read("ai/" + r.notes);
-    for (const file of Object.values(r.standalone)) {
+    if (r.id.startsWith("ui-moments-loader-")) {
+      expect(r.entry[0]).toMatch(/index\.html$/);
+      expect(r.entry[1]).toMatch(/LoadingIndicator\.jsx$/);
+      expect(manifest.files[r.entry[1]]).toContain("function LoadingIndicator");
+    }
+    for (const [key, file] of Object.entries(r.standalone)) {
       const source = manifest.files[file];
       expect(source).toContain("MIT License");
       const raw = "source/" + r.id + "/" + path.basename(file) + ".txt";
+      expect(r.sources[key]).toBe(raw);
+      expect(index).toContain("](" + raw + ")");
       expect(md).toContain("../" + raw);
       expect(await read("ai/" + raw)).toEqual(source);
       const archive = path.resolve("dist/ai", r.download);

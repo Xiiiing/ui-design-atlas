@@ -226,12 +226,17 @@ export function createBrowse({
       )
       .join("")}</nav>`;
   }
+  /** @param {string} scope */
+  function aiButton(scope) {
+    return `<button type="button" class="button ai-trigger" data-ai="${scope}">${t("分享给 AI", "Share with AI")}</button>`;
+  }
   function browseIntro() {
     const collection = discovery.collections.find(
       (c) => c.id === appState.route.params.get("collection"),
     );
     const favorite = appState.route.view === "favorites";
-    return `<section class="market-intro browse-intro"><div><h1>${favorite ? t("我的收藏", "Saved resources") : collection ? esc(l(collection.name)) : t("界面资源库", "Interface library")}</h1></div>${favorite ? `<div class="button-row"><button class="button" data-export-favorites>${t("导出收藏", "Export saved")}</button><button type="button" class="button" data-import-favorites>${t("导入收藏", "Import saved")}</button><input type="file" hidden id="import-favorites" accept=".json"></div>` : ""}</section>`;
+    const share = aiButton(favorite ? "saved" : "results");
+    return `<section class="market-intro browse-intro"><div><h1>${favorite ? t("我的收藏", "Saved resources") : collection ? esc(l(collection.name)) : t("界面资源库", "Interface library")}</h1></div>${favorite ? `<div class="button-row">${share}<button class="button" data-export-favorites>${t("导出收藏", "Export saved")}</button><button type="button" class="button" data-import-favorites>${t("导入收藏", "Import saved")}</button><input type="file" hidden id="import-favorites" accept=".json"></div>` : share}</section>`;
   }
 
   function kindPicker() {
@@ -278,10 +283,10 @@ export function createBrowse({
     const filter = `<div class="catalog-facets"><button type="button" class="button advanced-filters-toggle" data-advanced-filters aria-controls="${library ? "library-browse-tools " : ""}advanced-filters" aria-expanded="${expanded}" aria-label="${t("更多筛选", "More filters")}">${icon("sliders-horizontal")}${t("筛选", "Filters")}</button></div>`;
     const legacyTypes = () => `<nav class="market-tabs" data-shell-group data-shell-key="market-types" aria-label="${t("资源类型", "Resource types")}">${Object.entries(viewModes).map(([v, labels]) => `<a href="${modeURL(v)}" data-market-mode="${v}" class="${activeMode() === v ? "active" : ""}" ${activeMode() === v ? 'aria-current="page"' : ""}>${t(...labels)}<span>${typeCount(typeCounts, v)}</span></a>`).join("")}</nav>`;
     const galleryFilters = () => `${library
-      ? `<header class="gallery-heading library-intro"><div class="library-title"><h1></h1><a></a></div><div class="library-query">${search}<div class="library-search-suggestions"></div></div>${filter}</header>
+      ? `<header class="gallery-heading library-intro"><div class="library-title"><h1></h1><a></a>${aiButton("results")}</div><div class="library-query">${search}<div class="library-search-suggestions"></div></div>${filter}</header>
       <div class="library-browse-tools" id="library-browse-tools"><p class="compare-description">${t("并排试用不同作品，比较细节与交互。", "Try components side by side and compare their interactions.")}</p><div class="gallery-toolbar">${galleryChoices()}</div>
       <div class="gallery-topline">${platformChoices()}</div></div>`
-      : `<header class="gallery-heading"><h1>${t("界面设计", "Interface design")}</h1><p>${t("按平台浏览单页界面和多屏流程。", "Browse individual screens and complete flows by platform.")}</p></header>
+      : `<header class="gallery-heading"><h1>${t("界面设计", "Interface design")}</h1><p>${t("按平台浏览单页界面和多屏流程。", "Browse individual screens and complete flows by platform.")}</p>${aiButton("results")}</header>
       <div class="gallery-topline">${platformChoices()}<div class="gallery-search-tools">${search}${filter}</div></div>
       <div class="gallery-toolbar">${galleryChoices()}</div>`}`;
     return `<form id="filters" class="market-filters${contentOnly ? " content-only-filters" : ""}" data-expanded="${expanded}">${appState.route.view === "favorites" ? `<input type="hidden" name="domain" value="${savedDomain()}">` : ""}

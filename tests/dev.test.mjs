@@ -30,7 +30,7 @@ async function freePort() {
 async function fixture() {
   const target = await mkdtemp(path.join(tmpdir(), "atlas-dev-test-"));
   for (const entry of await readdir(root, { withFileTypes: true })) {
-    if (entry.isFile() && /\.(?:html|js|json|css|svg)$/.test(entry.name))
+    if (entry.isFile() && (entry.name === "DESIGN.md" || /\.(?:html|js|json|css|svg)$/.test(entry.name)))
       await cp(path.join(root, entry.name), path.join(target, entry.name));
   }
   for (const dir of [
@@ -209,6 +209,8 @@ test(
       const sourcePage = await browser.newPage();
       const guide = await sourcePage.request.get(base + "llms.txt");
       assert.match(await guide.text(), /ai\/catalog\.json/);
+      await sourcePage.goto(base + "ai/collection.html?ids=magicui-border-beam,galaxy-sky-switch");
+      await expect(sourcePage.locator("article")).toHaveCount(2);
       const notes = await sourcePage.request.get(base + "ai/components/magicui-border-beam.md");
       assert.match(await notes.text(), /code\/resources\/component-magicui-border-beam.json/);
       await sourcePage.goto(

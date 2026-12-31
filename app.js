@@ -561,6 +561,29 @@ document.addEventListener("click", async (e) => {
   if (handleNavigationClick(e)) return;
   const b = e.target.closest("button");
   if (!b) return;
+  if (b.dataset.ai) {
+    listInput.flush();
+    try {
+      const { shareAI } = await import("./atlas/share-ai.js");
+      if (!b.isConnected) return;
+      const [type, id] = (b.dataset.item || "").split(":");
+      const current = id ? findResource(id, type) : appState.selected;
+      const filters = maybe("#filters");
+      if (filters && appState.route.params.get("q")?.trim())
+        await loadDescriptions();
+      const domain = appState.route.params.get("domain");
+      shareAI({
+        appState, t, trigger: b, copy, download, current,
+        results: filters && domain !== "tool" && domain !== "guidance"
+          ? filtered() : [],
+        prompt: current && current === appState.selected
+          ? promptText(await loadResourceDetails(current)) : "",
+      });
+    } catch {
+      notify(t("分享内容读取失败，请重试。", "Sharing failed. Try again."));
+    }
+    return;
+  }
   if (b.matches(".appearance-trigger")) return cycleAppearance();
   if (b.hasAttribute("data-component-pick")) {
     listInput.flush();

@@ -1,3 +1,4 @@
+import { shortKey } from "../atlas/ai-selection.js";
 import { reusePrompt, tasks } from "../atlas/reuse-prompts.js";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -32,7 +33,9 @@ Check the task, existing stack, tokens, device and licensing constraints. Compar
 
 ## 文件 / Files
 
-Resolve paths relative to the document URL. For code JSON read entryFiles, files, instructions and dependencies. Check actual imports before installing anything. Each resource has a separate ZIP.
+相对路径以当前文件为准。机器目录中的 demoStack 对应演示，stack 对应可用技术。standalone 是 ZIP 与源码清单内的文件名，sources 指向可直接读取的精简源码。用技术栈筛选后，按交互行为和许可做最终选择。
+
+Resolve paths relative to the document URL. In catalog.json, demoStack identifies the demo and stack lists available technologies. Use sources for raw standalone code and standalone for paths in the manifest or ZIP. For code JSON read entryFiles, files, instructions and dependencies. Check actual imports before installing anything. Each resource has a separate ZIP.
 `;
 
 export function describeResource(r, manifest) {
@@ -40,6 +43,7 @@ export function describeResource(r, manifest) {
   const slug = r.type + "-" + r.id;
   return {
     id: r.id,
+    shortKey: shortKey(r.id),
     type: r.type,
     name: r.name,
     kind: designScope(r) || componentKind(r),
@@ -48,7 +52,15 @@ export function describeResource(r, manifest) {
       ? Object.keys(manifest.variants.entries)
       : r.technologyIds,
     demoStack: r.technologyIds,
-    ...(manifest.variants && { standalone: manifest.variants.entries }),
+    ...(manifest.variants && {
+      standalone: manifest.variants.entries,
+      sources: Object.fromEntries(
+        Object.entries(manifest.variants.entries).map(([key, file]) => [
+          key,
+          "source/" + r.id + "/" + path.basename(file) + ".txt",
+        ]),
+      ),
+    }),
     platforms: resourcePlatforms(r),
     libraries: r.libraryIds,
     license: source.license,
@@ -103,11 +115,9 @@ export function resourceNotes(r, row, manifest) {
               technologies[key] +
               " · " +
               file +
-              "](../source/" +
-              r.id +
-              "/" +
-              path.basename(file) +
-              ".txt)",
+              "](../" +
+              row.sources[key] +
+              ")",
           ),
           ...Object.values(manifest.variants.help),
           "React + TypeScript (automatic JSX runtime), Vue 3 SFC, or HTML. No extra runtime dependencies. Keep the embedded MIT notices.",
@@ -146,26 +156,78 @@ export async function createAICatalog(out) {
   await mkdir(path.join(dir, "components"), { recursive: true });
   const write = (file, data) => writeFile(path.join(dir, file), data);
   const rows = [];
+  const contexts = { "zh-CN": {}, en: {} };
   return {
     async add(r, manifest) {
       if (!isListed(r)) return;
       const row = describeResource(r, manifest);
       rows.push(row);
+      for (const [locale, entries] of Object.entries(contexts)) {
+        entries[r.id] = [
+          [
+            row.author,
+            row.license,
+            row.stack.map((k) => technologies[k]).join(" / "),
+            row.experimental && "Experimental",
+          ]
+            .filter(Boolean)
+            .join(" · "),
+          resourceSource(r).notice?.[locale],
+          row.source,
+          r.useCases?.[locale],
+          r.description[locale],
+          manifest.variants?.help[locale],
+          r.prompt[locale],
+          r.stylePrompt[locale],
+        ]
+          .filter(Boolean)
+          .join("\n\n");
+      }
       if (row.standalone) {
-        const folder = "source/" + r.id;
-        await mkdir(path.join(dir, folder), { recursive: true });
-        for (const file of Object.values(row.standalone))
-          await write(
-            folder + "/" + path.basename(file) + ".txt",
-            manifest.files[file],
-          );
+        await mkdir(path.join(dir, "source", r.id), { recursive: true });
+        for (const [key, file] of Object.entries(row.standalone))
+          await write(row.sources[key], manifest.files[file]);
       }
       await write(row.notes, resourceNotes(r, row, manifest));
     },
     async finish() {
+      if (new Set(rows.map((row) => row.shortKey)).size !== rows.length)
+        throw Error("Ambiguous AI collection key");
+      for (const [locale, entries] of Object.entries(contexts))
+        await write("context-" + locale + ".json", JSON.stringify(entries));
       const index = [
         "[选型指南 / Selection guide](selection.md) · [JSON](catalog.json)",
+        "[图鉴规范 / Atlas design](DESIGN.md) · [主题变量 / Design tokens](design-tokens.json)",
       ];
+      const variants = rows.filter((row) => row.sources);
+      if (variants.length) {
+        const title =
+          "多版本源码 / React TSX · Vue 3 · HTML (" + variants.length + ")";
+        index.push("- [" + title + "](standalone.md)");
+        const links = variants.map((row) => {
+          const files = Object.entries(row.sources).map(
+            ([key, url]) => "[" + technologies[key] + "](" + url + ")",
+          );
+          return (
+            "- [" +
+            row.name["zh-CN"] +
+            " / " +
+            row.name.en +
+            "](" +
+            row.notes +
+            ") · " +
+            files.join(" · ") +
+            " · " +
+            row.author +
+            " · " +
+            row.license
+          );
+        });
+        await write(
+          "standalone.md",
+          "# " + title + "\n\n" + links.join("\n") + "\n",
+        );
+      }
       for (const [kind, names] of Object.entries({
         ...componentKinds,
         page: ["页面", "Pages"],

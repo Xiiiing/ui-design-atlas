@@ -201,15 +201,33 @@
   display: none;
 }
 
+.component-trial-tools {
+  container-type: inline-size;
+}
 .component-trial-actions {
   display: grid;
-  grid-template-columns: repeat(5, minmax(max-content, 1fr));
+  grid-template-columns: repeat(5, 1fr) minmax(max-content, 1fr);
   padding: 4px;
   gap: 2px;
   margin-top: 6px;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 14px;
+}
+/* Keep six 44px targets on a 320px phone, including a scrollbar.
+   The narrowest cards beside the desktop index use two rows. */
+@container (max-width: 300px) {
+  .component-trial-actions {
+    margin-inline: -6px;
+    padding-inline: 2px;
+    gap: 0;
+  }
+}
+@container (max-width: 264px) {
+  .component-trial-actions {
+    grid-template-columns: repeat(3, 1fr);
+    margin-inline: 0;
+  }
 }
 .component-trial-actions :is(button, a) {
   position: static;
@@ -395,3 +413,49 @@
 [data-poster="dawnui-glass-metrics"] .component-cover { background: #fafafa; }
 [data-poster="dawnui-acrylic-orbit"] .component-cover { background: #0b0b0d; }
 [data-poster^="galaxy-"] .component-cover img { object-fit: cover; }
+.ai-trigger {
+  min-height: 40px;
+  color: var(--atlas-blue);
+  border-color: transparent;
+  background: var(--atlas-tint);
+}
+.library-title .ai-trigger {
+  font-size: 13px;
+  padding-inline: 10px;
+}
+@media (max-width: 520px) {
+  .experience-actions [data-copy-resource-prompt] span {
+    display: none;
+  }
+  .library-title .ai-trigger {
+    min-height: 44px;
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+}
+.browse-intro:has(> .ai-trigger) {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.gallery-heading:has(> .ai-trigger) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+}
+.gallery-heading > .ai-trigger {
+  grid-row: 1;
+  grid-column: 2;
+}
+.gallery-heading:has(> .ai-trigger) > p {
+  grid-column: 1 / -1;
+}
+@media (max-width: 520px) {
+  .browse-intro > .ai-trigger, .gallery-heading > .ai-trigger {
+    flex: none;
+    font-size: 12px;
+    padding-inline: 8px;
+    min-height: 44px;
+  }
+}

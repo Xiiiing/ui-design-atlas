@@ -4,6 +4,8 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { resources, listedResources } from "../../catalog.js";
+import { resolveSelection, selectionLink } from "../../atlas/ai-selection.js";
+import { designTokens, exportDesign } from "../../scripts/design-export.mjs";
 import { createAICatalog } from "../../scripts/ai-catalog.mjs";
 
 test("AI documents use published IDs, relative links and the selected entry points", async (t) => {
@@ -12,6 +14,7 @@ test("AI documents use published IDs, relative links and the selected entry poin
   const ai = await createAICatalog(out);
   for (const r of resources) await ai.add(r, { entryFiles: ["example.tsx"] });
   await ai.finish();
+  await exportDesign(process.cwd(), out);
   const read = (file) => readFile(path.join(out, file), "utf8");
   const index = await read("llms.txt");
   for (const [, file] of index.matchAll(/\]\((ai\/[^)]+)\)/g))
@@ -40,4 +43,52 @@ test("AI documents use published IDs, relative links and the selected entry poin
     await read("ai/components/dawnui-shred-to-delete.md"),
     /Noncommercial/,
   );
+});
+
+test("Selection URLs identify only public resources and survive catalog reordering", () => {
+  for (const resources of [listedResources.slice(0, 3), listedResources]) {
+    const link = new URL(
+      selectionLink(
+        "https://example.test/subpath/#favorites?q=private",
+        resources.map((r) => r.id),
+        "en",
+      ),
+    );
+    assert.equal(link.pathname, "/subpath/ai/collection.html");
+    assert.ok(link.href.length < 2048);
+    assert.ok(!link.href.includes("private"));
+    assert.deepEqual(
+      resolveSelection(link.searchParams, listedResources.toReversed()),
+      resources,
+    );
+  }
+  for (const query of [
+    "keys=bad",
+    "keys=1234&ids=antd-table",
+    "ids=__proto__,../abc",
+    "ids=",
+  ])
+    assert.deepEqual(
+      resolveSelection(new URLSearchParams(query), listedResources),
+      [],
+    );
+  assert.deepEqual(
+    resolveSelection(
+      new URLSearchParams("ids=unknown,antd-table,antd-table"),
+      listedResources,
+    ).map((r) => r.id),
+    ["antd-table"],
+  );
+});
+
+test("Exported Atlas tokens keep theme overrides, shared values and Chinese typography", async () => {
+  const tokens = designTokens(await readFile("shell/theme.css", "utf8"));
+  assert.notEqual(tokens.light["--canvas"], tokens.dark["--canvas"]);
+  assert.notEqual(tokens.light["--atlas-blue"], tokens.dark["--atlas-blue"]);
+  assert.equal(
+    tokens.light["--control-radius"],
+    tokens.dark["--control-radius"],
+  );
+  assert.equal(tokens["zh-CN"]["--display-weight"], "650");
+  assert.throws(() => designTokens(":root{}"), /Incomplete/);
 });

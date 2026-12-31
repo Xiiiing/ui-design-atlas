@@ -225,7 +225,9 @@ try {
               }
               const content = await readDelivery(relative);
               res.writeHead(200, {
-                "Content-Type": relative.endsWith(".zip")
+                "Content-Type": relative === "ai/collection.html" ? "text/html; charset=utf-8"
+                  : relative === "ai/theme.css" ? "text/css; charset=utf-8"
+                  : relative.endsWith(".zip")
                   ? "application/zip"
                   : relative.endsWith(".json")
                     ? "application/json"

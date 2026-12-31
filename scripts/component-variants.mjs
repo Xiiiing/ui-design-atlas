@@ -208,6 +208,16 @@ export function addVariants(resource, manifest) {
           ? slide()
           : null;
   if (!variant) return;
+  if (item) {
+    // Identify both original files while retaining the HTML preview as default.
+    const jsx = manifest.entryFiles[0].replace(
+      /index\.html$/,
+      "LoadingIndicator.jsx",
+    );
+    if (!manifest.files[jsx])
+      throw Error("Missing original JSX for " + resource.id);
+    manifest.entryFiles = [...new Set([...manifest.entryFiles, jsx])];
+  }
   const source = resourceSource(resource);
   const license =
     manifest.files[source.licenseFile.replace("./examples/ui-market/", "")];
