@@ -3,45 +3,66 @@ import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { collectionResources } from "../catalog.js";
 
-const examples = collectionResources("react-glass");
+const groups = [
+  ["react-glass", 12, "React 玻璃控件"],
+  ["ios-interactions", 18, "iOS 交互"],
+];
 const controls = ["onlymoein", "liquent", "bitoflab"];
 const demo = (slug) =>
   "examples/ui-market/index.html?embed=1&lang=en&item=react-glass-" + slug;
 
-test("The glass collection opens all 12 mobile trials and preserves the separate SwiftUI collection", async ({
-  page,
-}) => {
-  expect(examples).toHaveLength(12);
-  expect(collectionResources("ios27")).toHaveLength(8);
-  await page.setViewportSize({ width: 320, height: 720 });
-  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
-  await page.goto("#library?lang=zh-CN&collection=react-glass&theme=dark");
-  await expect(page.locator(".component-row")).toHaveCount(12);
-  for (const { id } of examples) {
-    const card = page.locator('[data-poster="' + id + '"]');
-    await card.locator(".component-row").press("Enter");
-    await expect(card.locator(".component-trial-stage")).toHaveAttribute(
-      "data-state",
-      "ready",
-    );
-    const stage = card.frameLocator("iframe").locator(".rg-stage");
-    await expect(stage).toHaveAttribute("data-theme", "dark");
-    const overflow = await stage.evaluate((node) => {
-      const rect = node.getBoundingClientRect();
-      return Math.max(
-        -rect.left,
-        -rect.top,
-        rect.bottom - innerHeight,
-        rect.right - innerWidth,
+for (const [collection, count, query] of groups) {
+  test(
+    collection +
+      " opens every mobile trial and preserves the separate SwiftUI collection",
+    async ({ page }) => {
+      const examples = collectionResources(collection);
+      expect(examples).toHaveLength(count);
+      expect(collectionResources("ios27")).toHaveLength(8);
+      const showAll = async () => {
+        if (count > 12) {
+          const more = page.locator("[data-more]");
+          await expect(more).toContainText(`(${count - 12})`);
+          await more.click();
+        }
+        await expect(page.locator(".component-row")).toHaveCount(count);
+        for (const { id } of examples) {
+          await expect(page.locator('[data-poster="' + id + '"]')).toHaveCount(1);
+        }
+      };
+      await page.setViewportSize({ width: 320, height: 720 });
+      await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+      await page.goto(
+        "#library?lang=zh-CN&collection=" + collection + "&theme=dark",
       );
-    });
-    expect(overflow, id).toBeLessThanOrEqual(1);
-    await card.locator("[data-try-close]").click();
-  }
-  await page.goto("#library?lang=en");
-  await page.locator("#filters [name=q]").fill("React 玻璃控件");
-  await expect(page.locator(".component-row")).toHaveCount(12);
-});
+      await showAll();
+      for (const { id } of examples) {
+        const card = page.locator('[data-poster="' + id + '"]');
+        await card.locator(".component-row").press("Enter");
+        await expect(card.locator(".component-trial-stage")).toHaveAttribute(
+          "data-state",
+          "ready",
+        );
+        const stage = card.frameLocator("iframe").locator(".rg-stage");
+        await expect(stage).toHaveAttribute("data-theme", "dark");
+        const overflow = await stage.evaluate((node) => {
+          const rect = node.getBoundingClientRect();
+          return Math.max(
+            -rect.left,
+            -rect.top,
+            rect.bottom - innerHeight,
+            rect.right - innerWidth,
+          );
+        });
+        expect(overflow, id).toBeLessThanOrEqual(1);
+        await card.locator("[data-try-close]").click();
+      }
+      await page.goto("#library?lang=en");
+      await page.locator("#filters [name=q]").fill(query);
+      await showAll();
+    },
+  );
+}
 
 test("Each upstream segmented control lifts, follows the pointer, snaps and responds to arrows", async ({
   page,
@@ -189,7 +210,9 @@ test("Glass ZIP entries and licenses match the source panel and installed versio
   const pkg = JSON.parse(
     await readFile("examples/ui-market/package.json", "utf8"),
   );
-  for (const { id, files, supportFiles, sourceId } of examples) {
+  for (const { id, files, supportFiles, sourceId } of groups.flatMap(([id]) =>
+    collectionResources(id),
+  )) {
     const slug = "component-" + id;
     const manifest = JSON.parse(
       await readFile("dist/code/resources/" + slug + ".json", "utf8"),

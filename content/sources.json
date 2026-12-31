@@ -573,8 +573,22 @@
     "license": "MIT",
     "licenseFile": "./examples/ui-market/licenses/freedesignmd-LICENSE",
     "notice": {
-      "zh-CN": "上游 React 控件及玻璃渲染代码按原样收录。图鉴提供中文与英文的交互场景。",
-      "en": "Original React controls and glass utilities are included verbatim. Atlas supplies the bilingual examples."
+      "zh-CN": "收录 FreeDesignMD 的 React 控件和玻璃渲染工具。图鉴提供双语场景，补充菜单按钮名称和媒体控件的中文辅助标签。",
+      "en": "Atlas uses the original FreeDesignMD React controls and glass utilities, with bilingual scenes, a named menu trigger and localized accessible media labels."
+    }
+  },
+  "glasscn": {
+    "id": "glasscn",
+    "name": "glasscn",
+    "author": "Tim Mikeladze",
+    "repo": "https://github.com/TimMikeladze/glasscn",
+    "docs": "https://glasscn.app/docs/activity-rings",
+    "commit": "1e9fd4320a944e75819dbf2b6837f667affb6353",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/glasscn-LICENSE",
+    "notice": {
+      "zh-CN": "活动圆环和仪表盘采用 glasscn 的 SVG 图表，适配图鉴的样式工具和相对导入，保留上游绘图函数。",
+      "en": "The rings and gauge use glasscn SVG components with local imports and the Atlas class helper. The original chart utilities are unchanged."
     }
   }
 }

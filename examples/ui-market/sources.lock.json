@@ -1343,6 +1343,48 @@
           "upstream": "library/liquid-glass/liquid-glass.tsx",
           "original": "src/vendor/freedesignmd/liquid-glass.tsx",
           "sha256": "1a79a65621602190ad44d1093b90e5eab768da2a3407bbb9b009ae15ee8a0045"
+        },
+        {
+          "upstream": "library/liquid-glass/glass-media-controls.tsx",
+          "original": "upstream/freedesignmd/glass-media-controls.tsx",
+          "sha256": "5725fc1c1c5052e8b33f68ae373c6eb04627d68803e85426bb8d2e69823d295b"
+        },
+        {
+          "upstream": "library/liquid-glass/glass-toolbar.tsx",
+          "original": "src/vendor/freedesignmd/glass-toolbar.tsx",
+          "sha256": "865c8759671d665a9346175004364d15b484edd3a6a1125ace421be7b4423cc1"
+        },
+        {
+          "upstream": "library/liquid-glass/glass-menu.tsx",
+          "original": "upstream/freedesignmd/glass-menu.tsx",
+          "sha256": "50a14887f9bfb4c15b5e28ca17738484c0e859d53d2f5744493526f8642147d3"
+        }
+      ]
+    },
+    "glasscn": {
+      "repo": "https://github.com/TimMikeladze/glasscn",
+      "commit": "1e9fd4320a944e75819dbf2b6837f667affb6353",
+      "license": "MIT",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/glasscn-LICENSE",
+          "sha256": "cf3a514657e03c2c0470ca071e4c1ab311630ac5cfc9d7e82453ebb47412d3e8"
+        },
+        {
+          "upstream": "src/lib/glass-charts.ts",
+          "original": "src/vendor/glasscn/glass-charts.ts",
+          "sha256": "766e10549f68372ca64000d213eb8df124f677bc088626e63d1b42ececa638a4"
+        },
+        {
+          "upstream": "src/components/glass/activity-rings.tsx",
+          "original": "upstream/glasscn/activity-rings.tsx",
+          "sha256": "1518ba510a1600e87921135c1a164e1d71315089df420ba386fdf34da8c39641"
+        },
+        {
+          "upstream": "src/components/glass/gauge.tsx",
+          "original": "upstream/glasscn/gauge.tsx",
+          "sha256": "20c034a4e40faafa11d1f285bb3f7811b55d6beac26fa082d49624bca74ebde9"
         }
       ]
     }

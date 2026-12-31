@@ -514,5 +514,15 @@
     "aliases": [
       "tammo1007/freedesignmd-library"
     ]
+  },
+  "glasscn": {
+    "id": "glasscn",
+    "name": "glasscn",
+    "version": "1e9fd43",
+    "docs": "https://glasscn.app/docs/activity-rings",
+    "aliases": [
+      "glasscn",
+      "Tim Mikeladze"
+    ]
   }
 }

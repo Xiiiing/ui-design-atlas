@@ -24,6 +24,15 @@ const referenceDemo = (r) =>
 // Use the live control's own open state and a viewport suited to the example.
 // The viewer and its authored viewport stay unchanged.
 const galleryCovers = {
+  "react-glass-ios-rings": { width: 400, height: 300, settle: 2200 },
+  "react-glass-ios-context": { width: 400, height: 300, button: "旅行清单" },
+  "react-glass-ios-menu": { width: 400, height: 300, button: "排序" },
+  "react-glass-ios-download": { width: 400, height: 300, button: "获取", settle: 1750 },
+  "react-glass-ios-swipe": { width: 400, height: 300, gesture: ".lg-listrow", path: [[.8, .5], [.54, .5]] },
+  "react-glass-ios-ink": {
+    width: 400, height: 300, gesture: ".lg-signature__canvas",
+    path: [[.18, .61], [.35, .29], [.55, .6], [.48, .49], [.63, .24], [.83, .61], [.18, .61]],
+  },
   "react-glass-onlymoein": { width: 400, height: 300, pressedRadio: "周", settle: 500 },
   "react-glass-liquent": { width: 400, height: 300, pressedRadio: "周", settle: 500 },
   "react-glass-bitoflab": { width: 400, height: 300, pressedRadio: "周", settle: 500 },
@@ -172,7 +181,18 @@ try {
               await page.addStyleTag({
                 content: "#root > footer:has(#pause) { display: none; }",
               });
-            if (pressed) {
+            if (cover?.gesture) {
+              const box = await page.locator(cover.gesture).boundingBox();
+              if (!box) throw Error(`No gesture target for ${r.id}`);
+              try {
+                for (const [index, [x, y]] of cover.path.entries()) {
+                  await page.mouse.move(box.x + x * box.width, box.y + y * box.height, { steps: 8 });
+                  if (index === 0) await page.mouse.down();
+                }
+              } finally {
+                await page.mouse.up();
+              }
+            } else if (pressed) {
               await page.getByRole(cover.pressedRadio ? "radio" : "tab", { name: pressed, exact: true }).hover();
               await page.mouse.down();
             } else if (action || cover?.selector) {

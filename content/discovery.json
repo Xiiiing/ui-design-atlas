@@ -680,6 +680,37 @@
         "react-glass-pages",
         "react-glass-stepper"
       ]
+    },
+    {
+      "id": "ios-interactions",
+      "name": {
+        "zh-CN": "iOS 风格 · 常用交互",
+        "en": "iOS-style interactions"
+      },
+      "description": {
+        "zh-CN": "从活动记录、侧滑邮件到媒体播放，试用五个开源项目的十八个交互示例。",
+        "en": "Explore eighteen interactive examples from five projects, from activity rings to swiping and playback."
+      },
+      "resources": [
+        "react-glass-ios-rings",
+        "react-glass-ios-gauge",
+        "react-glass-ios-activity",
+        "react-glass-ios-quick",
+        "react-glass-ios-swipe",
+        "react-glass-ios-confirm",
+        "react-glass-ios-dock",
+        "react-glass-ios-context",
+        "react-glass-ios-menu",
+        "react-glass-ios-toolbar",
+        "react-glass-ios-media",
+        "react-glass-ios-settings",
+        "react-glass-ios-disclosure",
+        "react-glass-ios-download",
+        "react-glass-ios-rating",
+        "react-glass-ios-ink",
+        "react-glass-ios-stopwatch",
+        "react-glass-ios-countdown"
+      ]
     }
   ],
   "cases": [
