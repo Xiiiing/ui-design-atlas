@@ -207,6 +207,10 @@ test(
         original,
       );
       const sourcePage = await browser.newPage();
+      const guide = await sourcePage.request.get(base + "llms.txt");
+      assert.match(await guide.text(), /ai\/catalog\.json/);
+      const notes = await sourcePage.request.get(base + "ai/components/magicui-border-beam.md");
+      assert.match(await notes.text(), /code\/resources\/component-magicui-border-beam.json/);
       await sourcePage.goto(
         base + "#component/magicui-border-beam?lang=en&tab=code",
       );

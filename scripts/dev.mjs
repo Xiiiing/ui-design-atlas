@@ -214,7 +214,7 @@ try {
                   res,
                 );
               const isDelivery =
-                /^(?:code\/|downloads\/|details\/|guidance\/)/.test(relative) ||
+                /^(?:ai\/|llms\.txt$|code\/|downloads\/|details\/|guidance\/)/.test(relative) ||
                 /^examples\/(?:ui-market|shadcn-admin)\/THIRD_PARTY_NOTICES\.md$/.test(
                   relative,
                 );

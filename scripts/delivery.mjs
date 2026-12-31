@@ -1,3 +1,4 @@
+import { createAICatalog } from "./ai-catalog.mjs";
 import { fileURLToPath } from "node:url";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { createWriteStream } from "node:fs";
@@ -236,6 +237,7 @@ export async function generateDelivery(
     createZip,
   );
   const marketNotice = marketNotices.join("");
+  const ai = await createAICatalog(out);
   for (const resource of resources) {
     const admin = resource.sourceId === "shadcn-admin";
     const { manifest, notice } =
@@ -255,6 +257,7 @@ export async function generateDelivery(
             notice: admin ? noticeText : marketNotice,
           };
     const slug = `${resource.type}-${resource.id}`;
+    await ai.add(resource, manifest);
     await writeFile(
       path.join(out, `code/resources/${slug}.json`),
       JSON.stringify(manifest),
@@ -264,6 +267,7 @@ export async function generateDelivery(
       deferred.get(notice).push(slug);
     } else await createZip("resources/" + slug, manifest, notice);
   }
+  await ai.finish();
   if (deferResources)
     await writeFile(
       path.join(out, ".resource-notices.json"),
