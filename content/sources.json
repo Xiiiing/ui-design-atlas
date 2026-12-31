@@ -520,5 +520,61 @@
       "zh-CN": "网页分段控件来自 thirtynine 的 glassy-liquid（MIT），参考 iOS 26。图鉴适配快速滑动、取消、焦点与减少动态效果，另附 iOS 27 SwiftUI 示例。",
       "en": "The web selector uses thirtynine’s MIT-licensed glassy-liquid, inspired by iOS 26. Atlas adapted quick swipes, cancellation, focus and reduced motion and added an iOS 27 SwiftUI example."
     }
+  },
+  "onlymoein": {
+    "id": "onlymoein",
+    "name": "@onlymoein/liquidglass",
+    "author": "Moein Saharkhiz, Kelvin Zhang",
+    "repo": "https://github.com/onlymoein/liquidglass",
+    "docs": "https://onlymoein.github.io/liquidglass/",
+    "commit": "c1c46ba0e4e0995100f9bbdf855277158ba992a6",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/onlymoein-LICENSE",
+    "notice": {
+      "zh-CN": "示例直接使用 @onlymoein/liquidglass 0.18.2，图鉴提供本地数据及双语场景。",
+      "en": "These demos import @onlymoein/liquidglass 0.18.2 with local data and bilingual scenes from Atlas."
+    }
+  },
+  "liquent": {
+    "id": "liquent",
+    "name": "Liquent",
+    "author": "sshayanz, Kelvin Zhang (Glisse)",
+    "repo": "https://github.com/sshayanz/liquent",
+    "docs": "https://www.npmjs.com/package/liquent",
+    "commit": "8c5cb39d69db033fdb4ce10beea6fb865295abea",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/liquent-LICENSE",
+    "notice": {
+      "zh-CN": "示例直接使用 Liquent 0.5.6，图鉴提供本地数据及双语场景。保留 Glisse 的 MIT 声明。",
+      "en": "These demos import Liquent 0.5.6 with local data and bilingual scenes from Atlas. The Glisse MIT notice is included."
+    }
+  },
+  "bitoflab": {
+    "id": "bitoflab",
+    "name": "@bitoflab/liquid-glass-react",
+    "author": "bitoflab",
+    "repo": "https://github.com/bitoflab/liquid-glass",
+    "docs": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "commit": "882b2e861d129edddc7ff10aeac7ceb608b4f82a",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/bitoflab-LICENSE",
+    "notice": {
+      "zh-CN": "示例直接使用 @bitoflab/liquid-glass-react 0.5.0，图鉴提供本地数据及双语场景。",
+      "en": "These demos import @bitoflab/liquid-glass-react 0.5.0 with local data and bilingual scenes from Atlas."
+    }
+  },
+  "freedesignmd": {
+    "id": "freedesignmd",
+    "name": "FreeDesignMD",
+    "author": "Tammo Elsner",
+    "repo": "https://github.com/tammo1007/freedesignmd-library",
+    "docs": "https://freedesignmd.com/components/glass-tab-bar",
+    "commit": "ac4258d5449a3c280aed4b1ac737684ce7646ede",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/freedesignmd-LICENSE",
+    "notice": {
+      "zh-CN": "上游 React 控件及玻璃渲染代码按原样收录。图鉴提供中文与英文的交互场景。",
+      "en": "Original React controls and glass utilities are included verbatim. Atlas supplies the bilingual examples."
+    }
   }
 }

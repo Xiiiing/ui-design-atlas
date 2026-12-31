@@ -655,6 +655,31 @@
         "ios27-sheet",
         "ios27-alert"
       ]
+    },
+    {
+      "id": "react-glass",
+      "name": {
+        "zh-CN": "React · 玻璃控件",
+        "en": "React · Glass controls"
+      },
+      "description": {
+        "zh-CN": "对比三款滑动分段控件，试用四个开源项目的十二个示例。",
+        "en": "Compare three draggable selectors and explore twelve examples from four open-source projects."
+      },
+      "resources": [
+        "react-glass-onlymoein",
+        "react-glass-liquent",
+        "react-glass-bitoflab",
+        "react-glass-tabs",
+        "react-glass-switch",
+        "react-glass-slider",
+        "react-glass-range",
+        "react-glass-controls",
+        "react-glass-dial",
+        "react-glass-timer",
+        "react-glass-pages",
+        "react-glass-stepper"
+      ]
     }
   ],
   "cases": [

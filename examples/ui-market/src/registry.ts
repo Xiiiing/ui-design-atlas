@@ -1,5 +1,17 @@
 import { lazy } from "react";
 export const demos = {
+  "react-glass-onlymoein": lazy(() => import("./demos/react-glass/onlymoein")),
+  "react-glass-liquent": lazy(() => import("./demos/react-glass/liquent")),
+  "react-glass-bitoflab": lazy(() => import("./demos/react-glass/bitoflab")),
+  "react-glass-tabs": lazy(() => import("./demos/react-glass/tabs")),
+  "react-glass-switch": lazy(() => import("./demos/react-glass/switch")),
+  "react-glass-slider": lazy(() => import("./demos/react-glass/slider")),
+  "react-glass-range": lazy(() => import("./demos/react-glass/range")),
+  "react-glass-controls": lazy(() => import("./demos/react-glass/controls")),
+  "react-glass-dial": lazy(() => import("./demos/react-glass/dial")),
+  "react-glass-timer": lazy(() => import("./demos/react-glass/timer")),
+  "react-glass-pages": lazy(() => import("./demos/react-glass/pages")),
+  "react-glass-stepper": lazy(() => import("./demos/react-glass/stepper")),
   "ios27-tab-bar": lazy(() => import("./demos/ios27/tab-bar")),
   "ios27-switch": lazy(() => import("./demos/ios27/switch")),
   "ios27-slider": lazy(() => import("./demos/ios27/slider")),

@@ -41726,5 +41726,1282 @@
       "web",
       "mobile"
     ]
+  },
+  {
+    "id": "react-glass-onlymoein",
+    "key": "react-glass-onlymoein",
+    "type": "component",
+    "sourceId": "onlymoein",
+    "libraryIds": [
+      "onlymoein"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "分段选择 · OnlyMoein",
+      "en": "Segmented control · OnlyMoein"
+    },
+    "description": {
+      "zh-CN": "按住「周」，让选中块浮起，拖过文字再松手。",
+      "en": "Hold Week to lift the lens, slide it over the labels and release."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "SegmentedControl",
+        "@onlymoein/liquidglass"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "SegmentedControl",
+        "@onlymoein/liquidglass"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "在健康摘要里切换日、周和年。",
+      "en": "Compare activity summaries by day, week and year."
+    },
+    "principle": {
+      "zh-CN": "用橙色柱图显示步数。让小号胶囊居中落在当前项上，按压时留出透镜超出轨道的空间。",
+      "en": "Place the compact selector above orange activity bars. Leave room for the lifted lens to extend beyond the track."
+    },
+    "rules": {
+      "zh-CN": [
+        "按住「周」，让选中块浮起，拖过文字再松手。",
+        "用橙色柱图显示步数。让小号胶囊居中落在当前项上，按压时留出透镜超出轨道的空间。"
+      ],
+      "en": [
+        "Hold Week to lift the lens, slide it over the labels and release.",
+        "Place the compact selector above orange activity bars. Leave room for the lifted lens to extend beyond the track."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/onlymoein.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/demos/react-glass/periods.tsx"
+    ],
+    "originalUrl": "https://onlymoein.github.io/liquidglass/",
+    "sourceUrl": "https://github.com/onlymoein/liquidglass/blob/c1c46ba0e4e0995100f9bbdf855277158ba992a6/src/segmented-control.tsx",
+    "cover": "./assets/previews/component-react-glass-onlymoein.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-onlymoein",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @onlymoein/liquidglass 的 SegmentedControl 实现「分段选择 · OnlyMoein」。按住「周」，让选中块浮起，拖过文字再松手。\n\n用橙色柱图显示步数。让小号胶囊居中落在当前项上，按压时留出透镜超出轨道的空间。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use SegmentedControl from @onlymoein/liquidglass to build “Segmented control · OnlyMoein” in React. Hold Week to lift the lens, slide it over the labels and release.\n\nPlace the compact selector above orange activity bars. Leave room for the lifted lens to extend beyond the track. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "用橙色柱图显示步数。让小号胶囊居中落在当前项上，按压时留出透镜超出轨道的空间。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Place the compact selector above orange activity bars. Leave room for the lifted lens to extend beyond the track. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "SegmentedControl",
+      "分段控件",
+      "分段选择器",
+      "分组控件",
+      "滑动选择",
+      "玻璃气泡",
+      "Segmented Control",
+      "drag to select"
+    ]
+  },
+  {
+    "id": "react-glass-liquent",
+    "key": "react-glass-liquent",
+    "type": "component",
+    "sourceId": "liquent",
+    "libraryIds": [
+      "liquent"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "分段选择 · Liquent",
+      "en": "Segmented control · Liquent"
+    },
+    "description": {
+      "zh-CN": "拖动大号透镜选择周期，用左右键逐项切换。",
+      "en": "Drag the large lens to select a period or use the arrow keys."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "SegmentedControl",
+        "Liquent"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "SegmentedControl",
+        "Liquent"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "在健康摘要里切换日、周和年。",
+      "en": "Compare activity summaries by day, week and year."
+    },
+    "principle": {
+      "zh-CN": "选用 40 像素高的分段轨道。让透镜沿文字移动，用青绿色柱图和固定位置的数字反馈所选周期。",
+      "en": "Use the large 40px track and let its lens travel over the labels. Keep the total in place above teal bars."
+    },
+    "rules": {
+      "zh-CN": [
+        "拖动大号透镜选择周期，用左右键逐项切换。",
+        "选用 40 像素高的分段轨道。让透镜沿文字移动，用青绿色柱图和固定位置的数字反馈所选周期。"
+      ],
+      "en": [
+        "Drag the large lens to select a period or use the arrow keys.",
+        "Use the large 40px track and let its lens travel over the labels. Keep the total in place above teal bars."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/liquent.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/demos/react-glass/periods.tsx"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/liquent",
+    "sourceUrl": "https://github.com/sshayanz/liquent/blob/8c5cb39d69db033fdb4ce10beea6fb865295abea/src/segmented-control.tsx",
+    "cover": "./assets/previews/component-react-glass-liquent.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-liquent",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Liquent 的 SegmentedControl 实现「分段选择 · Liquent」。拖动大号透镜选择周期，用左右键逐项切换。\n\n选用 40 像素高的分段轨道。让透镜沿文字移动，用青绿色柱图和固定位置的数字反馈所选周期。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use SegmentedControl from Liquent to build “Segmented control · Liquent” in React. Drag the large lens to select a period or use the arrow keys.\n\nUse the large 40px track and let its lens travel over the labels. Keep the total in place above teal bars. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "选用 40 像素高的分段轨道。让透镜沿文字移动，用青绿色柱图和固定位置的数字反馈所选周期。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Use the large 40px track and let its lens travel over the labels. Keep the total in place above teal bars. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "SegmentedControl",
+      "分段控件",
+      "分段选择器",
+      "分组控件",
+      "滑动选择",
+      "玻璃气泡",
+      "Segmented Control",
+      "drag to select"
+    ]
+  },
+  {
+    "id": "react-glass-bitoflab",
+    "key": "react-glass-bitoflab",
+    "type": "component",
+    "sourceId": "bitoflab",
+    "libraryIds": [
+      "bitoflab"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "分段选择 · bitoflab",
+      "en": "Segmented control · bitoflab"
+    },
+    "description": {
+      "zh-CN": "按下其他分段可直接切换，拖动后松手吸附到最近一项。",
+      "en": "Press a segment directly, or drag the indicator and release to snap to the nearest option."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "GlassSegmented",
+        "@bitoflab/liquid-glass-react"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "GlassSegmented",
+        "@bitoflab/liquid-glass-react"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "在健康摘要里切换日、周和年。",
+      "en": "Compare activity summaries by day, week and year."
+    },
+    "principle": {
+      "zh-CN": "把等宽选项放在浅色或深色轨道上，选中项使用较粗的文字。下方靛蓝柱图保留相同刻度位置。",
+      "en": "Use equal segments and stronger type for the current period. Align the indigo bars to a fixed baseline."
+    },
+    "rules": {
+      "zh-CN": [
+        "按下其他分段可直接切换，拖动后松手吸附到最近一项。",
+        "把等宽选项放在浅色或深色轨道上，选中项使用较粗的文字。下方靛蓝柱图保留相同刻度位置。"
+      ],
+      "en": [
+        "Press a segment directly, or drag the indicator and release to snap to the nearest option.",
+        "Use equal segments and stronger type for the current period. Align the indigo bars to a fixed baseline."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/bitoflab.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/demos/react-glass/periods.tsx"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "sourceUrl": "https://github.com/bitoflab/liquid-glass/blob/882b2e861d129edddc7ff10aeac7ceb608b4f82a/packages/react/src/components/GlassSegmented.tsx",
+    "cover": "./assets/previews/component-react-glass-bitoflab.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-bitoflab",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @bitoflab/liquid-glass-react 的 GlassSegmented 实现「分段选择 · bitoflab」。按下其他分段可直接切换，拖动后松手吸附到最近一项。\n\n把等宽选项放在浅色或深色轨道上，选中项使用较粗的文字。下方靛蓝柱图保留相同刻度位置。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassSegmented from @bitoflab/liquid-glass-react to build “Segmented control · bitoflab” in React. Press a segment directly, or drag the indicator and release to snap to the nearest option.\n\nUse equal segments and stronger type for the current period. Align the indigo bars to a fixed baseline. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "把等宽选项放在浅色或深色轨道上，选中项使用较粗的文字。下方靛蓝柱图保留相同刻度位置。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Use equal segments and stronger type for the current period. Align the indigo bars to a fixed baseline. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "GlassSegmented",
+      "分段控件",
+      "分段选择器",
+      "分组控件",
+      "滑动选择",
+      "玻璃气泡",
+      "Segmented Control",
+      "drag to select"
+    ]
+  },
+  {
+    "id": "react-glass-tabs",
+    "key": "react-glass-tabs",
+    "type": "component",
+    "sourceId": "freedesignmd",
+    "libraryIds": [
+      "freedesignmd"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "浮动旅行标签栏",
+      "en": "Floating travel tabs"
+    },
+    "description": {
+      "zh-CN": "拖动标签栏切换视图，点独立放大镜筛选本地城市。",
+      "en": "Drag between views and use the separate search button to filter local cities."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "GlassTabBar",
+        "FreeDesignMD"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "GlassTabBar",
+        "FreeDesignMD"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "旅行探索与收藏导航。",
+      "en": "Explore a trip or revisit saved places."
+    },
+    "principle": {
+      "zh-CN": "将图标和短标签放进底部玻璃胶囊，搜索单独成圆。背景随选中视图变化，保留清晰的焦点轮廓。",
+      "en": "Pair icons with short labels inside a floating capsule. Keep search in its own circle and vary the sky by destination."
+    },
+    "rules": {
+      "zh-CN": [
+        "拖动标签栏切换视图，点独立放大镜筛选本地城市。",
+        "将图标和短标签放进底部玻璃胶囊，搜索单独成圆。背景随选中视图变化，保留清晰的焦点轮廓。"
+      ],
+      "en": [
+        "Drag between views and use the separate search button to filter local cities.",
+        "Pair icons with short labels inside a floating capsule. Keep search in its own circle and vary the sky by destination."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/tabs.tsx",
+      "src/vendor/freedesignmd/glass-tab-bar.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/vendor/freedesignmd/liquid-glass.tsx"
+    ],
+    "originalUrl": "https://freedesignmd.com/components/glass-tab-bar",
+    "sourceUrl": "https://github.com/tammo1007/freedesignmd-library/blob/ac4258d5449a3c280aed4b1ac737684ce7646ede/library/liquid-glass/glass-tab-bar.tsx",
+    "cover": "./assets/previews/component-react-glass-tabs.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-tabs",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 FreeDesignMD 的 GlassTabBar 实现「浮动旅行标签栏」。拖动标签栏切换视图，点独立放大镜筛选本地城市。\n\n将图标和短标签放进底部玻璃胶囊，搜索单独成圆。背景随选中视图变化，保留清晰的焦点轮廓。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassTabBar from FreeDesignMD to build “Floating travel tabs” in React. Drag between views and use the separate search button to filter local cities.\n\nPair icons with short labels inside a floating capsule. Keep search in its own circle and vary the sky by destination. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "将图标和短标签放进底部玻璃胶囊，搜索单独成圆。背景随选中视图变化，保留清晰的焦点轮廓。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Pair icons with short labels inside a floating capsule. Keep search in its own circle and vary the sky by destination. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "GlassTabBar"
+    ]
+  },
+  {
+    "id": "react-glass-switch",
+    "key": "react-glass-switch",
+    "type": "component",
+    "sourceId": "freedesignmd",
+    "libraryIds": [
+      "freedesignmd"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "声音与触感开关",
+      "en": "Sound and haptic switches"
+    },
+    "description": {
+      "zh-CN": "点按或拖动玻璃滑块，独立切换两项提醒设置。",
+      "en": "Tap or drag the glass thumb to change two alert preferences independently."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "GlassToggle",
+        "FreeDesignMD"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "GlassToggle",
+        "FreeDesignMD"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "设置页的二元偏好。",
+      "en": "Manage binary preferences in settings."
+    },
+    "principle": {
+      "zh-CN": "左右对齐彩色图标、文字和开关。以绿色填充和滑块位置同时传达状态，让两个开关各自保留焦点。",
+      "en": "Align colored icons and labels on the left with switches on the right. Signal state with both the fill and thumb position."
+    },
+    "rules": {
+      "zh-CN": [
+        "点按或拖动玻璃滑块，独立切换两项提醒设置。",
+        "左右对齐彩色图标、文字和开关。以绿色填充和滑块位置同时传达状态，让两个开关各自保留焦点。"
+      ],
+      "en": [
+        "Tap or drag the glass thumb to change two alert preferences independently.",
+        "Align colored icons and labels on the left with switches on the right. Signal state with both the fill and thumb position."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/switch.tsx",
+      "src/vendor/freedesignmd/glass-toggle.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/vendor/freedesignmd/liquid-glass.tsx"
+    ],
+    "originalUrl": "https://freedesignmd.com/components/glass-toggle",
+    "sourceUrl": "https://github.com/tammo1007/freedesignmd-library/blob/ac4258d5449a3c280aed4b1ac737684ce7646ede/library/liquid-glass/glass-toggle.tsx",
+    "cover": "./assets/previews/component-react-glass-switch.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-switch",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 FreeDesignMD 的 GlassToggle 实现「声音与触感开关」。点按或拖动玻璃滑块，独立切换两项提醒设置。\n\n左右对齐彩色图标、文字和开关。以绿色填充和滑块位置同时传达状态，让两个开关各自保留焦点。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassToggle from FreeDesignMD to build “Sound and haptic switches” in React. Tap or drag the glass thumb to change two alert preferences independently.\n\nAlign colored icons and labels on the left with switches on the right. Signal state with both the fill and thumb position. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "左右对齐彩色图标、文字和开关。以绿色填充和滑块位置同时传达状态，让两个开关各自保留焦点。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Align colored icons and labels on the left with switches on the right. Signal state with both the fill and thumb position. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "GlassToggle"
+    ]
+  },
+  {
+    "id": "react-glass-slider",
+    "key": "react-glass-slider",
+    "type": "component",
+    "sourceId": "freedesignmd",
+    "libraryIds": [
+      "freedesignmd"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "玻璃亮度滑块",
+      "en": "Glass brightness slider"
+    },
+    "description": {
+      "zh-CN": "拖动亮度滑块或按方向键，观察百分比和轨道填充同步变化。",
+      "en": "Slide or use arrow keys to update the percentage and track fill."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "GlassSlider",
+        "FreeDesignMD"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "GlassSlider",
+        "FreeDesignMD"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "显示亮度的精细调节。",
+      "en": "Fine adjustment of display brightness."
+    },
+    "principle": {
+      "zh-CN": "用大小不同的太阳标记亮度两端。为玻璃滑块保留宽松的触摸区，右上角用等宽数字显示当前比例。",
+      "en": "Frame the track with two sun icons. Reserve room for the lifted thumb and show the percentage in tabular numerals."
+    },
+    "rules": {
+      "zh-CN": [
+        "拖动亮度滑块或按方向键，观察百分比和轨道填充同步变化。",
+        "用大小不同的太阳标记亮度两端。为玻璃滑块保留宽松的触摸区，右上角用等宽数字显示当前比例。"
+      ],
+      "en": [
+        "Slide or use arrow keys to update the percentage and track fill.",
+        "Frame the track with two sun icons. Reserve room for the lifted thumb and show the percentage in tabular numerals."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/slider.tsx",
+      "src/vendor/freedesignmd/glass-slider.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/vendor/freedesignmd/liquid-glass.tsx"
+    ],
+    "originalUrl": "https://freedesignmd.com/components/glass-slider",
+    "sourceUrl": "https://github.com/tammo1007/freedesignmd-library/blob/ac4258d5449a3c280aed4b1ac737684ce7646ede/library/liquid-glass/glass-slider.tsx",
+    "cover": "./assets/previews/component-react-glass-slider.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-slider",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 FreeDesignMD 的 GlassSlider 实现「玻璃亮度滑块」。拖动亮度滑块或按方向键，观察百分比和轨道填充同步变化。\n\n用大小不同的太阳标记亮度两端。为玻璃滑块保留宽松的触摸区，右上角用等宽数字显示当前比例。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassSlider from FreeDesignMD to build “Glass brightness slider” in React. Slide or use arrow keys to update the percentage and track fill.\n\nFrame the track with two sun icons. Reserve room for the lifted thumb and show the percentage in tabular numerals. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "用大小不同的太阳标记亮度两端。为玻璃滑块保留宽松的触摸区，右上角用等宽数字显示当前比例。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Frame the track with two sun icons. Reserve room for the lifted thumb and show the percentage in tabular numerals. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "GlassSlider"
+    ]
+  },
+  {
+    "id": "react-glass-range",
+    "key": "react-glass-range",
+    "type": "component",
+    "sourceId": "bitoflab",
+    "libraryIds": [
+      "bitoflab"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "双端房价筛选",
+      "en": "Room price range"
+    },
+    "description": {
+      "zh-CN": "调节最低价和最高价，只高亮预算内的房源分布。",
+      "en": "Move the lower and upper handles to highlight listings within budget."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "GlassRangeSlider",
+        "@bitoflab/liquid-glass-react"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "GlassRangeSlider",
+        "@bitoflab/liquid-glass-react"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "按每晚预算查找房间。",
+      "en": "Filter rooms by nightly budget."
+    },
+    "principle": {
+      "zh-CN": "在同一基线上对齐分布图与轨道。两端按十元递进，至少相隔五十元，分别给出可读的价格标签。",
+      "en": "Align the histogram and track. Use ten-yuan increments, a minimum gap of fifty yuan and distinct labels for both handles."
+    },
+    "rules": {
+      "zh-CN": [
+        "调节最低价和最高价，只高亮预算内的房源分布。",
+        "在同一基线上对齐分布图与轨道。两端按十元递进，至少相隔五十元，分别给出可读的价格标签。"
+      ],
+      "en": [
+        "Move the lower and upper handles to highlight listings within budget.",
+        "Align the histogram and track. Use ten-yuan increments, a minimum gap of fifty yuan and distinct labels for both handles."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/range.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "sourceUrl": "https://github.com/bitoflab/liquid-glass/blob/882b2e861d129edddc7ff10aeac7ceb608b4f82a/packages/react/src/components/GlassRangeSlider.tsx",
+    "cover": "./assets/previews/component-react-glass-range.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-range",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @bitoflab/liquid-glass-react 的 GlassRangeSlider 实现「双端房价筛选」。调节最低价和最高价，只高亮预算内的房源分布。\n\n在同一基线上对齐分布图与轨道。两端按十元递进，至少相隔五十元，分别给出可读的价格标签。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassRangeSlider from @bitoflab/liquid-glass-react to build “Room price range” in React. Move the lower and upper handles to highlight listings within budget.\n\nAlign the histogram and track. Use ten-yuan increments, a minimum gap of fifty yuan and distinct labels for both handles. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "在同一基线上对齐分布图与轨道。两端按十元递进，至少相隔五十元，分别给出可读的价格标签。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Align the histogram and track. Use ten-yuan increments, a minimum gap of fifty yuan and distinct labels for both handles. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "GlassRangeSlider"
+    ]
+  },
+  {
+    "id": "react-glass-controls",
+    "key": "react-glass-controls",
+    "type": "component",
+    "sourceId": "bitoflab",
+    "libraryIds": [
+      "bitoflab"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "控制中心纵向滑杆",
+      "en": "Control Center sliders"
+    },
+    "description": {
+      "zh-CN": "上下拖动两根滑杆，分别控制示例亮度和音量。",
+      "en": "Drag vertically to change the simulated brightness and volume independently."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "GlassControlSlider",
+        "@bitoflab/liquid-glass-react"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "GlassControlSlider",
+        "@bitoflab/liquid-glass-react"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "控制中心的快捷调节。",
+      "en": "Quick settings in a control panel."
+    },
+    "principle": {
+      "zh-CN": "将两个圆角滑杆并排放在彩色背景中，填充自下而上增长。固定底部图标，在静音时切换音量符号。",
+      "en": "Set two rounded sliders side by side over a color wash. Grow the fill upward and replace the volume symbol at zero."
+    },
+    "rules": {
+      "zh-CN": [
+        "上下拖动两根滑杆，分别控制示例亮度和音量。",
+        "将两个圆角滑杆并排放在彩色背景中，填充自下而上增长。固定底部图标，在静音时切换音量符号。"
+      ],
+      "en": [
+        "Drag vertically to change the simulated brightness and volume independently.",
+        "Set two rounded sliders side by side over a color wash. Grow the fill upward and replace the volume symbol at zero."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/controls.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "sourceUrl": "https://github.com/bitoflab/liquid-glass/blob/882b2e861d129edddc7ff10aeac7ceb608b4f82a/packages/react/src/components/GlassControlSlider.tsx",
+    "cover": "./assets/previews/component-react-glass-controls.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-controls",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @bitoflab/liquid-glass-react 的 GlassControlSlider 实现「控制中心纵向滑杆」。上下拖动两根滑杆，分别控制示例亮度和音量。\n\n将两个圆角滑杆并排放在彩色背景中，填充自下而上增长。固定底部图标，在静音时切换音量符号。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassControlSlider from @bitoflab/liquid-glass-react to build “Control Center sliders” in React. Drag vertically to change the simulated brightness and volume independently.\n\nSet two rounded sliders side by side over a color wash. Grow the fill upward and replace the volume symbol at zero. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "将两个圆角滑杆并排放在彩色背景中，填充自下而上增长。固定底部图标，在静音时切换音量符号。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Set two rounded sliders side by side over a color wash. Grow the fill upward and replace the volume symbol at zero. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "GlassControlSlider"
+    ]
+  },
+  {
+    "id": "react-glass-dial",
+    "key": "react-glass-dial",
+    "type": "component",
+    "sourceId": "bitoflab",
+    "libraryIds": [
+      "bitoflab"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "相机曝光刻度尺",
+      "en": "Exposure dial"
+    },
+    "description": {
+      "zh-CN": "横向拖动刻度尺，以 0.1 EV 为单位调节示例天空的明暗。",
+      "en": "Drag the scale horizontally to preview brightness in steps of 0.1 EV."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "GlassDial",
+        "@bitoflab/liquid-glass-react"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "GlassDial",
+        "@bitoflab/liquid-glass-react"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "在取景画面上试调曝光。",
+      "en": "Preview exposure compensation."
+    },
+    "principle": {
+      "zh-CN": "刻度尺悬在背景下方，中央指针保持稳定。标出正负号与单位，调整时只改变背景亮度，保留操作区的可读性。",
+      "en": "Float the scale near the lower edge. Keep the index centered and include a sign and unit. Change only the sky brightness."
+    },
+    "rules": {
+      "zh-CN": [
+        "横向拖动刻度尺，以 0.1 EV 为单位调节示例天空的明暗。",
+        "刻度尺悬在背景下方，中央指针保持稳定。标出正负号与单位，调整时只改变背景亮度，保留操作区的可读性。"
+      ],
+      "en": [
+        "Drag the scale horizontally to preview brightness in steps of 0.1 EV.",
+        "Float the scale near the lower edge. Keep the index centered and include a sign and unit. Change only the sky brightness."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/dial.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "sourceUrl": "https://github.com/bitoflab/liquid-glass/blob/882b2e861d129edddc7ff10aeac7ceb608b4f82a/packages/react/src/components/GlassDial.tsx",
+    "cover": "./assets/previews/component-react-glass-dial.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-dial",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @bitoflab/liquid-glass-react 的 GlassDial 实现「相机曝光刻度尺」。横向拖动刻度尺，以 0.1 EV 为单位调节示例天空的明暗。\n\n刻度尺悬在背景下方，中央指针保持稳定。标出正负号与单位，调整时只改变背景亮度，保留操作区的可读性。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassDial from @bitoflab/liquid-glass-react to build “Exposure dial” in React. Drag the scale horizontally to preview brightness in steps of 0.1 EV.\n\nFloat the scale near the lower edge. Keep the index centered and include a sign and unit. Change only the sky brightness. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "刻度尺悬在背景下方，中央指针保持稳定。标出正负号与单位，调整时只改变背景亮度，保留操作区的可读性。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Float the scale near the lower edge. Keep the index centered and include a sign and unit. Change only the sky brightness. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "GlassDial"
+    ]
+  },
+  {
+    "id": "react-glass-timer",
+    "key": "react-glass-timer",
+    "type": "component",
+    "sourceId": "bitoflab",
+    "libraryIds": [
+      "bitoflab"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag",
+      "scroll"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "双列时长滚轮",
+      "en": "Duration wheels"
+    },
+    "description": {
+      "zh-CN": "分别滚动小时和分钟两列，分钟按五分钟递进。",
+      "en": "Adjust the hour and minute wheels in five-minute increments for the minute column."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "GlassTimerPicker",
+        "@bitoflab/liquid-glass-react"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "GlassTimerPicker",
+        "@bitoflab/liquid-glass-react"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "为计时器选择时长。",
+      "en": "Choose a timer duration."
+    },
+    "principle": {
+      "zh-CN": "小时和分钟共用一条居中的选中带，单位跟在当前数字后面。淡化上下行，在窄屏上保留两列的点击区域。",
+      "en": "Center both wheels on a common selection band. Place units next to the selected values and soften distant rows."
+    },
+    "rules": {
+      "zh-CN": [
+        "分别滚动小时和分钟两列，分钟按五分钟递进。",
+        "小时和分钟共用一条居中的选中带，单位跟在当前数字后面。淡化上下行，在窄屏上保留两列的点击区域。"
+      ],
+      "en": [
+        "Adjust the hour and minute wheels in five-minute increments for the minute column.",
+        "Center both wheels on a common selection band. Place units next to the selected values and soften distant rows."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/timer.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "sourceUrl": "https://github.com/bitoflab/liquid-glass/blob/882b2e861d129edddc7ff10aeac7ceb608b4f82a/packages/react/src/components/GlassTimerPicker.tsx",
+    "cover": "./assets/previews/component-react-glass-timer.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-timer",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @bitoflab/liquid-glass-react 的 GlassTimerPicker 实现「双列时长滚轮」。分别滚动小时和分钟两列，分钟按五分钟递进。\n\n小时和分钟共用一条居中的选中带，单位跟在当前数字后面。淡化上下行，在窄屏上保留两列的点击区域。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassTimerPicker from @bitoflab/liquid-glass-react to build “Duration wheels” in React. Adjust the hour and minute wheels in five-minute increments for the minute column.\n\nCenter both wheels on a common selection band. Place units next to the selected values and soften distant rows. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "小时和分钟共用一条居中的选中带，单位跟在当前数字后面。淡化上下行，在窄屏上保留两列的点击区域。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Center both wheels on a common selection band. Place units next to the selected values and soften distant rows. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "GlassTimerPicker"
+    ]
+  },
+  {
+    "id": "react-glass-pages",
+    "key": "react-glass-pages",
+    "type": "component",
+    "sourceId": "liquent",
+    "libraryIds": [
+      "liquent"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "天气分页圆点",
+      "en": "Weather page dots"
+    },
+    "description": {
+      "zh-CN": "点按圆点或用左右键切换三座城市的天气样例。",
+      "en": "Choose a dot or use arrow keys to browse three sample forecasts."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "PageControl",
+        "Liquent"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "PageControl",
+        "Liquent"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "少量并列页面的快速跳转。",
+      "en": "Jump between a small set of peer pages."
+    },
+    "principle": {
+      "zh-CN": "在天气画面下方放置紧凑的半透明分页条，当前页圆点加深。切换时同步城市、温度、天气和背景。",
+      "en": "Keep a compact translucent pager below the forecast. Distinguish the current dot and update the city, temperature and sky together."
+    },
+    "rules": {
+      "zh-CN": [
+        "点按圆点或用左右键切换三座城市的天气样例。",
+        "在天气画面下方放置紧凑的半透明分页条，当前页圆点加深。切换时同步城市、温度、天气和背景。"
+      ],
+      "en": [
+        "Choose a dot or use arrow keys to browse three sample forecasts.",
+        "Keep a compact translucent pager below the forecast. Distinguish the current dot and update the city, temperature and sky together."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/pages.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/liquent",
+    "sourceUrl": "https://github.com/sshayanz/liquent/blob/8c5cb39d69db033fdb4ce10beea6fb865295abea/src/page-control.tsx",
+    "cover": "./assets/previews/component-react-glass-pages.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-pages",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Liquent 的 PageControl 实现「天气分页圆点」。点按圆点或用左右键切换三座城市的天气样例。\n\n在天气画面下方放置紧凑的半透明分页条，当前页圆点加深。切换时同步城市、温度、天气和背景。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use PageControl from Liquent to build “Weather page dots” in React. Choose a dot or use arrow keys to browse three sample forecasts.\n\nKeep a compact translucent pager below the forecast. Distinguish the current dot and update the city, temperature and sky together. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "在天气画面下方放置紧凑的半透明分页条，当前页圆点加深。切换时同步城市、温度、天气和背景。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Keep a compact translucent pager below the forecast. Distinguish the current dot and update the city, temperature and sky together. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "PageControl"
+    ]
+  },
+  {
+    "id": "react-glass-stepper",
+    "key": "react-glass-stepper",
+    "type": "component",
+    "sourceId": "liquent",
+    "libraryIds": [
+      "liquent"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "购票数量步进器",
+      "en": "Ticket quantity stepper"
+    },
+    "description": {
+      "zh-CN": "单击或长按加减按钮，在一至六张之间调节并更新总价。",
+      "en": "Press or hold the controls to select one to six tickets and update the total."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "Stepper",
+        "Liquent"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "Stepper",
+        "Liquent"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "限制单次购票数量。",
+      "en": "Bound the number of tickets per order."
+    },
+    "principle": {
+      "zh-CN": "把加减按钮合在一个玻璃胶囊中，数量贴近票种。到达边界时禁用对应按钮，将总价固定在下行右侧。",
+      "en": "Group minus and plus inside one glass capsule. Keep the count beside the ticket type, disable each bound and right-align the total."
+    },
+    "rules": {
+      "zh-CN": [
+        "单击或长按加减按钮，在一至六张之间调节并更新总价。",
+        "把加减按钮合在一个玻璃胶囊中，数量贴近票种。到达边界时禁用对应按钮，将总价固定在下行右侧。"
+      ],
+      "en": [
+        "Press or hold the controls to select one to six tickets and update the total.",
+        "Group minus and plus inside one glass capsule. Keep the count beside the ticket type, disable each bound and right-align the total."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/stepper.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/liquent",
+    "sourceUrl": "https://github.com/sshayanz/liquent/blob/8c5cb39d69db033fdb4ce10beea6fb865295abea/src/stepper.tsx",
+    "cover": "./assets/previews/component-react-glass-stepper.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-stepper",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Liquent 的 Stepper 实现「购票数量步进器」。单击或长按加减按钮，在一至六张之间调节并更新总价。\n\n把加减按钮合在一个玻璃胶囊中，数量贴近票种。到达边界时禁用对应按钮，将总价固定在下行右侧。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use Stepper from Liquent to build “Ticket quantity stepper” in React. Press or hold the controls to select one to six tickets and update the total.\n\nGroup minus and plus inside one glass capsule. Keep the count beside the ticket type, disable each bound and right-align the total. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "把加减按钮合在一个玻璃胶囊中，数量贴近票种。到达边界时禁用对应按钮，将总价固定在下行右侧。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Group minus and plus inside one glass capsule. Keep the count beside the ticket type, disable each bound and right-align the total. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "Stepper"
+    ]
   }
 ]

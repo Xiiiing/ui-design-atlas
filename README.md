@@ -49,6 +49,8 @@
 
 [iOS 27 液态玻璃](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN&library=ios27) 收录突出标签栏、通知开关、着色滑块、分段标签、玻璃按钮、搜索栏、排序面板和确认提醒。网页分段标签采用 glassy-liquid，其他七项采用 Dcode Labs 的 React 控件，两者均为 MIT 许可。打开「源码 → SwiftUI」可复制或下载对应的原生调用示例，在 Xcode 27 中预览。[逐项学习与复现范围](docs/content/ios27.md)。
 
+[React · 玻璃控件](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN&collection=react-glass) 收录四个 MIT 项目的十二个交互示例。在「分段选择」上按住「周」并左右拖动，比较 OnlyMoein、Liquent 和 bitoflab 的镜片大小与吸附手感。另有 FreeDesignMD 标签栏、开关和滑块等示例。详见[源码、安装方式与更多组件站](docs/content/react-glass.md)。
+
 [DawnUI 精选](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN&library=dawnui) 收录清晨方白晓的 12 个独立 HTML 示例，包含液态导航、撕票核销、折扇色卡、碎纸删除和流体玻璃卡片。搜索 `DawnUI` 或按组件库来源筛选，点击试用后可打开大画布、查看源码和下载独立 ZIP。原作保留自身语言和配色。**仅限非商业使用，商用须另获作者授权**，详见 [DawnUI 许可](examples/ui-market/licenses/dawnui-LICENSE)。
 
 「Galaxy 精选」收录 27 位作者的 28 个 [Uiverse Galaxy](https://github.com/uiverse-io/galaxy) 作品。每个下载包都附有原稿、作者署名和 MIT 许可，解压后可直接打开其中的 index.html。组件库可按类型筛选，按收藏、最近试用或试用次数排序。试用时可直接复制提示词或将组件带入组合页。参见 [Atlas 界面设计规范](DESIGN.md) 和 [组件类型索引与加载实测](docs/ui/component-index/README.md)。

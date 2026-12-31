@@ -1272,6 +1272,79 @@
           "sha256": "510029ac85d6b9aa10ea57032503a2e91c51dcadcc3b36477925d2d07ff3864e"
         }
       ]
+    },
+    "onlymoein": {
+      "repo": "https://github.com/onlymoein/liquidglass",
+      "commit": "c1c46ba0e4e0995100f9bbdf855277158ba992a6",
+      "license": "MIT",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/onlymoein-LICENSE",
+          "sha256": "ffce21a626481cc6392efc0782af096a19e2e16d11490527b0cb339bcc186890"
+        }
+      ]
+    },
+    "liquent": {
+      "repo": "https://github.com/sshayanz/liquent",
+      "commit": "8c5cb39d69db033fdb4ce10beea6fb865295abea",
+      "license": "MIT",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/liquent-LICENSE",
+          "sha256": "48e55d33fd2f6c4c36d5a2bb654de772a500ba7e5d99e2456f39e4010ee9d36c"
+        },
+        {
+          "upstream": "NOTICE",
+          "original": "licenses/liquent-NOTICE",
+          "sha256": "2bb546953f744b74d2fa399cebe8f9f803cb8cdac4404375188d451d08d49253"
+        }
+      ]
+    },
+    "bitoflab": {
+      "repo": "https://github.com/bitoflab/liquid-glass",
+      "commit": "882b2e861d129edddc7ff10aeac7ceb608b4f82a",
+      "license": "MIT",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/bitoflab-LICENSE",
+          "sha256": "ff96509ced86e04ca2dc2d68a6cfccfcd2e43b37f770a4bbb0cdecae2e1ec533"
+        }
+      ]
+    },
+    "freedesignmd": {
+      "repo": "https://github.com/tammo1007/freedesignmd-library",
+      "commit": "ac4258d5449a3c280aed4b1ac737684ce7646ede",
+      "license": "MIT",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/freedesignmd-LICENSE",
+          "sha256": "b952f1d98745c5d71260167627e044b28d41c96cdecdcf1590e7f01348bba552"
+        },
+        {
+          "upstream": "library/liquid-glass/glass-slider.tsx",
+          "original": "src/vendor/freedesignmd/glass-slider.tsx",
+          "sha256": "ca98897165fbaff4a7e999501fd10157636454c34cd9622eff3cdd1488f5e786"
+        },
+        {
+          "upstream": "library/liquid-glass/glass-tab-bar.tsx",
+          "original": "src/vendor/freedesignmd/glass-tab-bar.tsx",
+          "sha256": "9274b89546b65ea69b6e921a5907ea20bc216fe74fc6a876a309a40bc3b6b8a3"
+        },
+        {
+          "upstream": "library/liquid-glass/glass-toggle.tsx",
+          "original": "src/vendor/freedesignmd/glass-toggle.tsx",
+          "sha256": "e653fe9e9e6bd6da45a46df346689802423ceba3f19cec99a396181f5d18821f"
+        },
+        {
+          "upstream": "library/liquid-glass/liquid-glass.tsx",
+          "original": "src/vendor/freedesignmd/liquid-glass.tsx",
+          "sha256": "1a79a65621602190ad44d1093b90e5eab768da2a3407bbb9b009ae15ee8a0045"
+        }
+      ]
     }
   },
   "foundation": {

@@ -476,5 +476,43 @@
       "9und30",
       "thirtynine"
     ]
+  },
+  "onlymoein": {
+    "id": "onlymoein",
+    "name": "@onlymoein/liquidglass",
+    "version": "0.18.2",
+    "docs": "https://onlymoein.github.io/liquidglass/",
+    "aliases": [
+      "onlymoein/liquidglass"
+    ]
+  },
+  "liquent": {
+    "id": "liquent",
+    "name": "Liquent",
+    "version": "0.5.6",
+    "docs": "https://www.npmjs.com/package/liquent",
+    "aliases": [
+      "sshayanz/liquent"
+    ]
+  },
+  "bitoflab": {
+    "id": "bitoflab",
+    "name": "@bitoflab/liquid-glass-react",
+    "version": "0.5.0",
+    "docs": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "aliases": [
+      "bitoflab/liquid-glass",
+      "Bit of Lab",
+      "liquid-glass-core"
+    ]
+  },
+  "freedesignmd": {
+    "id": "freedesignmd",
+    "name": "FreeDesignMD",
+    "version": "ac4258d",
+    "docs": "https://freedesignmd.com/components/glass-tab-bar",
+    "aliases": [
+      "tammo1007/freedesignmd-library"
+    ]
   }
 }

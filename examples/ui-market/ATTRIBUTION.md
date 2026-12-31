@@ -175,3 +175,12 @@ The seven TSX controls under `src/vendor/ios27/components` are unchanged. See `s
 Copyright (c) 2026 thirtynine · [MIT](licenses/glassy-liquid-LICENSE) · [Upstream selection controls at 2361eb1](https://github.com/9und30/glassy-liquid/blob/2361eb1f03979703db988180028ccc6d5fc23fe5/src/components/selector.ts)
 
 The period picker uses the iOS 26-inspired `glass-segmented` Web Component. The rendering engine, springs and shared modules in `src/vendor/glassy-liquid` are unchanged. Atlas adapted `components/selector.ts` for pointer capture, quick releases, cancellation, focus, assistive clicks, initial layout and reduced motion. The repository keeps the original selector in `upstream/glassy-liquid/selector.ts` and pins all original hashes in `sources.lock.json`. Atlas supplies the React chart and the independent iOS 27 SwiftUI example.
+
+## React glass controls
+
+The demos in `src/demos/react-glass` use four independent distributions. Atlas supplies the scenes, sample data, translations and integration code. The controls are third-party web implementations, independent of Apple.
+
+- [@onlymoein/liquidglass 0.18.2](https://github.com/onlymoein/liquidglass/tree/c1c46ba0e4e0995100f9bbdf855277158ba992a6) by Moein Saharkhiz and Kelvin Zhang, [MIT](licenses/onlymoein-LICENSE). The segmented control is imported from npm.
+- [Liquent 0.5.6](https://github.com/sshayanz/liquent/tree/8c5cb39d69db033fdb4ce10beea6fb865295abea) by sshayanz, [MIT](licenses/liquent-LICENSE). The segmented control, page control and stepper come from npm. [NOTICE](licenses/liquent-NOTICE) credits Kelvin Zhang's Glisse.
+- [@bitoflab/liquid-glass-react 0.5.0](https://github.com/bitoflab/liquid-glass/tree/882b2e861d129edddc7ff10aeac7ceb608b4f82a) and its core package 0.5.0 by bitoflab, [shared MIT license](licenses/bitoflab-LICENSE). npm supplies the segmented control, range and vertical sliders, dial and timer wheels.
+- [FreeDesignMD](https://github.com/tammo1007/freedesignmd-library/tree/ac4258d5449a3c280aed4b1ac737684ce7646ede/library/liquid-glass) by Tammo Elsner, [MIT](licenses/freedesignmd-LICENSE). Four files in `src/vendor/freedesignmd` retain the original tab bar, toggle, slider and glass helper. See `sources.lock.json` for paths and checksums.

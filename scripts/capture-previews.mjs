@@ -24,6 +24,9 @@ const referenceDemo = (r) =>
 // Use the live control's own open state and a viewport suited to the example.
 // The viewer and its authored viewport stay unchanged.
 const galleryCovers = {
+  "react-glass-onlymoein": { width: 400, height: 300, pressedRadio: "周", settle: 500 },
+  "react-glass-liquent": { width: 400, height: 300, pressedRadio: "周", settle: 500 },
+  "react-glass-bitoflab": { width: 400, height: 300, pressedRadio: "周", settle: 500 },
   "ios27-segments": { width: 400, height: 300, pressedTab: "周", settle: 420 },
   "ios27-alert": { width: 420, height: 315, button: "删除草稿" },
   "ios27-sheet": { width: 420, height: 330, button: "最新优先" },
@@ -114,6 +117,7 @@ try {
           const framing = resourcePresentation(r);
           const loader = r.id.startsWith("ui-moments-loader-");
           const cover = loader ? {width: 320, height: 240, settle: 0} : galleryCovers[r.id];
+          const pressed = cover?.pressedTab || cover?.pressedRadio;
           const action = cover?.button || referenceCoverActions[r.id];
           const { width, height } =
             cover || (essentialDemo(r)
@@ -146,7 +150,9 @@ try {
               if (wallOnly) continue;
               await page.setViewportSize({ width, height });
             }
-            url.searchParams.set((action || cover?.pressedTab) && !admin ? "embed" : "thumb", "1");
+            // The thumbnail scale transform would confine full-bleed skies to the controls.
+            const liveScene = r.id.startsWith("react-glass-");
+            url.searchParams.set((action || pressed || liveScene) && !admin ? "embed" : "thumb", "1");
             await page.goto(url.href, {
               waitUntil: "networkidle",
               timeout: 20000,
@@ -166,8 +172,8 @@ try {
               await page.addStyleTag({
                 content: "#root > footer:has(#pause) { display: none; }",
               });
-            if (cover?.pressedTab) {
-              await page.getByRole("tab", { name: cover.pressedTab, exact: true }).hover();
+            if (pressed) {
+              await page.getByRole(cover.pressedRadio ? "radio" : "tab", { name: pressed, exact: true }).hover();
               await page.mouse.down();
             } else if (action || cover?.selector) {
               // Admin's standalone thumbnail hides its outer site controls
@@ -198,7 +204,7 @@ try {
               path: png,
               animations: "allow",
             }).finally(async () => {
-              if (cover?.pressedTab) await page.mouse.up();
+              if (pressed) await page.mouse.up();
             });
             if (responsiveCovers.has(r.cover)) {
               for (const width of coverWidths) {
