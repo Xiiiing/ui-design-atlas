@@ -44,7 +44,11 @@ export function describeResource(r, manifest) {
     name: r.name,
     kind: designScope(r) || componentKind(r),
     description: r.description,
-    stack: r.technologyIds,
+    stack: manifest.variants
+      ? Object.keys(manifest.variants.entries)
+      : r.technologyIds,
+    demoStack: r.technologyIds,
+    ...(manifest.variants && { standalone: manifest.variants.entries }),
     platforms: resourcePlatforms(r),
     libraries: r.libraryIds,
     license: source.license,
@@ -90,7 +94,26 @@ export function resourceNotes(r, row, manifest) {
           s.licenseFile.replace(/^\.\//, "") +
           ")"
         : ""),
-    "## 接入 / Integration",
+    ...(row.standalone
+      ? [
+          "## 精简实现 / Standalone · Atlas",
+          ...Object.entries(row.standalone).map(
+            ([key, file]) =>
+              "- [" +
+              technologies[key] +
+              " · " +
+              file +
+              "](../source/" +
+              r.id +
+              "/" +
+              path.basename(file) +
+              ".txt)",
+          ),
+          ...Object.values(manifest.variants.help),
+          "React + TypeScript (automatic JSX runtime), Vue 3 SFC, or HTML. No extra runtime dependencies. Keep the embedded MIT notices.",
+        ]
+      : []),
+    "## 演示接入 / Demo integration",
     row.entry.map((f) => "- `" + f + "`").join("\n"),
     ...["zh-CN", "en"].flatMap((lang) => [
       s.notice?.[lang],
@@ -128,6 +151,15 @@ export async function createAICatalog(out) {
       if (!isListed(r)) return;
       const row = describeResource(r, manifest);
       rows.push(row);
+      if (row.standalone) {
+        const folder = "source/" + r.id;
+        await mkdir(path.join(dir, folder), { recursive: true });
+        for (const file of Object.values(row.standalone))
+          await write(
+            folder + "/" + path.basename(file) + ".txt",
+            manifest.files[file],
+          );
+      }
       await write(row.notes, resourceNotes(r, row, manifest));
     },
     async finish() {

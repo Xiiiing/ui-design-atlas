@@ -137,6 +137,10 @@ export type LoadCode = (
   scope?: string,
 ) => Promise<boolean | undefined>;
 export interface SourceManifest {
+  variants?: {
+    entries: Record<"native"|"vue"|"react",string>;
+    help: Localized;
+  };
   files: Record<string, string>;
   /** Base64-encoded assets; ZIP delivery writes their original bytes. */
   binaryFiles?: Record<string, string>;

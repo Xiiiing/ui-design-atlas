@@ -690,3 +690,21 @@ html:has(body.is-experience) {
   border: 1px solid var(--line);
   border-radius: var(--control-radius);
 }
+.code-versions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 12px;
+}
+.code-versions [aria-pressed="true"] {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on-primary);
+}
+.variant-help {
+  max-width: var(--reading-width);
+  color: var(--muted-text);
+  font-size: var(--text-ui);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}

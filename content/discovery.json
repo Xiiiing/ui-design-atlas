@@ -31,6 +31,40 @@
   ],
   "collections": [
     {
+      "id": "standalone",
+      "name": {
+        "zh-CN": "多版本源码",
+        "en": "Multiple frameworks"
+      },
+      "description": {
+        "zh-CN": "包含 React、Vue 3 和原生 HTML 的独立实现。",
+        "en": "Standalone React, Vue 3 and HTML implementations."
+      },
+      "resources": [
+        "bencho-slide-confirm",
+        "galaxy-sky-switch",
+        "magicui-border-beam",
+        "ui-moments-loader-paper-fold",
+        "ui-moments-loader-signal-return",
+        "ui-moments-loader-tide-ring",
+        "ui-moments-loader-stack-blocks",
+        "ui-moments-loader-metronome-dot",
+        "ui-moments-loader-rising-words",
+        "ui-moments-loader-dot-field",
+        "ui-moments-loader-sand-turn",
+        "ui-moments-loader-draft-card",
+        "ui-moments-loader-clock-hands",
+        "ui-moments-loader-orbit-pair",
+        "ui-moments-loader-level-bars",
+        "ui-moments-loader-square-lap",
+        "ui-moments-loader-pendulum",
+        "ui-moments-loader-nested-squares",
+        "ui-moments-loader-gap-ring",
+        "ui-moments-loader-pixel-snake",
+        "ui-moments-loader-flip-tile"
+      ]
+    },
+    {
       "id": "micro-interactions",
       "name": {
         "zh-CN": "让界面回应每一次操作",
@@ -267,8 +301,8 @@
         "en": "UI Moments · Loaders"
       },
       "description": {
-        "zh-CN": "18 个可调大小、颜色和周期的加载动效，附 HTML 与 React 版本。",
-        "en": "18 adjustable loading indicators with HTML and React implementations."
+        "zh-CN": "18 个可调大小、颜色和周期的加载动效，附 HTML、React 与 Vue 3 版本。",
+        "en": "18 adjustable loading indicators with HTML, React and Vue 3 implementations."
       },
       "resources": [
         "ui-moments-loader-paper-fold",

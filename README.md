@@ -162,3 +162,9 @@ Morrow、Bloom、Orbit 和 Forma 四套模板及派生资源已移除。旧的�
 组件详情在宽屏合并标题与内容操作行，动效参数位于预览工具栏，说明栏减少重复标签与留白。详情说明覆盖在画布右侧，独立滚动；开关详情不改变演示尺寸或位置。窄屏说明覆盖预览，关闭后恢复操作。查看完整画布时可关闭说明或进入全屏。[稳定性对比与验证](docs/ui/stable-details/README.md)。[空间与清晰度对比](docs/ui/component-clarity/README.md)。
 
 原生页面缩放与经典滚动条也纳入验证：自动预览用容器百分比保持小数尺寸，设备模拟按实际宽度适应，避免 110% 等倍率下反复触发滚动条。[缩放稳定性与验证](docs/ui/native-zoom/README.md)。
+
+### 多版本源码
+
+打开[多版本源码合集](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN&collection=standalone)，在代码页选择演示源码、React TSX、Vue 3 单文件组件或原生 HTML。18 款 UI Moments 加载动效、Bencho 滑动确认、Galaxy 昼夜开关和 Magic UI 流光边框提供三个精简版本。原生文件可直接打开。React 使用自动 JSX 运行时，Vue 使用 SFC 编译器。直接复制或下载当前文件即可，保留文件中的署名与 MIT 许可。资源 ZIP 的 `standalone/` 目录也包含这些文件。
+
+精简实现由 Atlas 适配，参数和演示差异在切换版本后显示。技术筛选仍按原演示的实现分类，其他资源保留已有源码。AI 目录的 `demoStack` 表示演示技术，`stack` 表示可用技术，`standalone` 仅在交付独立版本时存在。

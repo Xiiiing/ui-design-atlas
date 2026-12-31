@@ -1,3 +1,4 @@
+import { addVariants } from "./component-variants.mjs";
 import { createAICatalog } from "./ai-catalog.mjs";
 import { fileURLToPath } from "node:url";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
@@ -257,6 +258,7 @@ export async function generateDelivery(
             notice: admin ? noticeText : marketNotice,
           };
     const slug = `${resource.type}-${resource.id}`;
+    addVariants(resource, manifest);
     await ai.add(resource, manifest);
     await writeFile(
       path.join(out, `code/resources/${slug}.json`),
