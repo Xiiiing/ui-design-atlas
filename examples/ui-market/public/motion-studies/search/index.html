@@ -1,0 +1,417 @@
+<!doctype html>
+<!-- UI Design Atlas · MIT · Interaction reference: https://x.com/neropursue/status/2136770507726872718 -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-en="Collapsing photo search">收拢式相册搜索</title>
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      body {
+        background: #e3e9ee;
+        color: #fff;
+      }
+      main {
+        width: min(94vw, 565px);
+        height: min(78vh, 374px);
+        min-height: 292px;
+        position: relative;
+        border-radius: 27px;
+        background-image: url(../alps.webp);
+        background-size: 201% 201%;
+        background-position: 100% 0;
+        overflow: hidden;
+        box-shadow:
+          0 1px 2px #13263320,
+          0 17px 40px -19px #04122180;
+      }
+      main:before {
+        position: absolute;
+        content: "";
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          #050c124f,
+          transparent 34%,
+          transparent 50%,
+          #0915215c
+        );
+        pointer-events: none;
+      }
+      header {
+        position: absolute;
+        top: 25px;
+        left: 26px;
+        right: 25px;
+        filter: drop-shadow(0 1px 3px #0004);
+      }
+      header b {
+        font-size: 15px;
+        letter-spacing: 0.08em;
+        font-weight: 600;
+      }
+      header .mono {
+        font-size: 10px;
+        letter-spacing: 0.12em;
+      }
+      nav {
+        position: absolute;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(93%, 360px);
+        display: flex;
+        gap: 10px;
+      }
+      .glass {
+        background: linear-gradient(160deg, #30353b66, #11161aa8);
+        backdrop-filter: blur(17px) saturate(1.4);
+        box-shadow:
+          inset 0 0 0 1px #fff4,
+          inset 0 1px 0 #ffffff4a,
+          0 6px 16px #04090c29;
+      }
+      #tabs,
+      #finder {
+        position: relative;
+        height: 60px;
+        border-radius: 40px;
+        overflow: hidden;
+      }
+      #tabs button {
+        position: absolute;
+        top: 6px;
+        left: 0;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background-image: url(../alps.webp);
+        background-size: 303% 202%;
+        box-shadow: inset 0 0 0 1px #fff2;
+        filter: saturate(0.75);
+      }
+      #tabs button[aria-current="true"] {
+        filter: none;
+        box-shadow:
+          inset 0 0 0 2px #fff,
+          0 0 0 2px #171c2044;
+      }
+      #tabs button:focus-visible {
+        outline-offset: 0;
+      }
+      #finder {
+        flex: 1;
+        display: flex;
+        align-items: center;
+      }
+      #finder button {
+        width: 60px;
+        height: 60px;
+        flex: none;
+        outline-offset: -6px;
+        border-radius: 50%;
+      }
+      #finder input {
+        flex: 1;
+        min-width: 0;
+        background: transparent;
+        border: none;
+        outline: 0;
+        padding: 0;
+        width: 100%;
+        font-size: 16px;
+      }
+      #finder input::placeholder {
+        color: #ffffffcc;
+      }
+      #finder:focus-within {
+        box-shadow: inset 0 0 0 2px #ffffffb3;
+      }
+      #finder #close {
+        width: 44px;
+        height: 44px;
+        margin-right: 6px;
+      }
+      #answers {
+        position: absolute;
+        right: 0;
+        bottom: 70px;
+        width: calc(100% - 70px);
+        border-radius: 20px;
+        background: #16202ce6;
+        padding: 6px;
+        backdrop-filter: blur(16px);
+        box-shadow: 0 5px 18px #0003;
+      }
+      #answers button,
+      #answers span {
+        display: block;
+        width: 100%;
+        padding: 10px 14px;
+        text-align: left;
+        border-radius: 14px;
+        font-size: 14px;
+      }
+      #answers button:hover,
+      #answers button:focus-visible {
+        background: #ffffff24;
+      }
+      @media (max-width: 469px) {
+        main {
+          height: min(74vh, 345px);
+          background-size: 294% 201%;
+        }
+        nav {
+          gap: 6px;
+        }
+        #answers {
+          width: calc(100% - 66px);
+        }
+      }
+      @media (max-width: 359px) {
+        nav {
+          width: 96%;
+        }
+        #finder button {
+          width: 52px;
+        }
+        #tabs button {
+          width: 42px;
+          height: 42px;
+          top: 9px;
+        }
+      }
+      body {
+        --night: #111920;
+      }
+      #finder input {
+        color: inherit;
+      }
+      #answers {
+        max-height: calc(100svh - 104px);
+        overflow: auto;
+      }
+      @media (max-width: 359px) {
+        #tabs button {
+          width: 38px;
+          height: 38px;
+          top: 11px;
+        }
+        #finder #close {
+          width: 36px;
+        }
+        #finder button {
+          width: 46px;
+        }
+      }
+      @media (max-width: 300px) {
+        #tabs button {
+          width: 33px;
+          height: 33px;
+          top: 13px;
+        }
+      }
+
+      @media (max-width: 340px) {
+        header {
+          left: 15px;
+          right: 15px;
+        }
+        header b {
+          font-size: 13px;
+          letter-spacing: 0;
+        }
+      }
+    </style>
+  </head>
+  <body id="root" data-resource="motion-studies-search">
+    <main id="stage">
+      <header class="spread">
+        <b id="place"></b><span class="mono" id="serial"></span>
+      </header>
+      <nav aria-label="雪线摄影集" data-label="Alpine album">
+        <div id="tabs" class="glass"></div>
+        <form id="finder" role="search" class="glass">
+          <button
+            id="show"
+            type="button"
+            aria-expanded="false"
+            aria-label="搜索四张照片"
+            data-label="Search four photos"
+            data-icon="search"
+            data-size="23"
+          ></button>
+          <input
+            id="query"
+            aria-label="搜索照片"
+            data-label="Search photos"
+            placeholder="搜索照片"
+            autocomplete="off"
+          />
+          <button
+            id="close"
+            type="button"
+            aria-label="退出搜索"
+            data-label="Close search"
+            data-icon="x"
+          ></button>
+        </form>
+        <div id="answers" hidden></div>
+      </nav>
+    </main>
+    <script src="../motion.js"></script>
+    <script src="../preview.js"></script>
+    <script>
+      const photos = [
+        [
+          localize("北坡 · 蓝调时分", "North · Blue hour"),
+          "雪山 早晨 蓝色 山峰 夜景 peak night morning",
+          0,
+          0,
+        ],
+        [
+          localize("谷底 · 雾中索道", "Valley · Cable car"),
+          "缆车 车站 红色 雾气 red mist station",
+          0,
+          100,
+        ],
+        [
+          localize("冰原 · 踏雪而行", "Icefield · Snow trek"),
+          "登山者 红衣 徒步 雪地 hiking snow red",
+          100,
+          0,
+        ],
+        [
+          localize("南峰 · 群山如火", "South · Afterglow"),
+          "日落 黄昏 橙色 山峰 orange sunset peak",
+          100,
+          100,
+        ],
+      ];
+      const tabs = $("#tabs"),
+        show = $("#show"),
+        field = $("#query"),
+        closeSearch = $("#close"),
+        results = $("#answers");
+      field.placeholder = field.getAttribute("aria-label");
+      let current = 2,
+        open = false;
+      photos.forEach(([label, , x, y], i) => {
+        const b = document.createElement("button");
+        b.setAttribute("aria-label", label);
+        b.style.backgroundPosition = (x ? 88 : 12) + "% " + y + "%";
+        b.onclick = () => (open ? toggle(false) : choose(i));
+        tabs.append(b);
+      });
+      const buttons = [...tabs.children];
+      function choose(index) {
+        current = index;
+        let [label, , x, y] = photos[index];
+        const main = $("main");
+        const ratio =
+          Math.max(main.clientWidth / 768, main.clientHeight / 512) * 1.004;
+        const w = 768 * ratio,
+          h = 512 * ratio;
+        css(main, {
+          backgroundSize: px(2 * w) + " " + px(2 * h),
+          backgroundPosition:
+            px(-(x ? 1.5 : 0.5) * w + main.clientWidth / 2) +
+            " " +
+            px(-(y ? 1.5 : 0.5) * h + main.clientHeight / 2),
+        });
+        $("#place").textContent = label;
+        $("#serial").textContent = "0" + (index + 1) + " / 04";
+        buttons.forEach((b, i) =>
+          b.setAttribute("aria-current", current === i),
+        );
+      }
+      function draw(t) {
+        const a = ramp(t, 0.07, 0.97);
+        const total = $("nav").clientWidth - (innerWidth < 470 ? 6 : 10);
+        const unit = (total - 60) / 4,
+          bw = buttons[0].offsetWidth;
+        tabs.style.width = px(mix(total - 60, 60, a));
+        buttons.forEach((el, i) => {
+          css(el, {
+            left: px(mix(unit * (i + 0.5), 30, a) - bw / 2),
+            opacity: current === i ? 1 : 1 - ramp(t, 0, 0.36),
+            zIndex: current === i ? 2 : 1,
+          });
+        });
+        closeSearch.hidden = t === 0 && !open;
+        const fade = ramp(t, 0.56, 0.99);
+        field.style.opacity = closeSearch.style.opacity = fade;
+      }
+      const transition = track(draw, 365);
+      function toggle(next, focus = true) {
+        open = next;
+        show.setAttribute("aria-expanded", open);
+        buttons.forEach((b, i) => {
+          b.inert = open && i !== current;
+          b.setAttribute(
+            "aria-label",
+            open && i === current
+              ? localize("退出搜索，返回", "Close search, return to ") +
+                  photos[i][0]
+              : photos[i][0],
+          );
+        });
+        field.inert = closeSearch.inert = !next;
+        transition.to(open ? 1 : 0);
+        if (!next) {
+          field.value = "";
+          results.hidden = true;
+          results.replaceChildren();
+        }
+        if (focus) (open ? field : show).focus({ preventScroll: true });
+      }
+      function find() {
+        const s = field.value.trim().toLowerCase();
+        results.replaceChildren();
+        results.hidden = !s;
+        if (!s) return;
+        photos.forEach(([label, terms], i) => {
+          if (!(label + " " + terms).toLowerCase().includes(s)) return;
+          const b = document.createElement("button");
+          b.textContent = label;
+          b.onclick = () => {
+            choose(i);
+            toggle(false);
+          };
+          results.append(b);
+        });
+        if (!results.children.length)
+          results.innerHTML =
+            '<span role="status">' +
+            localize("未找到，试试“索道”", "No matches. Try “cable”.") +
+            "</span>";
+      }
+      show.onclick = () => toggle(!open);
+      field.oninput = find;
+      closeSearch.onclick = () => toggle(false);
+      $("#finder").onsubmit = (e) => {
+        e.preventDefault();
+        if (field.value.trim()) results.querySelector("button")?.click();
+      };
+      addEventListener("keydown", (e) => {
+        if (e.isComposing) return;
+        if (e.key === "Escape" && open) {
+          e.preventDefault();
+          toggle(false);
+        }
+        if (e.key === "/" && !open) {
+          e.preventDefault();
+          toggle(true);
+        }
+      });
+      addEventListener("resize", () => {
+        choose(current);
+        draw(transition.phase);
+      });
+      choose(current);
+      toggle(false, false);
+      draw(0);
+      addEventListener("replay", () => toggle(!open, false));
+    </script>
+  </body>
+</html>

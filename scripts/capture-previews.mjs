@@ -24,6 +24,14 @@ const referenceDemo = (r) =>
 // Use the live control's own open state and a viewport suited to the example.
 // The viewer and its authored viewport stay unchanged.
 const galleryCovers = {
+  "motion-studies-members": { width: 430, height: 356, selector: "#peek" },
+  "motion-studies-player": { width: 534, height: 352, selector: "#art", settle: 800 },
+  "motion-studies-dial": { width: 466, height: 462 },
+  "motion-studies-pass": { width: 460, height: 460 },
+  "motion-studies-posters": { width: 760, height: 484 },
+  "motion-studies-product": { width: 512, height: 578, selector: "#change", settle: 900 },
+  "motion-studies-easing": { width: 488, height: 466 },
+  "motion-studies-storage": { width: 470, height: 398, settle: 900 },
   "dnd-kit-agenda": { width: 520, height: 424 },
   "react-markdown-preview": { width: 520, height: 460 },
   "tanstack-table-projects": { width: 520, height: 448 },

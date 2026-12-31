@@ -34,7 +34,7 @@ const detailFields = new Set([
 // document prefix, document suffix].
 const previewPaths = [
   ["", "./examples/ui-market/index.html?item=", ""],
-  ...["ui-moments", "galaxy", "dawnui", "effect-atlas"].map(source => [
+  ...["ui-moments", "galaxy", "dawnui", "effect-atlas", "motion-studies"].map(source => [
     source + "-", "./examples/ui-market/" + source + "/", "/index.html",
   ]),
   ...["fluent-ui", "astryx", "astryx/experimental"].map(folder => [

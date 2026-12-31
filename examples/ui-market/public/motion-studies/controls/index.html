@@ -1,0 +1,199 @@
+<!doctype html>
+<!-- UI Design Atlas · MIT · Interaction reference: https://x.com/UxDamini_/status/2136863080235868256 -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-en="Quick controls">快捷控制面板</title>
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      body {
+        background: linear-gradient(130deg, #d7e4ec, #f5efe8);
+      }
+      .preview-card {
+        width: min(388px, 94vw);
+      }
+      .panel {
+        display: grid;
+        grid-template-columns: 2.35fr 1fr 1fr;
+        gap: 12px;
+        margin-top: 22px;
+      }
+      #switches {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      #switches button {
+        border-radius: 24px;
+        background: var(--track);
+        flex-direction: column;
+        gap: 5px;
+        font-size: 12px;
+        transition:
+          background 0.24s,
+          color 0.24s;
+        min-height: 78px;
+      }
+      #switches button[aria-pressed="true"] {
+        background: #191d24;
+        color: white;
+      }
+      [data-theme="dark"] #switches button[aria-pressed="true"] {
+        background: #f6f8ff;
+        color: #191d24;
+      }
+      svg {
+        width: 23px;
+        height: 23px;
+        stroke: currentColor;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        fill: none;
+        stroke-linejoin: round;
+      }
+      label {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        text-align: center;
+        font-size: 13px;
+        color: var(--quiet);
+      }
+      .track {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        align-items: end;
+        background: linear-gradient(
+          to top,
+          #225bd3 var(--level),
+          var(--track) var(--level)
+        );
+        border-radius: 22px;
+        flex: 1;
+      }
+      .track svg {
+        position: absolute;
+        bottom: 12px;
+        color: white;
+        filter: drop-shadow(0 1px 2px #171b2699);
+      }
+      .track input {
+        position: absolute;
+        inset: 0;
+        writing-mode: vertical-lr;
+        direction: rtl;
+        height: 100%;
+        width: 100%;
+        opacity: 0;
+        cursor: ns-resize;
+        margin: 0;
+      }
+      .track:focus-within {
+        outline: 3px solid #337aff;
+        outline-offset: 3px;
+      }
+      @media (max-width: 345px) {
+        .panel {
+          gap: 7px;
+        }
+        #switches button {
+          font-size: 11px;
+          border-radius: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body id="root" data-resource="motion-studies-controls">
+    <main id="stage" class="preview-card">
+      <header class="spread">
+        <h1 data-en="Quick controls">快捷控制</h1>
+        <span class="muted" data-en="Demo only">仅演示</span>
+      </header>
+      <div class="panel">
+        <div id="switches"></div>
+        <label
+          ><output>64%</output
+          ><span class="track"
+            ><input
+              type="range"
+              aria-label="音量"
+              data-label="Volume"
+              value="64" /><svg viewBox="0 0 24 24">
+              <path
+                d="M4 9h4l5-4v14l-5-4H4zM17 8q4 4 0 8M20 5q7 7 0 14"
+              /></svg></span
+        ></label>
+        <label
+          ><output>82%</output
+          ><span class="track"
+            ><input
+              type="range"
+              aria-label="亮度"
+              data-label="Brightness"
+              value="82" /><svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10l2 2M5 19l2-2M17 7l2-2"
+              /></svg></span
+        ></label>
+      </div>
+    </main>
+    <script src="../motion.js"></script>
+    <script src="../preview.js"></script>
+    <script>
+      const controls = [
+        [
+          "Wi-Fi",
+          "Wi-Fi",
+          "M3 9Q12 1 21 9M6 13Q12 7 18 13M9 17Q12 14 15 17M12 20v.1",
+        ],
+        ["蓝牙", "Bluetooth", "M5 5l13 12-6 5V2l6 5L5 19"],
+        [
+          "飞行",
+          "Flight",
+          "M2 13l8-5V4a2 2 0 0 1 4 0v4l8 5v2l-8-2v5l3 2v1l-5-1-5 1v-1l3-2v-5l-8 2z",
+        ],
+        ["专注", "Focus", "M19 16A9 9 0 0 1 8 4a9 9 0 1 0 11 12Z"],
+      ];
+      const switches = controls.map(([zh, en, d], i) => {
+        const b = document.createElement("button");
+        b.className = "flex";
+        b.innerHTML =
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' +
+          d +
+          '"/></svg>' +
+          localize(zh, en);
+        b.setAttribute("aria-pressed", i < 2);
+        b.onclick = () => {
+          const next = b.getAttribute("aria-pressed") !== "true";
+          b.setAttribute("aria-pressed", next);
+          if (next && i === 2)
+            switches
+              .slice(0, 2)
+              .forEach((el) => el.setAttribute("aria-pressed", false));
+          if (next && i < 2) switches[2].setAttribute("aria-pressed", false);
+        };
+        $("#switches").append(b);
+        return b;
+      });
+      for (const input of $$("input")) {
+        input.oninput = () => {
+          input.closest("label").querySelector("output").textContent =
+            input.value + "%";
+          input.parentNode.style.setProperty("--level", input.value + "%");
+        };
+        input.oninput();
+      }
+      addEventListener("replay", () => {
+        if (!media.matches)
+          for (const b of switches)
+            b.animate(
+              [{ transform: "scale(.88)" }, { transform: "scale(1)" }],
+              { duration: 320 },
+            );
+      });
+    </script>
+  </body>
+</html>

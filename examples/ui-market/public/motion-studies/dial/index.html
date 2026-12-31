@@ -1,0 +1,410 @@
+<!doctype html>
+<!-- UI Design Atlas · MIT · Interaction reference: https://x.com/halfxai/status/2137719526162858209 -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-en="Grain dial">颗粒强度旋钮</title>
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      body {
+        background: #e6e6e3;
+        color: #272927;
+      }
+      main {
+        width: min(348px, 93vw);
+        padding: 22px 26px 23px;
+        position: relative;
+        background: linear-gradient(133deg, #fdfdfc, #f2f1ee);
+        border-radius: 30px;
+        box-shadow:
+          inset 0 1px 1px 1px white,
+          0 0 0 1px #18181809,
+          0 3px 4px #3333220e,
+          0 23px 38px -13px #302f2929;
+      }
+      header {
+        font-size: 13px;
+        font-weight: 650;
+      }
+      header .mono {
+        color: #757675;
+        letter-spacing: 0.08em;
+      }
+      #control {
+        position: relative;
+        margin: 12px auto 0;
+        width: 100%;
+        max-width: 296px;
+        aspect-ratio: 1/0.91;
+        border-radius: 50%;
+        touch-action: none;
+        cursor: grab;
+      }
+      #control:active {
+        cursor: grabbing;
+      }
+      #ticks {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 110%;
+        overflow: visible;
+      }
+      #grip {
+        position: absolute;
+        inset: 17% 20% 17% 20%;
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 1px #babbbb50,
+          0 3px 4px #3639251c,
+          0 10px 20px #181a210c,
+          inset 1px 1px 1px 1px #fff;
+        background: linear-gradient(20deg, #e1e1dc, #f8f8f7 75%);
+      }
+      #grip > i {
+        position: absolute;
+        top: 6%;
+        left: 50%;
+        width: 3px;
+        height: 12px;
+        background: #e0552e;
+        border-radius: 4px;
+        transform: translateX(-50%);
+      }
+      #read {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        font-weight: 500;
+        letter-spacing: -0.055em;
+        font-size: clamp(47px, 14vw, 65px);
+        pointer-events: none;
+      }
+      #read span {
+        display: block;
+        height: 1.1em;
+        overflow: hidden;
+        position: relative;
+        width: 0.536em;
+        text-align: center;
+      }
+      #read i {
+        position: absolute;
+        display: block;
+        font-style: normal;
+        top: 0;
+        line-height: 1.1em;
+        width: 100%;
+        left: 0;
+      }
+      #read small {
+        font-size: 20px;
+        letter-spacing: -0.04em;
+        align-self: center;
+        margin: 16px 0 0 3px;
+        color: #6f706e;
+      }
+      #low,
+      #high {
+        position: absolute;
+        top: 94%;
+        font-size: 11px;
+        color: #646662;
+      }
+      #low {
+        left: 20%;
+      }
+      #high {
+        right: 17%;
+      }
+      footer {
+        margin-top: -7px;
+        height: 53px;
+      }
+      #copy {
+        position: relative;
+        display: grid;
+        place-items: center;
+        background: #202223;
+        color: #fff;
+        height: 44px;
+        border-radius: 35px;
+        overflow: hidden;
+        white-space: nowrap;
+        box-shadow:
+          0 2px 5px #0002,
+          inset 0 0 0 1px #ffffff30;
+        font-size: 14px;
+      }
+      #copy .flex {
+        gap: 6px;
+        position: absolute;
+      }
+      #spin {
+        width: 20px;
+        height: 20px;
+        border: 2px solid #ffffff45;
+        border-top-color: white;
+        border-radius: 50%;
+        position: absolute;
+      }
+      #copy[data-mode="failed"] {
+        background: #8a2921;
+      }
+      #btm {
+        margin-top: 4px;
+        text-align: center;
+        color: #686967;
+        font-size: 11px;
+      }
+      #manual {
+        font-size: 14px;
+        color: #8a2921;
+        text-align: center;
+      }
+      #manual input {
+        border: 1px solid #999;
+        border-radius: 6px;
+        width: 64px;
+        text-align: center;
+      }
+      @media (max-height: 350px) {
+        main {
+          padding-block: 15px;
+        }
+        #control {
+          max-width: 186px;
+        }
+        footer {
+          margin-top: 2px;
+        }
+        #read {
+          font-size: 44px;
+        }
+      }
+    </style>
+  </head>
+  <body id="root" data-resource="motion-studies-dial">
+    <main id="stage">
+      <header class="spread">
+        <span data-en="Grain intensity">颗粒强度</span
+        ><span class="mono">GR / 100</span>
+      </header>
+      <div
+        id="control"
+        role="slider"
+        aria-label="颗粒强度"
+        data-label="Grain intensity"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        tabindex="0"
+      >
+        <svg id="ticks" viewBox="0 0 300 300" aria-hidden="true"></svg>
+        <div id="grip"><i></i></div>
+        <div id="read" aria-hidden="true"></div>
+        <span id="low" class="mono">0</span
+        ><span id="high" class="mono">100</span>
+      </div>
+      <footer class="flex">
+        <button
+          id="copy"
+          aria-label="复制当前值"
+          data-label="Copy current value"
+        >
+          <span id="ready" class="flex"
+            ><span data-icon="copy" data-size="16"></span
+            ><span data-en="Copy value">复制数值</span></span
+          ><span id="spin"></span
+          ><span id="done" class="flex"
+            ><span data-icon="check" data-size="17"></span
+            ><span id="copied"></span
+          ></span>
+        </button>
+      </footer>
+      <div id="btm">
+        <span data-en="Drag the dial or use the arrow keys"
+          >拖动刻度或用方向键调节</span
+        >
+      </div>
+      <div id="announce" class="sr" role="status"></div>
+      <div id="manual" hidden>
+        <span data-en="Copy manually">请手动复制</span>
+        <input readonly aria-label="手动复制" data-label="Manual copy" />
+      </div>
+    </main>
+    <script src="../motion.js"></script>
+    <script src="../preview.js"></script>
+    <script>
+      const el = $("#control"),
+        dial = $("#ticks"),
+        button = $("#copy"),
+        read = $("#read");
+      for (let i = 0; i <= 100; i++) {
+        dial.insertAdjacentHTML(
+          "beforeend",
+          '<path stroke-linecap="round" stroke-width="' +
+            (i % 10 === 0 ? 3.3 : 2.45) +
+            '" d="M150 10V' +
+            (i % 10 === 0 ? 37 : 27) +
+            '" transform="rotate(' +
+            (-139 + i * 2.78) +
+            ' 150 150)"/>',
+        );
+      }
+      read.innerHTML =
+        "<span><i></i><i></i></span>".repeat(3) + "<small>%</small>";
+      const marks = $$("#ticks path");
+      const wheels = $$("#read span");
+      let val = 38,
+        snapshot = 38,
+        mode = "idle",
+        timer = 0,
+        old = 38;
+      function draw(x) {
+        const v = clamp(x, 0, 100);
+        marks.forEach((a, i) =>
+          a.setAttribute(
+            "stroke",
+            i === Math.round(v) ? "#f45620" : i < v ? "#292b29" : "#d0d1cc",
+          ),
+        );
+        $("#grip").style.transform = "rotate(" + (-139 + v * 2.78) + "deg)";
+        // Carry to the next column only over the last unit before the boundary.
+        [100, 10, 1].forEach((power, i) => {
+          const base = Math.floor(v / power),
+            frac = clamp(v - (base + 1) * power + 1);
+          const reel = wheels[i];
+          reel.hidden = power !== 1 && base < 1 && frac === 0;
+          reel.style.width =
+            (base === 0 && power > 1 ? 0.536 * frac : 0.536) + "em";
+          const [a, b] = reel.children;
+          a.textContent = String(base % 10);
+          b.textContent = String((base + 1) % 10);
+          a.style.transform = "translateY(" + -frac * 100 + "%)";
+          b.style.transform = "translateY(" + (1 - frac) * 100 + "%)";
+        });
+      }
+      const settle = spring(draw, 38, {
+        strength: 620,
+        drag: 45,
+        tolerance: 0.008,
+      });
+      function set(v, dragging = false) {
+        val = clamp(Math.round(v), 0, 100);
+        el.setAttribute("aria-valuenow", val);
+        el.setAttribute("aria-valuetext", val + "%");
+        if (dragging) settle.set(val);
+        else settle.to(val);
+      }
+      function gesture(e) {
+        const r = el.getBoundingClientRect(),
+          dx = e.clientX - r.left - r.width * 0.5,
+          dy = e.clientY - r.top - r.height * 0.5;
+        if (Math.hypot(dx, dy) < 25) return;
+        const deg = (Math.atan2(dx, -dy) * 180) / Math.PI;
+        if (Math.abs(deg) > 157 && Math.abs(deg - (val * 2.78 - 139)) > 220)
+          return;
+        set((deg + 139) / 2.78, true);
+      }
+      grab(el, {
+        start: (e) => {
+          old = val;
+          el.focus({ preventScroll: true });
+          gesture(e);
+        },
+        move: gesture,
+        cancel: () => set(old),
+      });
+      el.onkeydown = (e) => {
+        const k = {
+          Home: 0,
+          End: 100,
+          ArrowRight: val + 1,
+          ArrowUp: val + 1,
+          ArrowDown: val - 1,
+          ArrowLeft: val - 1,
+          PageUp: val + 10,
+          PageDown: val - 10,
+        };
+        if (Object.hasOwn(k, e.key)) {
+          e.preventDefault();
+          set(k[e.key]);
+        }
+      };
+      function feedback(t) {
+        const collapse = ramp(t, 0, 0.27),
+          expand = ramp(t, 0.45, 0.84);
+        button.style.width = px(125 - 81 * collapse + 99 * expand);
+        $("#ready").style.opacity = 1 - ramp(t, 0, 0.19);
+        css($("#spin"), {
+          opacity: ramp(t, 0.13, 0.28) * (1 - ramp(t, 0.44, 0.62)),
+          transform: "rotate(" + t * 720 + "deg)",
+        });
+        css($("#done"), {
+          opacity: ramp(t, 0.61, 0.85),
+          transform: "translateY(" + px(7 * (1 - expand)) + ")",
+        });
+        $("#copied").textContent =
+          localize("已复制 ", "Copied ") + snapshot + "%";
+      }
+      const progress = track(feedback, 640);
+      function reset() {
+        clearTimeout(timer);
+        progress.seek(0);
+        button.dataset.mode = mode = "idle";
+        button.setAttribute(
+          "aria-label",
+          localize("复制当前值", "Copy current value"),
+        );
+        $("#manual").hidden = true;
+        $("#btm").hidden = false;
+      }
+      button.onclick = async () => {
+        if (mode === "pending") return;
+        reset();
+        snapshot = val;
+        mode = "pending";
+        button.setAttribute("aria-label", localize("正在复制", "Copying"));
+        progress.to(0.42);
+        try {
+          await navigator.clipboard.writeText(snapshot + "%");
+          mode = "done";
+          progress.to(1);
+          $("#announce").textContent =
+            localize("已复制 ", "Copied ") + snapshot + "%";
+          button.setAttribute(
+            "aria-label",
+            localize("已复制 ", "Copied ") +
+              snapshot +
+              localize("%，再次复制当前值", "%. Copy current value again"),
+          );
+          timer = setTimeout(reset, 2100);
+        } catch {
+          reset();
+          mode = button.dataset.mode = "failed";
+          $("#manual").hidden = false;
+          $("#btm").hidden = true;
+          $("#manual input").value = snapshot + "%";
+          $("#manual input").select();
+          $("#announce").textContent = localize(
+            "无法自动复制，请手动复制",
+            "Copy unavailable. Select the value manually.",
+          );
+        }
+      };
+      reset();
+      set(38, true);
+
+      addEventListener("replay", () => {
+        settle.set(val === 0 ? 100 : 0);
+        settle.to(val);
+      });
+    </script>
+  </body>
+</html>

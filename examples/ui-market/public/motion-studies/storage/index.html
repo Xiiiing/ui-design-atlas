@@ -1,0 +1,131 @@
+<!doctype html>
+<!-- UI Design Atlas · MIT · Interaction reference: https://x.com/lucass0x/status/2137330096063029525 -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-en="Storage by category">分区容量环</title>
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      body {
+        background: #eef1f7;
+      }
+      .preview-card {
+        width: min(350px, 92vw);
+      }
+      #usage {
+        position: relative;
+        margin: 18px 0 8px;
+      }
+      svg {
+        width: 145px;
+        height: 145px;
+        fill: none;
+        stroke: var(--track);
+        stroke-width: 7;
+        transform: rotate(-90deg);
+      }
+      #ring {
+        stroke: var(--accent);
+        stroke-dasharray: 100;
+        stroke-linecap: round;
+      }
+      strong {
+        position: absolute;
+        font-size: 34px;
+        letter-spacing: -0.05em;
+        font-weight: 550;
+      }
+      output {
+        display: block;
+        text-align: center;
+        font-size: 15px;
+        color: var(--quiet);
+      }
+      nav {
+        position: relative;
+        isolation: isolate;
+        background: var(--track);
+        border-radius: 18px;
+        padding: 4px;
+        margin-top: 20px;
+      }
+      nav:before {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        width: calc((100% - 8px) / 3);
+        border-radius: 14px;
+        background: var(--accent);
+        transform: translateX(var(--position));
+        transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.25, 1);
+        z-index: -1;
+      }
+      nav button {
+        flex: 1;
+        font-size: 14px;
+        transition: color 0.3s;
+      }
+      .preview-card nav button[aria-pressed="true"] {
+        background: none;
+      }
+      @media (max-height: 350px) {
+        svg {
+          width: 120px;
+          height: 120px;
+        }
+        #usage {
+          margin-top: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body id="root" data-resource="motion-studies-storage">
+    <main id="stage" class="preview-card">
+      <header class="spread">
+        <h1 data-en="Cloud storage">云端空间</h1>
+        <span class="muted">200 GB</span>
+      </header>
+      <div class="flex" id="usage">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle r="42" cx="50" cy="50" />
+          <circle id="ring" r="42" cx="50" cy="50" pathLength="100" />
+        </svg>
+        <strong></strong>
+      </div>
+      <output aria-live="polite"></output>
+      <nav class="spread" aria-label="空间分类" data-label="Storage category">
+        <button data-en="All">全部</button><button data-en="Files">文件</button
+        ><button data-en="Shared">共享</button>
+      </nav>
+    </main>
+    <script src="../motion.js"></script>
+    <script src="../preview.js"></script>
+    <script>
+      const amounts = [144, 74, 70],
+        tabs = $$("nav button");
+      const meter = spring((value) => {
+        $("#ring").style.strokeDashoffset = 100 - value;
+        $("strong").textContent = Math.round(value) + "%";
+      }, 0);
+      let active = 0;
+      function show(i) {
+        active = i;
+        const used = amounts[i];
+        $("output").textContent = localize(
+          tabs[i].textContent + "已用 " + used + " / 200 GB",
+          tabs[i].textContent + " · " + used + " of 200 GB",
+        );
+        tabs.forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+        $("nav").style.setProperty("--position", 100 * i + "%");
+        meter.to(used / 2);
+      }
+      tabs.forEach((b, i) => (b.onclick = () => show(i)));
+      addEventListener("replay", () => {
+        meter.set(0);
+        show(active);
+      });
+      show(0);
+    </script>
+  </body>
+</html>

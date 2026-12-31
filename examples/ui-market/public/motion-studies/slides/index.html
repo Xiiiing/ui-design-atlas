@@ -1,0 +1,449 @@
+<!doctype html>
+<!-- UI Design Atlas · MIT · Interaction reference: https://x.com/sanzhijimo/status/2137004286836109424 -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-en="Two-axis slideshow">双轴照片放映</title>
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      body {
+        background: #e3e7ef;
+        --night: #1a1a1e;
+        color: #fbfbff;
+        --accent: rgb(112 167 255);
+      }
+      main {
+        width: min(92vw, 440px);
+        position: relative;
+        isolation: isolate;
+      }
+      #card {
+        background: linear-gradient(146deg, #37373cf2, #212125);
+        border-radius: 34px;
+        box-shadow:
+          inset 1px 1px 1px #fff3,
+          inset -1px -1px 1px #ffffff12,
+          0 2px 5px #0004,
+          0 38px 50px -24px #000c;
+        padding: 24px;
+      }
+      #card:before {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        content: "";
+        border-radius: inherit;
+        background: radial-gradient(
+          ellipse 110% 130% at 8% 0%,
+          color-mix(in srgb, var(--accent) 24%, transparent),
+          transparent 72%
+        );
+      }
+      #glow {
+        background: var(--accent);
+        opacity: 0.12;
+        filter: blur(63px);
+        position: absolute;
+        inset: 20% 8%;
+        z-index: -1;
+      }
+      #now {
+        display: grid;
+        grid-template-columns: 94px 1fr 38px;
+        gap: 19px;
+        align-items: center;
+      }
+      #mask,
+      .titles {
+        position: relative;
+        overflow: hidden;
+        contain: paint;
+      }
+      #mask {
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: 20px;
+        box-shadow:
+          0 7px 12px #1116,
+          0 1px #ffffff20;
+      }
+      #mask div {
+        position: absolute;
+        inset: 0;
+        background-image: url(../alps.webp);
+        background-size: 301% 201%;
+        background-position: var(--x) var(--y);
+      }
+      .titles {
+        height: 58px;
+      }
+      .titles div {
+        position: relative;
+        overflow: hidden;
+        height: 33px;
+        white-space: nowrap;
+      }
+      .titles div + div {
+        height: 24px;
+      }
+      .titles :is(b, small) {
+        position: absolute;
+        inset: 0;
+      }
+      .titles b {
+        font-size: 21px;
+        font-weight: 650;
+        letter-spacing: 0.015em;
+      }
+      .titles small {
+        font-size: 13px;
+        color: #cecdd1;
+        margin-top: 4px;
+      }
+      #love {
+        height: 40px;
+        position: relative;
+        color: #ffffffa6;
+      }
+      #love[aria-pressed="true"] {
+        color: #ff7479;
+      }
+      #love[aria-pressed="true"] svg {
+        fill: currentColor;
+      }
+      #love i {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: #ff9094;
+        border-radius: 50%;
+        left: 47%;
+        top: 47%;
+        pointer-events: none;
+      }
+      #counter {
+        padding: 20px 0 0;
+        position: relative;
+        display: flex;
+        gap: 5px;
+      }
+      #counter button {
+        flex: 1;
+        display: grid;
+        height: 28px;
+        align-items: center;
+      }
+      #counter button:after {
+        content: "";
+        display: block;
+        height: 4px;
+        border-radius: 9px;
+        background: linear-gradient(
+          to right,
+          var(--accent) var(--amount),
+          #ffffff26 var(--amount)
+        );
+      }
+      footer {
+        margin: 10px 0 0;
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr auto auto auto 1fr;
+        gap: 16px;
+        align-items: center;
+      }
+      footer .mono {
+        color: #c5c5cc;
+        font-size: 11px;
+      }
+      #prev,
+      #next {
+        width: 36px;
+        height: 42px;
+      }
+      #go {
+        height: 54px;
+        width: 54px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #19191d;
+        box-shadow:
+          inset 0 1px 1px #ffffff4d,
+          0 4px 8px #0002;
+      }
+      #go:hover {
+        filter: brightness(1.15);
+      }
+      #next ~ span {
+        text-align: right;
+        color: var(--accent);
+      }
+      @media (max-width: 410px) {
+        #card {
+          padding: 18px;
+        }
+        #now {
+          grid-template-columns: 69px 1fr 33px;
+          gap: 12px;
+        }
+        footer {
+          gap: 6px;
+        }
+        .titles b {
+          font-size: 18px;
+        }
+        .titles small {
+          font-size: 12px;
+        }
+      }
+      #card {
+        position: relative;
+      }
+      .titles {
+        min-width: 0;
+      }
+      .titles :is(b, small) {
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+      @media (max-width: 360px) {
+        #now {
+          gap: 8px;
+          grid-template-columns: 62px 1fr 32px;
+        }
+        .titles b {
+          font-size: 16px;
+        }
+        .titles small {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body id="root" data-resource="motion-studies-slides">
+    <main
+      id="stage"
+      aria-label="山间四景，无声照片放映"
+      data-label="Four alpine views, silent slideshow"
+    >
+      <div id="glow"></div>
+      <div id="card">
+        <div id="now">
+          <div id="mask"></div>
+          <div class="titles" aria-hidden="true">
+            <div></div>
+            <div></div>
+          </div>
+          <div id="spoken" class="sr" aria-live="polite"></div>
+          <button
+            id="love"
+            aria-pressed="true"
+            aria-label="收藏"
+            data-label="Favorite"
+            data-icon="star"
+            data-size="23"
+          ></button>
+        </div>
+        <div id="counter"></div>
+        <footer>
+          <span id="count" class="mono"></span>
+          <button
+            id="prev"
+            aria-label="上一张"
+            data-label="Previous photo"
+            data-icon="back"
+            data-size="25"
+          ></button>
+          <button
+            id="go"
+            class="flex"
+            aria-label="自动放映"
+            data-label="Play slideshow"
+            data-icon="play"
+            data-size="22"
+          ></button>
+          <button
+            id="next"
+            aria-label="下一张"
+            data-label="Next photo"
+            data-icon="next"
+            data-size="25"
+          ></button>
+          <span class="mono">04</span>
+        </footer>
+      </div>
+    </main>
+    <script src="../motion.js"></script>
+    <script src="../preview.js"></script>
+    <script>
+      const slides = [
+        [
+          localize("蓝调时分", "Blue hour"),
+          localize("北坡 · 05:14", "North · 05:14"),
+          0,
+          0,
+          [124, 173, 255],
+        ],
+        [
+          localize("群山如火", "Afterglow"),
+          localize("南峰 · 18:32", "South · 18:32"),
+          87,
+          100,
+          [255, 160, 72],
+        ],
+        [
+          localize("雾中索道", "Cable car"),
+          localize("谷底 · 13:28", "Valley · 13:28"),
+          12,
+          100,
+          [170, 215, 203],
+        ],
+        [
+          localize("踏雪而行", "Snow trek"),
+          localize("冰原 · 09:06", "Icefield · 09:06"),
+          87,
+          0,
+          [253, 122, 111],
+        ],
+      ];
+      const fav = [true, true, false, false],
+        n = slides.length,
+        root = document.body,
+        go = $("#go"),
+        love = $("#love");
+      let active = 0,
+        moment = 0,
+        playing = false,
+        loop = 0,
+        last = 0;
+      slides.forEach(([title, sub, x, y], i) => {
+        $("#mask").insertAdjacentHTML(
+          "beforeend",
+          '<div style="--x:' + x + "%;--y:" + y + '%"></div>',
+        );
+        $(".titles div").insertAdjacentHTML(
+          "beforeend",
+          "<b>" + title + "</b>",
+        );
+        $(".titles div+div").insertAdjacentHTML(
+          "beforeend",
+          "<small>" + sub + "</small>",
+        );
+        $("#counter").insertAdjacentHTML(
+          "beforeend",
+          '<button aria-label="' + title + '"></button>',
+        );
+      });
+      const covers = $$("#mask div"),
+        titles = $$(".titles b"),
+        notes = $$(".titles small"),
+        bars = $$("#counter button");
+      const mod = (x) => ((x % n) + n) % n;
+      function timeline() {
+        bars.forEach((el, i) => {
+          el.style.setProperty(
+            "--amount",
+            (i === mod(active)
+              ? Math.max(0.08, moment / 4) * 100
+              : i < mod(active)
+                ? 100
+                : 0) + "%",
+          );
+          el.setAttribute("aria-current", i === mod(active));
+        });
+      }
+      function draw(position) {
+        const p = mod(position),
+          from = Math.floor(p),
+          t = p - from,
+          to = (from + 1) % n;
+        const a = slides[from][4],
+          b = slides[to][4];
+        const mid =
+          from === 0 ? [220, 135, 241] : a.map((x, i) => mix(x, b[i], 0.5));
+        const rgb = a.map((x, i) =>
+          Math.round(
+            t < 0.5 ? mix(x, mid[i], t * 2) : mix(mid[i], b[i], 2 * t - 1),
+          ),
+        );
+        root.style.setProperty("--accent", "rgb(" + rgb.join(",") + ")");
+        for (let i = 0; i < n; i++) {
+          const d = mod(i - p + n / 2) - n / 2;
+          covers[i].style.transform = "translateX(" + 100 * d + "%)";
+          css(titles[i], {
+            transform: "translateY(" + 105 * d + "%)",
+            opacity: 1 - ramp(Math.abs(d), 0.12, 0.56),
+          });
+          css(notes[i], {
+            transform: "translateY(" + 94 * d + "%)",
+            opacity: 1 - ramp(Math.abs(d), 0.04, 0.5),
+          });
+        }
+      }
+      const cursor = spring(draw, 0, { strength: 205, drag: 27 });
+      function label(i) {
+        const k = mod(i);
+        $("#count").textContent = "0" + (k + 1);
+        love.setAttribute("aria-pressed", fav[k]);
+        $("#spoken").textContent = slides[k].slice(0, 2).join("，");
+        timeline();
+      }
+      function select(i) {
+        active = i;
+        moment = 0;
+        label(i);
+        cursor.to(i);
+      }
+      $("#next").onclick = () => select(active + 1);
+      $("#prev").onclick = () => select(active - 1);
+      bars.forEach(
+        (el, i) =>
+          (el.onclick = () => select(active + mod(i - active + 2) - 2)),
+      );
+      function tick(now) {
+        moment += clamp((now - last) / 1000, 0, 0.1);
+        last = now;
+        if (moment >= 4) select(active + 1);
+        timeline();
+        loop = requestAnimationFrame(tick);
+      }
+      go.onclick = () => {
+        playing = !playing;
+        go.innerHTML = icon(playing ? "pause" : "play", 22);
+        go.setAttribute(
+          "aria-label",
+          playing
+            ? localize("暂停", "Pause")
+            : localize("自动放映", "Play slideshow"),
+        );
+        if (playing) {
+          last = performance.now();
+          loop = requestAnimationFrame(tick);
+        } else cancelAnimationFrame(loop);
+      };
+      love.onclick = () => {
+        const i = mod(active);
+        fav[i] = !fav[i];
+        label(i);
+        if (media.matches || !fav[i]) return;
+        for (let k = 0; k < 8; k++) {
+          const d = document.createElement("i");
+          love.append(d);
+          const dir = "rotate(" + 45 * k + "deg) translateY";
+          d.animate(
+            [
+              { transform: dir + "(-8px)" },
+              { opacity: 0, transform: dir + "(-24px)" },
+            ],
+            { duration: 400, easing: "ease-out" },
+          ).onfinish = () => d.remove();
+        }
+      };
+      draw(0);
+      label(0);
+
+      addEventListener("replay", () => select(active + 1));
+    </script>
+  </body>
+</html>

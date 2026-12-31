@@ -1,0 +1,357 @@
+<!doctype html>
+<!-- UI Design Atlas · MIT · Interaction reference: https://x.com/stopslopai/status/2137158565773091016 -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-en="Iridescent pass">流光入场证</title>
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      body {
+        background: #e1e1e7;
+        --night: radial-gradient(ellipse at 50% 35%, #262b33, #111316 60%);
+        color: #fafaf9;
+        --mint: #b2ffd6;
+      }
+      main {
+        width: min(338px, 88vw);
+        height: 394px;
+        position: relative;
+      }
+      article {
+        position: absolute;
+        inset: 0;
+        border-radius: 25px;
+        overflow: hidden;
+        background: linear-gradient(120deg, #151619, #26282d 46%, #17171b 89%);
+        box-shadow:
+          0 18px 58px #020509ab,
+          0 2px 6px #090a0d,
+          inset 0 0 0 1px #ffffff38;
+      }
+      #rim {
+        position: absolute;
+        inset: -1px;
+        border-radius: 26px;
+        background: linear-gradient(
+          125deg,
+          #fff7ed 4%,
+          #54e5ea 16%,
+          #5c5dff,
+          #ec8fad,
+          #ffcb7b,
+          #76ded7,
+          #eceaff
+        );
+        filter: blur(3px);
+        opacity: 0;
+      }
+      #seal {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 238px;
+        width: 100%;
+      }
+      article:after {
+        content: "";
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: inset 0 0 0 1px #ffffff2c;
+      }
+      header {
+        position: relative;
+        padding: 23px 24px;
+        letter-spacing: -0.04em;
+        font-weight: bold;
+        font-size: 18px;
+        align-items: baseline !important;
+      }
+      header span {
+        color: #b7b9bd;
+      }
+      h1 {
+        position: relative;
+        margin: 112px 0 0;
+        padding: 0 24px;
+        font:
+          400 36px/1.3 Georgia,
+          "Times New Roman",
+          serif;
+        letter-spacing: -0.045em;
+        text-shadow: 0 2px 15px #1118;
+      }
+      #serial {
+        position: relative;
+        color: #e3e4ed;
+        text-shadow: 0 1px 4px #000;
+        background: linear-gradient(90deg, #14141866, transparent, #14141866);
+        padding: 7px 24px 20px;
+        letter-spacing: 0.04em;
+        font-size: 12px;
+        border-bottom: 1px dashed #ffffff35;
+      }
+      #serial i {
+        font-style: normal;
+        letter-spacing: 0.05em;
+      }
+      #shine {
+        position: absolute;
+        inset: 0;
+        mask-image: linear-gradient(
+          transparent 5%,
+          black 25%,
+          #0008 48%,
+          transparent 78%
+        );
+        mix-blend-mode: screen;
+        pointer-events: none;
+        opacity: 0;
+        background: linear-gradient(
+          178deg,
+          transparent 15%,
+          #7066f63b 32%,
+          #5a7ee6 40%,
+          #3effd8a6 47%,
+          #fcfeff 49%,
+          #feb44d 52%,
+          #f2456688 60%,
+          transparent 79%
+        );
+        filter: blur(4px);
+      }
+      footer {
+        position: relative;
+        padding: 16px 22px;
+      }
+      #state {
+        height: 25px;
+        font-size: 12px;
+        color: #c7c9d0;
+        letter-spacing: 0.05em;
+        gap: 6px;
+      }
+      #save {
+        position: relative;
+        border-radius: 13px;
+        height: 49px;
+        width: 100%;
+        gap: 8px;
+        background: #fafafa;
+        margin-top: 8px;
+        color: #191a1c;
+        font-weight: 650;
+        font-size: 14px;
+      }
+      #save:hover {
+        filter: brightness(0.94);
+      }
+      #save.yes {
+        background: #ffffff0c;
+        color: var(--mint);
+        box-shadow: inset 0 0 0 1px #b2ffd664;
+      }
+      #mark {
+        position: absolute;
+        right: 21px;
+        top: 186px;
+        background: var(--mint);
+        width: 32px;
+        height: 32px;
+        border-radius: 100%;
+        opacity: 0;
+        color: #063423;
+      }
+
+      @media (max-width: 340px) {
+        h1 {
+          font-size: 30px;
+        }
+        #serial {
+          font-size: 11px;
+        }
+      }
+      #state {
+        letter-spacing: 0;
+        text-align: center;
+      }
+      #serial {
+        letter-spacing: 0;
+      }
+      @media (max-width: 340px) {
+        #serial {
+          padding-inline: 14px;
+        }
+      }
+      @media (max-height: 350px) {
+        main {
+          height: 300px;
+        }
+        header {
+          padding-block: 14px;
+        }
+        #seal {
+          height: 175px;
+        }
+        h1 {
+          margin-top: 58px;
+        }
+        #serial {
+          padding-block: 4px 12px;
+        }
+        #mark {
+          top: 118px;
+        }
+        footer {
+          padding-block: 10px;
+        }
+        #save {
+          height: 44px;
+        }
+      }
+    </style>
+  </head>
+  <body id="root" data-resource="motion-studies-pass">
+    <main id="stage">
+      <div id="rim"></div>
+      <article>
+        <canvas id="seal" width="760" height="600"></canvas>
+        <div id="shine"></div>
+        <header class="spread">
+          Nocturne<span class="mono">ONE DAY PASS</span>
+        </header>
+        <h1>After Hours</h1>
+        <div id="mark" class="flex" data-icon="check"></div>
+        <div class="spread" id="serial">
+          <span
+            ><span data-en="Evening · Admit one">夜间展映　·　单人</span></span
+          ><i class="mono">F—07316</i>
+        </div>
+        <footer>
+          <div class="flex" id="state" role="status"></div>
+          <button class="flex" id="save"></button>
+        </footer>
+      </article>
+    </main>
+    <script src="../motion.js"></script>
+    <script src="../preview.js"></script>
+    <script>
+      const id = "atlas.motion-studies.pass",
+        state = $("#state"),
+        button = $("#save");
+      const ctx = $("canvas").getContext("2d");
+      let saved = readEntry(id) === "F—07316";
+      function etch(band = -4, energy = 0) {
+        ctx.clearRect(0, 0, 760, 600);
+        ctx.save();
+        ctx.translate(379, 285);
+        ctx.rotate(-0.34);
+        for (let j = 0; j < 114; j++) {
+          const t = j / 114,
+            q = t * 2 * Math.PI;
+          const range =
+            Math.exp(-(((band - 0.19 * Math.sin(q) - 0.28) / 0.08) ** 2)) *
+            energy;
+          ctx.save();
+          ctx.translate(200 * Math.cos(q), 69 * Math.sin(q));
+          ctx.rotate(q * 0.59 + range * 0.75);
+          const g = ctx.createLinearGradient(-115, -70, 95, 92);
+          [
+            "#abbaed",
+            "#b9fff2",
+            "#665da1",
+            "#ffd4aa",
+            "#e7a0d3",
+            "#8eb3e9",
+          ].forEach((v, i) => g.addColorStop(i * 0.2, v));
+          ctx.globalAlpha = 0.66 + 0.25 * Math.sin(q + 1);
+          ctx.strokeStyle = g;
+          ctx.lineWidth = 1.4 + range * 2.6;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 100 + range * 22, 53, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+      function result(ok, error = false) {
+        state.textContent = error
+          ? localize(
+              "浏览器拒绝了保存，请允许本地存储后重试",
+              "Allow local storage and try again",
+            )
+          : ok
+            ? localize("入场证已存入当前浏览器", "Pass saved in this browser")
+            : localize(
+                "保存后可在本机再次打开",
+                "Save for later on this device",
+              );
+        state.style.color = error ? "#ffb197" : ok ? "var(--mint)" : "";
+        button.innerHTML = error
+          ? localize("重试", "Retry")
+          : ok
+            ? localize("从本机移除", "Remove from device")
+            : icon("download", 16) + localize(" 保存入场证", " Save pass");
+        if (error && ok) {
+          state.textContent = localize(
+            "移除失败，可以重试",
+            "Could not remove. Try again.",
+          );
+          button.textContent = localize("再次移除", "Retry removal");
+        }
+        button.classList.toggle("yes", ok);
+      }
+      function draw(t) {
+        const k = ramp(t, 0.02, 0.84),
+          energy = Math.sin(Math.PI * k);
+        const glow = $("#shine");
+        css(glow, {
+          opacity: energy * 0.81,
+          transform: "translateY(" + mix(83, -83, k) + "%)",
+        });
+        css($("#rim"), {
+          opacity: (
+            0.4 * energy +
+            0.6 * Math.sin(Math.PI * ramp(t, 0.38, 0.99))
+          ).toFixed(4),
+        });
+        const z = ramp(t, 0.58, 0.91);
+        css($("#mark"), {
+          opacity: z,
+          transform: "scale(" + (z + 0.17 * Math.sin(z * Math.PI)) + ")",
+        });
+        etch(mix(1.33, -0.33, k), energy);
+      }
+      const shine = track(draw, 780);
+      function load(ok) {
+        result(ok);
+        shine.seek(ok ? 1 : 0);
+      }
+      button.onclick = () => {
+        const next = !saved;
+        if (!saveEntry(id, next ? "F—07316" : null)) {
+          result(saved, true);
+          return;
+        }
+        saved = next;
+        result(saved);
+        if (saved) shine.to(1);
+        else shine.seek(0);
+      };
+      load(saved);
+
+      addEventListener("replay", () => {
+        if (saved) {
+          shine.seek(0);
+          shine.to(1);
+        } else if (!media.matches)
+          $("#seal").animate([{ opacity: 0.2 }, { opacity: 1 }], {
+            duration: 560,
+          });
+      });
+    </script>
+  </body>
+</html>

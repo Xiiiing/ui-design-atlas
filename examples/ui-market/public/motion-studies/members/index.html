@@ -1,0 +1,361 @@
+<!doctype html>
+<!-- UI Design Atlas · MIT · Interaction reference: https://x.com/UxDamini_/status/2136863080235868256 -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-en="Expanding roster">展开式成员簿</title>
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      body {
+        background: radial-gradient(ellipse at 42% 3%, #f8f9f3, #e3e7d9 88%);
+        color: #242a20;
+      }
+      main {
+        position: relative;
+        width: min(100% - 16px, 370px);
+        height: 342px;
+      }
+      #room {
+        position: absolute;
+        left: 50%;
+        bottom: 14px;
+        transform: translateX(-50%);
+        box-shadow:
+          0 2px 3px #35422b0d,
+          0 17px 26px -11px #3a50362e,
+          0 45px 50px -20px #3f4d2730,
+          inset 0 1px 3px 2px #fff;
+        background: #fdfdfb;
+        border: 1px solid #fff;
+        border-radius: 36px;
+        isolation: isolate;
+      }
+      #room > header {
+        position: absolute;
+        left: 24px;
+        right: 17px;
+        top: 13px;
+        white-space: nowrap;
+        gap: 16px;
+      }
+      header b {
+        font-size: 15px;
+        letter-spacing: 0.02em;
+      }
+      #fold {
+        width: 32px;
+        height: 32px;
+        background: #eff1eb;
+        border-radius: 50%;
+      }
+      #members button {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+      }
+      #members span {
+        position: absolute;
+        white-space: nowrap;
+        top: calc(100% + 3px);
+        font-size: 12px;
+        color: #515448;
+      }
+      #members svg {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        box-shadow: 0 0 0 3px white;
+      }
+      #members [aria-pressed="true"] svg {
+        box-shadow:
+          0 0 0 2px white,
+          0 0 0 4px #2b9255;
+      }
+      #members button:hover svg {
+        filter: brightness(1.05);
+      }
+      #members [aria-pressed="true"] span {
+        font-weight: bold;
+        color: #217644;
+      }
+      #peek {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        z-index: 12;
+        justify-content: end;
+        gap: 5px;
+        padding-right: 19px;
+      }
+      #peek b {
+        font-size: 17px;
+        letter-spacing: -0.04em;
+      }
+      #enter {
+        position: absolute;
+        bottom: 13px;
+        left: 13px;
+        right: 13px;
+        border-radius: 32px;
+        height: 47px;
+        background: #212922;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        gap: 10px;
+      }
+      #enter[aria-pressed="true"] {
+        background: #e3f3dc;
+        color: #24623d;
+      }
+      #enter:not([aria-pressed="true"]):hover {
+        background: #364633;
+      }
+      @media (max-height: 350px) {
+        main {
+          height: 318px;
+        }
+        #room {
+          bottom: 6px;
+        }
+      }
+      body {
+        --night: radial-gradient(ellipse at top, #3c463c, #18201b);
+      }
+      #fold {
+        width: 40px;
+        height: 40px;
+      }
+      #room > header {
+        top: 10px;
+      }
+      #room {
+        overflow: hidden;
+      }
+      #peek:focus-visible {
+        outline-offset: -4px;
+      }
+      #members button:focus-visible {
+        outline-offset: 4px;
+      }
+    </style>
+  </head>
+  <body id="root" data-resource="motion-studies-members">
+    <main id="stage">
+      <section id="room" aria-label="插画同好会" data-label="Illustration club">
+        <header class="spread">
+          <b><span data-en="Illustrators · 7">插画同好会 · 7 人</span></b
+          ><button
+            id="fold"
+            aria-label="收起成员"
+            data-label="Collapse members"
+            data-icon="down"
+          ></button>
+        </header>
+        <div id="members"></div>
+        <button
+          id="peek"
+          class="flex"
+          aria-label="展开 7 名成员"
+          data-label="Show 7 members"
+          aria-expanded="false"
+          aria-controls="members"
+        >
+          <b>+3</b><span data-icon="down" data-size="17"></span>
+        </button>
+        <button id="enter" aria-pressed="false" class="flex">加入画室</button>
+      </section>
+    </main>
+    <script src="../motion.js"></script>
+    <script src="../preview.js"></script>
+    <script>
+      // Seven miniature portraits. Each selection keeps its own DOM node and highlight.
+      const names = english
+        ? ["Xia", "Nora", "Zhou", "Kiki", "Lin", "Ali", "Su"]
+        : ["夏禾", "Nora", "阿周", "Kiki", "林野", "Ali", "素素"];
+      const inks = [
+        "#403129",
+        "#212224",
+        "#713526",
+        "#20201f",
+        "#1c2946",
+        "#4a302b",
+        "#362327",
+      ];
+      const skin = [
+        "#f4b386",
+        "#d38a5d",
+        "#f2ac7f",
+        "#ffd49b",
+        "#ab5937",
+        "#ffbc93",
+        "#ffcd9c",
+      ];
+      const backdrops = [
+        "#f7c541",
+        "#b4d4ba",
+        "#9ebce7",
+        "#e9c8ec",
+        "#f9d98f",
+        "#ed8866",
+        "#bbdcd2",
+      ];
+      const coats = [
+        "#204e6a",
+        "#f6c63e",
+        "#1b3128",
+        "#ff5838",
+        "#374470",
+        "#074345",
+        "#b42321",
+      ];
+      const hair = [
+        "M14 56Q8 12 49 12Q88 12 82 53L68 43L52 27Q45 48 14 56Z",
+        "M15 54C-3 47 7 32 13 29Q11 13 26 15Q42 -2 56 11Q69 6 75 21Q94 19 85 55L71 42Q67 27 53 33Q34 21 15 54",
+        "M20 46Q5 26 23 18L20 8Q33 15 58 8Q86 4 79 54L67 38Q44 45 37 32Z",
+        "M11 55Q7 15 48 13Q86 10 85 56L72 47L68 31L64 45L38 41L33 29L30 43Z",
+        "M17 50Q10 9 43 10Q86 3 79 53L66 37Q39 33 34 31Z",
+        "M17 54Q-1 19 25 17L25 9Q38 18 59 9Q80 6 76 28Q91 34 79 52L69 38Q39 40 35 26Z",
+        "M14 59Q2 22 32 16Q37 -4 59 9L58 16Q90 26 82 55Q64 58 49 30Q38 46 14 59Z",
+      ];
+      function portrait(i) {
+        const ink = inks[i];
+        return (
+          '<svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" fill="' +
+          backdrops[i] +
+          '"/><g transform="rotate(' +
+          [-8, 8, -4, -7, 10, 4, -4][i] +
+          ' 48 55)">' +
+          ([0, 3, 6].includes(i)
+            ? '<path fill="' + ink + '" d="M12 80V45C12 5 84 3 84 46V82Z"/>'
+            : "") +
+          '<path fill="' +
+          coats[i] +
+          '" d="M1 105Q10 72 44 73Q85 70 96 105"/><path fill="' +
+          skin[i] +
+          '" d="M37 67H59V81Q53 91 37 81Z"/>' +
+          '<path fill="#1b1522" opacity=".22" d="M37 68H59L37 81Z"/><g fill="' +
+          skin[i] +
+          '"><ellipse cx="48" cy="49" rx="28" ry="27"/><circle cx="20" cy="53" r="7"/><circle cx="76" cy="53" r="7"/></g>' +
+          '<path fill="' +
+          ink +
+          '" d="' +
+          hair[i] +
+          '"/><g fill="#261e21"><ellipse cx="38" cy="51" rx="2.5" ry="3.5"/><ellipse cx="59" cy="51" rx="2.5" ry="3.5"/></g>' +
+          '<path fill="none" stroke="#6c2b1d" stroke-width="2.4" stroke-linecap="round" d="M44 64q6 4 11-2M49 50l-2 7h3"/>' +
+          ([2, 4].includes(i)
+            ? '<g fill="none" stroke="#181810" stroke-width="2.7"><circle cx="35" cy="52" r="10"/><circle cx="61" cy="52" r="10"/><path d="M45 52h6"/></g>'
+            : "") +
+          (i === 4
+            ? '<path d="M23 56q27 31 50 0Q65 93 33 72Z" fill="' + ink + '"/>'
+            : "") +
+          "</g></svg>"
+        );
+      }
+      let active = 1,
+        open = false,
+        joined = false;
+      const room = $("#room"),
+        peek = $("#peek"),
+        enter = $("#enter"),
+        fold = $("#fold");
+      $("#members").innerHTML = names
+        .map(
+          (name, i) =>
+            '<button aria-label="' +
+            localize("选中 ", "Select ") +
+            name +
+            '">' +
+            portrait(i) +
+            "<span>" +
+            name +
+            "</span></button>",
+        )
+        .join("");
+      const people = $$("#members button");
+      function draw(t) {
+        const a = ramp(t, 0, 0.85),
+          w = mix(216, Math.min(345, innerWidth - 20), a),
+          h = mix(76, 307, ramp(t, 0.03, 0.94));
+        css(room, { width: px(w), height: px(h) });
+        people.forEach((node, i) => {
+          const k = ramp(t, 0.035 + i * 0.022, 0.735 + i * 0.022);
+          const row = i < 4 ? 0 : 1,
+            col = row ? i - 3.5 : i;
+          const x0 = 40 + Math.min(i, 3) * 30;
+          const x = mix(
+            x0,
+            ((col + 0.5) * (Math.min(345, innerWidth - 20) - 30)) / 4 + 15,
+            k,
+          );
+          const size = mix(42, 50, k);
+          const y = mix(37, 82 + row * 87, k);
+          css(node, {
+            width: px(size),
+            height: px(size),
+            top: px(y - size / 2),
+            left: px(x - size / 2),
+            zIndex: String(i === active ? 10 : 7 - i),
+            opacity:
+              i === active || i < 3 || (i === 3 && active < 4)
+                ? 1
+                : ramp(t, 0.32, 0.59),
+          });
+          css(node.lastChild, {
+            opacity: ramp(t, 0.61, 0.92),
+            transform: "translateY(" + px(mix(-5, 0, k)) + ")",
+          });
+          node.setAttribute("aria-pressed", i === active);
+        });
+        css(peek, {
+          opacity: 1 - ramp(t, 0, 0.27),
+          pointerEvents: open ? "none" : "auto",
+        });
+        css($("header"), { opacity: ramp(t, 0.67, 0.98) });
+        css(enter, {
+          opacity: ramp(t, 0.69, 1),
+          transform: "translateY(" + px(mix(6, 0, ramp(t, 0.7, 1))) + ")",
+        });
+      }
+      enter.innerHTML =
+        localize("加入画室 ", "Join studio ") + icon("right", 16);
+      const motion = track(draw, 500);
+      function update(flag, move = true) {
+        open = flag;
+        peek.setAttribute("aria-expanded", open);
+        peek.inert = open;
+        for (const el of [$("header"), $("#members"), enter]) el.inert = !open;
+        motion.to(open ? 1 : 0);
+        if (move) (open ? fold : peek).focus({ preventScroll: true });
+      }
+      peek.onclick = () => update(true);
+      fold.onclick = () => update(false);
+      people.forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            active = i;
+            draw(motion.phase);
+          }),
+      );
+      enter.onclick = () => {
+        joined = !joined;
+        enter.setAttribute("aria-pressed", joined);
+        enter.innerHTML = joined
+          ? icon("check", 17) + localize(" 已加入 · 退出", " Joined · Leave")
+          : localize("加入画室 ", "Join studio ") + icon("right", 16);
+      };
+      addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && open) {
+          e.preventDefault();
+          update(false);
+        }
+      });
+      addEventListener("resize", () => draw(motion.phase));
+      update(false, false);
+      draw(0);
+      addEventListener("replay", () => update(!open, false));
+    </script>
+  </body>
+</html>

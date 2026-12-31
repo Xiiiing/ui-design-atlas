@@ -1,0 +1,148 @@
+<!doctype html>
+<!-- UI Design Atlas · MIT · Interaction reference: https://x.com/UxDamini_/status/2136863080235868256 -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-en="Dot matrix revenue">点阵营收图</title>
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      body {
+        background: #e0e8e6;
+      }
+      select {
+        background: var(--track);
+        border: 0;
+        border-radius: 12px;
+        padding: 10px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      output {
+        font-size: clamp(30px, 9vw, 42px);
+        letter-spacing: -0.05em;
+        font-weight: 550;
+        margin: 12px 0;
+      }
+      strong {
+        font-weight: 600;
+        color: var(--accent);
+      }
+      #plot {
+        display: flex;
+        gap: 2px;
+        height: 124px;
+        margin: 8px 0 13px;
+        align-items: end;
+      }
+      #plot button {
+        flex: 1;
+        height: 100%;
+        display: flex;
+        align-items: end;
+        border-radius: 6px;
+      }
+      #plot button:hover {
+        background: var(--track);
+      }
+      #plot button[aria-pressed="true"] {
+        background: none;
+      }
+      #plot i {
+        width: 100%;
+        background: radial-gradient(circle, currentColor 2px, transparent 2.6px)
+          center bottom / 10px 10px;
+        transition: height 0.38s cubic-bezier(0.22, 0.61, 0.36, 1);
+        color: var(--quiet);
+      }
+      #plot [aria-pressed="true"] i {
+        color: var(--accent);
+      }
+      #plot [aria-pressed="true"] {
+        box-shadow: 0 3px var(--accent);
+      }
+    </style>
+  </head>
+  <body id="root" data-resource="motion-studies-revenue">
+    <main id="stage" class="preview-card">
+      <header class="spread">
+        <h1 data-en="Revenue">营收趋势</h1>
+        <select aria-label="周期" data-label="Period">
+          <option data-en="Weekly">按周</option>
+          <option data-en="Monthly">按月</option>
+        </select>
+      </header>
+      <div class="spread">
+        <output aria-live="polite"></output><strong></strong>
+      </div>
+      <div id="plot"></div>
+      <div class="spread muted">
+        <span id="from"></span><span id="to"></span>
+      </div>
+    </main>
+    <script src="../motion.js"></script>
+    <script src="../preview.js"></script>
+    <script>
+      const series = [
+        [1840, 2740, 2180, 920, 1620, 2870, 3420],
+        [
+          6820, 7240, 4420, 6920, 10540, 7180, 5330, 6410, 8470, 9860, 9240,
+          11250,
+        ],
+      ];
+      const currency = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 0,
+      });
+      let values, active;
+      function choose(index) {
+        active = index;
+        const delta = index
+          ? Math.round((values[index] / values[index - 1] - 1) * 100)
+          : null;
+        $("strong").textContent =
+          delta === null ? "" : (delta >= 0 ? "+" : "") + delta + "%";
+        $("output").textContent = currency.format(values[index]);
+        $$("#plot button").forEach((b, j) =>
+          b.setAttribute("aria-pressed", j === index),
+        );
+      }
+      function draw() {
+        const monthly = $("select").selectedIndex === 1;
+        values = series[Number(monthly)];
+        const plot = $("#plot");
+        plot.replaceChildren();
+        const labels = values.map((v, i) => {
+          const b = document.createElement("button");
+          const label = monthly
+            ? localize(i + 1 + " 月", "Month " + (i + 1))
+            : localize("第 " + (i + 1) + " 周", "Week " + (i + 1));
+          b.setAttribute("aria-label", label + " · " + currency.format(v));
+          b.title = b.getAttribute("aria-label");
+          b.onclick = () => choose(i);
+          b.innerHTML = "<i></i>";
+          plot.append(b);
+          return label;
+        });
+        $("#from").textContent = labels[0];
+        $("#to").textContent = labels.at(-1);
+        choose(values.length - 1);
+        const max = Math.max(...values);
+        const bars = $$("#plot i");
+        void plot.offsetHeight;
+        bars.forEach(
+          (bar, i) =>
+            (bar.style.height = 10 * Math.round((12 * values[i]) / max) + "px"),
+        );
+      }
+      $("select").onchange = draw;
+      addEventListener("replay", () => {
+        const selected = active;
+        draw();
+        choose(selected);
+      });
+      draw();
+    </script>
+  </body>
+</html>

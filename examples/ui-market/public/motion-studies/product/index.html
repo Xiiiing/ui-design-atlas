@@ -1,0 +1,349 @@
+<!doctype html>
+<!-- UI Design Atlas · MIT · Interaction reference: https://x.com/Dionisselamii/status/2137502629487956463 -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-en="Dual-view product card">双视图商品卡</title>
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      body {
+        background: #d7d3cb;
+        color: #251e1b;
+      }
+      main {
+        height: clamp(600px, 92svh, 730px);
+        width: min(396px, 100vw);
+        background: #fffdf7;
+        position: relative;
+        overflow: hidden;
+        border-radius: 28px;
+        box-shadow:
+          0 26px 55px -22px #3f271c70,
+          inset 0 0 0 1px #17171710;
+        container-type: inline-size;
+        --pad: 6.5cqw;
+      }
+      #mat {
+        position: absolute;
+        inset: 0;
+        background: #210306;
+      }
+      #cover {
+        position: absolute;
+        overflow: hidden;
+        background: url(../tape.webp) no-repeat 50% 55% / cover;
+      }
+      #cover:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          #17040844,
+          transparent 19%,
+          transparent 43%,
+          #1f060738 53%,
+          #200406 94%,
+          #210306
+        );
+        opacity: var(--shade);
+      }
+      header,
+      section,
+      footer,
+      #versions {
+        position: absolute;
+        left: var(--pad);
+        right: var(--pad);
+      }
+      header {
+        top: 18px;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.075em;
+      }
+      #change {
+        font-size: 12px;
+        gap: 7px;
+        border-radius: 18px;
+        background: #eaebeb;
+        padding: 8px 12px;
+        letter-spacing: 0.03em;
+      }
+      section {
+        bottom: 173px;
+      }
+      h1 {
+        font-family: Arial, sans-serif;
+        font-weight: 600;
+        line-height: 0.99;
+        margin: 0 0 6px;
+        letter-spacing: -0.071em;
+      }
+      #intro {
+        margin: 0;
+        font-size: 14px;
+        letter-spacing: 0.01em;
+        line-height: 1.6;
+      }
+      #versions {
+        bottom: 86px;
+        display: flex;
+        gap: 10px;
+      }
+      #versions button {
+        flex: 1;
+        color: inherit;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #2224;
+        border-radius: 9px;
+        font-size: 14px;
+        gap: 10px;
+      }
+      #versions button[aria-pressed="true"] {
+        border-color: currentColor;
+        box-shadow: inset 0 0 0 0.6px currentColor;
+      }
+      #versions button[aria-pressed="true"]:before {
+        content: "";
+        display: block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      footer {
+        bottom: 19px;
+      }
+      #cost {
+        font-weight: 600;
+        font-size: 24px;
+        letter-spacing: -0.035em;
+      }
+      #save {
+        height: 48px;
+        border-radius: 28px;
+        font-weight: 600;
+        padding: 0 21px;
+        gap: 9px;
+        font-size: 14px;
+        color: #fff;
+        background: #231f1b;
+      }
+      main.wide {
+        color: #fff4df;
+      }
+      .ink {
+        color: #fff4df;
+        text-shadow: 0 1px 6px #19000266;
+      }
+      .paper {
+        color: #251e1b;
+      }
+      main.wide #versions button:not([aria-pressed="true"]) {
+        border-color: #ffeecc55;
+      }
+      main.wide header.ink #change {
+        background: #360e12a8;
+        box-shadow: inset 0 0 0 1px #fff4;
+      }
+      main.wide #save {
+        color: #271914;
+        background: #fff3de;
+      }
+      #note {
+        position: absolute;
+        bottom: 137px;
+        margin: 0;
+        left: var(--pad);
+        font-size: 12px;
+        color: #a43121;
+      }
+      main.wide #note {
+        color: #fce0c8;
+      }
+      @media (max-width: 420px) {
+        main {
+          height: max(600px, 100svh);
+          border-radius: 0;
+        }
+      }
+
+      @media (max-width: 340px) {
+        #intro,
+        #versions button {
+          font-size: 12px;
+        }
+        #cost {
+          font-size: 20px;
+        }
+        #save {
+          padding-inline: 13px;
+        }
+      }
+
+      @media (max-height: 610px) {
+        main {
+          height: max(400px, 100svh);
+        }
+        header {
+          top: 10px;
+          font-size: 19px;
+        }
+        section {
+          bottom: 134px;
+        }
+        #intro {
+          font-size: 12px;
+        }
+        #versions {
+          bottom: 63px;
+        }
+        #versions button {
+          height: 38px;
+        }
+        #note {
+          bottom: 108px;
+        }
+        footer {
+          bottom: 10px;
+        }
+        #save {
+          height: 42px;
+        }
+      }
+    </style>
+  </head>
+  <body id="root" data-resource="motion-studies-product">
+    <main id="stage">
+      <div id="mat"></div>
+      <div
+        id="cover"
+        role="img"
+        aria-label="有两只卷盘的朱红便携录音机"
+        data-label="Vermilion tape recorder with two reels"
+      ></div>
+      <header class="spread">
+        Spool<button id="change" class="flex" aria-pressed="false"></button>
+      </header>
+      <section>
+        <h1>Reel One</h1>
+        <p id="intro">
+          <span data-en="Portable reel recorder · Vermilion"
+            >便携开盘录音机　/　朱砂红</span
+          >
+        </p>
+      </section>
+      <p id="note" role="status"></p>
+      <div id="versions" role="group" aria-label="套装" data-label="Package">
+        <button type="button" aria-pressed="true">
+          <span data-en="Recorder">单机</span></button
+        ><button type="button" aria-pressed="false">
+          <span data-en="With case">含便携包</span>
+        </button>
+      </div>
+      <footer class="spread">
+        <span id="cost" aria-live="polite">¥ 890</span
+        ><button id="save" class="flex"></button>
+      </footer>
+    </main>
+    <script src="../motion.js"></script>
+    <script src="../preview.js"></script>
+    <script>
+      const page = $("main"),
+        photo = $("#cover"),
+        toggle = $("#change"),
+        save = $("#save"),
+        options = $$("#versions button");
+      let wide = false,
+        chosen = 0;
+      function paint(t) {
+        const k = ramp(t, 0.04, 0.94),
+          a = ramp(t, 0.25, 0.9),
+          w = page.clientWidth,
+          h = page.clientHeight;
+        const short = innerHeight <= 610;
+        const compact = {
+          x: w * 0.065,
+          y: short ? 56 : 72,
+          h: h - (short ? 269 : 336),
+        };
+        const dark = t > 0.46;
+        $("section").classList.toggle("ink", t > 0.29);
+        $("header").classList.toggle("ink", t > 0.58);
+        $("header").classList.toggle("paper", t <= 0.58);
+        page.classList.toggle("wide", dark);
+        $("#mat").style.opacity = ramp(t, 0.42, 0.5);
+        css(photo, {
+          left: px(mix(compact.x, 0, k)),
+          top: px(mix(compact.y, 0, k)),
+          width: px(mix(w - compact.x * 2, w, k)),
+          height: px(mix(compact.h, h * 0.875, k)),
+          borderRadius: px(15 * (1 - k)),
+        });
+        photo.style.setProperty("--shade", a);
+        css($("h1"), {
+          fontSize: px(mix(short ? 29 : 34, Math.min(w * 0.185, h * 0.135), a)),
+          letterSpacing: -0.055 - 0.023 * a + "em",
+        });
+        if (toggle.dataset.dark === String(dark)) return;
+        toggle.dataset.dark = dark;
+        toggle.innerHTML =
+          icon(dark ? "grid" : "focus", 14) +
+          (dark
+            ? localize("规格视图", "Specs")
+            : localize("大图视图", "Full image"));
+      }
+      const transition = track(paint, 800);
+      function change() {
+        wide = !wide;
+        toggle.setAttribute("aria-pressed", wide);
+        transition.to(wide ? 1 : 0);
+      }
+      function key() {
+        return "atlas.motion-studies.recorder." + chosen;
+      }
+      function status() {
+        const added = readEntry(key()) === "yes";
+        save.setAttribute("aria-pressed", added);
+        save.innerHTML =
+          icon(added ? "check" : "plus", 16) +
+          (added
+            ? localize("移出本机清单", "Remove")
+            : localize("存入本机清单", "Save locally"));
+      }
+      options.forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            chosen = i;
+            options.forEach((a, j) => a.setAttribute("aria-pressed", j === i));
+            $("#cost").textContent = i ? "¥ 1,090" : "¥ 890";
+            $("#note").textContent = "";
+            status();
+          }),
+      );
+      save.onclick = () => {
+        const added = readEntry(key()) === "yes";
+        const ok = saveEntry(key(), added ? null : "yes");
+        $("#note").textContent = !ok
+          ? localize("请允许本地存储后重试", "Please enable local storage")
+          : added
+            ? localize("已从清单移除", "Removed from list")
+            : localize("已保存", "Saved ") +
+              (chosen
+                ? localize("含便携包套装", "with case")
+                : localize("单机版", "recorder only"));
+        status();
+      };
+      toggle.onclick = change;
+      addEventListener("resize", () => paint(transition.phase));
+      paint(0);
+      status();
+      addEventListener("replay", change);
+    </script>
+  </body>
+</html>

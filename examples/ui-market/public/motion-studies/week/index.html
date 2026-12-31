@@ -1,0 +1,136 @@
+<!doctype html>
+<!-- UI Design Atlas · MIT · Interaction reference: https://x.com/lucass0x/status/2137330096063029525 -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-en="Weekly focus">每周专注时长</title>
+    <link rel="stylesheet" href="../base.css" />
+    <style>
+      body {
+        background: #e7ebf5;
+      }
+      .preview-card {
+        width: min(435px, 94vw);
+      }
+      output {
+        display: block;
+        font-size: clamp(21px, 6vw, 29px);
+        font-weight: 550;
+        letter-spacing: -0.045em;
+        margin: 9px 0 16px;
+      }
+      .days {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: clamp(2px, 1.3vw, 7px);
+      }
+      .days button,
+      .days button[aria-pressed="true"] {
+        display: grid;
+        grid-template-rows: 140px 26px 28px;
+        align-items: end;
+        background: none;
+        color: inherit;
+        justify-items: center;
+      }
+      .days button i {
+        width: 85%;
+        border-radius: 8px;
+        background: var(--track);
+        transition:
+          background 0.25s,
+          transform 0.35s;
+        transform-origin: bottom;
+      }
+      .days button:hover i {
+        transform: scaleY(1.04);
+      }
+      .days button[aria-pressed="true"] i {
+        background: var(--accent);
+      }
+      .days small {
+        font-size: 12px;
+        color: var(--quiet);
+      }
+      .days span {
+        font-size: 14px;
+        position: relative;
+      }
+      .days [aria-pressed="true"] span {
+        color: white;
+      }
+      [data-theme="dark"] .days [aria-pressed="true"] span {
+        color: #141620;
+      }
+      .days [aria-pressed="true"] span:before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 29px;
+        height: 29px;
+        transform: translate(-50%, -50%);
+        background: var(--accent);
+        border-radius: 50%;
+        z-index: -1;
+      }
+      .days {
+        isolation: isolate;
+      }
+    </style>
+  </head>
+  <body id="root" data-resource="motion-studies-week">
+    <main id="stage" class="preview-card">
+      <header class="spread">
+        <h1 data-en="Weekly focus">每周专注</h1>
+        <span class="muted">04 / 07 – 13</span>
+      </header>
+      <output aria-live="polite"></output>
+      <div class="days"></div>
+    </main>
+    <script src="../motion.js"></script>
+    <script src="../preview.js"></script>
+    <script>
+      const minutes = [124, 151, 186, 104, 190, 136, 87];
+      const labels = localize(
+        ["一", "二", "三", "四", "五", "六", "日"],
+        ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      );
+      const days = minutes.map((n, i) => {
+        const b = document.createElement("button");
+        b.innerHTML =
+          '<i style="height:' +
+          n / 2 +
+          '%"></i><small>' +
+          labels[i] +
+          "</small><span>" +
+          (i + 7) +
+          "</span>";
+        b.onclick = () => select(i);
+        $(".days").append(b);
+        return b;
+      });
+      let current;
+      function select(i) {
+        current = i;
+        const n = minutes[i],
+          h = Math.floor(n / 60),
+          m = n % 60;
+        $("output").textContent = localize(
+          "周" + labels[i] + " · " + h + " 小时 " + m + " 分",
+          labels[i] + " · " + h + "h " + m + "m",
+        );
+        days.forEach((b, j) => b.setAttribute("aria-pressed", i === j));
+      }
+      $(".days").onkeydown = (e) => {
+        if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+        e.preventDefault();
+        select((current + (e.key === "ArrowLeft" ? 6 : 1)) % 7);
+        days[current].focus();
+      };
+      addEventListener("replay", () => select((current + 1) % 7));
+      select(4);
+    </script>
+  </body>
+</html>

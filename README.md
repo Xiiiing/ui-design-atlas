@@ -47,6 +47,8 @@
 
 首页搜索支持名称、作者和风格。输入完整且唯一的组件名（如「碎纸删除」）后按回车可直达详情，输入「开关」等关键词可浏览匹配的组件。用方向键选择匹配的组件、界面或提示词，按回车打开。也可以点击三行作品墙中的任意一件，直接试用。桌面悬停显示作者、收藏和源码入口，手机可横滑。下方可以浏览手机界面、宽屏案例、精选组件、五种风格和四个提示词模板。
 
+[交互拆解 · Motion Studies](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN&library=motion-studies) 收录从九条演示中独立实现的 15 个原生组件。搜索「交互拆解」或原帖账号，点「试用」可以展开头像、拖动海报、调节缓动曲线，或暂停一批正在生成的色版。每项都提供双语说明、源码和可离线打开的 ZIP。[参考出处与操作说明](docs/content/motion-studies.md)。
+
 [DawnUI 精选](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN&library=dawnui) 收录清晨方白晓的 12 个独立 HTML 示例，包含液态导航、撕票核销、折扇色卡、碎纸删除和流体玻璃卡片。搜索 `DawnUI` 或按组件库来源筛选，点击试用后可打开大画布、查看源码和下载独立 ZIP。原作保留自身语言和配色。**仅限非商业使用，商用须另获作者授权**，详见 [DawnUI 许可](examples/ui-market/licenses/dawnui-LICENSE)。
 
 「Galaxy 精选」收录 27 位作者的 28 个 [Uiverse Galaxy](https://github.com/uiverse-io/galaxy) 作品。每个下载包都附有原稿、作者署名和 MIT 许可，解压后可直接打开其中的 index.html。组件库可按类型筛选，按收藏、最近试用或试用次数排序。试用时可直接复制提示词或将组件带入组合页。参见 [Atlas 界面设计规范](DESIGN.md) 和 [组件类型索引与加载实测](docs/ui/component-index/README.md)。
