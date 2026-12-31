@@ -1,3 +1,4 @@
+import { reusePrompt, tasks } from "../atlas/reuse-prompts.js";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import {
@@ -106,12 +107,11 @@ export function resourceNotes(r, row, manifest) {
         Object.entries(manifest.dependencies)
           .map(([k, v]) => "`" + k + "@" + v + "`")
           .join(", "),
-    "## 复刻 / Recreate",
-    r.prompt["zh-CN"],
-    r.prompt.en,
-    "## 风格 / Style",
-    r.stylePrompt["zh-CN"],
-    r.stylePrompt.en,
+    ...Object.entries(tasks).flatMap(([key, names]) => [
+      "## " + names.join(" / "),
+      reusePrompt(r, "zh-CN", key),
+      reusePrompt(r, "en", key),
+    ]),
     "[选型指南 / Selection guide](../selection.md)",
   ];
   return lines.filter(Boolean).join("\n\n") + "\n";

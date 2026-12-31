@@ -14,7 +14,7 @@ import {
   setFieldValue,
 } from "../shell/host.ts";
 import {
-  resourcePrompt,
+  isListed,
   findResource,
   getCase,
   resourceSource,
@@ -22,6 +22,7 @@ import {
 } from "../catalog.js";
 import { dawnPreviewReady, resourcePresentation, embeddedPreviewURL } from "../presentation.js";
 import { key } from "./resource-views.js";
+import { reusePrompt, tasks, constraints } from "./reuse-prompts.js";
 import { parse } from "./navigation.js";
 
 /** @param {import("./types").BaseDependencies & Pick<ReturnType<typeof import("./resource-views").createResourceViews>, "labelType"|"saveButton"|"tagLinks"|"language"> & {loadCode:import("./types").LoadCode;stopAllLive:()=>void;main:HTMLElement;copy:(text:string)=>Promise<unknown>;download:(text:string,name:string)=>void;shellTheme:()=>import("./types").Theme;render:()=>void}} dependencies */
@@ -80,8 +81,25 @@ export function createViewer({
     if (!appState.selected) return;
     const r = appState.selected;
     const head = `<div class="inspector-head"><div class="detail-eyebrow"><span>${labelType(r)}${r.motion ? " · " + t("动效", "Motion") : ""}</span>${saveButton(r)}<button class="icon-button inspector-close" data-toggle-details aria-label="${t("收起说明", "Close details")}" title="${t("收起说明", "Close details")}">${icon("x")}</button></div><h2>${esc(l(r.name))}</h2><p>${esc(r.description ? l(r.description) : t("正在读取说明…", "Loading description…"))}</p></div>`;
-    const promptExpanded = maybe(".prompt-disclosure")?.hasAttribute("open");
-    const prompt = `<section class="detail-section"><div class="section-heading"><h3>${t("当前提示词", "Current prompt")}</h3></div><select data-shell-control id="prompt-scope" aria-label="${t("提示词层级", "Prompt scope")}"><option value="current">${t("当前资源", "Current resource")}</option><option value="style">${t("只复用视觉风格", "Visual style only")}</option></select><details class="prompt-disclosure" ${promptExpanded ? "open" : ""}><summary>${t("阅读提示词全文", "Read the full prompt")}</summary><pre class="inline-prompt full-prompt prompt-text">${esc(promptText(r))}</pre></details><button class="button primary" data-copy-prompt>${icon("copy")}${t("复制提示词", "Copy prompt")}</button></section>`;
+    const same = maybe("[data-prompt-id]")?.dataset.promptId === r.id;
+    const task = same && fieldValue("prompt-scope") || "current";
+    const values = same ? projectConstraints() : {};
+    const prompt = `<section class="detail-section" data-prompt-id="${r.id}">
+      <div class="section-heading"><h3>${t("当前提示词", "Current prompt")}</h3></div>
+      <select data-shell-control id="prompt-scope" aria-label="${t("提示词层级", "Prompt scope")}">
+        ${Object.entries(tasks).map(([id, [zh,en]]) => `<option value="${id}" ${id===task?"selected":""}>${t(zh,en)}</option>`).join("")}
+      </select>
+      <details class="project-options" ${same && maybe(".project-options[open]") ? "open" : ""}>
+        <summary>${t("项目约束（可选）", "Project constraints (optional)")}</summary>
+        ${Object.entries(constraints).map(([key,[zh,en,hint]]) => `<label>${t(zh,en)}
+          <input data-constraint="${key}" maxlength="160" placeholder="${hint || t("沿用现有项目", "Keep existing")}" value="${esc(values[key] || "")}"></label>`).join("")}
+      </details>
+      <details class="prompt-disclosure" ${same && maybe(".prompt-disclosure[open]") ? "open" : ""}>
+        <summary>${t("阅读提示词全文", "Read the full prompt")}</summary>
+        <pre class="inline-prompt full-prompt prompt-text">${esc(promptText(r,task,values))}</pre>
+      </details>
+      <button class="button primary" data-copy-prompt>${icon("copy")}${t("复制提示词", "Copy prompt")}</button>
+    </section>`;
     replaceShellHTML(
       element("#inspector"),
       `${head}<div class="inspector-content">${resourceDetails(r, prompt)}${caseDirectory()}${related(r)}<details class="detail-section detail-tags"><summary>${t("分类与标签", "Categories & tags")}</summary>${tagLinks(r, true)}</details></div>`,
@@ -118,10 +136,15 @@ export function createViewer({
     return config;
   }
 
-  /** @param {import("./types").Resource} r @param {string} [scope] */
-  function promptText(r, scope = r.type) {
+  function projectConstraints() {
+    return Object.fromEntries(Array.from(document.querySelectorAll("input[data-constraint]"),
+      field => [field.getAttribute("data-constraint"), /** @type {HTMLInputElement} */ (field).value]));
+  }
+
+  /** @param {import("./types").Resource} r @param {string} [scope] @param {Record<string,string>} [values] */
+  function promptText(r, scope = fieldValue("prompt-scope"), values = projectConstraints()) {
     const text = r.prompt
-        ? resourcePrompt(r, appState.locale, scope)
+        ? reusePrompt(r, appState.locale, scope || "current", values, isListed(r) ? new URL("./ai/components/" + r.id + ".md", location.href).href : "")
         : t("正在读取详情…", "Loading details…"),
       config = previewParameters(r);
     const input = maybe("[data-preview-setting]");
@@ -328,10 +351,7 @@ export function createViewer({
 
   function currentPrompt() {
     if (!appState.selected) return "";
-    return promptText(
-      appState.selected,
-      fieldValue("prompt-scope") === "style" ? "style" : appState.selected.type,
-    );
+    return promptText(appState.selected);
   }
 
   /** @param {string} id */
