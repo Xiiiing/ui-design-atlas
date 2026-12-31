@@ -9,7 +9,7 @@
 | 切换至最右侧的「行程」，再按 Home 回到首项 | [TabBar](../../examples/ui-market/src/demos/ios27/tab-bar.tsx) 用同一个选中值更新地名和图标 | [TravelTabs](../../examples/ui-market/src/demos/ios27/TravelTabs.swift) 用 `Tab(role: .prominent)` 表明优先级，系统根据空间安排位置 |
 | 先打开触感，再关闭和重开通知 | [Toggle](../../examples/ui-market/src/demos/ios27/switch.tsx) 分开保存两个布尔值 | [Notifications](../../examples/ui-market/src/demos/ios27/Notifications.swift) 用 `.disabled` 保留从属值 |
 | 拖动到 0% 和 100%，看样片上的数字 | [Slider](../../examples/ui-market/src/demos/ios27/slider.tsx) 改变背景不透明度 | [GlassTint](../../examples/ui-market/src/demos/ios27/GlassTint.swift) 改变玻璃样片的蓝色浓度，系统外观设置保持不变 |
-| 按方向键在日、周、年之间切换 | [SegmentedControl](../../examples/ui-market/src/demos/ios27/segments.tsx) 同步选中位置、示例步数与柱形 | [ActivityPeriods](../../examples/ui-market/src/demos/ios27/ActivityPeriods.swift) 用 `.pickerStyle(.tabs)` 表明切换内容视图 |
+| 按住「周」左右滑动，松手选择，按 Esc 取消。也可点击或用方向键切换 | [PeriodPicker](../../examples/ui-market/src/demos/ios27/segments.tsx) 让放大的玻璃气泡跟随指针，松手后吸附到最近一项并更新步数和柱形图 | [ActivityPeriods](../../examples/ui-market/src/demos/ios27/ActivityPeriods.swift) 用 `.pickerStyle(.tabs)` 表明切换内容视图 |
 | 分别按喜欢和添加，留意图标与文字 | [Button](../../examples/ui-market/src/demos/ios27/buttons.tsx) 分别维护两种按下状态 | [PhotoActions](../../examples/ui-market/src/demos/ios27/PhotoActions.swift) 对照 `.glass` 和 `.glassProminent` |
 | 试搜「京都」和 Kyoto，再取消 | [SearchBar](../../examples/ui-market/src/demos/ios27/search.tsx) 对中英文名做本地匹配 | [PlaceSearch](../../examples/ui-market/src/demos/ios27/PlaceSearch.swift) 由 `.searchable` 管理输入入口 |
 | 选中「按名称」，重开后从标题下拉关闭 | [Sheet](../../examples/ui-market/src/demos/ios27/sheet.tsx) 保留上次选择 | [AlbumOrder](../../examples/ui-market/src/demos/ios27/AlbumOrder.swift) 用 `.presentationDetents` 交给系统管理高度和手势 |

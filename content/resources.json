@@ -41198,7 +41198,8 @@
     ],
     "category": "forms",
     "interactions": [
-      "click"
+      "click",
+      "drag"
     ],
     "motion": true,
     "styleId": "liquid-glass",
@@ -41212,8 +41213,8 @@
       "en": "iOS 27 Segmented tabs"
     },
     "description": {
-      "zh-CN": "切换日、周、年，观察选中胶囊与步数图表如何同步。",
-      "en": "Switch day, week and year to move the selection and update a step chart."
+      "zh-CN": "按住「周」，将放大的玻璃气泡滑向「日」或「年」，松手查看对应步数。",
+      "en": "Hold Week and slide the enlarged glass bubble toward Day or Year. Release to update the step chart."
     },
     "tags": {
       "zh-CN": [
@@ -41234,16 +41235,16 @@
       "en": "Time periods for trends and reports."
     },
     "principle": {
-      "zh-CN": "三段等宽，选中胶囊沿同一轨道移动。总数与橙色柱形保持固定的阅读顺序。",
-      "en": "Give the three labels equal width. Slide a single capsule between them and keep the total to the left of the orange bars."
+      "zh-CN": "三段等宽。按下时，选中胶囊放大成带高光的半透明玻璃气泡，沿轨道跟随指针。松手后气泡缩回最近一项，步数与柱形图一起更新。",
+      "en": "Give the three labels equal width. On press, expand the capsule into a translucent glass bubble with a bright rim. Follow the pointer along the track, then shrink onto the nearest label and update the total and bars on release."
     },
     "rules": {
       "zh-CN": [
-        "点击或用方向键、Home 和 End 切换三组示例数据。SwiftUI 用 Picker 的 .tabs 表示切换视图。数据为本地示意，不读取健康记录。",
+        "支持滑动、点击、方向键、Home 和 End。拖动时按 Esc 或中断触摸可保留原选择。SwiftUI 用 Picker 的 .tabs 切换视图。数据为本地示意，不读取健康记录。",
         "Dcode Labs 提供 MIT 许可的 React 控件。图鉴编写网页样式与 SwiftUI 调用示例。浏览器模拟 iOS 27，原生效果由系统绘制。"
       ],
       "en": [
-        "Select three local series by click, arrow keys, Home or End. SwiftUI uses Picker with .tabs to switch views. No health data is read.",
+        "Drag, click or use the arrow keys, Home or End. Escape or a touch cancellation keeps the previous selection. SwiftUI uses Picker with .tabs to switch views. All data is local and no health records are read.",
         "React controls by Dcode Labs under MIT. Atlas provides web styling and SwiftUI usage examples. The browser approximates iOS 27. Native rendering comes from the OS."
       ]
     },
@@ -41266,12 +41267,12 @@
       "mode": "inline"
     },
     "prompt": {
-      "zh-CN": "复用「iOS 27 分段标签」。点击或用方向键、Home 和 End 切换三组示例数据。SwiftUI 用 Picker 的 .tabs 表示切换视图。数据为本地示意，不读取健康记录。三段等宽，选中胶囊沿同一轨道移动。总数与橙色柱形保持固定的阅读顺序。网页采用随附 React 源码和样式，iOS 项目参考 ActivityPeriods.swift。保留署名与 MIT 许可，检查深浅色、键盘和减少动态效果。",
-      "en": "Reuse the iOS 27 Segmented tabs. Select three local series by click, arrow keys, Home or End. SwiftUI uses Picker with .tabs to switch views. No health data is read. Give the three labels equal width. Slide a single capsule between them and keep the total to the left of the orange bars. Use the included React source and styles for web or ActivityPeriods.swift for iOS. Keep attribution and MIT terms. Check themes, keyboard access and reduced motion."
+      "zh-CN": "复用「iOS 27 分段标签」。支持滑动、点击、方向键、Home 和 End。拖动时按 Esc 或中断触摸可保留原选择。SwiftUI 用 Picker 的 .tabs 切换视图。数据为本地示意，不读取健康记录。三段等宽。按下时，选中胶囊放大成带高光的半透明玻璃气泡，沿轨道跟随指针。松手后气泡缩回最近一项，步数与柱形图一起更新。网页采用随附 React 源码和样式，iOS 项目参考 ActivityPeriods.swift。保留署名与 MIT 许可，检查深浅色、键盘和减少动态效果。",
+      "en": "Reuse the iOS 27 Segmented tabs. Drag, click or use the arrow keys, Home or End. Escape or a touch cancellation keeps the previous selection. SwiftUI uses Picker with .tabs to switch views. All data is local and no health records are read. Give the three labels equal width. On press, expand the capsule into a translucent glass bubble with a bright rim. Follow the pointer along the track, then shrink onto the nearest label and update the total and bars on release. Use the included React source and styles for web or ActivityPeriods.swift for iOS. Keep attribution and MIT terms. Check themes, keyboard access and reduced motion."
     },
     "stylePrompt": {
-      "zh-CN": "将「分段标签」的视觉语言用于现有界面。三段等宽，选中胶囊沿同一轨道移动。总数与橙色柱形保持固定的阅读顺序。保留现有内容与业务行为，兼顾深浅色和减少动态效果。",
-      "en": "Adapt the visual treatment of Segmented tabs. Give the three labels equal width. Slide a single capsule between them and keep the total to the left of the orange bars. Preserve existing content and behavior, light and dark themes, and reduced motion."
+      "zh-CN": "将「分段标签」的视觉语言用于现有界面。三段等宽。按下时，选中胶囊放大成带高光的半透明玻璃气泡，沿轨道跟随指针。松手后气泡缩回最近一项，步数与柱形图一起更新。保留现有内容与业务行为，兼顾深浅色和减少动态效果。",
+      "en": "Adapt the visual treatment of Segmented tabs. Give the three labels equal width. On press, expand the capsule into a translucent glass bubble with a bright rim. Follow the pointer along the track, then shrink onto the nearest label and update the total and bars on release. Preserve existing content and behavior, light and dark themes, and reduced motion."
     },
     "categories": [
       "forms"
@@ -41287,7 +41288,10 @@
       "Picker",
       "Segmented Control",
       "分段选择器",
-      "分段控件"
+      "分段控件",
+      "滑动选择",
+      "玻璃气泡",
+      "drag to select"
     ],
     "platformIds": [
       "web",

@@ -152,6 +152,103 @@ test("Glass controls support keyboard, touch, text filtering and independent sta
   }
 });
 
+test("Segmented tabs lift and track the mouse before committing a period in the gallery", async ({
+  page,
+}) => {
+  await page.goto("#library?lang=zh-CN&demo=ios27-segments&library=ios27");
+  const demo = page.frameLocator('[data-poster="ios27-segments"] iframe');
+  const track = demo.getByRole("tablist");
+  const week = demo.getByRole("tab", { name: "周" });
+  const year = demo.getByRole("tab", { name: "年" });
+  const chart = demo.getByRole("tabpanel");
+  const lens = (property) =>
+    track.evaluate(
+      (el, name) => getComputedStyle(el, "::before")[name],
+      property,
+    );
+  await week.hover();
+  const box = await week.boundingBox();
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  await page.mouse.down();
+  await expect
+    .poll(async () => parseFloat(await lens("scale")))
+    .toBeGreaterThan(1.1);
+  await expect(week).toHaveCSS("outline-style", "none");
+  await page.mouse.move(x + box.width * 0.4, y, { steps: 6 });
+  await expect
+    .poll(async () => parseFloat(await lens("translate")))
+    .toBeCloseTo(140, -1);
+  await page.mouse.move(x + box.width * 0.8, y, { steps: 6 });
+  await expect(week).toHaveAttribute("aria-selected", "true");
+  await expect(chart).toContainText("46,100");
+  await page.mouse.up();
+  await expect(year).toBeFocused();
+  await expect(year).toHaveAttribute("aria-selected", "true");
+  await expect(chart).toContainText("2,309,000");
+  await expect.poll(() => lens("translate")).toBe("200%");
+  await expect.poll(() => lens("scale")).toBe("none");
+
+  await week.hover();
+  await page.mouse.down();
+  await page.mouse.move(x - box.width, y, { steps: 6 });
+  await page.keyboard.press("Escape");
+  await page.mouse.up();
+  await expect(year).toBeFocused();
+  await expect(chart).toContainText("2,309,000");
+  await week.click();
+  await expect(chart).toContainText("46,100");
+  await page.keyboard.press("ArrowRight");
+  await expect(year).toBeFocused();
+  await expect(year).toHaveCSS("outline-style", "solid");
+});
+
+test("Segmented tabs handle touch cancellation and release with reduced motion", async ({
+  browser,
+}) => {
+  const page = await browser.newPage({
+    hasTouch: true,
+    viewport: { width: 320, height: 480 },
+    reducedMotion: "reduce",
+  });
+  try {
+    await page.goto(preview("segments") + "&theme=dark");
+    const track = page.getByRole("tablist");
+    const chart = page.getByRole("tabpanel");
+    const box = await track.boundingBox();
+    const y = box.y + box.height / 2;
+    const client = await page.context().newCDPSession(page);
+    const touch = (type, x) =>
+      client.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: x === undefined ? [] : [{ x, y }],
+      });
+    for (const end of ["touchCancel", "touchEnd"]) {
+      await touch("touchStart", box.x + box.width / 2);
+      await touch("touchMove", box.x - 4);
+      await expect
+        .poll(() =>
+          track.evaluate((el) => {
+            const lens = getComputedStyle(el, "::before");
+            return [lens.translate, lens.scale, lens.transitionProperty];
+          }),
+        )
+        .toEqual(["0%", "1", "none"]);
+      await expect(chart).toContainText("46,100");
+      await touch(end);
+      await expect(track).not.toHaveAttribute("data-dragging", "");
+      await expect(track.locator(":focus")).toHaveCount(0);
+      await expect(chart).toContainText(
+        end === "touchCancel" ? "46,100" : "6,280",
+      );
+    }
+    await page.getByRole("tab", { name: "Year" }).tap();
+    await expect(chart).toContainText("2,309,000");
+  } finally {
+    await page.close();
+  }
+});
+
 test("Modal cancellation, confirmation, undo, and sheet drag restore focus", async ({
   page,
 }) => {
