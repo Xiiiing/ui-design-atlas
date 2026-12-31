@@ -40869,5 +40869,854 @@
     ],
     "originalUrl": "https://guanmo-ai.github.io/ui-moments/#astryx-lab-transfer-list-selector",
     "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/astryx/experimental/vendor/astryx/apps/storybook/stories/TransferListSelector.stories.tsx"
+  },
+  {
+    "id": "ios27-tab-bar",
+    "key": "ios27-tab-bar",
+    "type": "component",
+    "sourceId": "ios27",
+    "libraryIds": [
+      "ios27"
+    ],
+    "category": "navigation",
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "iOS 27 突出标签栏",
+      "en": "iOS 27 Prominent tab bar"
+    },
+    "description": {
+      "zh-CN": "将行程单独放在标签栏末端，用方向键切换四个目的地。",
+      "en": "Use the arrow keys to visit four destinations, with Trips set apart at the end."
+    },
+    "tags": {
+      "zh-CN": [
+        "苹果",
+        "液态玻璃",
+        "SwiftUI",
+        "TabBar"
+      ],
+      "en": [
+        "Apple",
+        "Liquid Glass",
+        "SwiftUI",
+        "TabBar"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "旅行、商店或媒体应用的一级导航。",
+      "en": "Primary navigation for travel, store or media apps."
+    },
+    "principle": {
+      "zh-CN": "用一块玻璃托住三个常用入口，尾端圆形标签保持独立。选中时只改变图标、底色和上方地名。",
+      "en": "Group three destinations on one glass surface and separate the round trailing tab. Change the selection tint and the place above it together."
+    },
+    "rules": {
+      "zh-CN": [
+        "点击、方向键和 Home / End 在探索、地图、收藏与行程间切换。地图与行程显示示例地名和配色，不请求定位。SwiftUI 使用 Tab(role: .prominent)。",
+        "Dcode Labs 提供 MIT 许可的 React 控件。图鉴编写网页样式与 SwiftUI 调用示例。浏览器模拟 iOS 27，原生效果由系统绘制。"
+      ],
+      "en": [
+        "Switch among Explore, Map, Saved and Trips by click, arrows or Home / End. Destinations change the sample place and palette without requesting location. SwiftUI uses Tab(role: .prominent).",
+        "React controls by Dcode Labs under MIT. Atlas provides web styling and SwiftUI usage examples. The browser approximates iOS 27. Native rendering comes from the OS."
+      ]
+    },
+    "files": [
+      "src/demos/ios27/tab-bar.tsx",
+      "src/vendor/ios27/components/TabBar/TabBar.tsx",
+      "src/demos/ios27/TravelTabs.swift"
+    ],
+    "supportFiles": [
+      "src/demos/ios27/shared.ts",
+      "src/demos/ios27/glass.css"
+    ],
+    "originalUrl": "https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react",
+    "sourceUrl": "https://github.com/seunghan91/ios27-design-system/blob/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react/src/components/TabBar/TabBar.tsx",
+    "cover": "./assets/previews/component-ios27-tab-bar.png",
+    "preview": {
+      "width": 400,
+      "height": 400,
+      "url": "./examples/ui-market/index.html?item=ios27-tab-bar",
+      "mode": "inline"
+    },
+    "prompt": {
+      "zh-CN": "复用「iOS 27 突出标签栏」。点击、方向键和 Home / End 在探索、地图、收藏与行程间切换。地图与行程显示示例地名和配色，不请求定位。SwiftUI 使用 Tab(role: .prominent)。用一块玻璃托住三个常用入口，尾端圆形标签保持独立。选中时只改变图标、底色和上方地名。网页采用随附 React 源码和样式，iOS 项目参考 TravelTabs.swift。保留署名与 MIT 许可，检查深浅色、键盘和减少动态效果。",
+      "en": "Reuse the iOS 27 Prominent tab bar. Switch among Explore, Map, Saved and Trips by click, arrows or Home / End. Destinations change the sample place and palette without requesting location. SwiftUI uses Tab(role: .prominent). Group three destinations on one glass surface and separate the round trailing tab. Change the selection tint and the place above it together. Use the included React source and styles for web or TravelTabs.swift for iOS. Keep attribution and MIT terms. Check themes, keyboard access and reduced motion."
+    },
+    "stylePrompt": {
+      "zh-CN": "将「突出标签栏」的视觉语言用于现有界面。用一块玻璃托住三个常用入口，尾端圆形标签保持独立。选中时只改变图标、底色和上方地名。保留现有内容与业务行为，兼顾深浅色和减少动态效果。",
+      "en": "Adapt the visual treatment of Prominent tab bar. Group three destinations on one glass surface and separate the round trailing tab. Change the selection tint and the place above it together. Preserve existing content and behavior, light and dark themes, and reduced motion."
+    },
+    "categories": [
+      "navigation"
+    ],
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "provenance": "open-source",
+    "aliases": [
+      "TabView",
+      "TabRole",
+      "底部导航"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "ios27-switch",
+    "key": "ios27-switch",
+    "type": "component",
+    "sourceId": "ios27",
+    "libraryIds": [
+      "ios27"
+    ],
+    "category": "forms",
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "iOS 27 通知开关",
+      "en": "iOS 27 Notification switches"
+    },
+    "description": {
+      "zh-CN": "关闭通知会禁用触感反馈。重新打开后，之前的选择仍然保留。",
+      "en": "Turn off notifications to disable haptics, then turn them back on to restore the previous choice."
+    },
+    "tags": {
+      "zh-CN": [
+        "苹果",
+        "液态玻璃",
+        "SwiftUI",
+        "Toggle"
+      ],
+      "en": [
+        "Apple",
+        "Liquid Glass",
+        "SwiftUI",
+        "Toggle"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "带有从属选项的设置列表。",
+      "en": "Settings with dependent options."
+    },
+    "principle": {
+      "zh-CN": "在分组列表中对齐两只开关。按住时白色滑块变宽变透，松开后落在轨道端点。",
+      "en": "Align the switches in grouped rows. The white thumb expands and becomes translucent during a press, then settles at a track end."
+    },
+    "rules": {
+      "zh-CN": [
+        "点击标签或按空格切换 Toggle。只禁用从属开关，保留其值，不调用系统通知或振动服务。",
+        "Dcode Labs 提供 MIT 许可的 React 控件。图鉴编写网页样式与 SwiftUI 调用示例。浏览器模拟 iOS 27，原生效果由系统绘制。"
+      ],
+      "en": [
+        "Click a label or press Space to toggle. Disable the dependent switch without resetting it. No notifications or vibration are sent.",
+        "React controls by Dcode Labs under MIT. Atlas provides web styling and SwiftUI usage examples. The browser approximates iOS 27. Native rendering comes from the OS."
+      ]
+    },
+    "files": [
+      "src/demos/ios27/switch.tsx",
+      "src/vendor/ios27/components/Toggle/Toggle.tsx",
+      "src/demos/ios27/Notifications.swift"
+    ],
+    "supportFiles": [
+      "src/demos/ios27/shared.ts",
+      "src/demos/ios27/glass.css"
+    ],
+    "originalUrl": "https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react",
+    "sourceUrl": "https://github.com/seunghan91/ios27-design-system/blob/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react/src/components/Toggle/Toggle.tsx",
+    "cover": "./assets/previews/component-ios27-switch.png",
+    "preview": {
+      "width": 400,
+      "height": 400,
+      "url": "./examples/ui-market/index.html?item=ios27-switch",
+      "mode": "inline"
+    },
+    "prompt": {
+      "zh-CN": "复用「iOS 27 通知开关」。点击标签或按空格切换 Toggle。只禁用从属开关，保留其值，不调用系统通知或振动服务。在分组列表中对齐两只开关。按住时白色滑块变宽变透，松开后落在轨道端点。网页采用随附 React 源码和样式，iOS 项目参考 Notifications.swift。保留署名与 MIT 许可，检查深浅色、键盘和减少动态效果。",
+      "en": "Reuse the iOS 27 Notification switches. Click a label or press Space to toggle. Disable the dependent switch without resetting it. No notifications or vibration are sent. Align the switches in grouped rows. The white thumb expands and becomes translucent during a press, then settles at a track end. Use the included React source and styles for web or Notifications.swift for iOS. Keep attribution and MIT terms. Check themes, keyboard access and reduced motion."
+    },
+    "stylePrompt": {
+      "zh-CN": "将「通知开关」的视觉语言用于现有界面。在分组列表中对齐两只开关。按住时白色滑块变宽变透，松开后落在轨道端点。保留现有内容与业务行为，兼顾深浅色和减少动态效果。",
+      "en": "Adapt the visual treatment of Notification switches. Align the switches in grouped rows. The white thumb expands and becomes translucent during a press, then settles at a track end. Preserve existing content and behavior, light and dark themes, and reduced motion."
+    },
+    "categories": [
+      "forms"
+    ],
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "provenance": "open-source",
+    "aliases": [
+      "Toggle",
+      "UISwitch",
+      "拨动开关"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "ios27-slider",
+    "key": "ios27-slider",
+    "type": "component",
+    "sourceId": "ios27",
+    "libraryIds": [
+      "ios27"
+    ],
+    "category": "forms",
+    "interactions": [
+      "input",
+      "drag",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "iOS 27 玻璃着色滑块",
+      "en": "iOS 27 Glass tint slider"
+    },
+    "description": {
+      "zh-CN": "拖动滑块，对照透明与着色两端的文字可读性。",
+      "en": "Drag between clear and tinted to compare label contrast."
+    },
+    "tags": {
+      "zh-CN": [
+        "苹果",
+        "液态玻璃",
+        "SwiftUI",
+        "Slider"
+      ],
+      "en": [
+        "Apple",
+        "Liquid Glass",
+        "SwiftUI",
+        "Slider"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "材质预览、透明度与强度调节。",
+      "en": "Material previews and opacity or intensity controls."
+    },
+    "principle": {
+      "zh-CN": "下方保留稳定的轨道和端点说明，上方只改变玻璃样片的底色浓度，数字采用等宽排列。",
+      "en": "Keep the rail and endpoints steady. Vary the tint of the sample above it and use tabular numerals for the value."
+    },
+    "rules": {
+      "zh-CN": [
+        "从 42% 开始，允许拖动或方向键调整 0–100%。网页改变样片底色透明度，SwiftUI 给 .glassEffect 叠加蓝色。两者都只影响样片。",
+        "Dcode Labs 提供 MIT 许可的 React 控件。图鉴编写网页样式与 SwiftUI 调用示例。浏览器模拟 iOS 27，原生效果由系统绘制。"
+      ],
+      "en": [
+        "Start at 42% and support drag or arrow keys across 0–100%. The web sample changes surface opacity. SwiftUI tints .glassEffect blue. Both only affect the sample.",
+        "React controls by Dcode Labs under MIT. Atlas provides web styling and SwiftUI usage examples. The browser approximates iOS 27. Native rendering comes from the OS."
+      ]
+    },
+    "files": [
+      "src/demos/ios27/slider.tsx",
+      "src/vendor/ios27/components/Slider/Slider.tsx",
+      "src/demos/ios27/GlassTint.swift"
+    ],
+    "supportFiles": [
+      "src/demos/ios27/shared.ts",
+      "src/demos/ios27/glass.css"
+    ],
+    "originalUrl": "https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react",
+    "sourceUrl": "https://github.com/seunghan91/ios27-design-system/blob/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react/src/components/Slider/Slider.tsx",
+    "cover": "./assets/previews/component-ios27-slider.png",
+    "preview": {
+      "width": 400,
+      "height": 400,
+      "url": "./examples/ui-market/index.html?item=ios27-slider",
+      "mode": "inline"
+    },
+    "prompt": {
+      "zh-CN": "复用「iOS 27 玻璃着色滑块」。从 42% 开始，允许拖动或方向键调整 0–100%。网页改变样片底色透明度，SwiftUI 给 .glassEffect 叠加蓝色。两者都只影响样片。下方保留稳定的轨道和端点说明，上方只改变玻璃样片的底色浓度，数字采用等宽排列。网页采用随附 React 源码和样式，iOS 项目参考 GlassTint.swift。保留署名与 MIT 许可，检查深浅色、键盘和减少动态效果。",
+      "en": "Reuse the iOS 27 Glass tint slider. Start at 42% and support drag or arrow keys across 0–100%. The web sample changes surface opacity. SwiftUI tints .glassEffect blue. Both only affect the sample. Keep the rail and endpoints steady. Vary the tint of the sample above it and use tabular numerals for the value. Use the included React source and styles for web or GlassTint.swift for iOS. Keep attribution and MIT terms. Check themes, keyboard access and reduced motion."
+    },
+    "stylePrompt": {
+      "zh-CN": "将「玻璃着色滑块」的视觉语言用于现有界面。下方保留稳定的轨道和端点说明，上方只改变玻璃样片的底色浓度，数字采用等宽排列。保留现有内容与业务行为，兼顾深浅色和减少动态效果。",
+      "en": "Adapt the visual treatment of Glass tint slider. Keep the rail and endpoints steady. Vary the tint of the sample above it and use tabular numerals for the value. Preserve existing content and behavior, light and dark themes, and reduced motion."
+    },
+    "categories": [
+      "forms"
+    ],
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "provenance": "open-source",
+    "aliases": [
+      "Slider",
+      "UISlider",
+      "透明度",
+      "滑杆"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "ios27-segments",
+    "key": "ios27-segments",
+    "type": "component",
+    "sourceId": "ios27",
+    "libraryIds": [
+      "ios27"
+    ],
+    "category": "forms",
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "iOS 27 分段标签",
+      "en": "iOS 27 Segmented tabs"
+    },
+    "description": {
+      "zh-CN": "切换日、周、年，观察选中胶囊与步数图表如何同步。",
+      "en": "Switch day, week and year to move the selection and update a step chart."
+    },
+    "tags": {
+      "zh-CN": [
+        "苹果",
+        "液态玻璃",
+        "SwiftUI",
+        "SegmentedControl"
+      ],
+      "en": [
+        "Apple",
+        "Liquid Glass",
+        "SwiftUI",
+        "SegmentedControl"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "切换健康趋势、报表时间范围。",
+      "en": "Time periods for trends and reports."
+    },
+    "principle": {
+      "zh-CN": "三段等宽，选中胶囊沿同一轨道移动。总数与橙色柱形保持固定的阅读顺序。",
+      "en": "Give the three labels equal width. Slide a single capsule between them and keep the total to the left of the orange bars."
+    },
+    "rules": {
+      "zh-CN": [
+        "点击或用方向键、Home 和 End 切换三组示例数据。SwiftUI 用 Picker 的 .tabs 表示切换视图。数据为本地示意，不读取健康记录。",
+        "Dcode Labs 提供 MIT 许可的 React 控件。图鉴编写网页样式与 SwiftUI 调用示例。浏览器模拟 iOS 27，原生效果由系统绘制。"
+      ],
+      "en": [
+        "Select three local series by click, arrow keys, Home or End. SwiftUI uses Picker with .tabs to switch views. No health data is read.",
+        "React controls by Dcode Labs under MIT. Atlas provides web styling and SwiftUI usage examples. The browser approximates iOS 27. Native rendering comes from the OS."
+      ]
+    },
+    "files": [
+      "src/demos/ios27/segments.tsx",
+      "src/vendor/ios27/components/SegmentedControl/SegmentedControl.tsx",
+      "src/demos/ios27/ActivityPeriods.swift"
+    ],
+    "supportFiles": [
+      "src/demos/ios27/shared.ts",
+      "src/demos/ios27/glass.css"
+    ],
+    "originalUrl": "https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react",
+    "sourceUrl": "https://github.com/seunghan91/ios27-design-system/blob/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react/src/components/SegmentedControl/SegmentedControl.tsx",
+    "cover": "./assets/previews/component-ios27-segments.png",
+    "preview": {
+      "width": 400,
+      "height": 400,
+      "url": "./examples/ui-market/index.html?item=ios27-segments",
+      "mode": "inline"
+    },
+    "prompt": {
+      "zh-CN": "复用「iOS 27 分段标签」。点击或用方向键、Home 和 End 切换三组示例数据。SwiftUI 用 Picker 的 .tabs 表示切换视图。数据为本地示意，不读取健康记录。三段等宽，选中胶囊沿同一轨道移动。总数与橙色柱形保持固定的阅读顺序。网页采用随附 React 源码和样式，iOS 项目参考 ActivityPeriods.swift。保留署名与 MIT 许可，检查深浅色、键盘和减少动态效果。",
+      "en": "Reuse the iOS 27 Segmented tabs. Select three local series by click, arrow keys, Home or End. SwiftUI uses Picker with .tabs to switch views. No health data is read. Give the three labels equal width. Slide a single capsule between them and keep the total to the left of the orange bars. Use the included React source and styles for web or ActivityPeriods.swift for iOS. Keep attribution and MIT terms. Check themes, keyboard access and reduced motion."
+    },
+    "stylePrompt": {
+      "zh-CN": "将「分段标签」的视觉语言用于现有界面。三段等宽，选中胶囊沿同一轨道移动。总数与橙色柱形保持固定的阅读顺序。保留现有内容与业务行为，兼顾深浅色和减少动态效果。",
+      "en": "Adapt the visual treatment of Segmented tabs. Give the three labels equal width. Slide a single capsule between them and keep the total to the left of the orange bars. Preserve existing content and behavior, light and dark themes, and reduced motion."
+    },
+    "categories": [
+      "forms"
+    ],
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "provenance": "open-source",
+    "aliases": [
+      "Picker",
+      "Segmented Control",
+      "分段选择器",
+      "分段控件"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "ios27-buttons",
+    "key": "ios27-buttons",
+    "type": "component",
+    "sourceId": "ios27",
+    "libraryIds": [
+      "ios27"
+    ],
+    "category": "buttons",
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "iOS 27 玻璃按钮组",
+      "en": "iOS 27 Glass buttons"
+    },
+    "description": {
+      "zh-CN": "分别切换喜欢和添加到相册，对比普通与强调玻璃按钮。",
+      "en": "Toggle Like and Add to album independently to compare regular and prominent glass."
+    },
+    "tags": {
+      "zh-CN": [
+        "苹果",
+        "液态玻璃",
+        "SwiftUI",
+        "Button"
+      ],
+      "en": [
+        "Apple",
+        "Liquid Glass",
+        "SwiftUI",
+        "Button"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "媒体工具栏、收藏与添加操作。",
+      "en": "Media toolbars, favorites and add actions."
+    },
+    "principle": {
+      "zh-CN": "圆形图标按钮与等高的蓝色胶囊并排。用实心爱心与勾号表达结果，让反馈不依赖颜色。",
+      "en": "Pair a round icon button with an equally tall blue capsule. A filled heart and check mark communicate changes beyond color."
+    },
+    "rules": {
+      "zh-CN": [
+        "按下时按钮轻微放大，松开时分别更新喜欢和添加状态。SwiftUI 使用 .glass 和 .glassProminent。只切换本地状态，不写入相册。",
+        "Dcode Labs 提供 MIT 许可的 React 控件。图鉴编写网页样式与 SwiftUI 调用示例。浏览器模拟 iOS 27，原生效果由系统绘制。"
+      ],
+      "en": [
+        "Press to enlarge slightly and release to toggle Like or Add. SwiftUI uses .glass and .glassProminent. Neither action writes to Photos.",
+        "React controls by Dcode Labs under MIT. Atlas provides web styling and SwiftUI usage examples. The browser approximates iOS 27. Native rendering comes from the OS."
+      ]
+    },
+    "files": [
+      "src/demos/ios27/buttons.tsx",
+      "src/vendor/ios27/components/Button/Button.tsx",
+      "src/demos/ios27/PhotoActions.swift"
+    ],
+    "supportFiles": [
+      "src/demos/ios27/shared.ts",
+      "src/demos/ios27/glass.css"
+    ],
+    "originalUrl": "https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react",
+    "sourceUrl": "https://github.com/seunghan91/ios27-design-system/blob/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react/src/components/Button/Button.tsx",
+    "cover": "./assets/previews/component-ios27-buttons.png",
+    "preview": {
+      "width": 400,
+      "height": 400,
+      "url": "./examples/ui-market/index.html?item=ios27-buttons",
+      "mode": "inline"
+    },
+    "prompt": {
+      "zh-CN": "复用「iOS 27 玻璃按钮组」。按下时按钮轻微放大，松开时分别更新喜欢和添加状态。SwiftUI 使用 .glass 和 .glassProminent。只切换本地状态，不写入相册。圆形图标按钮与等高的蓝色胶囊并排。用实心爱心与勾号表达结果，让反馈不依赖颜色。网页采用随附 React 源码和样式，iOS 项目参考 PhotoActions.swift。保留署名与 MIT 许可，检查深浅色、键盘和减少动态效果。",
+      "en": "Reuse the iOS 27 Glass buttons. Press to enlarge slightly and release to toggle Like or Add. SwiftUI uses .glass and .glassProminent. Neither action writes to Photos. Pair a round icon button with an equally tall blue capsule. A filled heart and check mark communicate changes beyond color. Use the included React source and styles for web or PhotoActions.swift for iOS. Keep attribution and MIT terms. Check themes, keyboard access and reduced motion."
+    },
+    "stylePrompt": {
+      "zh-CN": "将「玻璃按钮组」的视觉语言用于现有界面。圆形图标按钮与等高的蓝色胶囊并排。用实心爱心与勾号表达结果，让反馈不依赖颜色。保留现有内容与业务行为，兼顾深浅色和减少动态效果。",
+      "en": "Adapt the visual treatment of Glass buttons. Pair a round icon button with an equally tall blue capsule. A filled heart and check mark communicate changes beyond color. Preserve existing content and behavior, light and dark themes, and reduced motion."
+    },
+    "categories": [
+      "buttons"
+    ],
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "provenance": "open-source",
+    "aliases": [
+      "UIButton",
+      "glassProminent",
+      "喜欢",
+      "收藏"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "ios27-search",
+    "key": "ios27-search",
+    "type": "component",
+    "sourceId": "ios27",
+    "libraryIds": [
+      "ios27"
+    ],
+    "category": "search",
+    "interactions": [
+      "input",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "iOS 27 城市搜索栏",
+      "en": "iOS 27 City search bar"
+    },
+    "description": {
+      "zh-CN": "输入中英文地名即时筛选，取消后恢复三个城市。",
+      "en": "Filter three cities by Chinese or English name and cancel to reset."
+    },
+    "tags": {
+      "zh-CN": [
+        "苹果",
+        "液态玻璃",
+        "SwiftUI",
+        "SearchBar"
+      ],
+      "en": [
+        "Apple",
+        "Liquid Glass",
+        "SwiftUI",
+        "SearchBar"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "本地地点选择与短列表筛选。",
+      "en": "Local place lookup and short lists."
+    },
+    "principle": {
+      "zh-CN": "搜索框聚焦时为取消操作留出空间。结果从同一位置向下排列，空结果保留列表高度。",
+      "en": "Make room for Cancel on focus. Anchor the results at the top of a fixed minimum space, including the empty state."
+    },
+    "rules": {
+      "zh-CN": [
+        "忽略英文大小写和首尾空白，按中英文匹配东京、京都和大阪。取消会清空并退出输入。SwiftUI 版使用 .searchable，由系统安排位置。",
+        "Dcode Labs 提供 MIT 许可的 React 控件。图鉴编写网页样式与 SwiftUI 调用示例。浏览器模拟 iOS 27，原生效果由系统绘制。"
+      ],
+      "en": [
+        "Match Tokyo, Kyoto and Osaka in Chinese or English, ignoring case and surrounding spaces. Cancel clears the field and exits search. SwiftUI positions .searchable automatically.",
+        "React controls by Dcode Labs under MIT. Atlas provides web styling and SwiftUI usage examples. The browser approximates iOS 27. Native rendering comes from the OS."
+      ]
+    },
+    "files": [
+      "src/demos/ios27/search.tsx",
+      "src/vendor/ios27/components/SearchBar/SearchBar.tsx",
+      "src/demos/ios27/PlaceSearch.swift"
+    ],
+    "supportFiles": [
+      "src/demos/ios27/shared.ts",
+      "src/demos/ios27/glass.css"
+    ],
+    "originalUrl": "https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react",
+    "sourceUrl": "https://github.com/seunghan91/ios27-design-system/blob/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react/src/components/SearchBar/SearchBar.tsx",
+    "cover": "./assets/previews/component-ios27-search.png",
+    "preview": {
+      "width": 400,
+      "height": 400,
+      "url": "./examples/ui-market/index.html?item=ios27-search",
+      "mode": "inline"
+    },
+    "prompt": {
+      "zh-CN": "复用「iOS 27 城市搜索栏」。忽略英文大小写和首尾空白，按中英文匹配东京、京都和大阪。取消会清空并退出输入。SwiftUI 版使用 .searchable，由系统安排位置。搜索框聚焦时为取消操作留出空间。结果从同一位置向下排列，空结果保留列表高度。网页采用随附 React 源码和样式，iOS 项目参考 PlaceSearch.swift。保留署名与 MIT 许可，检查深浅色、键盘和减少动态效果。",
+      "en": "Reuse the iOS 27 City search bar. Match Tokyo, Kyoto and Osaka in Chinese or English, ignoring case and surrounding spaces. Cancel clears the field and exits search. SwiftUI positions .searchable automatically. Make room for Cancel on focus. Anchor the results at the top of a fixed minimum space, including the empty state. Use the included React source and styles for web or PlaceSearch.swift for iOS. Keep attribution and MIT terms. Check themes, keyboard access and reduced motion."
+    },
+    "stylePrompt": {
+      "zh-CN": "将「城市搜索栏」的视觉语言用于现有界面。搜索框聚焦时为取消操作留出空间。结果从同一位置向下排列，空结果保留列表高度。保留现有内容与业务行为，兼顾深浅色和减少动态效果。",
+      "en": "Adapt the visual treatment of City search bar. Make room for Cancel on focus. Anchor the results at the top of a fixed minimum space, including the empty state. Preserve existing content and behavior, light and dark themes, and reduced motion."
+    },
+    "categories": [
+      "search"
+    ],
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "provenance": "open-source",
+    "aliases": [
+      "UISearchBar",
+      "searchable",
+      "搜索框"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "ios27-sheet",
+    "key": "ios27-sheet",
+    "type": "component",
+    "sourceId": "ios27",
+    "libraryIds": [
+      "ios27"
+    ],
+    "category": "feedback",
+    "interactions": [
+      "drag",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "iOS 27 底部排序面板",
+      "en": "iOS 27 Sort sheet"
+    },
+    "description": {
+      "zh-CN": "打开底部面板选择相册排序，也可以下拉收起并保留原值。",
+      "en": "Pick an album order in a bottom sheet or drag down to keep the current value."
+    },
+    "tags": {
+      "zh-CN": [
+        "苹果",
+        "液态玻璃",
+        "SwiftUI",
+        "Sheet"
+      ],
+      "en": [
+        "Apple",
+        "Liquid Glass",
+        "SwiftUI",
+        "Sheet"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "移动端排序、筛选与单选设置。",
+      "en": "Mobile sorting, filtering and single selection."
+    },
+    "principle": {
+      "zh-CN": "圆角面板从底部升起，顶部短横线提示拖动。选项靠左，勾号在右侧标明当前选择。",
+      "en": "Bring the rounded sheet up from below. A grabber signals dragging, and a trailing check identifies the current choice."
+    },
+    "rules": {
+      "zh-CN": [
+        "三选一后更新按钮并关闭。网页支持取消、遮罩、Escape 和从标题区下拉超过 150 像素。焦点返回触发按钮。只记录排序偏好，没有实际照片列表。",
+        "Dcode Labs 提供 MIT 许可的 React 控件。图鉴编写网页样式与 SwiftUI 调用示例。浏览器模拟 iOS 27，原生效果由系统绘制。"
+      ],
+      "en": [
+        "Choose one of three orders to update the trigger and close. Cancel, backdrop, Escape or a header drag over 150 px dismisses the web sheet. Restore focus to the trigger. Only the selection changes, with no photos involved.",
+        "React controls by Dcode Labs under MIT. Atlas provides web styling and SwiftUI usage examples. The browser approximates iOS 27. Native rendering comes from the OS."
+      ]
+    },
+    "files": [
+      "src/demos/ios27/sheet.tsx",
+      "src/vendor/ios27/components/Sheet/Sheet.tsx",
+      "src/demos/ios27/AlbumOrder.swift"
+    ],
+    "supportFiles": [
+      "src/demos/ios27/shared.ts",
+      "src/demos/ios27/glass.css"
+    ],
+    "originalUrl": "https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react",
+    "sourceUrl": "https://github.com/seunghan91/ios27-design-system/blob/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react/src/components/Sheet/Sheet.tsx",
+    "cover": "./assets/previews/component-ios27-sheet.png",
+    "preview": {
+      "width": 400,
+      "height": 400,
+      "url": "./examples/ui-market/index.html?item=ios27-sheet",
+      "mode": "inline"
+    },
+    "prompt": {
+      "zh-CN": "复用「iOS 27 底部排序面板」。三选一后更新按钮并关闭。网页支持取消、遮罩、Escape 和从标题区下拉超过 150 像素。焦点返回触发按钮。只记录排序偏好，没有实际照片列表。圆角面板从底部升起，顶部短横线提示拖动。选项靠左，勾号在右侧标明当前选择。网页采用随附 React 源码和样式，iOS 项目参考 AlbumOrder.swift。保留署名与 MIT 许可，检查深浅色、键盘和减少动态效果。",
+      "en": "Reuse the iOS 27 Sort sheet. Choose one of three orders to update the trigger and close. Cancel, backdrop, Escape or a header drag over 150 px dismisses the web sheet. Restore focus to the trigger. Only the selection changes, with no photos involved. Bring the rounded sheet up from below. A grabber signals dragging, and a trailing check identifies the current choice. Use the included React source and styles for web or AlbumOrder.swift for iOS. Keep attribution and MIT terms. Check themes, keyboard access and reduced motion."
+    },
+    "stylePrompt": {
+      "zh-CN": "将「底部排序面板」的视觉语言用于现有界面。圆角面板从底部升起，顶部短横线提示拖动。选项靠左，勾号在右侧标明当前选择。保留现有内容与业务行为，兼顾深浅色和减少动态效果。",
+      "en": "Adapt the visual treatment of Sort sheet. Bring the rounded sheet up from below. A grabber signals dragging, and a trailing check identifies the current choice. Preserve existing content and behavior, light and dark themes, and reduced motion."
+    },
+    "categories": [
+      "feedback"
+    ],
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "provenance": "open-source",
+    "aliases": [
+      "presentationDetents",
+      "Sheet",
+      "半屏弹窗",
+      "抽屉"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "ios27-alert",
+    "key": "ios27-alert",
+    "type": "component",
+    "sourceId": "ios27",
+    "libraryIds": [
+      "ios27"
+    ],
+    "category": "feedback",
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "iOS 27 删除确认提醒",
+      "en": "iOS 27 Delete alert"
+    },
+    "description": {
+      "zh-CN": "试用取消、确认与撤销，观察弹窗关闭后的焦点和反馈。",
+      "en": "Try cancel, delete and undo, then check the feedback and focus after dismissal."
+    },
+    "tags": {
+      "zh-CN": [
+        "苹果",
+        "液态玻璃",
+        "SwiftUI",
+        "Alert"
+      ],
+      "en": [
+        "Apple",
+        "Liquid Glass",
+        "SwiftUI",
+        "Alert"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "删除草稿等需要二次确认的操作。",
+      "en": "Actions that require confirmation, such as deleting a draft."
+    },
+    "principle": {
+      "zh-CN": "居中显示短标题与一行后果说明。红色只用于破坏性操作，取消与确认保持相同触控面积。",
+      "en": "Center a brief title and consequence. Reserve red for the destructive action and make both targets the same size."
+    },
+    "rules": {
+      "zh-CN": [
+        "默认焦点在取消。网页中点遮罩、取消或按 Escape 保留草稿，确认后通过原按钮撤销。SwiftUI 使用 .alert。无持久写入。",
+        "Dcode Labs 提供 MIT 许可的 React 控件。图鉴编写网页样式与 SwiftUI 调用示例。浏览器模拟 iOS 27，原生效果由系统绘制。"
+      ],
+      "en": [
+        "Focus Cancel first on the web. Backdrop, Cancel or Escape preserve the draft. After confirmation the same trigger becomes Undo. SwiftUI uses .alert. No persistent writes.",
+        "React controls by Dcode Labs under MIT. Atlas provides web styling and SwiftUI usage examples. The browser approximates iOS 27. Native rendering comes from the OS."
+      ]
+    },
+    "files": [
+      "src/demos/ios27/alert.tsx",
+      "src/vendor/ios27/components/Alert/Alert.tsx",
+      "src/demos/ios27/DraftAlert.swift"
+    ],
+    "supportFiles": [
+      "src/demos/ios27/shared.ts",
+      "src/demos/ios27/glass.css"
+    ],
+    "originalUrl": "https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react",
+    "sourceUrl": "https://github.com/seunghan91/ios27-design-system/blob/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react/src/components/Alert/Alert.tsx",
+    "cover": "./assets/previews/component-ios27-alert.png",
+    "preview": {
+      "width": 400,
+      "height": 400,
+      "url": "./examples/ui-market/index.html?item=ios27-alert",
+      "mode": "inline"
+    },
+    "prompt": {
+      "zh-CN": "复用「iOS 27 删除确认提醒」。默认焦点在取消。网页中点遮罩、取消或按 Escape 保留草稿，确认后通过原按钮撤销。SwiftUI 使用 .alert。无持久写入。居中显示短标题与一行后果说明。红色只用于破坏性操作，取消与确认保持相同触控面积。网页采用随附 React 源码和样式，iOS 项目参考 DraftAlert.swift。保留署名与 MIT 许可，检查深浅色、键盘和减少动态效果。",
+      "en": "Reuse the iOS 27 Delete alert. Focus Cancel first on the web. Backdrop, Cancel or Escape preserve the draft. After confirmation the same trigger becomes Undo. SwiftUI uses .alert. No persistent writes. Center a brief title and consequence. Reserve red for the destructive action and make both targets the same size. Use the included React source and styles for web or DraftAlert.swift for iOS. Keep attribution and MIT terms. Check themes, keyboard access and reduced motion."
+    },
+    "stylePrompt": {
+      "zh-CN": "将「删除确认提醒」的视觉语言用于现有界面。居中显示短标题与一行后果说明。红色只用于破坏性操作，取消与确认保持相同触控面积。保留现有内容与业务行为，兼顾深浅色和减少动态效果。",
+      "en": "Adapt the visual treatment of Delete alert. Center a brief title and consequence. Reserve red for the destructive action and make both targets the same size. Preserve existing content and behavior, light and dark themes, and reduced motion."
+    },
+    "categories": [
+      "feedback"
+    ],
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "provenance": "open-source",
+    "aliases": [
+      "UIAlertController",
+      "Alert",
+      "对话框",
+      "确认弹窗"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ]
   }
 ]

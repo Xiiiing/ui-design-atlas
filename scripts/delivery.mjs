@@ -151,7 +151,7 @@ export async function generateDelivery(
       continue;
     }
     if (
-      /\.(tsx?|m?jsx?|css|json|md|txt|html|svg)$/.test(rel) ||
+      /\.(tsx?|m?jsx?|css|json|md|txt|html|svg|swift)$/.test(rel) ||
       /(^|\/)LICENSE$/.test(rel) ||
       rel.startsWith("licenses/")
     )

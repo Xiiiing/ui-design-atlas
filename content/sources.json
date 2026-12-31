@@ -492,5 +492,19 @@
       "zh-CN": "图鉴示例使用上游组件与本地示例数据。界面组合、设计解读与提示词由 UI Design Atlas 编写。",
       "en": "This Atlas example uses the upstream component and local sample data. The composition, design notes and prompts were written by UI Design Atlas."
     }
+  },
+  "ios27": {
+    "id": "ios27",
+    "name": "iOS 27 Design System",
+    "author": "Dcode Labs (Seunghan Kim)",
+    "repo": "https://github.com/seunghan91/ios27-design-system",
+    "docs": "https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react",
+    "commit": "55fb967c00c27e416ea4fac51d510f4c6ccdf202",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/ios27-LICENSE",
+    "notice": {
+      "zh-CN": "Dcode Labs 提供 MIT 许可的 React 控件。图鉴编写网页样式与 SwiftUI 调用示例。浏览器模拟 iOS 27，原生效果由系统绘制。",
+      "en": "React controls by Dcode Labs under MIT. Atlas provides web styling and SwiftUI usage examples. The browser approximates iOS 27. Native rendering comes from the OS."
+    }
   }
 }

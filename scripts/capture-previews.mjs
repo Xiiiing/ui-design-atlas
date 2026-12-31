@@ -24,6 +24,8 @@ const referenceDemo = (r) =>
 // Use the live control's own open state and a viewport suited to the example.
 // The viewer and its authored viewport stay unchanged.
 const galleryCovers = {
+  "ios27-alert": { width: 420, height: 315, button: "删除草稿" },
+  "ios27-sheet": { width: 420, height: 330, button: "最新优先" },
   "dnd-kit-agenda": { width: 520, height: 424 },
   "react-markdown-preview": { width: 520, height: 460 },
   "tanstack-table-projects": { width: 520, height: 448 },

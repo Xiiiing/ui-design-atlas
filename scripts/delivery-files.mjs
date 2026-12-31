@@ -17,7 +17,7 @@ const rootFiles = new Set([
   "eslint.config.js",
 ]);
 const sourceExtensions =
-  /\.(?:[cm]?[jt]sx?|css|json|html|svg|png|jpe?g|webp|avif|woff2?|ico|mp4|md|txt)$/i;
+  /\.(?:[cm]?[jt]sx?|css|json|html|svg|png|jpe?g|webp|avif|woff2?|ico|mp4|md|txt|swift)$/i;
 const excluded = (name) =>
   name.startsWith(".") ||
   /(?:~|\.bak|\.backup|\.old|\.tmp|\.sw[op]|\.log|\.tsbuildinfo)$/i.test(name);

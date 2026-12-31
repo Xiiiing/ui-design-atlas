@@ -634,6 +634,27 @@
         "ui-moments-astryx-lab-tab-bar-overflow",
         "ui-moments-astryx-lab-transfer-list-selector"
       ]
+    },
+    {
+      "id": "ios27",
+      "name": {
+        "zh-CN": "iOS 27 · 液态玻璃",
+        "en": "iOS 27 · Liquid Glass"
+      },
+      "description": {
+        "zh-CN": "试用八个网页控件，对照 SwiftUI 原生写法。",
+        "en": "Try eight web controls alongside their SwiftUI equivalents."
+      },
+      "resources": [
+        "ios27-tab-bar",
+        "ios27-switch",
+        "ios27-slider",
+        "ios27-segments",
+        "ios27-buttons",
+        "ios27-search",
+        "ios27-sheet",
+        "ios27-alert"
+      ]
     }
   ],
   "cases": [

@@ -1,5 +1,13 @@
 import { lazy } from "react";
 export const demos = {
+  "ios27-tab-bar": lazy(() => import("./demos/ios27/tab-bar")),
+  "ios27-switch": lazy(() => import("./demos/ios27/switch")),
+  "ios27-slider": lazy(() => import("./demos/ios27/slider")),
+  "ios27-segments": lazy(() => import("./demos/ios27/segments")),
+  "ios27-buttons": lazy(() => import("./demos/ios27/buttons")),
+  "ios27-search": lazy(() => import("./demos/ios27/search")),
+  "ios27-sheet": lazy(() => import("./demos/ios27/sheet")),
+  "ios27-alert": lazy(() => import("./demos/ios27/alert")),
   "input-otp-six-digits": lazy(() => import("./demos/essentials/input-otp")),
   "number-flow-seat-total": lazy(
     () => import("./demos/essentials/number-flow"),

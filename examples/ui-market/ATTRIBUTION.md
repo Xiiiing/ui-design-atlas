@@ -163,3 +163,9 @@ Required Notice: Copyright 2026 清晨方白晓 (Fang Baixiao in the morning)
 [DawnUI at 2b27e01](https://github.com/csuyincs-creator/dawnui/tree/2b27e01584b688fb4bef31a63a028d6524c5a272/registry/components) · [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/). Noncommercial use only. Contact the author for permission before commercial use.
 
 Atlas displays twelve standalone demos and captures of their original interfaces. Each upstream HTML file is stored unchanged under `public/dawnui/<id>/index.html`, with its embedded copyright and third-party notices intact. The individual resource ZIPs include the HTML, reuse notes and a copy of the terms. The general UI Market project download excludes these demos. See `sources.lock.json` for exact upstream paths and checksums.
+
+## iOS 27 Design System
+
+Copyright (c) 2026 Dcode Labs (Seunghan Kim) · [MIT](licenses/ios27-LICENSE) · [React sources at 55fb967](https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react/src)
+
+The eight TSX controls under `src/vendor/ios27/components` are unchanged. See `sources.lock.json` for the original paths and hashes of the controls, five shared helpers and the license. Atlas supplies the local exports and adapts the focus hook for nullable React 19 refs and Escape inside the preview. Atlas also supplies the styles, Lucide-based examples and SwiftUI views in `src/demos/ios27`. The browser renders a CSS approximation. The Swift files call public system APIs in an iOS 27 app target and are independent of the React project.

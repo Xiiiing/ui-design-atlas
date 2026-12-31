@@ -1106,6 +1106,84 @@
           "sha256": "9868eff3c346d7d519cc91f6823fe3f0d4ead395ed9a725196c5afca24ec4ec7"
         }
       ]
+    },
+    "ios27": {
+      "repo": "https://github.com/seunghan91/ios27-design-system",
+      "commit": "55fb967c00c27e416ea4fac51d510f4c6ccdf202",
+      "license": "MIT",
+      "sourceRoot": "packages/react/src",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/ios27-LICENSE",
+          "sha256": "72b5eb9080e5166aa9afb2396b6ccb16e3a1a4bb12630e679681fef44f15d7f4"
+        },
+        {
+          "upstream": "packages/react/src/components/Alert/Alert.tsx",
+          "original": "src/vendor/ios27/components/Alert/Alert.tsx",
+          "sha256": "8aadf0df0ae1169212212491f3c00501cc722a09a5ac9e1b1d1e2becc5bcb470"
+        },
+        {
+          "upstream": "packages/react/src/components/Button/Button.tsx",
+          "original": "src/vendor/ios27/components/Button/Button.tsx",
+          "sha256": "bebbbe8dc280c5365100a2d6648da1e4c2d98fcab4c57565953902cbf253abd6"
+        },
+        {
+          "upstream": "packages/react/src/components/SearchBar/SearchBar.tsx",
+          "original": "src/vendor/ios27/components/SearchBar/SearchBar.tsx",
+          "sha256": "e069c0bf366932d4d2056ed498a473b4fac2b290429bcd927860ed62643d01a6"
+        },
+        {
+          "upstream": "packages/react/src/components/SegmentedControl/SegmentedControl.tsx",
+          "original": "src/vendor/ios27/components/SegmentedControl/SegmentedControl.tsx",
+          "sha256": "34d4ee6b0e26899c70208fcaa6c1e83dfb6b32d988b921a5e0a0868177956368"
+        },
+        {
+          "upstream": "packages/react/src/components/Sheet/Sheet.tsx",
+          "original": "src/vendor/ios27/components/Sheet/Sheet.tsx",
+          "sha256": "50ba4c10e3bdcb0f4bb818f2d935c1acf3f77cde435ccb9ae7fdcff1b6030aef"
+        },
+        {
+          "upstream": "packages/react/src/components/Slider/Slider.tsx",
+          "original": "src/vendor/ios27/components/Slider/Slider.tsx",
+          "sha256": "ff6acb9c1d4f265ac031de3835e0c7dedcf1d8989a1a1e143d006a33a9a6a967"
+        },
+        {
+          "upstream": "packages/react/src/components/TabBar/TabBar.tsx",
+          "original": "src/vendor/ios27/components/TabBar/TabBar.tsx",
+          "sha256": "fe0cf4472d24151aea2b4be1642ffa89f4c1d4cf189eec4ae370bad57b801b1f"
+        },
+        {
+          "upstream": "packages/react/src/components/Toggle/Toggle.tsx",
+          "original": "src/vendor/ios27/components/Toggle/Toggle.tsx",
+          "sha256": "33fd1bc27ea361973f5e30af81cb0a11d3876c1cbb0ea66edc8f5d741579f9f9"
+        },
+        {
+          "upstream": "packages/react/src/lib/Icon.tsx",
+          "original": "src/vendor/ios27/lib/Icon.tsx",
+          "sha256": "e079a340955e43ec68094d3d715fdd7ac33aee48c4e2970621ac0b3681c86315"
+        },
+        {
+          "upstream": "packages/react/src/lib/Portal.tsx",
+          "original": "src/vendor/ios27/lib/Portal.tsx",
+          "sha256": "f69920a36e5a05fdff6408dcbf3d6aedbe591621a7486b6677039ea7b80a2f5a"
+        },
+        {
+          "upstream": "packages/react/src/lib/cn.ts",
+          "original": "src/vendor/ios27/lib/cn.ts",
+          "sha256": "25f38ea17343b917d398e73e52c22de88c801746b8c3b1d997da92456e7ccbc4"
+        },
+        {
+          "upstream": "packages/react/src/lib/material.ts",
+          "original": "src/vendor/ios27/lib/material.ts",
+          "sha256": "611ba134b7808f5b409ddf1261263895accb3bad158989837a98fae2432467ce"
+        },
+        {
+          "upstream": "packages/react/src/lib/useControllableState.ts",
+          "original": "src/vendor/ios27/lib/useControllableState.ts",
+          "sha256": "ec64cdbf95734fb5068854f317e98bed12c53f9d9b8b2f58067252ea8b8d4913"
+        }
+      ]
     }
   },
   "foundation": {

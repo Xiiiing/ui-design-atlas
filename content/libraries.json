@@ -450,5 +450,19 @@
       "@astryxdesign/core",
       "Astryx Design System"
     ]
+  },
+  "ios27": {
+    "id": "ios27",
+    "name": "iOS 27 Design System",
+    "version": "55fb967",
+    "docs": "https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react",
+    "aliases": [
+      "iOS 27",
+      "iOS27",
+      "Liquid Glass",
+      "SwiftUI",
+      "苹果",
+      "液态玻璃"
+    ]
   }
 }
