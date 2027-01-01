@@ -62,7 +62,7 @@ Galaxy 的原始片段位于 `examples/ui-market/public/galaxy/upstream/`。更�
 
 - `scripts/delivery.mjs` 先构造原始源码清单，再由 `scripts/component-variants.mjs` 追加精简文件。新增多版本资源时同步更新 `content/discovery.json` 的 `standalone` 合集和交互测试。`tests/standalone.spec.mjs` 核对原始入口、独立文件、AI 直链和 ZIP，实际挂载三个版本。Vue 编译器仅用于测试。
 - `scripts/ai-catalog.mjs` 基于同一份清单和 `isListed` 生成 `llms.txt`、分类、`ai/standalone.md`、`ai/catalog.json`、逐项说明和分语言上下文。所有站内链接相对于所在文件。`atlas/reuse-prompts.js` 供静态说明和查看器共用。`scripts/design-export.mjs` 从根目录的设计规范与 `shell/theme.css` 生成导出物，深色变量继承公共值，中文排版覆盖单列。
-- `atlas/share-ai.js` 在打开分享弹窗时加载。单项链接直接指向 Markdown。选集通过 `ai/collection.html` 的 `ids` 或 `keys` 参数匹配公开目录。`atlas/ai-selection.js` 从资源 ID 计算稳定短标识，构建时检查冲突。选集页面只读取参数和公共目录。导出 Markdown 时再按需读取上下文并生成绝对链接，项目约束仅进入当前资源的文本。
+- `atlas/share-ai.js` 在打开分享弹窗时加载。单项链接直接指向 Markdown。选集通过 `ai/collection.html` 的 `ids` 或 `keys` 参数匹配公开目录。`atlas/ai-selection.js` 从资源 ID 计算稳定短标识，构建时检查冲突。完整链接达到 2048 字符时，`keys` 以 `~` 开头，每对四位 36 进制短标识编码成七个 URL 安全字符，落单的末项保留四位。旧链接的 `keys` 仍按四位读取。选集页面只读取参数和公共目录。导出 Markdown 时再按需读取上下文并生成绝对链接，项目约束仅进入当前资源的文本。
 - `tests/ai-reuse.spec.mjs` 覆盖无脚本读取、任务切换、剪贴板、集合导出和接收方收藏隔离。构建时须保留部署子路径和 `atlas/ai-selection.js` 的静态副本。
 
 ## 构建与验证
