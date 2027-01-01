@@ -524,5 +524,35 @@
       "glasscn",
       "Tim Mikeladze"
     ]
+  },
+  "moerat": {
+    "id": "moerat",
+    "name": "Moerat Liquid Glass",
+    "version": "0.1.0",
+    "docs": "https://moerat.dev/liquid-glass",
+    "aliases": [
+      "@moerat/liquid-glass",
+      "Glass HQ · unzoid"
+    ]
+  },
+  "dazecoop": {
+    "id": "dazecoop",
+    "name": "Daze Liquid Glass",
+    "version": "0.1.3",
+    "docs": "https://glass.dazemx.com/",
+    "aliases": [
+      "@dazecoop/liquid-glass",
+      "David Cooper"
+    ]
+  },
+  "glassyui": {
+    "id": "glassyui",
+    "name": "Glassy UI",
+    "version": "0bfd5de",
+    "docs": "https://glassyui.com/components/glass-lens",
+    "aliases": [
+      "glassyui",
+      "Glassy UI contributors"
+    ]
   }
 }

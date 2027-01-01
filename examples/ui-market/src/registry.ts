@@ -1,5 +1,15 @@
 import { lazy } from "react";
 export const demos = {
+  "react-glass-drag-segments": lazy(() => import("./demos/react-glass/drag-segments")),
+  "react-glass-drag-lens": lazy(() => import("./demos/react-glass/drag-lens")),
+  "react-glass-drag-color": lazy(() => import("./demos/react-glass/drag-color")),
+  "react-glass-drag-merge": lazy(() => import("./demos/react-glass/drag-merge")),
+  "react-glass-drag-sky": lazy(() => import("./demos/react-glass/drag-sky")),
+  "react-glass-drag-weather": lazy(() => import("./demos/react-glass/drag-weather")),
+  "react-glass-drag-switch": lazy(() => import("./demos/react-glass/drag-switch")),
+  "react-glass-drag-wave": lazy(() => import("./demos/react-glass/drag-wave")),
+  "react-glass-drag-size": lazy(() => import("./demos/react-glass/drag-size")),
+  "react-glass-drag-sheet": lazy(() => import("./demos/react-glass/drag-sheet")),
   "react-glass-ios-rings": lazy(() => import("./demos/react-glass/ios-rings")),
   "react-glass-ios-gauge": lazy(() => import("./demos/react-glass/ios-gauge")),
   "react-glass-ios-activity": lazy(() => import("./demos/react-glass/ios-activity")),

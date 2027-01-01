@@ -470,3 +470,37 @@ test("Desktop library keeps visible posters in place through control and theme c
   await expect.poll(decoded).toBe(true);
   expect(await sample.boundingBox()).toEqual(box);
 });
+
+test("Workout lens tracks a drag with the glass renderer or its CSS fallback", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 240 });
+  await page.goto(
+    "examples/ui-market/index.html?embed=1&lang=en&item=react-glass-drag-segments",
+  );
+  const group = page.getByRole("radiogroup", { name: "Workout" });
+  const run = page.getByRole("radio", { name: "Run" });
+  await expect(run).toBeChecked();
+  await expect(group.locator("canvas")).toBeAttached();
+  await expect
+    .poll(() =>
+      group.evaluate((el) => el.matches("[data-lg-entered],[data-lg-fallback]")),
+    )
+    .toBe(true);
+  const { x, y, width, height } = await group.boundingBox();
+  await page.mouse.move(x + width / 2, y + height / 2);
+  await page.mouse.down();
+  await page.mouse.move(x + width * 0.81, y + height / 2, { steps: 10 });
+  await expect(run).toBeChecked();
+  if ((await group.getAttribute("data-lg-fallback")) !== null) {
+    const centre = await group.evaluate((el) =>
+      parseFloat(getComputedStyle(el, "::before").left),
+    );
+    expect(centre).toBeGreaterThan(width * 0.7);
+  } else {
+    await expect(group.locator("canvas")).toBeVisible();
+  }
+  await page.mouse.up();
+  await expect(page.getByRole("radio", { name: "Cycle" })).toBeChecked();
+  await expect(page.locator("output")).toContainText("18.5");
+});

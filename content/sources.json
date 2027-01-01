@@ -517,8 +517,8 @@
     "license": "MIT",
     "licenseFile": "./examples/ui-market/licenses/glassy-liquid-LICENSE",
     "notice": {
-      "zh-CN": "网页分段控件来自 thirtynine 的 glassy-liquid（MIT），参考 iOS 26。图鉴适配快速滑动、取消、焦点与减少动态效果，另附 iOS 27 SwiftUI 示例。",
-      "en": "The web selector uses thirtynine’s MIT-licensed glassy-liquid, inspired by iOS 26. Atlas adapted quick swipes, cancellation, focus and reduced motion and added an iOS 27 SwiftUI example."
+      "zh-CN": "使用 thirtynine 的分段选择、镜片滑块与多档底部面板。图鉴适配快速滑动、手势取消、焦点与减少动态效果。",
+      "en": "Atlas uses thirtynine’s selector, lens slider and multi-stop sheet, adapted for fast swipes, cancellation, focus and reduced motion."
     }
   },
   "onlymoein": {
@@ -589,6 +589,48 @@
     "notice": {
       "zh-CN": "活动圆环和仪表盘采用 glasscn 的 SVG 图表，适配图鉴的样式工具和相对导入，保留上游绘图函数。",
       "en": "The rings and gauge use glasscn SVG components with local imports and the Atlas class helper. The original chart utilities are unchanged."
+    }
+  },
+  "moerat": {
+    "id": "moerat",
+    "name": "Moerat Liquid Glass",
+    "author": "Glass HQ · unzoid",
+    "repo": "https://github.com/unzoid/liquid-glass",
+    "docs": "https://moerat.dev/liquid-glass",
+    "commit": "ed7466e67d78bd644e5c9b0712fb4f32a10683a1",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/moerat-LICENSE",
+    "notice": {
+      "zh-CN": "通过 npm 使用取色、分段、滑块和玻璃融合。上游使用 WebGL 2，能力不足时回退到 CSS。",
+      "en": "The npm package supplies the color picker, segments, slider and glass group, with CSS fallback for WebGL 2."
+    }
+  },
+  "dazecoop": {
+    "id": "dazecoop",
+    "name": "Daze Liquid Glass",
+    "author": "David Cooper",
+    "repo": "https://github.com/dazecoop/liquid-glass",
+    "docs": "https://glass.dazemx.com/",
+    "commit": "3ff980c08e434bc37f4fed63bdee015481220d1c",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/dazecoop-LICENSE",
+    "notice": {
+      "zh-CN": "使用 npm 的 React 开关、二选一分段和标签栏。图鉴补充双语内容和方向键选择。",
+      "en": "React switch, two-way segment and tab bar from npm. Atlas adds bilingual content and arrow navigation."
+    }
+  },
+  "glassyui": {
+    "id": "glassyui",
+    "name": "Glassy UI",
+    "author": "Glassy UI contributors",
+    "repo": "https://github.com/alexburlis/glassyui",
+    "docs": "https://glassyui.com/components/glass-lens",
+    "commit": "0bfd5deb0527bf5e7c5977a2ca15c2d4c2c162bd",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/glassyui-LICENSE",
+    "notice": {
+      "zh-CN": "采用上游放大镜、折射位移图和镜片样式。根据浏览器偏好减少动态效果和透明度。",
+      "en": "Atlas uses the magnifier, displacement maps and lens styles, reading accessibility preferences from the browser."
     }
   }
 }

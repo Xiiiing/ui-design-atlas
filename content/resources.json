@@ -44910,5 +44910,1085 @@
       "iOS interactions",
       "GlassTimerRing"
     ]
+  },
+  {
+    "id": "react-glass-drag-segments",
+    "key": "react-glass-drag-segments",
+    "type": "component",
+    "sourceId": "moerat",
+    "libraryIds": [
+      "moerat"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "运动镜片分段选择",
+      "en": "Workout lens selector"
+    },
+    "description": {
+      "zh-CN": "按住跑步向左右拖，松手切换锻炼记录，也可用方向键。",
+      "en": "Hold Run and drag left or right. Release to change the workout or use the arrow keys."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassSegmented",
+        "Moerat Liquid Glass"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassSegmented",
+        "Moerat Liquid Glass"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "按项目对比运动数据",
+      "en": "Compare workouts"
+    },
+    "principle": {
+      "zh-CN": "按住时选中底托向外放大，拖到边缘可拉伸。松手吸附到目标后同步更新距离与分钟数。",
+      "en": "Lift the pill beyond its track while held. Stretch at the edges and update distance and duration after snapping."
+    },
+    "rules": {
+      "zh-CN": [
+        "按住跑步向左右拖，松手切换锻炼记录，也可用方向键。",
+        "按住时选中底托向外放大，拖到边缘可拉伸。松手吸附到目标后同步更新距离与分钟数。"
+      ],
+      "en": [
+        "Hold Run and drag left or right. Release to change the workout or use the arrow keys.",
+        "Lift the pill beyond its track while held. Stretch at the edges and update distance and duration after snapping."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-segments.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag.ts",
+      "src/demos/react-glass/drag.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://moerat.dev/liquid-glass",
+    "sourceUrl": "https://github.com/unzoid/liquid-glass/blob/ed7466e67d78bd644e5c9b0712fb4f32a10683a1/packages/liquid-glass/src/react/segmented.tsx",
+    "cover": "./assets/previews/component-react-glass-drag-segments.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-segments",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Moerat Liquid Glass 的 GlassSegmented 实现「运动镜片分段选择」。按住跑步向左右拖，松手切换锻炼记录，也可用方向键。\n\n按住时选中底托向外放大，拖到边缘可拉伸。松手吸附到目标后同步更新距离与分钟数。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassSegmented from Moerat Liquid Glass to build “Workout lens selector” in React. Hold Run and drag left or right. Release to change the workout or use the arrow keys.\n\nLift the pill beyond its track while held. Stretch at the edges and update distance and duration after snapping. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "按住时选中底托向外放大，拖到边缘可拉伸。松手吸附到目标后同步更新距离与分钟数。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Lift the pill beyond its track while held. Stretch at the edges and update distance and duration after snapping. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "GlassSegmented"
+    ]
+  },
+  {
+    "id": "react-glass-drag-lens",
+    "key": "react-glass-drag-lens",
+    "type": "component",
+    "sourceId": "glassyui",
+    "libraryIds": [
+      "glassyui"
+    ],
+    "category": "data",
+    "categories": [
+      "data"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "地图玻璃放大镜",
+      "en": "Map magnifier"
+    },
+    "description": {
+      "zh-CN": "按住圆形镜片沿路线移动，或用方向键微调。按住 Shift 可加大步幅。",
+      "en": "Drag the circular lens along the route or use the arrows. Hold Shift for larger steps."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassLens",
+        "Glassy UI"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassLens",
+        "Glassy UI"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "查看路线细节",
+      "en": "Inspect route details"
+    },
+    "principle": {
+      "zh-CN": "镜片内放大同一幅矢量地图，站点与路网在边缘发生折射。减少动态效果时保留放大。",
+      "en": "Magnify the same vector map and bend the route at the rim. Keep zoom available with reduced motion."
+    },
+    "rules": {
+      "zh-CN": [
+        "按住圆形镜片沿路线移动，或用方向键微调。按住 Shift 可加大步幅。",
+        "镜片内放大同一幅矢量地图，站点与路网在边缘发生折射。减少动态效果时保留放大。"
+      ],
+      "en": [
+        "Drag the circular lens along the route or use the arrows. Hold Shift for larger steps.",
+        "Magnify the same vector map and bend the route at the rim. Keep zoom available with reduced motion."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-lens.tsx",
+      "src/vendor/glassyui/glass-lens.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag.ts",
+      "src/demos/react-glass/drag.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/vendor/glassyui/glass-lens.css",
+      "src/vendor/glassyui/lib/merge-refs.ts",
+      "src/vendor/glassyui/lib/slab-optics.ts",
+      "src/vendor/glassyui/lib/refraction-map.ts",
+      "src/vendor/glassyui/lib/use-refraction-filter.tsx"
+    ],
+    "originalUrl": "https://glassyui.com/components/glass-lens",
+    "sourceUrl": "https://github.com/alexburlis/glassyui/blob/0bfd5deb0527bf5e7c5977a2ca15c2d4c2c162bd/registry/glassyui/glass-lens.tsx",
+    "cover": "./assets/previews/component-react-glass-drag-lens.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-lens",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Glassy UI 的 GlassLens 实现「地图玻璃放大镜」。按住圆形镜片沿路线移动，或用方向键微调。按住 Shift 可加大步幅。\n\n镜片内放大同一幅矢量地图，站点与路网在边缘发生折射。减少动态效果时保留放大。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassLens from Glassy UI to build “Map magnifier” in React. Drag the circular lens along the route or use the arrows. Hold Shift for larger steps.\n\nMagnify the same vector map and bend the route at the rim. Keep zoom available with reduced motion. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "镜片内放大同一幅矢量地图，站点与路网在边缘发生折射。减少动态效果时保留放大。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Magnify the same vector map and bend the route at the rim. Keep zoom available with reduced motion. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "GlassLens"
+    ]
+  },
+  {
+    "id": "react-glass-drag-color",
+    "key": "react-glass-drag-color",
+    "type": "component",
+    "sourceId": "moerat",
+    "libraryIds": [
+      "moerat"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "玻璃取色盘",
+      "en": "Glass color wheel"
+    },
+    "description": {
+      "zh-CN": "拖动取色环，绕圆心改变色相，朝圆心移动降低饱和度。",
+      "en": "Drag around the wheel to change hue, then toward the center to desaturate."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassColorPicker",
+        "Moerat Liquid Glass"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassColorPicker",
+        "Moerat Liquid Glass"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "选择主题色",
+      "en": "Choose a theme color"
+    },
+    "principle": {
+      "zh-CN": "按下时取色环抬升成透明镜片，旁边保留色样与十六进制值，手指遮挡时也能读数。",
+      "en": "Lift the handle over the spectrum and keep the swatch and hex value visible beside the fingertip."
+    },
+    "rules": {
+      "zh-CN": [
+        "拖动取色环，绕圆心改变色相，朝圆心移动降低饱和度。",
+        "按下时取色环抬升成透明镜片，旁边保留色样与十六进制值，手指遮挡时也能读数。"
+      ],
+      "en": [
+        "Drag around the wheel to change hue, then toward the center to desaturate.",
+        "Lift the handle over the spectrum and keep the swatch and hex value visible beside the fingertip."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-color.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag.ts",
+      "src/demos/react-glass/drag.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://moerat.dev/liquid-glass",
+    "sourceUrl": "https://github.com/unzoid/liquid-glass/blob/ed7466e67d78bd644e5c9b0712fb4f32a10683a1/packages/liquid-glass/src/react/color-picker.tsx",
+    "cover": "./assets/previews/component-react-glass-drag-color.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-color",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Moerat Liquid Glass 的 GlassColorPicker 实现「玻璃取色盘」。拖动取色环，绕圆心改变色相，朝圆心移动降低饱和度。\n\n按下时取色环抬升成透明镜片，旁边保留色样与十六进制值，手指遮挡时也能读数。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassColorPicker from Moerat Liquid Glass to build “Glass color wheel” in React. Drag around the wheel to change hue, then toward the center to desaturate.\n\nLift the handle over the spectrum and keep the swatch and hex value visible beside the fingertip. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "按下时取色环抬升成透明镜片，旁边保留色样与十六进制值，手指遮挡时也能读数。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Lift the handle over the spectrum and keep the swatch and hex value visible beside the fingertip. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "GlassColorPicker"
+    ]
+  },
+  {
+    "id": "react-glass-drag-merge",
+    "key": "react-glass-drag-merge",
+    "type": "component",
+    "sourceId": "moerat",
+    "libraryIds": [
+      "moerat"
+    ],
+    "category": "layout",
+    "categories": [
+      "layout"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "双气泡融合",
+      "en": "Merging glass bubbles"
+    },
+    "description": {
+      "zh-CN": "拖动间距滑块，让两个快捷图标靠拢融合，再向右拉开。",
+      "en": "Drag the spacing slider to join the two shortcut bubbles and pull them apart."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassGroup",
+        "Moerat Liquid Glass"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassGroup",
+        "Moerat Liquid Glass"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "调节快捷操作间距",
+      "en": "Tune shortcut spacing"
+    },
+    "principle": {
+      "zh-CN": "由同一玻璃层绘制两块独立表面，靠近后衔接边缘。保留图标位置与像素读数，便于对照。",
+      "en": "Draw both surfaces in one glass group. Blend nearby edges while keeping icons and the spacing readout distinct."
+    },
+    "rules": {
+      "zh-CN": [
+        "拖动间距滑块，让两个快捷图标靠拢融合，再向右拉开。",
+        "由同一玻璃层绘制两块独立表面，靠近后衔接边缘。保留图标位置与像素读数，便于对照。"
+      ],
+      "en": [
+        "Drag the spacing slider to join the two shortcut bubbles and pull them apart.",
+        "Draw both surfaces in one glass group. Blend nearby edges while keeping icons and the spacing readout distinct."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-merge.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag.ts",
+      "src/demos/react-glass/drag.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://moerat.dev/liquid-glass",
+    "sourceUrl": "https://github.com/unzoid/liquid-glass/blob/ed7466e67d78bd644e5c9b0712fb4f32a10683a1/packages/liquid-glass/src/react/group.tsx",
+    "cover": "./assets/previews/component-react-glass-drag-merge.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-merge",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Moerat Liquid Glass 的 GlassGroup 实现「双气泡融合」。拖动间距滑块，让两个快捷图标靠拢融合，再向右拉开。\n\n由同一玻璃层绘制两块独立表面，靠近后衔接边缘。保留图标位置与像素读数，便于对照。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassGroup from Moerat Liquid Glass to build “Merging glass bubbles” in React. Drag the spacing slider to join the two shortcut bubbles and pull them apart.\n\nDraw both surfaces in one glass group. Blend nearby edges while keeping icons and the spacing readout distinct. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "由同一玻璃层绘制两块独立表面，靠近后衔接边缘。保留图标位置与像素读数，便于对照。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Draw both surfaces in one glass group. Blend nearby edges while keeping icons and the spacing readout distinct. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "GlassGroup"
+    ]
+  },
+  {
+    "id": "react-glass-drag-sky",
+    "key": "react-glass-drag-sky",
+    "type": "component",
+    "sourceId": "dazecoop",
+    "libraryIds": [
+      "dazecoop"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "日出日落双选",
+      "en": "Sunrise and sunset"
+    },
+    "description": {
+      "zh-CN": "把日落的玻璃滑块拖向日出，松手查看山景与时间的变化。",
+      "en": "Drag Sunset toward Sunrise and release to update the landscape and time."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassSegment",
+        "Daze Liquid Glass"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassSegment",
+        "Daze Liquid Glass"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "选择日照时段",
+      "en": "Choose a daylight event"
+    },
+    "principle": {
+      "zh-CN": "镜片沿二段轨道横移，抬起时透出高光，落下时还原实色选区。背景与时间对应同一选择。",
+      "en": "Follow the two-way track with a raised highlight and restore the solid selection on release. Keep the sky and time in sync."
+    },
+    "rules": {
+      "zh-CN": [
+        "把日落的玻璃滑块拖向日出，松手查看山景与时间的变化。",
+        "镜片沿二段轨道横移，抬起时透出高光，落下时还原实色选区。背景与时间对应同一选择。"
+      ],
+      "en": [
+        "Drag Sunset toward Sunrise and release to update the landscape and time.",
+        "Follow the two-way track with a raised highlight and restore the solid selection on release. Keep the sky and time in sync."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-sky.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag.ts",
+      "src/demos/react-glass/drag.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://glass.dazemx.com/",
+    "sourceUrl": "https://github.com/dazecoop/liquid-glass/blob/3ff980c08e434bc37f4fed63bdee015481220d1c/src/react.jsx",
+    "cover": "./assets/previews/component-react-glass-drag-sky.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-sky",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Daze Liquid Glass 的 GlassSegment 实现「日出日落双选」。把日落的玻璃滑块拖向日出，松手查看山景与时间的变化。\n\n镜片沿二段轨道横移，抬起时透出高光，落下时还原实色选区。背景与时间对应同一选择。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassSegment from Daze Liquid Glass to build “Sunrise and sunset” in React. Drag Sunset toward Sunrise and release to update the landscape and time.\n\nFollow the two-way track with a raised highlight and restore the solid selection on release. Keep the sky and time in sync. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "镜片沿二段轨道横移，抬起时透出高光，落下时还原实色选区。背景与时间对应同一选择。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Follow the two-way track with a raised highlight and restore the solid selection on release. Keep the sky and time in sync. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "GlassSegment"
+    ]
+  },
+  {
+    "id": "react-glass-drag-weather",
+    "key": "react-glass-drag-weather",
+    "type": "component",
+    "sourceId": "dazecoop",
+    "libraryIds": [
+      "dazecoop"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "天气悬浮标签栏",
+      "en": "Floating forecast tabs"
+    },
+    "description": {
+      "zh-CN": "从今天拖到后天，经过明天时观察图标和文字在镜片边缘的变化。",
+      "en": "Drag from Today to Day 3, watching the middle label bend at the edge of the lens."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassTabBar",
+        "Daze Liquid Glass"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassTabBar",
+        "Daze Liquid Glass"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "切换三日天气",
+      "en": "Browse a three-day forecast"
+    },
+    "principle": {
+      "zh-CN": "悬浮标签栏按压时微微放大，透镜同时覆盖图标与文字。用温度和天色反馈落点。",
+      "en": "Expand the floating bar slightly and cover each icon and label with a single lens. Reflect the selection in the sky and temperature."
+    },
+    "rules": {
+      "zh-CN": [
+        "从今天拖到后天，经过明天时观察图标和文字在镜片边缘的变化。",
+        "悬浮标签栏按压时微微放大，透镜同时覆盖图标与文字。用温度和天色反馈落点。"
+      ],
+      "en": [
+        "Drag from Today to Day 3, watching the middle label bend at the edge of the lens.",
+        "Expand the floating bar slightly and cover each icon and label with a single lens. Reflect the selection in the sky and temperature."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-weather.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag.ts",
+      "src/demos/react-glass/drag.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://glass.dazemx.com/",
+    "sourceUrl": "https://github.com/dazecoop/liquid-glass/blob/3ff980c08e434bc37f4fed63bdee015481220d1c/src/react.jsx",
+    "cover": "./assets/previews/component-react-glass-drag-weather.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-weather",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Daze Liquid Glass 的 GlassTabBar 实现「天气悬浮标签栏」。从今天拖到后天，经过明天时观察图标和文字在镜片边缘的变化。\n\n悬浮标签栏按压时微微放大，透镜同时覆盖图标与文字。用温度和天色反馈落点。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassTabBar from Daze Liquid Glass to build “Floating forecast tabs” in React. Drag from Today to Day 3, watching the middle label bend at the edge of the lens.\n\nExpand the floating bar slightly and cover each icon and label with a single lens. Reflect the selection in the sky and temperature. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "悬浮标签栏按压时微微放大，透镜同时覆盖图标与文字。用温度和天色反馈落点。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Expand the floating bar slightly and cover each icon and label with a single lens. Reflect the selection in the sky and temperature. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "GlassTabBar"
+    ]
+  },
+  {
+    "id": "react-glass-drag-switch",
+    "key": "react-glass-drag-switch",
+    "type": "component",
+    "sourceId": "dazecoop",
+    "libraryIds": [
+      "dazecoop"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "勿扰模式镜片开关",
+      "en": "Focus lens switch"
+    },
+    "description": {
+      "zh-CN": "按住白色滑块来回拖动，松手选择是否静音。",
+      "en": "Hold the white thumb, scrub either way and release to select a local alert state."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassSwitch",
+        "Daze Liquid Glass"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassSwitch",
+        "Daze Liquid Glass"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "切换通知示例",
+      "en": "Toggle sample alerts"
+    },
+    "principle": {
+      "zh-CN": "实色滑块在按压时变为更大的玻璃泡，移动时露出轨道颜色。用图标和副标题一起表达状态。",
+      "en": "Expand the solid thumb into a lens over a colored track. Reflect the result in both the icon and subtitle."
+    },
+    "rules": {
+      "zh-CN": [
+        "按住白色滑块来回拖动，松手选择是否静音。",
+        "实色滑块在按压时变为更大的玻璃泡，移动时露出轨道颜色。用图标和副标题一起表达状态。"
+      ],
+      "en": [
+        "Hold the white thumb, scrub either way and release to select a local alert state.",
+        "Expand the solid thumb into a lens over a colored track. Reflect the result in both the icon and subtitle."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-switch.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag.ts",
+      "src/demos/react-glass/drag.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://glass.dazemx.com/",
+    "sourceUrl": "https://github.com/dazecoop/liquid-glass/blob/3ff980c08e434bc37f4fed63bdee015481220d1c/src/react.jsx",
+    "cover": "./assets/previews/component-react-glass-drag-switch.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-switch",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Daze Liquid Glass 的 GlassSwitch 实现「勿扰模式镜片开关」。按住白色滑块来回拖动，松手选择是否静音。\n\n实色滑块在按压时变为更大的玻璃泡，移动时露出轨道颜色。用图标和副标题一起表达状态。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassSwitch from Daze Liquid Glass to build “Focus lens switch” in React. Hold the white thumb, scrub either way and release to select a local alert state.\n\nExpand the solid thumb into a lens over a colored track. Reflect the result in both the icon and subtitle. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "实色滑块在按压时变为更大的玻璃泡，移动时露出轨道颜色。用图标和副标题一起表达状态。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Expand the solid thumb into a lens over a colored track. Reflect the result in both the icon and subtitle. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "GlassSwitch"
+    ]
+  },
+  {
+    "id": "react-glass-drag-wave",
+    "key": "react-glass-drag-wave",
+    "type": "component",
+    "sourceId": "glassy-liquid",
+    "libraryIds": [
+      "glassy-liquid"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "波幅玻璃滑杆",
+      "en": "Wave amplitude slider"
+    },
+    "description": {
+      "zh-CN": "按住镜片调节波形高度，拖出两端再松手，观察边缘回弹。",
+      "en": "Drag to adjust the waveform. Move past either edge and release to see the thumb settle."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassSliderElement",
+        "glassy-liquid"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassSliderElement",
+        "glassy-liquid"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "调整波形预览",
+      "en": "Adjust waveform preview"
+    },
+    "principle": {
+      "zh-CN": "把滑杆的连续位置映射到波形高度。镜片允许轻微越界，实际数值限制在百分之零至百分之百。",
+      "en": "Map the continuous thumb position to wave height. Allow slight overshoot but clamp the value to 0–100 percent."
+    },
+    "rules": {
+      "zh-CN": [
+        "按住镜片调节波形高度，拖出两端再松手，观察边缘回弹。",
+        "把滑杆的连续位置映射到波形高度。镜片允许轻微越界，实际数值限制在百分之零至百分之百。"
+      ],
+      "en": [
+        "Drag to adjust the waveform. Move past either edge and release to see the thumb settle.",
+        "Map the continuous thumb position to wave height. Allow slight overshoot but clamp the value to 0–100 percent."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-wave.tsx",
+      "src/vendor/glassy-liquid/components/slider.ts"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag.ts",
+      "src/demos/react-glass/drag.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/vendor/glassy-liquid/interaction/thumb.ts",
+      "src/vendor/glassy-liquid/components/form.ts"
+    ],
+    "originalUrl": "https://github.com/9und30/glassy-liquid/tree/2361eb1f03979703db988180028ccc6d5fc23fe5#glassslider",
+    "sourceUrl": "https://github.com/9und30/glassy-liquid/blob/2361eb1f03979703db988180028ccc6d5fc23fe5/src/components/slider.ts",
+    "cover": "./assets/previews/component-react-glass-drag-wave.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-wave",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 glassy-liquid 的 GlassSliderElement 实现「波幅玻璃滑杆」。按住镜片调节波形高度，拖出两端再松手，观察边缘回弹。\n\n把滑杆的连续位置映射到波形高度。镜片允许轻微越界，实际数值限制在百分之零至百分之百。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassSliderElement from glassy-liquid to build “Wave amplitude slider” in React. Drag to adjust the waveform. Move past either edge and release to see the thumb settle.\n\nMap the continuous thumb position to wave height. Allow slight overshoot but clamp the value to 0–100 percent. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "把滑杆的连续位置映射到波形高度。镜片允许轻微越界，实际数值限制在百分之零至百分之百。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Map the continuous thumb position to wave height. Allow slight overshoot but clamp the value to 0–100 percent. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "GlassSliderElement"
+    ]
+  },
+  {
+    "id": "react-glass-drag-size",
+    "key": "react-glass-drag-size",
+    "type": "component",
+    "sourceId": "moerat",
+    "libraryIds": [
+      "moerat"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "分档字号滑块",
+      "en": "Stepped text size"
+    },
+    "description": {
+      "zh-CN": "拖动镜片切换字号。用左右键每次调整两点。",
+      "en": "Drag the lens to resize the sample. Each arrow step changes the size by two points."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassSlider",
+        "Moerat Liquid Glass"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassSlider",
+        "Moerat Liquid Glass"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "调整阅读字号",
+      "en": "Tune reading size"
+    },
+    "principle": {
+      "zh-CN": "保留九个刻度，两端字母大小形成方向提示。拖动时同时展示预览和当前字号。",
+      "en": "Show nine marks between two letter sizes. Keep the preview and the point value visible while dragging."
+    },
+    "rules": {
+      "zh-CN": [
+        "拖动镜片切换字号。用左右键每次调整两点。",
+        "保留九个刻度，两端字母大小形成方向提示。拖动时同时展示预览和当前字号。"
+      ],
+      "en": [
+        "Drag the lens to resize the sample. Each arrow step changes the size by two points.",
+        "Show nine marks between two letter sizes. Keep the preview and the point value visible while dragging."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-size.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag.ts",
+      "src/demos/react-glass/drag.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://moerat.dev/liquid-glass",
+    "sourceUrl": "https://github.com/unzoid/liquid-glass/blob/ed7466e67d78bd644e5c9b0712fb4f32a10683a1/packages/liquid-glass/src/react/slider.tsx",
+    "cover": "./assets/previews/component-react-glass-drag-size.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-size",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Moerat Liquid Glass 的 GlassSlider 实现「分档字号滑块」。拖动镜片切换字号。用左右键每次调整两点。\n\n保留九个刻度，两端字母大小形成方向提示。拖动时同时展示预览和当前字号。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassSlider from Moerat Liquid Glass to build “Stepped text size” in React. Drag the lens to resize the sample. Each arrow step changes the size by two points.\n\nShow nine marks between two letter sizes. Keep the preview and the point value visible while dragging. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "保留九个刻度，两端字母大小形成方向提示。拖动时同时展示预览和当前字号。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Show nine marks between two letter sizes. Keep the preview and the point value visible while dragging. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "GlassSlider"
+    ]
+  },
+  {
+    "id": "react-glass-drag-sheet",
+    "key": "react-glass-drag-sheet",
+    "type": "component",
+    "sourceId": "glassy-liquid",
+    "libraryIds": [
+      "glassy-liquid"
+    ],
+    "category": "feedback",
+    "categories": [
+      "feedback"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "双档玻璃底部面板",
+      "en": "Two-stop glass sheet"
+    },
+    "description": {
+      "zh-CN": "打开列车时刻，拖动顶端短横条向上展开，向下可收起或关闭。",
+      "en": "Open Departures. Pull the grabber up to expand, then down to collapse or dismiss."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassSheetElement",
+        "glassy-liquid"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassSheetElement",
+        "glassy-liquid"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "快速查看列车时刻",
+      "en": "Peek at departures"
+    },
+    "principle": {
+      "zh-CN": "保留下一班列车的紧凑预览，展开后显示完整列表。按拖动距离和松手速度选择停靠高度，也提供按钮。",
+      "en": "Show the next stop in the compact view and the full list when expanded. Settle by drag distance and velocity, with equivalent buttons."
+    },
+    "rules": {
+      "zh-CN": [
+        "打开列车时刻，拖动顶端短横条向上展开，向下可收起或关闭。",
+        "保留下一班列车的紧凑预览，展开后显示完整列表。按拖动距离和松手速度选择停靠高度，也提供按钮。"
+      ],
+      "en": [
+        "Open Departures. Pull the grabber up to expand, then down to collapse or dismiss.",
+        "Show the next stop in the compact view and the full list when expanded. Settle by drag distance and velocity, with equivalent buttons."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-sheet.tsx",
+      "src/vendor/glassy-liquid/components/sheet.ts"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag.ts",
+      "src/demos/react-glass/drag.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://github.com/9und30/glassy-liquid/tree/2361eb1f03979703db988180028ccc6d5fc23fe5#glasssheet",
+    "sourceUrl": "https://github.com/9und30/glassy-liquid/blob/2361eb1f03979703db988180028ccc6d5fc23fe5/src/components/sheet.ts",
+    "cover": "./assets/previews/component-react-glass-drag-sheet.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-sheet",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 glassy-liquid 的 GlassSheetElement 实现「双档玻璃底部面板」。打开列车时刻，拖动顶端短横条向上展开，向下可收起或关闭。\n\n保留下一班列车的紧凑预览，展开后显示完整列表。按拖动距离和松手速度选择停靠高度，也提供按钮。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassSheetElement from glassy-liquid to build “Two-stop glass sheet” in React. Open Departures. Pull the grabber up to expand, then down to collapse or dismiss.\n\nShow the next stop in the compact view and the full list when expanded. Settle by drag distance and velocity, with equivalent buttons. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "保留下一班列车的紧凑预览，展开后显示完整列表。按拖动距离和松手速度选择停靠高度，也提供按钮。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Show the next stop in the compact view and the full list when expanded. Settle by drag distance and velocity, with equivalent buttons. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "GlassSheetElement"
+    ]
   }
 ]

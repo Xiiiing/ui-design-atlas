@@ -711,6 +711,29 @@
         "react-glass-ios-stopwatch",
         "react-glass-ios-countdown"
       ]
+    },
+    {
+      "id": "ios-drag",
+      "name": {
+        "zh-CN": "iOS 风格 · 跟手玻璃",
+        "en": "iOS-style glass gestures"
+      },
+      "description": {
+        "zh-CN": "拖动分段镜片、放大镜、取色盘与双档底部面板，体验四个开源项目的十种交互。",
+        "en": "Try ten ways to drag a lens, choose a color, resize a sheet and more across four open-source projects."
+      },
+      "resources": [
+        "react-glass-drag-segments",
+        "react-glass-drag-lens",
+        "react-glass-drag-color",
+        "react-glass-drag-merge",
+        "react-glass-drag-sky",
+        "react-glass-drag-weather",
+        "react-glass-drag-switch",
+        "react-glass-drag-wave",
+        "react-glass-drag-size",
+        "react-glass-drag-sheet"
+      ]
     }
   ],
   "cases": [

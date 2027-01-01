@@ -49,6 +49,8 @@ test("iOS 27 mobile trials, bilingual search and SwiftUI downloads", async ({
   await search.fill("glassy-liquid");
   await expect(page.locator(".component-name")).toHaveText([
     "iOS 27 Segmented tabs",
+    "Wave amplitude slider",
+    "Two-stop glass sheet",
   ]);
   await search.fill("突出标签栏");
   await expect(page.locator(".component-name")).toHaveText([

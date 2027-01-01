@@ -24,6 +24,16 @@ const referenceDemo = (r) =>
 // Use the live control's own open state and a viewport suited to the example.
 // The viewer and its authored viewport stay unchanged.
 const galleryCovers = {
+  "react-glass-drag-segments": { width: 400, height: 300, pressedRadio: "跑步" },
+  "react-glass-drag-lens": { width: 400, height: 300 },
+  "react-glass-drag-color": { width: 400, height: 300, lift: "[role=slider]", point: [.78, .65] },
+  "react-glass-drag-merge": { width: 400, height: 300, settle: 1100 },
+  "react-glass-drag-sky": { width: 400, height: 300, pressedRadio: "日落" },
+  "react-glass-drag-weather": { width: 400, height: 300, lift: ".ld-forecast > .lg-tabs > button:nth-of-type(2)" },
+  "react-glass-drag-switch": { width: 400, height: 300, lift: ".lg-switch", point: [.68, .5] },
+  "react-glass-drag-wave": { width: 400, height: 300, lift: "glass-slider", point: [.63, .5] },
+  "react-glass-drag-size": { width: 400, height: 300, lift: "[role=slider]" },
+  "react-glass-drag-sheet": { width: 400, height: 300, button: "列车时刻" },
   "react-glass-ios-rings": { width: 400, height: 300, settle: 2200 },
   "react-glass-ios-context": { width: 400, height: 300, button: "旅行清单" },
   "react-glass-ios-menu": { width: 400, height: 300, button: "排序" },
@@ -192,8 +202,15 @@ try {
               } finally {
                 await page.mouse.up();
               }
-            } else if (pressed) {
-              await page.getByRole(cover.pressedRadio ? "radio" : "tab", { name: pressed, exact: true }).hover();
+            } else if (pressed || cover?.lift) {
+              const target = cover.lift
+                ? page.locator(cover.lift)
+                : page.getByRole(cover.pressedRadio ? "radio" : "tab", { name: pressed, exact: true });
+              if (cover.point) {
+                const box = await target.boundingBox();
+                if (!box) throw Error(`No lens target for ${r.id}`);
+                await page.mouse.move(box.x + box.width * cover.point[0], box.y + box.height * cover.point[1]);
+              } else await target.hover();
               await page.mouse.down();
             } else if (action || cover?.selector) {
               // Admin's standalone thumbnail hides its outer site controls
@@ -224,7 +241,7 @@ try {
               path: png,
               animations: "allow",
             }).finally(async () => {
-              if (pressed) await page.mouse.up();
+              if (pressed || cover?.lift) await page.mouse.up();
             });
             if (responsiveCovers.has(r.cover)) {
               for (const width of coverWidths) {

@@ -1270,6 +1270,26 @@
           "upstream": "src/interaction/press.ts",
           "original": "src/vendor/glassy-liquid/interaction/press.ts",
           "sha256": "510029ac85d6b9aa10ea57032503a2e91c51dcadcc3b36477925d2d07ff3864e"
+        },
+        {
+          "upstream": "src/interaction/thumb.ts",
+          "original": "src/vendor/glassy-liquid/interaction/thumb.ts",
+          "sha256": "653fea95681484ef02c38c96f7e911ab66928d1a76c16e578b1f2891fd927629"
+        },
+        {
+          "upstream": "src/components/slider.ts",
+          "original": "upstream/glassy-liquid/slider.ts",
+          "sha256": "89811108241cb7e519ff36ee28485f2e87e27bb9bd21121daaf22e75bacdfd4c"
+        },
+        {
+          "upstream": "src/components/sheet.ts",
+          "original": "upstream/glassy-liquid/sheet.ts",
+          "sha256": "b7c56cdcb0393c66831160f7a40d6bfddb591aace70f3e6fd059a96ce60654c6"
+        },
+        {
+          "upstream": "src/components/form.ts",
+          "original": "src/vendor/glassy-liquid/components/form.ts",
+          "sha256": "64d7c769e69977fc7d80fa6a213cfd3f38b1341baab49063211933c3edbd9e44"
         }
       ]
     },
@@ -1385,6 +1405,67 @@
           "upstream": "src/components/glass/gauge.tsx",
           "original": "upstream/glasscn/gauge.tsx",
           "sha256": "20c034a4e40faafa11d1f285bb3f7811b55d6beac26fa082d49624bca74ebde9"
+        }
+      ]
+    },
+    "moerat": {
+      "repo": "https://github.com/unzoid/liquid-glass",
+      "commit": "ed7466e67d78bd644e5c9b0712fb4f32a10683a1",
+      "license": "MIT",
+      "files": [
+        {
+          "upstream": "packages/liquid-glass/LICENSE",
+          "original": "licenses/moerat-LICENSE",
+          "sha256": "f55ee606a4df119cf0a3fdc8107882770bcb92c59d291b2cbf394a52f9babdaf"
+        }
+      ]
+    },
+    "dazecoop": {
+      "repo": "https://github.com/dazecoop/liquid-glass",
+      "commit": "3ff980c08e434bc37f4fed63bdee015481220d1c",
+      "license": "MIT",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/dazecoop-LICENSE",
+          "sha256": "1e61bccd7f6e7e6583e038083ee76366cd1a4b149ebdf65f0171a6efcb8b892c"
+        }
+      ]
+    },
+    "glassyui": {
+      "repo": "https://github.com/alexburlis/glassyui",
+      "commit": "0bfd5deb0527bf5e7c5977a2ca15c2d4c2c162bd",
+      "license": "MIT",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/glassyui-LICENSE",
+          "sha256": "e3786a9997b63a6ba7d62dfa05fbc8df9296aa394fef7991c3550409b329855d"
+        },
+        {
+          "upstream": "registry/glassyui/lib/merge-refs.ts",
+          "original": "src/vendor/glassyui/lib/merge-refs.ts",
+          "sha256": "84d72b183abe2491950e4091d626924f01d2a292b4aa838dd598f8061b9fc62b"
+        },
+        {
+          "upstream": "registry/glassyui/lib/refraction-map.ts",
+          "original": "src/vendor/glassyui/lib/refraction-map.ts",
+          "sha256": "78628710b7af187e80f4286c319ab697129992d0f881c0f8ebdf150051fe7c1e"
+        },
+        {
+          "upstream": "registry/glassyui/lib/slab-optics.ts",
+          "original": "src/vendor/glassyui/lib/slab-optics.ts",
+          "sha256": "e8ce0b78d7b1be3dbed05ab4c47e8a15c06745e684445d1b050c785a12cf0b2f"
+        },
+        {
+          "upstream": "registry/glassyui/lib/use-refraction-filter.tsx",
+          "original": "src/vendor/glassyui/lib/use-refraction-filter.tsx",
+          "sha256": "ca1193d44b216b854a194429531b2666b6877dc596ec835d81ad064e9bcd41cd"
+        },
+        {
+          "upstream": "registry/glassyui/glass-lens.tsx",
+          "original": "upstream/glassyui/glass-lens.tsx",
+          "sha256": "9a0e51c6a21c3bb351365c0674d134980d589bf9985b066d907425dc7deed48a"
         }
       ]
     }

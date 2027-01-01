@@ -6,6 +6,7 @@ import { collectionResources } from "../catalog.js";
 const groups = [
   ["react-glass", 12, "React 玻璃控件"],
   ["ios-interactions", 18, "iOS 交互"],
+  ["ios-drag", 10, "跟手玻璃"],
 ];
 const controls = ["onlymoein", "liquent", "bitoflab"];
 const demo = (slug) =>
@@ -206,6 +207,8 @@ test("Glass ZIP entries and licenses match the source panel and installed versio
     onlymoein: "@onlymoein/liquidglass",
     liquent: "liquent",
     bitoflab: "@bitoflab/liquid-glass-react",
+    dazecoop: "@dazecoop/liquid-glass",
+    moerat: "@moerat/liquid-glass",
   };
   const pkg = JSON.parse(
     await readFile("examples/ui-market/package.json", "utf8"),
