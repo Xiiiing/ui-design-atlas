@@ -45990,5 +45990,123 @@
       "draggable glass",
       "GlassSheetElement"
     ]
+  },
+  {
+    "id": "react-glass-drag-tabbar",
+    "key": "react-glass-drag-tabbar",
+    "type": "component",
+    "sourceId": "whjbest",
+    "libraryIds": [
+      "whjbest"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "大气泡玻璃底部导航栏",
+      "en": "Oversized glass tab bar"
+    },
+    "description": {
+      "zh-CN": "按住「群山」，把玻璃气泡拖到「海岸」或「夜空」。滑过图标时会逐个放大，松手才切换风景。",
+      "en": "Hold Peaks and slide the glass bubble toward Coast or Stars. Icons grow as the lens passes. Release to change the landscape."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "LiquidGlassTabBar",
+        "底部导航"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "LiquidGlassTabBar",
+        "Bottom navigation"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "在四个一级页面之间切换",
+      "en": "Switch between four top-level destinations"
+    },
+    "principle": {
+      "zh-CN": "让气泡上下各超出底栏约 22 像素。拖动时用气泡和图标预览落点，松手吸附，手势中断时回到原位。",
+      "en": "Lift the bubble about 22 px past both edges of the bar. Preview the destination under the lens, snap on release and restore the current page on cancellation."
+    },
+    "rules": {
+      "zh-CN": [
+        "按住「群山」，把玻璃气泡拖到「海岸」或「夜空」。滑过图标时会逐个放大，松手才切换风景。",
+        "让气泡上下各超出底栏约 22 像素。拖动时用气泡和图标预览落点，松手吸附，手势中断时回到原位。"
+      ],
+      "en": [
+        "Hold Peaks and slide the glass bubble toward Coast or Stars. Icons grow as the lens passes. Release to change the landscape.",
+        "Lift the bubble about 22 px past both edges of the bar. Preview the destination under the lens, snap on release and restore the current page on cancellation."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-tabbar.tsx",
+      "src/vendor/whjbest/liquid-glass-tab-bar.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag-tabbar.css",
+      "src/demos/react-glass/landscape.tsx",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/vendor/whjbest/gl-lens.ts",
+      "src/vendor/whjbest/gl-raster.ts",
+      "src/vendor/whjbest/optics.ts",
+      "src/vendor/whjbest/spring.ts",
+      "src/vendor/whjbest/styles.css",
+      "src/vendor/whjbest/types.ts"
+    ],
+    "originalUrl": "https://github.com/whjbest/liquid-glass-tabbar#readme",
+    "sourceUrl": "https://github.com/whjbest/liquid-glass-tabbar/blob/0fc7d74a034ad4f2a04a90cb72e39ec8872ec6dc/src/liquid-glass-tab-bar.tsx",
+    "cover": "./assets/previews/component-react-glass-drag-tabbar.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-tabbar",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "使用 whjbest 的 LiquidGlassTabBar 做四项 iOS 风格 React 底部导航。按住「群山」，把玻璃气泡拖到「海岸」或「夜空」。滑过图标时会逐个放大，松手才切换风景。\n\n让气泡上下各超出底栏约 22 像素。拖动时用气泡和图标预览落点，松手吸附，手势中断时回到原位。保留点按、键盘操作、减少动态效果、明暗主题和上游 MIT 署名。",
+      "en": "Use whjbest’s LiquidGlassTabBar for four iOS-style destinations in React. Hold Peaks and slide the glass bubble toward Coast or Stars. Icons grow as the lens passes. Release to change the landscape.\n\nLift the bubble about 22 px past both edges of the bar. Preview the destination under the lens, snap on release and restore the current page on cancellation. Keep tap, keyboard, reduced motion, both themes and the upstream MIT notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "让气泡上下各超出底栏约 22 像素。拖动时用气泡和图标预览落点，松手吸附，手势中断时回到原位。保留现有导航内容和操作语义。",
+      "en": "Lift the bubble about 22 px past both edges of the bar. Preview the destination under the lens, snap on release and restore the current page on cancellation. Preserve the existing content and navigation semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "iOS 27 底部导航栏",
+      "iOS 27 tab bar",
+      "液态玻璃底栏",
+      "大玻璃气泡",
+      "liquid-glass-tabbar"
+    ]
   }
 ]

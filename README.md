@@ -51,7 +51,7 @@
 
 [React · 玻璃控件](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN&collection=react-glass) 收录四个 MIT 项目的十二个交互示例。在「分段选择」上按住「周」并左右拖动，比较 OnlyMoein、Liquent 和 bitoflab 的镜片大小与吸附手感。另有 FreeDesignMD 标签栏、开关和滑块等示例。详见[源码、安装方式与更多组件站](docs/content/react-glass.md)。
 
-[iOS 风格 · 跟手玻璃](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN&collection=ios-drag) 收录 10 个可拖动示例。按住「跑步」滑到「骑行」，在地图上移动放大镜，或调节间距让两个玻璃气泡融合。搜索 `跟手玻璃` 即可试用。详见[手势、源码与兼容性](docs/content/ios-drag.md)。
+[iOS 风格 · 跟手玻璃](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN&collection=ios-drag) 收录 11 个可拖动示例。打开[大气泡玻璃底部导航栏](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN&demo=react-glass-drag-tabbar&collection=ios-drag)，按住「群山」，拖到「夜空」再松手。也可以在地图上移动放大镜，或调节间距让两个玻璃气泡融合。搜索 `跟手玻璃` 即可试用。详见[手势、源码与兼容性](docs/content/ios-drag.md)。
 
 [iOS 风格 · 常用交互](https://www.royee.xyz/ui-design-atlas/#library?lang=zh-CN&collection=ios-interactions) 收录五套开源实现的 18 个示例。试试轻扫和长滑邮件、长按备忘录、折叠相册标签栏，或在涂鸦板上画两笔再撤销。可搜索 `iOS 交互`，详见[试用动作与源码入口](docs/content/ios-interactions.md)。
 

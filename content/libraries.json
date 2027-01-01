@@ -554,5 +554,15 @@
       "glassyui",
       "Glassy UI contributors"
     ]
+  },
+  "whjbest": {
+    "id": "whjbest",
+    "name": "Liquid Glass Tab Bar",
+    "version": "0fc7d74",
+    "docs": "https://github.com/whjbest/liquid-glass-tabbar#readme",
+    "aliases": [
+      "whjbest",
+      "liquid-glass-tabbar"
+    ]
   }
 }

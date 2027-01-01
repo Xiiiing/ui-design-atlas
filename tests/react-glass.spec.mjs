@@ -6,7 +6,7 @@ import { collectionResources } from "../catalog.js";
 const groups = [
   ["react-glass", 12, "React 玻璃控件"],
   ["ios-interactions", 18, "iOS 交互"],
-  ["ios-drag", 10, "跟手玻璃"],
+  ["ios-drag", 11, "跟手玻璃"],
 ];
 const controls = ["onlymoein", "liquent", "bitoflab"];
 const demo = (slug) =>

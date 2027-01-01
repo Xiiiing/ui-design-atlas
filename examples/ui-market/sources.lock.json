@@ -1468,6 +1468,53 @@
           "sha256": "9a0e51c6a21c3bb351365c0674d134980d589bf9985b066d907425dc7deed48a"
         }
       ]
+    },
+    "whjbest": {
+      "repo": "https://github.com/whjbest/liquid-glass-tabbar",
+      "commit": "0fc7d74a034ad4f2a04a90cb72e39ec8872ec6dc",
+      "license": "MIT",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/whjbest-LICENSE",
+          "sha256": "70bffc920e4878e64ec03366973e09407f272d3ee94e9618b39bcdd8f04fdb0e"
+        },
+        {
+          "upstream": "src/gl-lens.ts",
+          "original": "src/vendor/whjbest/gl-lens.ts",
+          "sha256": "ad011ad562a36437be610d5a48f7a1ab85b0027ca2f8d0d396c0b98a37160b27"
+        },
+        {
+          "upstream": "src/gl-raster.ts",
+          "original": "src/vendor/whjbest/gl-raster.ts",
+          "sha256": "8221e0e5a828bf91af5dae3e32b4f44f06e66d8e47fac844ffa7485e23fa8ce6"
+        },
+        {
+          "upstream": "src/liquid-glass-tab-bar.tsx",
+          "original": "upstream/whjbest/liquid-glass-tab-bar.tsx",
+          "sha256": "d775b0a810e43a7c94ad100aef4bcb7a11c034287dc8afac62f4ca9c59fb0853"
+        },
+        {
+          "upstream": "src/optics.ts",
+          "original": "upstream/whjbest/optics.ts",
+          "sha256": "98c90c9c1fc44d33adb42c25b52dbdc06d73f1b7dc0ad958e15bad081dc9536f"
+        },
+        {
+          "upstream": "src/spring.ts",
+          "original": "src/vendor/whjbest/spring.ts",
+          "sha256": "182405a124cfc4740b00240b8d251c9462051b29caa1f0868ebd50a6497f0f74"
+        },
+        {
+          "upstream": "src/styles.css",
+          "original": "src/vendor/whjbest/styles.css",
+          "sha256": "4099766a813da2e7a69d234d696bd55bb85e4b78f4e0c820ab76409e04a53cca"
+        },
+        {
+          "upstream": "src/types.ts",
+          "original": "src/vendor/whjbest/types.ts",
+          "sha256": "62ed91becae0f2d16223ef4bb7f601d5ad2289b3691d652f45d1684f64877a0a"
+        }
+      ]
     }
   },
   "foundation": {

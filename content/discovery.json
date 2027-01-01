@@ -719,10 +719,11 @@
         "en": "iOS-style glass gestures"
       },
       "description": {
-        "zh-CN": "拖动分段镜片、放大镜、取色盘与双档底部面板，体验四个开源项目的十种交互。",
-        "en": "Try ten ways to drag a lens, choose a color, resize a sheet and more across four open-source projects."
+        "zh-CN": "按住底栏拖动大玻璃气泡，试试分段镜片、放大镜、取色盘与底部面板。收录五个开源项目的十一种交互。",
+        "en": "Drag a large bubble across the tab bar, move a magnifier or resize a sheet. Try eleven interactions from five open-source projects."
       },
       "resources": [
+        "react-glass-drag-tabbar",
         "react-glass-drag-segments",
         "react-glass-drag-lens",
         "react-glass-drag-color",

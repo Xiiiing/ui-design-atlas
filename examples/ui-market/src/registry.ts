@@ -1,5 +1,6 @@
 import { lazy } from "react";
 export const demos = {
+  "react-glass-drag-tabbar": lazy(() => import("./demos/react-glass/drag-tabbar")),
   "react-glass-drag-segments": lazy(() => import("./demos/react-glass/drag-segments")),
   "react-glass-drag-lens": lazy(() => import("./demos/react-glass/drag-lens")),
   "react-glass-drag-color": lazy(() => import("./demos/react-glass/drag-color")),

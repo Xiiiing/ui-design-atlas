@@ -24,6 +24,7 @@ const referenceDemo = (r) =>
 // Use the live control's own open state and a viewport suited to the example.
 // The viewer and its authored viewport stay unchanged.
 const galleryCovers = {
+  "react-glass-drag-tabbar": { width: 400, height: 300, lift: ".scenic-tabs [data-tab-bar-item='1']", settle: 550 },
   "react-glass-drag-segments": { width: 400, height: 300, pressedRadio: "跑步" },
   "react-glass-drag-lens": { width: 400, height: 300 },
   "react-glass-drag-color": { width: 400, height: 300, lift: "[role=slider]", point: [.78, .65] },

@@ -632,5 +632,19 @@
       "zh-CN": "采用上游放大镜、折射位移图和镜片样式。根据浏览器偏好减少动态效果和透明度。",
       "en": "Atlas uses the magnifier, displacement maps and lens styles, reading accessibility preferences from the browser."
     }
+  },
+  "whjbest": {
+    "id": "whjbest",
+    "name": "Liquid Glass Tab Bar",
+    "author": "whjbest",
+    "repo": "https://github.com/whjbest/liquid-glass-tabbar",
+    "docs": "https://github.com/whjbest/liquid-glass-tabbar#readme",
+    "commit": "0fc7d74a034ad4f2a04a90cb72e39ec8872ec6dc",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/whjbest-LICENSE",
+    "notice": {
+      "zh-CN": "基于 whjbest 的 React 底栏。图鉴放大按住时的玻璃气泡，调整折射和跟手响应，并在不支持 SVG 背景折射的浏览器使用 CSS 透镜。",
+      "en": "Adapted from whjbest’s React tab bar. Atlas enlarges the held lens, adjusts refraction and drag response, and uses CSS where SVG backdrop filters are unavailable."
+    }
   }
 }

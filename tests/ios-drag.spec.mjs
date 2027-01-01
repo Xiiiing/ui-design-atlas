@@ -230,3 +230,31 @@ test("The sheet follows its handle and supports cancellation, two stops and focu
   await down();
   await expect(dialog).toBeHidden();
 });
+
+test("Scenic tabs preview touch, roll back a cancelled scrub and keep reduced motion usable", async ({
+  page,
+}) => {
+  await page.goto(demo("tabbar"));
+  const nav = page.getByRole("navigation", { name: "Landscapes" });
+  const peaks = nav.getByRole("button", { name: "Peaks" });
+  const stars = nav.getByRole("button", { name: "Stars" });
+  const lens = nav.locator(".lgtb-lens");
+  const cancel = await startDrag(page, nav, [0.375], [0.875]);
+  await expect(stars).toHaveAttribute("data-held", "true");
+  await expect(peaks).toHaveAttribute("aria-current", "page");
+  await cancel("touchCancel");
+  await expect(lens).toHaveAttribute("data-elevated", "false");
+  await expect(page.locator("output")).toHaveText("Lake Louise");
+  const release = await startDrag(page, nav, [0.375], [0.875]);
+  await release();
+  await expect(stars).toHaveAttribute("aria-current", "page");
+  await expect(page.locator("output")).toHaveText("Lake Tekapo");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const back = await startDrag(page, nav, [0.875], [0.12]);
+  await expect(lens).toHaveCSS("height", "106px");
+  await back();
+  await expect(lens).toHaveCSS("height", "54px");
+  await expect(page.locator("output")).toHaveText("Big Sur");
+  await peaks.tap();
+  await expect(page.locator("output")).toHaveText("Lake Louise");
+});
