@@ -470,3 +470,90 @@ test("Desktop library keeps visible posters in place through control and theme c
   await expect.poll(decoded).toBe(true);
   expect(await sample.boundingBox()).toEqual(box);
 });
+
+test("Workout lens tracks a drag with the glass renderer or its CSS fallback", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 240 });
+  await page.goto(
+    "examples/ui-market/index.html?embed=1&lang=en&item=react-glass-drag-segments",
+  );
+  const group = page.getByRole("radiogroup", { name: "Workout" });
+  const run = page.getByRole("radio", { name: "Run" });
+  await expect(run).toBeChecked();
+  await expect(group.locator("canvas")).toBeAttached();
+  await expect
+    .poll(() =>
+      group.evaluate((el) => el.matches("[data-lg-entered],[data-lg-fallback]")),
+    )
+    .toBe(true);
+  const { x, y, width, height } = await group.boundingBox();
+  await page.mouse.move(x + width / 2, y + height / 2);
+  await page.mouse.down();
+  await page.mouse.move(x + width * 0.81, y + height / 2, { steps: 10 });
+  await expect(run).toBeChecked();
+  if ((await group.getAttribute("data-lg-fallback")) !== null) {
+    const centre = await group.evaluate((el) =>
+      parseFloat(getComputedStyle(el, "::before").left),
+    );
+    expect(centre).toBeGreaterThan(width * 0.7);
+  } else {
+    await expect(group.locator("canvas")).toBeVisible();
+  }
+  await page.mouse.up();
+  await expect(page.getByRole("radio", { name: "Cycle" })).toBeChecked();
+  await expect(page.locator("output")).toContainText("18.5");
+});
+
+test("Holding the bottom bar lifts a continuous lens without hiding its icons", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 270, height: 204 });
+  await page.goto(
+    "examples/ui-market/index.html?embed=1&theme=dark&lang=en&item=react-glass-drag-tabbar",
+  );
+  const nav = page.getByRole("navigation", { name: "Landscapes" });
+  const peaks = nav.getByRole("button", { name: "Peaks" });
+  const lens = nav.locator(".lgtb-lens");
+  await expect(peaks).toHaveAttribute("aria-current", "page");
+  const track = await nav.boundingBox();
+  const start = await peaks.boundingBox();
+  const y = start.y + start.height / 2;
+  await page.mouse.move(start.x + start.width / 2, y);
+  await page.mouse.down();
+  const follows = async (x) => {
+    await expect.poll(async () => {
+      const b = await lens.boundingBox();
+      return (
+        b && Math.abs(b.x + b.width / 2 - x) < 3 &&
+        b.y < track.y - 16 && b.y + b.height > track.y + track.height + 16 &&
+        b.x >= 0 && b.x + b.width <= 270 &&
+        b.y >= 0 && b.y + b.height <= 204
+      );
+    }).toBe(true);
+  };
+  await follows(start.x + start.width / 2);
+  await expect(peaks.locator(".lgtb-item-content")).toHaveCSS("opacity", "1");
+  // The exact boundary is deliberately far from either snap point.
+  await page.mouse.move(start.x + start.width, y, { steps: 6 });
+  await follows(start.x + start.width);
+  const magnified = await nav.locator(".lgtb-item-icon").evaluateAll((icons) =>
+    icons.map((icon) => icon.getBoundingClientRect().width / icon.offsetWidth),
+  );
+  expect(magnified[1]).toBeGreaterThan(1.05);
+  expect(magnified[2]).toBeGreaterThan(1.05);
+  for (const offset of [2.5, -0.5]) {
+    const x = start.x + start.width * offset;
+    await page.mouse.move(x, y, { steps: 9 });
+    await follows(x);
+    await expect(page.locator("output")).toHaveText("Lake Louise");
+  }
+  await page.mouse.up();
+  await expect(page.locator("output")).toHaveText("Big Sur");
+  await expect.poll(async () => (await lens.boundingBox()).height).toBeLessThan(track.height);
+  const coast = nav.getByRole("button", { name: "Coast" });
+  await coast.press("ArrowRight");
+  await expect(peaks).toBeFocused();
+  await peaks.press("Enter");
+  await expect(page.locator("output")).toHaveText("Lake Louise");
+});

@@ -4,7 +4,11 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { resources, listedResources } from "../../catalog.js";
-import { resolveSelection, selectionLink } from "../../atlas/ai-selection.js";
+import {
+  resolveSelection,
+  selectionLink,
+  shortKey,
+} from "../../atlas/ai-selection.js";
 import { designTokens, exportDesign } from "../../scripts/design-export.mjs";
 import { createAICatalog } from "../../scripts/ai-catalog.mjs";
 
@@ -79,6 +83,30 @@ test("Selection URLs identify only public resources and survive catalog reorderi
     ).map((r) => r.id),
     ["antd-table"],
   );
+});
+
+test("Large selections keep old keys, order and leading zeroes across catalog changes", () => {
+  const base = "https://example.test/ui-design-atlas/#favorites";
+  const rows = Array.from({ length: 497 }, (_, i) => ({
+    id: "sample-resource-" + i + "-test",
+  })).sort((a, b) => shortKey(a.id).localeCompare(shortKey(b.id)));
+  assert.ok(shortKey(rows[0].id).startsWith("0"));
+  let packed = "";
+  for (const size of [490, 496, 497]) {
+    const expected = rows.slice(0, size);
+    const ids = expected.map((r) => r.id);
+    const link = new URL(selectionLink(base, ids, "zh-CN"));
+    assert.ok(link.href.length < 2048);
+    assert.equal(link.searchParams.get("keys").startsWith("~"), size > 490);
+    if (size === 496) packed = link.searchParams.get("keys");
+    const legacy = new URLSearchParams({ keys: ids.map(shortKey).join("") });
+    for (const params of [legacy, link.searchParams])
+      assert.deepEqual(resolveSelection(params, rows.toReversed()), expected);
+  }
+  for (const invalid of ["0", "000", "AAAAAA!", "_______", "ABCD"]) {
+    const params = new URLSearchParams({ keys: packed + invalid });
+    assert.deepEqual(resolveSelection(params, rows), []);
+  }
 });
 
 test("Exported Atlas tokens keep theme overrides, shared values and Chinese typography", async () => {

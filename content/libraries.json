@@ -450,5 +450,119 @@
       "@astryxdesign/core",
       "Astryx Design System"
     ]
+  },
+  "ios27": {
+    "id": "ios27",
+    "name": "iOS 27 Design System",
+    "version": "55fb967",
+    "docs": "https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react",
+    "aliases": [
+      "iOS 27",
+      "iOS27",
+      "Liquid Glass",
+      "SwiftUI",
+      "苹果",
+      "液态玻璃"
+    ]
+  },
+  "glassy-liquid": {
+    "id": "glassy-liquid",
+    "name": "glassy-liquid",
+    "version": "2361eb1",
+    "docs": "https://github.com/9und30/glassy-liquid/tree/2361eb1f03979703db988180028ccc6d5fc23fe5#glasssegmented",
+    "aliases": [
+      "GlassSegmented",
+      "glass-segmented",
+      "9und30",
+      "thirtynine"
+    ]
+  },
+  "onlymoein": {
+    "id": "onlymoein",
+    "name": "@onlymoein/liquidglass",
+    "version": "0.18.2",
+    "docs": "https://onlymoein.github.io/liquidglass/",
+    "aliases": [
+      "onlymoein/liquidglass"
+    ]
+  },
+  "liquent": {
+    "id": "liquent",
+    "name": "Liquent",
+    "version": "0.5.6",
+    "docs": "https://www.npmjs.com/package/liquent",
+    "aliases": [
+      "sshayanz/liquent"
+    ]
+  },
+  "bitoflab": {
+    "id": "bitoflab",
+    "name": "@bitoflab/liquid-glass-react",
+    "version": "0.5.0",
+    "docs": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "aliases": [
+      "bitoflab/liquid-glass",
+      "Bit of Lab",
+      "liquid-glass-core"
+    ]
+  },
+  "freedesignmd": {
+    "id": "freedesignmd",
+    "name": "FreeDesignMD",
+    "version": "ac4258d",
+    "docs": "https://freedesignmd.com/components/glass-tab-bar",
+    "aliases": [
+      "tammo1007/freedesignmd-library"
+    ]
+  },
+  "glasscn": {
+    "id": "glasscn",
+    "name": "glasscn",
+    "version": "1e9fd43",
+    "docs": "https://glasscn.app/docs/activity-rings",
+    "aliases": [
+      "glasscn",
+      "Tim Mikeladze"
+    ]
+  },
+  "moerat": {
+    "id": "moerat",
+    "name": "Moerat Liquid Glass",
+    "version": "0.1.0",
+    "docs": "https://moerat.dev/liquid-glass",
+    "aliases": [
+      "@moerat/liquid-glass",
+      "Glass HQ · unzoid"
+    ]
+  },
+  "dazecoop": {
+    "id": "dazecoop",
+    "name": "Daze Liquid Glass",
+    "version": "0.1.3",
+    "docs": "https://glass.dazemx.com/",
+    "aliases": [
+      "@dazecoop/liquid-glass",
+      "David Cooper"
+    ]
+  },
+  "glassyui": {
+    "id": "glassyui",
+    "name": "Glassy UI",
+    "version": "0bfd5de",
+    "docs": "https://glassyui.com/components/glass-lens",
+    "aliases": [
+      "glassyui",
+      "Glassy UI contributors"
+    ]
+  },
+  "whjbest": {
+    "id": "whjbest",
+    "name": "Liquid Glass Tab Bar",
+    "version": "0fc7d74",
+    "docs": "https://github.com/whjbest/liquid-glass-tabbar#readme",
+    "aliases": [
+      "whjbest",
+      "liquid-glass-tabbar"
+    ]
   }
 }

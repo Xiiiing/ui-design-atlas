@@ -163,3 +163,41 @@ Required Notice: Copyright 2026 清晨方白晓 (Fang Baixiao in the morning)
 [DawnUI at 2b27e01](https://github.com/csuyincs-creator/dawnui/tree/2b27e01584b688fb4bef31a63a028d6524c5a272/registry/components) · [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/). Noncommercial use only. Contact the author for permission before commercial use.
 
 Atlas displays twelve standalone demos and captures of their original interfaces. Each upstream HTML file is stored unchanged under `public/dawnui/<id>/index.html`, with its embedded copyright and third-party notices intact. The individual resource ZIPs include the HTML, reuse notes and a copy of the terms. The general UI Market project download excludes these demos. See `sources.lock.json` for exact upstream paths and checksums.
+
+## iOS 27 Design System
+
+Copyright (c) 2026 Dcode Labs (Seunghan Kim) · [MIT](licenses/ios27-LICENSE) · [React sources at 55fb967](https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react/src)
+
+The seven TSX controls under `src/vendor/ios27/components` are unchanged. See `sources.lock.json` for the original paths and hashes of the controls, five shared helpers and the license. Atlas supplies the local exports and adapts the focus hook for nullable React 19 refs and Escape inside the preview. Atlas also supplies the styles, Lucide-based examples and SwiftUI views in `src/demos/ios27`. The Swift files call public system APIs in an iOS 27 app target and are independent of the React project.
+
+## glassy-liquid
+
+Copyright (c) 2026 thirtynine · [MIT](licenses/glassy-liquid-LICENSE) · [Upstream selection controls at 2361eb1](https://github.com/9und30/glassy-liquid/blob/2361eb1f03979703db988180028ccc6d5fc23fe5/src/components/selector.ts)
+
+The period picker uses the iOS 26-inspired `glass-segmented` Web Component. The rendering engine, springs and shared modules in `src/vendor/glassy-liquid` are unchanged. Atlas adapted `components/selector.ts` for pointer capture, quick releases, cancellation, focus, assistive clicks, initial layout and reduced motion. The repository keeps the original selector in `upstream/glassy-liquid/selector.ts` and pins all original hashes in `sources.lock.json`. Atlas supplies the React chart and the independent iOS 27 SwiftUI example.
+
+## React glass controls
+
+The demos in `src/demos/react-glass` use four independent distributions. Atlas supplies the scenes, sample data, translations and integration code. The controls are third-party web implementations, independent of Apple.
+
+- [@onlymoein/liquidglass 0.18.2](https://github.com/onlymoein/liquidglass/tree/c1c46ba0e4e0995100f9bbdf855277158ba992a6) by Moein Saharkhiz and Kelvin Zhang, [MIT](licenses/onlymoein-LICENSE). The segmented control is imported from npm.
+- [Liquent 0.5.6](https://github.com/sshayanz/liquent/tree/8c5cb39d69db033fdb4ce10beea6fb865295abea) by sshayanz, [MIT](licenses/liquent-LICENSE). The segmented control, page control and stepper come from npm. [NOTICE](licenses/liquent-NOTICE) credits Kelvin Zhang's Glisse.
+- [@bitoflab/liquid-glass-react 0.5.0](https://github.com/bitoflab/liquid-glass/tree/882b2e861d129edddc7ff10aeac7ceb608b4f82a) and its core package 0.5.0 by bitoflab, [shared MIT license](licenses/bitoflab-LICENSE). npm supplies the segmented control, range and vertical sliders, dial and timer wheels.
+- [FreeDesignMD](https://github.com/tammo1007/freedesignmd-library/tree/ac4258d5449a3c280aed4b1ac737684ce7646ede/library/liquid-glass) by Tammo Elsner, [MIT](licenses/freedesignmd-LICENSE). Four files in `src/vendor/freedesignmd` retain the original tab bar, toggle, slider and glass helper. See `sources.lock.json` for paths and checksums.
+
+## iOS-style interaction studies
+
+The additional examples in `src/demos/react-glass/ios-*.tsx` use the same pinned OnlyMoein, Liquent and bitoflab packages as the React glass controls. Interactions use local data. No device settings, mail, app installs, server orders or media streams are connected.
+
+- [glasscn](https://github.com/TimMikeladze/glasscn/tree/1e9fd4320a944e75819dbf2b6837f667affb6353) by Tim Mikeladze, [MIT](licenses/glasscn-LICENSE). The activity rings and gauge use the original SVG components with imports redirected to the shared Atlas class helper and local `glass-charts.ts`. The chart helpers are unchanged. The draw and fade keyframes in `ios.css` follow the upstream registry stylesheet. Original TSX files are preserved under `upstream/glasscn` in the repository.
+- [FreeDesignMD](https://github.com/tammo1007/freedesignmd-library/tree/ac4258d5449a3c280aed4b1ac737684ce7646ede/library/liquid-glass) by Tammo Elsner, [MIT](licenses/freedesignmd-LICENSE). The toolbar is unchanged. The menu trigger always exposes its accessible name and the media controls add Chinese accessible labels. See `upstream/freedesignmd` in the repository and the hashes in `sources.lock.json`.
+
+## Draggable glass controls
+
+The eleven `src/demos/react-glass/drag-*.tsx` examples use MIT-licensed components. Atlas supplies the local data, map and landscape, keyboard integration and theme styles.
+
+- [@moerat/liquid-glass 0.1.0](https://github.com/unzoid/liquid-glass/tree/ed7466e67d78bd644e5c9b0712fb4f32a10683a1/packages/liquid-glass) by Glass HQ and unzoid, [MIT](licenses/moerat-LICENSE). The npm distribution supplies the segmented control, color picker, glass group, surfaces and slider. When its worker cannot paint, Atlas adds CSS indicators and an SVG union. Moerat still handles selection and dragging.
+- [@dazecoop/liquid-glass 0.1.3](https://github.com/dazecoop/liquid-glass/tree/3ff980c08e434bc37f4fed63bdee015481220d1c/src) by David Cooper, [MIT](licenses/dazecoop-LICENSE). The React segment, switch, tabs and stylesheet are imported from npm. Atlas adjusts the tab lens for small text and keeps keyboard changes separate from drag-generated clicks.
+- [Glassy UI](https://github.com/alexburlis/glassyui/tree/0bfd5deb0527bf5e7c5977a2ca15c2d4c2c162bd/registry/glassyui) by Glassy UI contributors, [MIT](licenses/glassyui-LICENSE). The registry magnifier reads browser accessibility preferences in place of the site provider. Its styles are the magnifier rules from `styles/liquid.css`. The lens original is under `upstream/glassyui`. The map and filter utilities in `src/vendor/glassyui/lib` are unchanged.
+- [glassy-liquid](https://github.com/9und30/glassy-liquid/tree/2361eb1f03979703db988180028ccc6d5fc23fe5/src) by thirtynine, [MIT](licenses/glassy-liquid-LICENSE). The slider and sheet use the same engine as the period picker. Atlas adapts pointer cancellation, final position, cleanup and reduced-motion snapping. Unmodified upstream components are in `upstream/glassy-liquid`.
+- [Liquid Glass Tab Bar](https://github.com/whjbest/liquid-glass-tabbar/tree/0fc7d74a034ad4f2a04a90cb72e39ec8872ec6dc/src) by whjbest, [MIT](licenses/whjbest-LICENSE). The original [tab bar and optics](upstream/whjbest) are preserved. [Atlas adaptations](src/vendor/whjbest) enlarge the pressed lens, tune tracking and edge refraction, handle cancellation, and magnify the original glyphs by proximity. The demo chooses SVG with CSS fallback to keep labels in the DOM across browsers. The scenery is local to Atlas.

@@ -40869,5 +40869,5244 @@
     ],
     "originalUrl": "https://guanmo-ai.github.io/ui-moments/#astryx-lab-transfer-list-selector",
     "sourceUrl": "https://github.com/guanmo-ai/ui-moments/blob/a82d4693aa965034e676f0abf3bd4fcbdac8243c/gallery/astryx/experimental/vendor/astryx/apps/storybook/stories/TransferListSelector.stories.tsx"
+  },
+  {
+    "id": "ios27-tab-bar",
+    "key": "ios27-tab-bar",
+    "type": "component",
+    "sourceId": "ios27",
+    "libraryIds": [
+      "ios27"
+    ],
+    "category": "navigation",
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "iOS 27 突出标签栏",
+      "en": "iOS 27 Prominent tab bar"
+    },
+    "description": {
+      "zh-CN": "将行程单独放在标签栏末端，用方向键切换四个目的地。",
+      "en": "Use the arrow keys to visit four destinations, with Trips set apart at the end."
+    },
+    "tags": {
+      "zh-CN": [
+        "苹果",
+        "液态玻璃",
+        "SwiftUI",
+        "TabBar"
+      ],
+      "en": [
+        "Apple",
+        "Liquid Glass",
+        "SwiftUI",
+        "TabBar"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "旅行、商店或媒体应用的一级导航。",
+      "en": "Primary navigation for travel, store or media apps."
+    },
+    "principle": {
+      "zh-CN": "用一块玻璃托住三个常用入口，尾端圆形标签保持独立。选中时只改变图标、底色和上方地名。",
+      "en": "Group three destinations on one glass surface and separate the round trailing tab. Change the selection tint and the place above it together."
+    },
+    "rules": {
+      "zh-CN": [
+        "点击、方向键和 Home / End 在探索、地图、收藏与行程间切换。地图与行程显示示例地名和配色，不请求定位。SwiftUI 使用 Tab(role: .prominent)。",
+        "Dcode Labs 提供 MIT 许可的 React 控件。图鉴编写网页样式与 SwiftUI 调用示例。浏览器模拟 iOS 27，原生效果由系统绘制。"
+      ],
+      "en": [
+        "Switch among Explore, Map, Saved and Trips by click, arrows or Home / End. Destinations change the sample place and palette without requesting location. SwiftUI uses Tab(role: .prominent).",
+        "React controls by Dcode Labs under MIT. Atlas provides web styling and SwiftUI usage examples. The browser approximates iOS 27. Native rendering comes from the OS."
+      ]
+    },
+    "files": [
+      "src/demos/ios27/tab-bar.tsx",
+      "src/vendor/ios27/components/TabBar/TabBar.tsx",
+      "src/demos/ios27/TravelTabs.swift"
+    ],
+    "supportFiles": [
+      "src/demos/ios27/shared.ts",
+      "src/demos/ios27/glass.css"
+    ],
+    "originalUrl": "https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react",
+    "sourceUrl": "https://github.com/seunghan91/ios27-design-system/blob/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react/src/components/TabBar/TabBar.tsx",
+    "cover": "./assets/previews/component-ios27-tab-bar.png",
+    "preview": {
+      "width": 400,
+      "height": 400,
+      "url": "./examples/ui-market/index.html?item=ios27-tab-bar",
+      "mode": "inline"
+    },
+    "prompt": {
+      "zh-CN": "复用「iOS 27 突出标签栏」。点击、方向键和 Home / End 在探索、地图、收藏与行程间切换。地图与行程显示示例地名和配色，不请求定位。SwiftUI 使用 Tab(role: .prominent)。用一块玻璃托住三个常用入口，尾端圆形标签保持独立。选中时只改变图标、底色和上方地名。网页采用随附 React 源码和样式，iOS 项目参考 TravelTabs.swift。保留署名与 MIT 许可，检查深浅色、键盘和减少动态效果。",
+      "en": "Reuse the iOS 27 Prominent tab bar. Switch among Explore, Map, Saved and Trips by click, arrows or Home / End. Destinations change the sample place and palette without requesting location. SwiftUI uses Tab(role: .prominent). Group three destinations on one glass surface and separate the round trailing tab. Change the selection tint and the place above it together. Use the included React source and styles for web or TravelTabs.swift for iOS. Keep attribution and MIT terms. Check themes, keyboard access and reduced motion."
+    },
+    "stylePrompt": {
+      "zh-CN": "将「突出标签栏」的视觉语言用于现有界面。用一块玻璃托住三个常用入口，尾端圆形标签保持独立。选中时只改变图标、底色和上方地名。保留现有内容与业务行为，兼顾深浅色和减少动态效果。",
+      "en": "Adapt the visual treatment of Prominent tab bar. Group three destinations on one glass surface and separate the round trailing tab. Change the selection tint and the place above it together. Preserve existing content and behavior, light and dark themes, and reduced motion."
+    },
+    "categories": [
+      "navigation"
+    ],
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "provenance": "open-source",
+    "aliases": [
+      "TabView",
+      "TabRole",
+      "底部导航"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "ios27-switch",
+    "key": "ios27-switch",
+    "type": "component",
+    "sourceId": "ios27",
+    "libraryIds": [
+      "ios27"
+    ],
+    "category": "forms",
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "iOS 27 通知开关",
+      "en": "iOS 27 Notification switches"
+    },
+    "description": {
+      "zh-CN": "关闭通知会禁用触感反馈。重新打开后，之前的选择仍然保留。",
+      "en": "Turn off notifications to disable haptics, then turn them back on to restore the previous choice."
+    },
+    "tags": {
+      "zh-CN": [
+        "苹果",
+        "液态玻璃",
+        "SwiftUI",
+        "Toggle"
+      ],
+      "en": [
+        "Apple",
+        "Liquid Glass",
+        "SwiftUI",
+        "Toggle"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "带有从属选项的设置列表。",
+      "en": "Settings with dependent options."
+    },
+    "principle": {
+      "zh-CN": "在分组列表中对齐两只开关。按住时白色滑块变宽变透，松开后落在轨道端点。",
+      "en": "Align the switches in grouped rows. The white thumb expands and becomes translucent during a press, then settles at a track end."
+    },
+    "rules": {
+      "zh-CN": [
+        "点击标签或按空格切换 Toggle。只禁用从属开关，保留其值，不调用系统通知或振动服务。",
+        "Dcode Labs 提供 MIT 许可的 React 控件。图鉴编写网页样式与 SwiftUI 调用示例。浏览器模拟 iOS 27，原生效果由系统绘制。"
+      ],
+      "en": [
+        "Click a label or press Space to toggle. Disable the dependent switch without resetting it. No notifications or vibration are sent.",
+        "React controls by Dcode Labs under MIT. Atlas provides web styling and SwiftUI usage examples. The browser approximates iOS 27. Native rendering comes from the OS."
+      ]
+    },
+    "files": [
+      "src/demos/ios27/switch.tsx",
+      "src/vendor/ios27/components/Toggle/Toggle.tsx",
+      "src/demos/ios27/Notifications.swift"
+    ],
+    "supportFiles": [
+      "src/demos/ios27/shared.ts",
+      "src/demos/ios27/glass.css"
+    ],
+    "originalUrl": "https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react",
+    "sourceUrl": "https://github.com/seunghan91/ios27-design-system/blob/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react/src/components/Toggle/Toggle.tsx",
+    "cover": "./assets/previews/component-ios27-switch.png",
+    "preview": {
+      "width": 400,
+      "height": 400,
+      "url": "./examples/ui-market/index.html?item=ios27-switch",
+      "mode": "inline"
+    },
+    "prompt": {
+      "zh-CN": "复用「iOS 27 通知开关」。点击标签或按空格切换 Toggle。只禁用从属开关，保留其值，不调用系统通知或振动服务。在分组列表中对齐两只开关。按住时白色滑块变宽变透，松开后落在轨道端点。网页采用随附 React 源码和样式，iOS 项目参考 Notifications.swift。保留署名与 MIT 许可，检查深浅色、键盘和减少动态效果。",
+      "en": "Reuse the iOS 27 Notification switches. Click a label or press Space to toggle. Disable the dependent switch without resetting it. No notifications or vibration are sent. Align the switches in grouped rows. The white thumb expands and becomes translucent during a press, then settles at a track end. Use the included React source and styles for web or Notifications.swift for iOS. Keep attribution and MIT terms. Check themes, keyboard access and reduced motion."
+    },
+    "stylePrompt": {
+      "zh-CN": "将「通知开关」的视觉语言用于现有界面。在分组列表中对齐两只开关。按住时白色滑块变宽变透，松开后落在轨道端点。保留现有内容与业务行为，兼顾深浅色和减少动态效果。",
+      "en": "Adapt the visual treatment of Notification switches. Align the switches in grouped rows. The white thumb expands and becomes translucent during a press, then settles at a track end. Preserve existing content and behavior, light and dark themes, and reduced motion."
+    },
+    "categories": [
+      "forms"
+    ],
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "provenance": "open-source",
+    "aliases": [
+      "Toggle",
+      "UISwitch",
+      "拨动开关"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "ios27-slider",
+    "key": "ios27-slider",
+    "type": "component",
+    "sourceId": "ios27",
+    "libraryIds": [
+      "ios27"
+    ],
+    "category": "forms",
+    "interactions": [
+      "input",
+      "drag",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "iOS 27 玻璃着色滑块",
+      "en": "iOS 27 Glass tint slider"
+    },
+    "description": {
+      "zh-CN": "拖动滑块，对照透明与着色两端的文字可读性。",
+      "en": "Drag between clear and tinted to compare label contrast."
+    },
+    "tags": {
+      "zh-CN": [
+        "苹果",
+        "液态玻璃",
+        "SwiftUI",
+        "Slider"
+      ],
+      "en": [
+        "Apple",
+        "Liquid Glass",
+        "SwiftUI",
+        "Slider"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "材质预览、透明度与强度调节。",
+      "en": "Material previews and opacity or intensity controls."
+    },
+    "principle": {
+      "zh-CN": "下方保留稳定的轨道和端点说明，上方只改变玻璃样片的底色浓度，数字采用等宽排列。",
+      "en": "Keep the rail and endpoints steady. Vary the tint of the sample above it and use tabular numerals for the value."
+    },
+    "rules": {
+      "zh-CN": [
+        "从 42% 开始，允许拖动或方向键调整 0–100%。网页改变样片底色透明度，SwiftUI 给 .glassEffect 叠加蓝色。两者都只影响样片。",
+        "Dcode Labs 提供 MIT 许可的 React 控件。图鉴编写网页样式与 SwiftUI 调用示例。浏览器模拟 iOS 27，原生效果由系统绘制。"
+      ],
+      "en": [
+        "Start at 42% and support drag or arrow keys across 0–100%. The web sample changes surface opacity. SwiftUI tints .glassEffect blue. Both only affect the sample.",
+        "React controls by Dcode Labs under MIT. Atlas provides web styling and SwiftUI usage examples. The browser approximates iOS 27. Native rendering comes from the OS."
+      ]
+    },
+    "files": [
+      "src/demos/ios27/slider.tsx",
+      "src/vendor/ios27/components/Slider/Slider.tsx",
+      "src/demos/ios27/GlassTint.swift"
+    ],
+    "supportFiles": [
+      "src/demos/ios27/shared.ts",
+      "src/demos/ios27/glass.css"
+    ],
+    "originalUrl": "https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react",
+    "sourceUrl": "https://github.com/seunghan91/ios27-design-system/blob/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react/src/components/Slider/Slider.tsx",
+    "cover": "./assets/previews/component-ios27-slider.png",
+    "preview": {
+      "width": 400,
+      "height": 400,
+      "url": "./examples/ui-market/index.html?item=ios27-slider",
+      "mode": "inline"
+    },
+    "prompt": {
+      "zh-CN": "复用「iOS 27 玻璃着色滑块」。从 42% 开始，允许拖动或方向键调整 0–100%。网页改变样片底色透明度，SwiftUI 给 .glassEffect 叠加蓝色。两者都只影响样片。下方保留稳定的轨道和端点说明，上方只改变玻璃样片的底色浓度，数字采用等宽排列。网页采用随附 React 源码和样式，iOS 项目参考 GlassTint.swift。保留署名与 MIT 许可，检查深浅色、键盘和减少动态效果。",
+      "en": "Reuse the iOS 27 Glass tint slider. Start at 42% and support drag or arrow keys across 0–100%. The web sample changes surface opacity. SwiftUI tints .glassEffect blue. Both only affect the sample. Keep the rail and endpoints steady. Vary the tint of the sample above it and use tabular numerals for the value. Use the included React source and styles for web or GlassTint.swift for iOS. Keep attribution and MIT terms. Check themes, keyboard access and reduced motion."
+    },
+    "stylePrompt": {
+      "zh-CN": "将「玻璃着色滑块」的视觉语言用于现有界面。下方保留稳定的轨道和端点说明，上方只改变玻璃样片的底色浓度，数字采用等宽排列。保留现有内容与业务行为，兼顾深浅色和减少动态效果。",
+      "en": "Adapt the visual treatment of Glass tint slider. Keep the rail and endpoints steady. Vary the tint of the sample above it and use tabular numerals for the value. Preserve existing content and behavior, light and dark themes, and reduced motion."
+    },
+    "categories": [
+      "forms"
+    ],
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "provenance": "open-source",
+    "aliases": [
+      "Slider",
+      "UISlider",
+      "透明度",
+      "滑杆"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "ios27-segments",
+    "key": "ios27-segments",
+    "type": "component",
+    "sourceId": "glassy-liquid",
+    "libraryIds": [
+      "glassy-liquid",
+      "ios27"
+    ],
+    "category": "forms",
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "iOS 27 分段标签",
+      "en": "iOS 27 Segmented tabs"
+    },
+    "description": {
+      "zh-CN": "按住「周」，将放大的玻璃气泡滑向「日」或「年」，松手查看对应步数。",
+      "en": "Hold Week and slide the enlarged glass bubble toward Day or Year. Release to update the step chart."
+    },
+    "tags": {
+      "zh-CN": [
+        "苹果",
+        "液态玻璃",
+        "SwiftUI",
+        "glassy-liquid",
+        "GlassSegmented"
+      ],
+      "en": [
+        "Apple",
+        "Liquid Glass",
+        "SwiftUI",
+        "glassy-liquid",
+        "GlassSegmented"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "切换健康趋势、报表时间范围。",
+      "en": "Time periods for trends and reports."
+    },
+    "principle": {
+      "zh-CN": "按住标签，胶囊会变成一枚透明放大镜。快速横滑时镜片拉长，停下时恢复圆润，松手后吸附到最近一项并更新步数。",
+      "en": "Hold a label to lift the pill into a clear lens. Slide quickly to stretch it, pause to let it round out, then release to snap to the nearest period and update the step chart."
+    },
+    "rules": {
+      "zh-CN": [
+        "支持滑动、点击、方向键、Home 和 End。拖动时按 Esc 或中断触摸可保留原选择。SwiftUI 用 Picker 的 .tabs 切换视图。数据为本地示意，不读取健康记录。",
+        "网页分段控件来自 thirtynine 的 glassy-liquid（MIT），参考 iOS 26。图鉴适配快速滑动、取消、焦点与减少动态效果，另附 iOS 27 SwiftUI 示例。"
+      ],
+      "en": [
+        "Drag, click or use the arrow keys, Home or End. Escape or a touch cancellation keeps the previous selection. SwiftUI uses Picker with .tabs to switch views. All data is local and no health records are read.",
+        "The web selector uses thirtynine’s MIT-licensed glassy-liquid, inspired by iOS 26. Atlas adapted quick swipes, cancellation, focus and reduced motion and added an iOS 27 SwiftUI example."
+      ]
+    },
+    "files": [
+      "src/demos/ios27/segments.tsx",
+      "src/vendor/glassy-liquid/components/selector.ts",
+      "src/demos/ios27/ActivityPeriods.swift"
+    ],
+    "supportFiles": [
+      "src/demos/ios27/shared.ts",
+      "src/demos/ios27/glass.css"
+    ],
+    "originalUrl": "https://github.com/9und30/glassy-liquid/tree/2361eb1f03979703db988180028ccc6d5fc23fe5#glasssegmented",
+    "sourceUrl": "https://github.com/9und30/glassy-liquid/blob/2361eb1f03979703db988180028ccc6d5fc23fe5/src/components/selector.ts",
+    "cover": "./assets/previews/component-ios27-segments.png",
+    "preview": {
+      "width": 400,
+      "height": 400,
+      "url": "./examples/ui-market/index.html?item=ios27-segments",
+      "mode": "inline"
+    },
+    "prompt": {
+      "zh-CN": "复用「iOS 27 分段标签」。支持滑动、点击、方向键、Home 和 End。拖动时按 Esc 或中断触摸可保留原选择。SwiftUI 用 Picker 的 .tabs 切换视图。数据为本地示意，不读取健康记录。按住标签，胶囊会变成一枚透明放大镜。快速横滑时镜片拉长，停下时恢复圆润，松手后吸附到最近一项并更新步数。网页采用随附的 glassy-liquid 分段控件和 React 示例，iOS 项目参考 ActivityPeriods.swift。保留署名与 MIT 许可，检查深浅色、键盘和减少动态效果。",
+      "en": "Reuse the iOS 27 Segmented tabs. Drag, click or use the arrow keys, Home or End. Escape or a touch cancellation keeps the previous selection. SwiftUI uses Picker with .tabs to switch views. All data is local and no health records are read. Hold a label to lift the pill into a clear lens. Slide quickly to stretch it, pause to let it round out, then release to snap to the nearest period and update the step chart. Use the bundled glassy-liquid control and React example for web or ActivityPeriods.swift for iOS. Keep attribution and MIT terms. Check themes, keyboard access and reduced motion."
+    },
+    "stylePrompt": {
+      "zh-CN": "将「分段标签」的视觉语言用于现有界面。按住标签，胶囊会变成一枚透明放大镜。快速横滑时镜片拉长，停下时恢复圆润，松手后吸附到最近一项并更新步数。保留现有内容与业务行为，兼顾深浅色和减少动态效果。",
+      "en": "Adapt the visual treatment of Segmented tabs. Hold a label to lift the pill into a clear lens. Slide quickly to stretch it, pause to let it round out, then release to snap to the nearest period and update the step chart. Preserve existing content and behavior, light and dark themes, and reduced motion."
+    },
+    "categories": [
+      "forms"
+    ],
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "provenance": "open-source",
+    "aliases": [
+      "Picker",
+      "Segmented Control",
+      "分段选择器",
+      "分段控件",
+      "滑动选择",
+      "玻璃气泡",
+      "drag to select",
+      "SegmentedControl"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "ios27-buttons",
+    "key": "ios27-buttons",
+    "type": "component",
+    "sourceId": "ios27",
+    "libraryIds": [
+      "ios27"
+    ],
+    "category": "buttons",
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "iOS 27 玻璃按钮组",
+      "en": "iOS 27 Glass buttons"
+    },
+    "description": {
+      "zh-CN": "分别切换喜欢和添加到相册，对比普通与强调玻璃按钮。",
+      "en": "Toggle Like and Add to album independently to compare regular and prominent glass."
+    },
+    "tags": {
+      "zh-CN": [
+        "苹果",
+        "液态玻璃",
+        "SwiftUI",
+        "Button"
+      ],
+      "en": [
+        "Apple",
+        "Liquid Glass",
+        "SwiftUI",
+        "Button"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "媒体工具栏、收藏与添加操作。",
+      "en": "Media toolbars, favorites and add actions."
+    },
+    "principle": {
+      "zh-CN": "圆形图标按钮与等高的蓝色胶囊并排。用实心爱心与勾号表达结果，让反馈不依赖颜色。",
+      "en": "Pair a round icon button with an equally tall blue capsule. A filled heart and check mark communicate changes beyond color."
+    },
+    "rules": {
+      "zh-CN": [
+        "按下时按钮轻微放大，松开时分别更新喜欢和添加状态。SwiftUI 使用 .glass 和 .glassProminent。只切换本地状态，不写入相册。",
+        "Dcode Labs 提供 MIT 许可的 React 控件。图鉴编写网页样式与 SwiftUI 调用示例。浏览器模拟 iOS 27，原生效果由系统绘制。"
+      ],
+      "en": [
+        "Press to enlarge slightly and release to toggle Like or Add. SwiftUI uses .glass and .glassProminent. Neither action writes to Photos.",
+        "React controls by Dcode Labs under MIT. Atlas provides web styling and SwiftUI usage examples. The browser approximates iOS 27. Native rendering comes from the OS."
+      ]
+    },
+    "files": [
+      "src/demos/ios27/buttons.tsx",
+      "src/vendor/ios27/components/Button/Button.tsx",
+      "src/demos/ios27/PhotoActions.swift"
+    ],
+    "supportFiles": [
+      "src/demos/ios27/shared.ts",
+      "src/demos/ios27/glass.css"
+    ],
+    "originalUrl": "https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react",
+    "sourceUrl": "https://github.com/seunghan91/ios27-design-system/blob/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react/src/components/Button/Button.tsx",
+    "cover": "./assets/previews/component-ios27-buttons.png",
+    "preview": {
+      "width": 400,
+      "height": 400,
+      "url": "./examples/ui-market/index.html?item=ios27-buttons",
+      "mode": "inline"
+    },
+    "prompt": {
+      "zh-CN": "复用「iOS 27 玻璃按钮组」。按下时按钮轻微放大，松开时分别更新喜欢和添加状态。SwiftUI 使用 .glass 和 .glassProminent。只切换本地状态，不写入相册。圆形图标按钮与等高的蓝色胶囊并排。用实心爱心与勾号表达结果，让反馈不依赖颜色。网页采用随附 React 源码和样式，iOS 项目参考 PhotoActions.swift。保留署名与 MIT 许可，检查深浅色、键盘和减少动态效果。",
+      "en": "Reuse the iOS 27 Glass buttons. Press to enlarge slightly and release to toggle Like or Add. SwiftUI uses .glass and .glassProminent. Neither action writes to Photos. Pair a round icon button with an equally tall blue capsule. A filled heart and check mark communicate changes beyond color. Use the included React source and styles for web or PhotoActions.swift for iOS. Keep attribution and MIT terms. Check themes, keyboard access and reduced motion."
+    },
+    "stylePrompt": {
+      "zh-CN": "将「玻璃按钮组」的视觉语言用于现有界面。圆形图标按钮与等高的蓝色胶囊并排。用实心爱心与勾号表达结果，让反馈不依赖颜色。保留现有内容与业务行为，兼顾深浅色和减少动态效果。",
+      "en": "Adapt the visual treatment of Glass buttons. Pair a round icon button with an equally tall blue capsule. A filled heart and check mark communicate changes beyond color. Preserve existing content and behavior, light and dark themes, and reduced motion."
+    },
+    "categories": [
+      "buttons"
+    ],
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "provenance": "open-source",
+    "aliases": [
+      "UIButton",
+      "glassProminent",
+      "喜欢",
+      "收藏"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "ios27-search",
+    "key": "ios27-search",
+    "type": "component",
+    "sourceId": "ios27",
+    "libraryIds": [
+      "ios27"
+    ],
+    "category": "search",
+    "interactions": [
+      "input",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "iOS 27 城市搜索栏",
+      "en": "iOS 27 City search bar"
+    },
+    "description": {
+      "zh-CN": "输入中英文地名即时筛选，取消后恢复三个城市。",
+      "en": "Filter three cities by Chinese or English name and cancel to reset."
+    },
+    "tags": {
+      "zh-CN": [
+        "苹果",
+        "液态玻璃",
+        "SwiftUI",
+        "SearchBar"
+      ],
+      "en": [
+        "Apple",
+        "Liquid Glass",
+        "SwiftUI",
+        "SearchBar"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "本地地点选择与短列表筛选。",
+      "en": "Local place lookup and short lists."
+    },
+    "principle": {
+      "zh-CN": "搜索框聚焦时为取消操作留出空间。结果从同一位置向下排列，空结果保留列表高度。",
+      "en": "Make room for Cancel on focus. Anchor the results at the top of a fixed minimum space, including the empty state."
+    },
+    "rules": {
+      "zh-CN": [
+        "忽略英文大小写和首尾空白，按中英文匹配东京、京都和大阪。取消会清空并退出输入。SwiftUI 版使用 .searchable，由系统安排位置。",
+        "Dcode Labs 提供 MIT 许可的 React 控件。图鉴编写网页样式与 SwiftUI 调用示例。浏览器模拟 iOS 27，原生效果由系统绘制。"
+      ],
+      "en": [
+        "Match Tokyo, Kyoto and Osaka in Chinese or English, ignoring case and surrounding spaces. Cancel clears the field and exits search. SwiftUI positions .searchable automatically.",
+        "React controls by Dcode Labs under MIT. Atlas provides web styling and SwiftUI usage examples. The browser approximates iOS 27. Native rendering comes from the OS."
+      ]
+    },
+    "files": [
+      "src/demos/ios27/search.tsx",
+      "src/vendor/ios27/components/SearchBar/SearchBar.tsx",
+      "src/demos/ios27/PlaceSearch.swift"
+    ],
+    "supportFiles": [
+      "src/demos/ios27/shared.ts",
+      "src/demos/ios27/glass.css"
+    ],
+    "originalUrl": "https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react",
+    "sourceUrl": "https://github.com/seunghan91/ios27-design-system/blob/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react/src/components/SearchBar/SearchBar.tsx",
+    "cover": "./assets/previews/component-ios27-search.png",
+    "preview": {
+      "width": 400,
+      "height": 400,
+      "url": "./examples/ui-market/index.html?item=ios27-search",
+      "mode": "inline"
+    },
+    "prompt": {
+      "zh-CN": "复用「iOS 27 城市搜索栏」。忽略英文大小写和首尾空白，按中英文匹配东京、京都和大阪。取消会清空并退出输入。SwiftUI 版使用 .searchable，由系统安排位置。搜索框聚焦时为取消操作留出空间。结果从同一位置向下排列，空结果保留列表高度。网页采用随附 React 源码和样式，iOS 项目参考 PlaceSearch.swift。保留署名与 MIT 许可，检查深浅色、键盘和减少动态效果。",
+      "en": "Reuse the iOS 27 City search bar. Match Tokyo, Kyoto and Osaka in Chinese or English, ignoring case and surrounding spaces. Cancel clears the field and exits search. SwiftUI positions .searchable automatically. Make room for Cancel on focus. Anchor the results at the top of a fixed minimum space, including the empty state. Use the included React source and styles for web or PlaceSearch.swift for iOS. Keep attribution and MIT terms. Check themes, keyboard access and reduced motion."
+    },
+    "stylePrompt": {
+      "zh-CN": "将「城市搜索栏」的视觉语言用于现有界面。搜索框聚焦时为取消操作留出空间。结果从同一位置向下排列，空结果保留列表高度。保留现有内容与业务行为，兼顾深浅色和减少动态效果。",
+      "en": "Adapt the visual treatment of City search bar. Make room for Cancel on focus. Anchor the results at the top of a fixed minimum space, including the empty state. Preserve existing content and behavior, light and dark themes, and reduced motion."
+    },
+    "categories": [
+      "search"
+    ],
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "provenance": "open-source",
+    "aliases": [
+      "UISearchBar",
+      "searchable",
+      "搜索框"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "ios27-sheet",
+    "key": "ios27-sheet",
+    "type": "component",
+    "sourceId": "ios27",
+    "libraryIds": [
+      "ios27"
+    ],
+    "category": "feedback",
+    "interactions": [
+      "drag",
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "iOS 27 底部排序面板",
+      "en": "iOS 27 Sort sheet"
+    },
+    "description": {
+      "zh-CN": "打开底部面板选择相册排序，也可以下拉收起并保留原值。",
+      "en": "Pick an album order in a bottom sheet or drag down to keep the current value."
+    },
+    "tags": {
+      "zh-CN": [
+        "苹果",
+        "液态玻璃",
+        "SwiftUI",
+        "Sheet"
+      ],
+      "en": [
+        "Apple",
+        "Liquid Glass",
+        "SwiftUI",
+        "Sheet"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "移动端排序、筛选与单选设置。",
+      "en": "Mobile sorting, filtering and single selection."
+    },
+    "principle": {
+      "zh-CN": "圆角面板从底部升起，顶部短横线提示拖动。选项靠左，勾号在右侧标明当前选择。",
+      "en": "Bring the rounded sheet up from below. A grabber signals dragging, and a trailing check identifies the current choice."
+    },
+    "rules": {
+      "zh-CN": [
+        "三选一后更新按钮并关闭。网页支持取消、遮罩、Escape 和从标题区下拉超过 150 像素。焦点返回触发按钮。只记录排序偏好，没有实际照片列表。",
+        "Dcode Labs 提供 MIT 许可的 React 控件。图鉴编写网页样式与 SwiftUI 调用示例。浏览器模拟 iOS 27，原生效果由系统绘制。"
+      ],
+      "en": [
+        "Choose one of three orders to update the trigger and close. Cancel, backdrop, Escape or a header drag over 150 px dismisses the web sheet. Restore focus to the trigger. Only the selection changes, with no photos involved.",
+        "React controls by Dcode Labs under MIT. Atlas provides web styling and SwiftUI usage examples. The browser approximates iOS 27. Native rendering comes from the OS."
+      ]
+    },
+    "files": [
+      "src/demos/ios27/sheet.tsx",
+      "src/vendor/ios27/components/Sheet/Sheet.tsx",
+      "src/demos/ios27/AlbumOrder.swift"
+    ],
+    "supportFiles": [
+      "src/demos/ios27/shared.ts",
+      "src/demos/ios27/glass.css"
+    ],
+    "originalUrl": "https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react",
+    "sourceUrl": "https://github.com/seunghan91/ios27-design-system/blob/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react/src/components/Sheet/Sheet.tsx",
+    "cover": "./assets/previews/component-ios27-sheet.png",
+    "preview": {
+      "width": 400,
+      "height": 400,
+      "url": "./examples/ui-market/index.html?item=ios27-sheet",
+      "mode": "inline"
+    },
+    "prompt": {
+      "zh-CN": "复用「iOS 27 底部排序面板」。三选一后更新按钮并关闭。网页支持取消、遮罩、Escape 和从标题区下拉超过 150 像素。焦点返回触发按钮。只记录排序偏好，没有实际照片列表。圆角面板从底部升起，顶部短横线提示拖动。选项靠左，勾号在右侧标明当前选择。网页采用随附 React 源码和样式，iOS 项目参考 AlbumOrder.swift。保留署名与 MIT 许可，检查深浅色、键盘和减少动态效果。",
+      "en": "Reuse the iOS 27 Sort sheet. Choose one of three orders to update the trigger and close. Cancel, backdrop, Escape or a header drag over 150 px dismisses the web sheet. Restore focus to the trigger. Only the selection changes, with no photos involved. Bring the rounded sheet up from below. A grabber signals dragging, and a trailing check identifies the current choice. Use the included React source and styles for web or AlbumOrder.swift for iOS. Keep attribution and MIT terms. Check themes, keyboard access and reduced motion."
+    },
+    "stylePrompt": {
+      "zh-CN": "将「底部排序面板」的视觉语言用于现有界面。圆角面板从底部升起，顶部短横线提示拖动。选项靠左，勾号在右侧标明当前选择。保留现有内容与业务行为，兼顾深浅色和减少动态效果。",
+      "en": "Adapt the visual treatment of Sort sheet. Bring the rounded sheet up from below. A grabber signals dragging, and a trailing check identifies the current choice. Preserve existing content and behavior, light and dark themes, and reduced motion."
+    },
+    "categories": [
+      "feedback"
+    ],
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "provenance": "open-source",
+    "aliases": [
+      "presentationDetents",
+      "Sheet",
+      "半屏弹窗",
+      "抽屉"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "ios27-alert",
+    "key": "ios27-alert",
+    "type": "component",
+    "sourceId": "ios27",
+    "libraryIds": [
+      "ios27"
+    ],
+    "category": "feedback",
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "iOS 27 删除确认提醒",
+      "en": "iOS 27 Delete alert"
+    },
+    "description": {
+      "zh-CN": "试用取消、确认与撤销，观察弹窗关闭后的焦点和反馈。",
+      "en": "Try cancel, delete and undo, then check the feedback and focus after dismissal."
+    },
+    "tags": {
+      "zh-CN": [
+        "苹果",
+        "液态玻璃",
+        "SwiftUI",
+        "Alert"
+      ],
+      "en": [
+        "Apple",
+        "Liquid Glass",
+        "SwiftUI",
+        "Alert"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "删除草稿等需要二次确认的操作。",
+      "en": "Actions that require confirmation, such as deleting a draft."
+    },
+    "principle": {
+      "zh-CN": "居中显示短标题与一行后果说明。红色只用于破坏性操作，取消与确认保持相同触控面积。",
+      "en": "Center a brief title and consequence. Reserve red for the destructive action and make both targets the same size."
+    },
+    "rules": {
+      "zh-CN": [
+        "默认焦点在取消。网页中点遮罩、取消或按 Escape 保留草稿，确认后通过原按钮撤销。SwiftUI 使用 .alert。无持久写入。",
+        "Dcode Labs 提供 MIT 许可的 React 控件。图鉴编写网页样式与 SwiftUI 调用示例。浏览器模拟 iOS 27，原生效果由系统绘制。"
+      ],
+      "en": [
+        "Focus Cancel first on the web. Backdrop, Cancel or Escape preserve the draft. After confirmation the same trigger becomes Undo. SwiftUI uses .alert. No persistent writes.",
+        "React controls by Dcode Labs under MIT. Atlas provides web styling and SwiftUI usage examples. The browser approximates iOS 27. Native rendering comes from the OS."
+      ]
+    },
+    "files": [
+      "src/demos/ios27/alert.tsx",
+      "src/vendor/ios27/components/Alert/Alert.tsx",
+      "src/demos/ios27/DraftAlert.swift"
+    ],
+    "supportFiles": [
+      "src/demos/ios27/shared.ts",
+      "src/demos/ios27/glass.css"
+    ],
+    "originalUrl": "https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react",
+    "sourceUrl": "https://github.com/seunghan91/ios27-design-system/blob/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react/src/components/Alert/Alert.tsx",
+    "cover": "./assets/previews/component-ios27-alert.png",
+    "preview": {
+      "width": 400,
+      "height": 400,
+      "url": "./examples/ui-market/index.html?item=ios27-alert",
+      "mode": "inline"
+    },
+    "prompt": {
+      "zh-CN": "复用「iOS 27 删除确认提醒」。默认焦点在取消。网页中点遮罩、取消或按 Escape 保留草稿，确认后通过原按钮撤销。SwiftUI 使用 .alert。无持久写入。居中显示短标题与一行后果说明。红色只用于破坏性操作，取消与确认保持相同触控面积。网页采用随附 React 源码和样式，iOS 项目参考 DraftAlert.swift。保留署名与 MIT 许可，检查深浅色、键盘和减少动态效果。",
+      "en": "Reuse the iOS 27 Delete alert. Focus Cancel first on the web. Backdrop, Cancel or Escape preserve the draft. After confirmation the same trigger becomes Undo. SwiftUI uses .alert. No persistent writes. Center a brief title and consequence. Reserve red for the destructive action and make both targets the same size. Use the included React source and styles for web or DraftAlert.swift for iOS. Keep attribution and MIT terms. Check themes, keyboard access and reduced motion."
+    },
+    "stylePrompt": {
+      "zh-CN": "将「删除确认提醒」的视觉语言用于现有界面。居中显示短标题与一行后果说明。红色只用于破坏性操作，取消与确认保持相同触控面积。保留现有内容与业务行为，兼顾深浅色和减少动态效果。",
+      "en": "Adapt the visual treatment of Delete alert. Center a brief title and consequence. Reserve red for the destructive action and make both targets the same size. Preserve existing content and behavior, light and dark themes, and reduced motion."
+    },
+    "categories": [
+      "feedback"
+    ],
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "provenance": "open-source",
+    "aliases": [
+      "UIAlertController",
+      "Alert",
+      "对话框",
+      "确认弹窗"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ]
+  },
+  {
+    "id": "react-glass-onlymoein",
+    "key": "react-glass-onlymoein",
+    "type": "component",
+    "sourceId": "onlymoein",
+    "libraryIds": [
+      "onlymoein"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "分段选择 · OnlyMoein",
+      "en": "Segmented control · OnlyMoein"
+    },
+    "description": {
+      "zh-CN": "按住「周」，让选中块浮起，拖过文字再松手。",
+      "en": "Hold Week to lift the lens, slide it over the labels and release."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "SegmentedControl",
+        "@onlymoein/liquidglass"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "SegmentedControl",
+        "@onlymoein/liquidglass"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "在健康摘要里切换日、周和年。",
+      "en": "Compare activity summaries by day, week and year."
+    },
+    "principle": {
+      "zh-CN": "用橙色柱图显示步数。让小号胶囊居中落在当前项上，按压时留出透镜超出轨道的空间。",
+      "en": "Place the compact selector above orange activity bars. Leave room for the lifted lens to extend beyond the track."
+    },
+    "rules": {
+      "zh-CN": [
+        "按住「周」，让选中块浮起，拖过文字再松手。",
+        "用橙色柱图显示步数。让小号胶囊居中落在当前项上，按压时留出透镜超出轨道的空间。"
+      ],
+      "en": [
+        "Hold Week to lift the lens, slide it over the labels and release.",
+        "Place the compact selector above orange activity bars. Leave room for the lifted lens to extend beyond the track."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/onlymoein.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/demos/react-glass/periods.tsx"
+    ],
+    "originalUrl": "https://onlymoein.github.io/liquidglass/",
+    "sourceUrl": "https://github.com/onlymoein/liquidglass/blob/c1c46ba0e4e0995100f9bbdf855277158ba992a6/src/segmented-control.tsx",
+    "cover": "./assets/previews/component-react-glass-onlymoein.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-onlymoein",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @onlymoein/liquidglass 的 SegmentedControl 实现「分段选择 · OnlyMoein」。按住「周」，让选中块浮起，拖过文字再松手。\n\n用橙色柱图显示步数。让小号胶囊居中落在当前项上，按压时留出透镜超出轨道的空间。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use SegmentedControl from @onlymoein/liquidglass to build “Segmented control · OnlyMoein” in React. Hold Week to lift the lens, slide it over the labels and release.\n\nPlace the compact selector above orange activity bars. Leave room for the lifted lens to extend beyond the track. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "用橙色柱图显示步数。让小号胶囊居中落在当前项上，按压时留出透镜超出轨道的空间。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Place the compact selector above orange activity bars. Leave room for the lifted lens to extend beyond the track. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "SegmentedControl",
+      "分段控件",
+      "分段选择器",
+      "分组控件",
+      "滑动选择",
+      "玻璃气泡",
+      "Segmented Control",
+      "drag to select"
+    ]
+  },
+  {
+    "id": "react-glass-liquent",
+    "key": "react-glass-liquent",
+    "type": "component",
+    "sourceId": "liquent",
+    "libraryIds": [
+      "liquent"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "分段选择 · Liquent",
+      "en": "Segmented control · Liquent"
+    },
+    "description": {
+      "zh-CN": "拖动大号透镜选择周期，用左右键逐项切换。",
+      "en": "Drag the large lens to select a period or use the arrow keys."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "SegmentedControl",
+        "Liquent"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "SegmentedControl",
+        "Liquent"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "在健康摘要里切换日、周和年。",
+      "en": "Compare activity summaries by day, week and year."
+    },
+    "principle": {
+      "zh-CN": "选用 40 像素高的分段轨道。让透镜沿文字移动，用青绿色柱图和固定位置的数字反馈所选周期。",
+      "en": "Use the large 40px track and let its lens travel over the labels. Keep the total in place above teal bars."
+    },
+    "rules": {
+      "zh-CN": [
+        "拖动大号透镜选择周期，用左右键逐项切换。",
+        "选用 40 像素高的分段轨道。让透镜沿文字移动，用青绿色柱图和固定位置的数字反馈所选周期。"
+      ],
+      "en": [
+        "Drag the large lens to select a period or use the arrow keys.",
+        "Use the large 40px track and let its lens travel over the labels. Keep the total in place above teal bars."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/liquent.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/demos/react-glass/periods.tsx"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/liquent",
+    "sourceUrl": "https://github.com/sshayanz/liquent/blob/8c5cb39d69db033fdb4ce10beea6fb865295abea/src/segmented-control.tsx",
+    "cover": "./assets/previews/component-react-glass-liquent.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-liquent",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Liquent 的 SegmentedControl 实现「分段选择 · Liquent」。拖动大号透镜选择周期，用左右键逐项切换。\n\n选用 40 像素高的分段轨道。让透镜沿文字移动，用青绿色柱图和固定位置的数字反馈所选周期。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use SegmentedControl from Liquent to build “Segmented control · Liquent” in React. Drag the large lens to select a period or use the arrow keys.\n\nUse the large 40px track and let its lens travel over the labels. Keep the total in place above teal bars. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "选用 40 像素高的分段轨道。让透镜沿文字移动，用青绿色柱图和固定位置的数字反馈所选周期。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Use the large 40px track and let its lens travel over the labels. Keep the total in place above teal bars. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "SegmentedControl",
+      "分段控件",
+      "分段选择器",
+      "分组控件",
+      "滑动选择",
+      "玻璃气泡",
+      "Segmented Control",
+      "drag to select"
+    ]
+  },
+  {
+    "id": "react-glass-bitoflab",
+    "key": "react-glass-bitoflab",
+    "type": "component",
+    "sourceId": "bitoflab",
+    "libraryIds": [
+      "bitoflab"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "分段选择 · bitoflab",
+      "en": "Segmented control · bitoflab"
+    },
+    "description": {
+      "zh-CN": "按下其他分段可直接切换，拖动后松手吸附到最近一项。",
+      "en": "Press a segment directly, or drag the indicator and release to snap to the nearest option."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "GlassSegmented",
+        "@bitoflab/liquid-glass-react"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "GlassSegmented",
+        "@bitoflab/liquid-glass-react"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "在健康摘要里切换日、周和年。",
+      "en": "Compare activity summaries by day, week and year."
+    },
+    "principle": {
+      "zh-CN": "把等宽选项放在浅色或深色轨道上，选中项使用较粗的文字。下方靛蓝柱图保留相同刻度位置。",
+      "en": "Use equal segments and stronger type for the current period. Align the indigo bars to a fixed baseline."
+    },
+    "rules": {
+      "zh-CN": [
+        "按下其他分段可直接切换，拖动后松手吸附到最近一项。",
+        "把等宽选项放在浅色或深色轨道上，选中项使用较粗的文字。下方靛蓝柱图保留相同刻度位置。"
+      ],
+      "en": [
+        "Press a segment directly, or drag the indicator and release to snap to the nearest option.",
+        "Use equal segments and stronger type for the current period. Align the indigo bars to a fixed baseline."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/bitoflab.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/demos/react-glass/periods.tsx"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "sourceUrl": "https://github.com/bitoflab/liquid-glass/blob/882b2e861d129edddc7ff10aeac7ceb608b4f82a/packages/react/src/components/GlassSegmented.tsx",
+    "cover": "./assets/previews/component-react-glass-bitoflab.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-bitoflab",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @bitoflab/liquid-glass-react 的 GlassSegmented 实现「分段选择 · bitoflab」。按下其他分段可直接切换，拖动后松手吸附到最近一项。\n\n把等宽选项放在浅色或深色轨道上，选中项使用较粗的文字。下方靛蓝柱图保留相同刻度位置。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassSegmented from @bitoflab/liquid-glass-react to build “Segmented control · bitoflab” in React. Press a segment directly, or drag the indicator and release to snap to the nearest option.\n\nUse equal segments and stronger type for the current period. Align the indigo bars to a fixed baseline. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "把等宽选项放在浅色或深色轨道上，选中项使用较粗的文字。下方靛蓝柱图保留相同刻度位置。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Use equal segments and stronger type for the current period. Align the indigo bars to a fixed baseline. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "GlassSegmented",
+      "分段控件",
+      "分段选择器",
+      "分组控件",
+      "滑动选择",
+      "玻璃气泡",
+      "Segmented Control",
+      "drag to select"
+    ]
+  },
+  {
+    "id": "react-glass-tabs",
+    "key": "react-glass-tabs",
+    "type": "component",
+    "sourceId": "freedesignmd",
+    "libraryIds": [
+      "freedesignmd"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "浮动旅行标签栏",
+      "en": "Floating travel tabs"
+    },
+    "description": {
+      "zh-CN": "拖动标签栏切换视图，点独立放大镜筛选本地城市。",
+      "en": "Drag between views and use the separate search button to filter local cities."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "GlassTabBar",
+        "FreeDesignMD"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "GlassTabBar",
+        "FreeDesignMD"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "旅行探索与收藏导航。",
+      "en": "Explore a trip or revisit saved places."
+    },
+    "principle": {
+      "zh-CN": "将图标和短标签放进底部玻璃胶囊，搜索单独成圆。背景随选中视图变化，保留清晰的焦点轮廓。",
+      "en": "Pair icons with short labels inside a floating capsule. Keep search in its own circle and vary the sky by destination."
+    },
+    "rules": {
+      "zh-CN": [
+        "拖动标签栏切换视图，点独立放大镜筛选本地城市。",
+        "将图标和短标签放进底部玻璃胶囊，搜索单独成圆。背景随选中视图变化，保留清晰的焦点轮廓。"
+      ],
+      "en": [
+        "Drag between views and use the separate search button to filter local cities.",
+        "Pair icons with short labels inside a floating capsule. Keep search in its own circle and vary the sky by destination."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/tabs.tsx",
+      "src/vendor/freedesignmd/glass-tab-bar.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/vendor/freedesignmd/liquid-glass.tsx"
+    ],
+    "originalUrl": "https://freedesignmd.com/components/glass-tab-bar",
+    "sourceUrl": "https://github.com/tammo1007/freedesignmd-library/blob/ac4258d5449a3c280aed4b1ac737684ce7646ede/library/liquid-glass/glass-tab-bar.tsx",
+    "cover": "./assets/previews/component-react-glass-tabs.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-tabs",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 FreeDesignMD 的 GlassTabBar 实现「浮动旅行标签栏」。拖动标签栏切换视图，点独立放大镜筛选本地城市。\n\n将图标和短标签放进底部玻璃胶囊，搜索单独成圆。背景随选中视图变化，保留清晰的焦点轮廓。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassTabBar from FreeDesignMD to build “Floating travel tabs” in React. Drag between views and use the separate search button to filter local cities.\n\nPair icons with short labels inside a floating capsule. Keep search in its own circle and vary the sky by destination. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "将图标和短标签放进底部玻璃胶囊，搜索单独成圆。背景随选中视图变化，保留清晰的焦点轮廓。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Pair icons with short labels inside a floating capsule. Keep search in its own circle and vary the sky by destination. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "GlassTabBar"
+    ]
+  },
+  {
+    "id": "react-glass-switch",
+    "key": "react-glass-switch",
+    "type": "component",
+    "sourceId": "freedesignmd",
+    "libraryIds": [
+      "freedesignmd"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "声音与触感开关",
+      "en": "Sound and haptic switches"
+    },
+    "description": {
+      "zh-CN": "点按或拖动玻璃滑块，独立切换两项提醒设置。",
+      "en": "Tap or drag the glass thumb to change two alert preferences independently."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "GlassToggle",
+        "FreeDesignMD"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "GlassToggle",
+        "FreeDesignMD"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "设置页的二元偏好。",
+      "en": "Manage binary preferences in settings."
+    },
+    "principle": {
+      "zh-CN": "左右对齐彩色图标、文字和开关。以绿色填充和滑块位置同时传达状态，让两个开关各自保留焦点。",
+      "en": "Align colored icons and labels on the left with switches on the right. Signal state with both the fill and thumb position."
+    },
+    "rules": {
+      "zh-CN": [
+        "点按或拖动玻璃滑块，独立切换两项提醒设置。",
+        "左右对齐彩色图标、文字和开关。以绿色填充和滑块位置同时传达状态，让两个开关各自保留焦点。"
+      ],
+      "en": [
+        "Tap or drag the glass thumb to change two alert preferences independently.",
+        "Align colored icons and labels on the left with switches on the right. Signal state with both the fill and thumb position."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/switch.tsx",
+      "src/vendor/freedesignmd/glass-toggle.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/vendor/freedesignmd/liquid-glass.tsx"
+    ],
+    "originalUrl": "https://freedesignmd.com/components/glass-toggle",
+    "sourceUrl": "https://github.com/tammo1007/freedesignmd-library/blob/ac4258d5449a3c280aed4b1ac737684ce7646ede/library/liquid-glass/glass-toggle.tsx",
+    "cover": "./assets/previews/component-react-glass-switch.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-switch",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 FreeDesignMD 的 GlassToggle 实现「声音与触感开关」。点按或拖动玻璃滑块，独立切换两项提醒设置。\n\n左右对齐彩色图标、文字和开关。以绿色填充和滑块位置同时传达状态，让两个开关各自保留焦点。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassToggle from FreeDesignMD to build “Sound and haptic switches” in React. Tap or drag the glass thumb to change two alert preferences independently.\n\nAlign colored icons and labels on the left with switches on the right. Signal state with both the fill and thumb position. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "左右对齐彩色图标、文字和开关。以绿色填充和滑块位置同时传达状态，让两个开关各自保留焦点。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Align colored icons and labels on the left with switches on the right. Signal state with both the fill and thumb position. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "GlassToggle"
+    ]
+  },
+  {
+    "id": "react-glass-slider",
+    "key": "react-glass-slider",
+    "type": "component",
+    "sourceId": "freedesignmd",
+    "libraryIds": [
+      "freedesignmd"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "玻璃亮度滑块",
+      "en": "Glass brightness slider"
+    },
+    "description": {
+      "zh-CN": "拖动亮度滑块或按方向键，观察百分比和轨道填充同步变化。",
+      "en": "Slide or use arrow keys to update the percentage and track fill."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "GlassSlider",
+        "FreeDesignMD"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "GlassSlider",
+        "FreeDesignMD"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "显示亮度的精细调节。",
+      "en": "Fine adjustment of display brightness."
+    },
+    "principle": {
+      "zh-CN": "用大小不同的太阳标记亮度两端。为玻璃滑块保留宽松的触摸区，右上角用等宽数字显示当前比例。",
+      "en": "Frame the track with two sun icons. Reserve room for the lifted thumb and show the percentage in tabular numerals."
+    },
+    "rules": {
+      "zh-CN": [
+        "拖动亮度滑块或按方向键，观察百分比和轨道填充同步变化。",
+        "用大小不同的太阳标记亮度两端。为玻璃滑块保留宽松的触摸区，右上角用等宽数字显示当前比例。"
+      ],
+      "en": [
+        "Slide or use arrow keys to update the percentage and track fill.",
+        "Frame the track with two sun icons. Reserve room for the lifted thumb and show the percentage in tabular numerals."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/slider.tsx",
+      "src/vendor/freedesignmd/glass-slider.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/vendor/freedesignmd/liquid-glass.tsx"
+    ],
+    "originalUrl": "https://freedesignmd.com/components/glass-slider",
+    "sourceUrl": "https://github.com/tammo1007/freedesignmd-library/blob/ac4258d5449a3c280aed4b1ac737684ce7646ede/library/liquid-glass/glass-slider.tsx",
+    "cover": "./assets/previews/component-react-glass-slider.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-slider",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 FreeDesignMD 的 GlassSlider 实现「玻璃亮度滑块」。拖动亮度滑块或按方向键，观察百分比和轨道填充同步变化。\n\n用大小不同的太阳标记亮度两端。为玻璃滑块保留宽松的触摸区，右上角用等宽数字显示当前比例。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassSlider from FreeDesignMD to build “Glass brightness slider” in React. Slide or use arrow keys to update the percentage and track fill.\n\nFrame the track with two sun icons. Reserve room for the lifted thumb and show the percentage in tabular numerals. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "用大小不同的太阳标记亮度两端。为玻璃滑块保留宽松的触摸区，右上角用等宽数字显示当前比例。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Frame the track with two sun icons. Reserve room for the lifted thumb and show the percentage in tabular numerals. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "GlassSlider"
+    ]
+  },
+  {
+    "id": "react-glass-range",
+    "key": "react-glass-range",
+    "type": "component",
+    "sourceId": "bitoflab",
+    "libraryIds": [
+      "bitoflab"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "双端房价筛选",
+      "en": "Room price range"
+    },
+    "description": {
+      "zh-CN": "调节最低价和最高价，只高亮预算内的房源分布。",
+      "en": "Move the lower and upper handles to highlight listings within budget."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "GlassRangeSlider",
+        "@bitoflab/liquid-glass-react"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "GlassRangeSlider",
+        "@bitoflab/liquid-glass-react"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "按每晚预算查找房间。",
+      "en": "Filter rooms by nightly budget."
+    },
+    "principle": {
+      "zh-CN": "在同一基线上对齐分布图与轨道。两端按十元递进，至少相隔五十元，分别给出可读的价格标签。",
+      "en": "Align the histogram and track. Use ten-yuan increments, a minimum gap of fifty yuan and distinct labels for both handles."
+    },
+    "rules": {
+      "zh-CN": [
+        "调节最低价和最高价，只高亮预算内的房源分布。",
+        "在同一基线上对齐分布图与轨道。两端按十元递进，至少相隔五十元，分别给出可读的价格标签。"
+      ],
+      "en": [
+        "Move the lower and upper handles to highlight listings within budget.",
+        "Align the histogram and track. Use ten-yuan increments, a minimum gap of fifty yuan and distinct labels for both handles."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/range.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "sourceUrl": "https://github.com/bitoflab/liquid-glass/blob/882b2e861d129edddc7ff10aeac7ceb608b4f82a/packages/react/src/components/GlassRangeSlider.tsx",
+    "cover": "./assets/previews/component-react-glass-range.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-range",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @bitoflab/liquid-glass-react 的 GlassRangeSlider 实现「双端房价筛选」。调节最低价和最高价，只高亮预算内的房源分布。\n\n在同一基线上对齐分布图与轨道。两端按十元递进，至少相隔五十元，分别给出可读的价格标签。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassRangeSlider from @bitoflab/liquid-glass-react to build “Room price range” in React. Move the lower and upper handles to highlight listings within budget.\n\nAlign the histogram and track. Use ten-yuan increments, a minimum gap of fifty yuan and distinct labels for both handles. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "在同一基线上对齐分布图与轨道。两端按十元递进，至少相隔五十元，分别给出可读的价格标签。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Align the histogram and track. Use ten-yuan increments, a minimum gap of fifty yuan and distinct labels for both handles. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "GlassRangeSlider"
+    ]
+  },
+  {
+    "id": "react-glass-controls",
+    "key": "react-glass-controls",
+    "type": "component",
+    "sourceId": "bitoflab",
+    "libraryIds": [
+      "bitoflab"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "控制中心纵向滑杆",
+      "en": "Control Center sliders"
+    },
+    "description": {
+      "zh-CN": "上下拖动两根滑杆，分别控制示例亮度和音量。",
+      "en": "Drag vertically to change the simulated brightness and volume independently."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "GlassControlSlider",
+        "@bitoflab/liquid-glass-react"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "GlassControlSlider",
+        "@bitoflab/liquid-glass-react"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "控制中心的快捷调节。",
+      "en": "Quick settings in a control panel."
+    },
+    "principle": {
+      "zh-CN": "将两个圆角滑杆并排放在彩色背景中，填充自下而上增长。固定底部图标，在静音时切换音量符号。",
+      "en": "Set two rounded sliders side by side over a color wash. Grow the fill upward and replace the volume symbol at zero."
+    },
+    "rules": {
+      "zh-CN": [
+        "上下拖动两根滑杆，分别控制示例亮度和音量。",
+        "将两个圆角滑杆并排放在彩色背景中，填充自下而上增长。固定底部图标，在静音时切换音量符号。"
+      ],
+      "en": [
+        "Drag vertically to change the simulated brightness and volume independently.",
+        "Set two rounded sliders side by side over a color wash. Grow the fill upward and replace the volume symbol at zero."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/controls.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "sourceUrl": "https://github.com/bitoflab/liquid-glass/blob/882b2e861d129edddc7ff10aeac7ceb608b4f82a/packages/react/src/components/GlassControlSlider.tsx",
+    "cover": "./assets/previews/component-react-glass-controls.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-controls",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @bitoflab/liquid-glass-react 的 GlassControlSlider 实现「控制中心纵向滑杆」。上下拖动两根滑杆，分别控制示例亮度和音量。\n\n将两个圆角滑杆并排放在彩色背景中，填充自下而上增长。固定底部图标，在静音时切换音量符号。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassControlSlider from @bitoflab/liquid-glass-react to build “Control Center sliders” in React. Drag vertically to change the simulated brightness and volume independently.\n\nSet two rounded sliders side by side over a color wash. Grow the fill upward and replace the volume symbol at zero. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "将两个圆角滑杆并排放在彩色背景中，填充自下而上增长。固定底部图标，在静音时切换音量符号。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Set two rounded sliders side by side over a color wash. Grow the fill upward and replace the volume symbol at zero. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "GlassControlSlider"
+    ]
+  },
+  {
+    "id": "react-glass-dial",
+    "key": "react-glass-dial",
+    "type": "component",
+    "sourceId": "bitoflab",
+    "libraryIds": [
+      "bitoflab"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "相机曝光刻度尺",
+      "en": "Exposure dial"
+    },
+    "description": {
+      "zh-CN": "横向拖动刻度尺，以 0.1 EV 为单位调节示例天空的明暗。",
+      "en": "Drag the scale horizontally to preview brightness in steps of 0.1 EV."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "GlassDial",
+        "@bitoflab/liquid-glass-react"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "GlassDial",
+        "@bitoflab/liquid-glass-react"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "在取景画面上试调曝光。",
+      "en": "Preview exposure compensation."
+    },
+    "principle": {
+      "zh-CN": "刻度尺悬在背景下方，中央指针保持稳定。标出正负号与单位，调整时只改变背景亮度，保留操作区的可读性。",
+      "en": "Float the scale near the lower edge. Keep the index centered and include a sign and unit. Change only the sky brightness."
+    },
+    "rules": {
+      "zh-CN": [
+        "横向拖动刻度尺，以 0.1 EV 为单位调节示例天空的明暗。",
+        "刻度尺悬在背景下方，中央指针保持稳定。标出正负号与单位，调整时只改变背景亮度，保留操作区的可读性。"
+      ],
+      "en": [
+        "Drag the scale horizontally to preview brightness in steps of 0.1 EV.",
+        "Float the scale near the lower edge. Keep the index centered and include a sign and unit. Change only the sky brightness."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/dial.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "sourceUrl": "https://github.com/bitoflab/liquid-glass/blob/882b2e861d129edddc7ff10aeac7ceb608b4f82a/packages/react/src/components/GlassDial.tsx",
+    "cover": "./assets/previews/component-react-glass-dial.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-dial",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @bitoflab/liquid-glass-react 的 GlassDial 实现「相机曝光刻度尺」。横向拖动刻度尺，以 0.1 EV 为单位调节示例天空的明暗。\n\n刻度尺悬在背景下方，中央指针保持稳定。标出正负号与单位，调整时只改变背景亮度，保留操作区的可读性。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassDial from @bitoflab/liquid-glass-react to build “Exposure dial” in React. Drag the scale horizontally to preview brightness in steps of 0.1 EV.\n\nFloat the scale near the lower edge. Keep the index centered and include a sign and unit. Change only the sky brightness. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "刻度尺悬在背景下方，中央指针保持稳定。标出正负号与单位，调整时只改变背景亮度，保留操作区的可读性。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Float the scale near the lower edge. Keep the index centered and include a sign and unit. Change only the sky brightness. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "GlassDial"
+    ]
+  },
+  {
+    "id": "react-glass-timer",
+    "key": "react-glass-timer",
+    "type": "component",
+    "sourceId": "bitoflab",
+    "libraryIds": [
+      "bitoflab"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag",
+      "scroll"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "双列时长滚轮",
+      "en": "Duration wheels"
+    },
+    "description": {
+      "zh-CN": "分别滚动小时和分钟两列，分钟按五分钟递进。",
+      "en": "Adjust the hour and minute wheels in five-minute increments for the minute column."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "GlassTimerPicker",
+        "@bitoflab/liquid-glass-react"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "GlassTimerPicker",
+        "@bitoflab/liquid-glass-react"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "为计时器选择时长。",
+      "en": "Choose a timer duration."
+    },
+    "principle": {
+      "zh-CN": "小时和分钟共用一条居中的选中带，单位跟在当前数字后面。淡化上下行，在窄屏上保留两列的点击区域。",
+      "en": "Center both wheels on a common selection band. Place units next to the selected values and soften distant rows."
+    },
+    "rules": {
+      "zh-CN": [
+        "分别滚动小时和分钟两列，分钟按五分钟递进。",
+        "小时和分钟共用一条居中的选中带，单位跟在当前数字后面。淡化上下行，在窄屏上保留两列的点击区域。"
+      ],
+      "en": [
+        "Adjust the hour and minute wheels in five-minute increments for the minute column.",
+        "Center both wheels on a common selection band. Place units next to the selected values and soften distant rows."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/timer.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "sourceUrl": "https://github.com/bitoflab/liquid-glass/blob/882b2e861d129edddc7ff10aeac7ceb608b4f82a/packages/react/src/components/GlassTimerPicker.tsx",
+    "cover": "./assets/previews/component-react-glass-timer.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-timer",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @bitoflab/liquid-glass-react 的 GlassTimerPicker 实现「双列时长滚轮」。分别滚动小时和分钟两列，分钟按五分钟递进。\n\n小时和分钟共用一条居中的选中带，单位跟在当前数字后面。淡化上下行，在窄屏上保留两列的点击区域。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassTimerPicker from @bitoflab/liquid-glass-react to build “Duration wheels” in React. Adjust the hour and minute wheels in five-minute increments for the minute column.\n\nCenter both wheels on a common selection band. Place units next to the selected values and soften distant rows. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "小时和分钟共用一条居中的选中带，单位跟在当前数字后面。淡化上下行，在窄屏上保留两列的点击区域。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Center both wheels on a common selection band. Place units next to the selected values and soften distant rows. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "GlassTimerPicker"
+    ]
+  },
+  {
+    "id": "react-glass-pages",
+    "key": "react-glass-pages",
+    "type": "component",
+    "sourceId": "liquent",
+    "libraryIds": [
+      "liquent"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "天气分页圆点",
+      "en": "Weather page dots"
+    },
+    "description": {
+      "zh-CN": "点按圆点或用左右键切换三座城市的天气样例。",
+      "en": "Choose a dot or use arrow keys to browse three sample forecasts."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "PageControl",
+        "Liquent"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "PageControl",
+        "Liquent"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "少量并列页面的快速跳转。",
+      "en": "Jump between a small set of peer pages."
+    },
+    "principle": {
+      "zh-CN": "在天气画面下方放置紧凑的半透明分页条，当前页圆点加深。切换时同步城市、温度、天气和背景。",
+      "en": "Keep a compact translucent pager below the forecast. Distinguish the current dot and update the city, temperature and sky together."
+    },
+    "rules": {
+      "zh-CN": [
+        "点按圆点或用左右键切换三座城市的天气样例。",
+        "在天气画面下方放置紧凑的半透明分页条，当前页圆点加深。切换时同步城市、温度、天气和背景。"
+      ],
+      "en": [
+        "Choose a dot or use arrow keys to browse three sample forecasts.",
+        "Keep a compact translucent pager below the forecast. Distinguish the current dot and update the city, temperature and sky together."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/pages.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/liquent",
+    "sourceUrl": "https://github.com/sshayanz/liquent/blob/8c5cb39d69db033fdb4ce10beea6fb865295abea/src/page-control.tsx",
+    "cover": "./assets/previews/component-react-glass-pages.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-pages",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Liquent 的 PageControl 实现「天气分页圆点」。点按圆点或用左右键切换三座城市的天气样例。\n\n在天气画面下方放置紧凑的半透明分页条，当前页圆点加深。切换时同步城市、温度、天气和背景。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use PageControl from Liquent to build “Weather page dots” in React. Choose a dot or use arrow keys to browse three sample forecasts.\n\nKeep a compact translucent pager below the forecast. Distinguish the current dot and update the city, temperature and sky together. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "在天气画面下方放置紧凑的半透明分页条，当前页圆点加深。切换时同步城市、温度、天气和背景。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Keep a compact translucent pager below the forecast. Distinguish the current dot and update the city, temperature and sky together. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "PageControl"
+    ]
+  },
+  {
+    "id": "react-glass-stepper",
+    "key": "react-glass-stepper",
+    "type": "component",
+    "sourceId": "liquent",
+    "libraryIds": [
+      "liquent"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "购票数量步进器",
+      "en": "Ticket quantity stepper"
+    },
+    "description": {
+      "zh-CN": "单击或长按加减按钮，在一至六张之间调节并更新总价。",
+      "en": "Press or hold the controls to select one to six tickets and update the total."
+    },
+    "tags": {
+      "zh-CN": [
+        "液态玻璃",
+        "React",
+        "Stepper",
+        "Liquent"
+      ],
+      "en": [
+        "Liquid Glass",
+        "React",
+        "Stepper",
+        "Liquent"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "限制单次购票数量。",
+      "en": "Bound the number of tickets per order."
+    },
+    "principle": {
+      "zh-CN": "把加减按钮合在一个玻璃胶囊中，数量贴近票种。到达边界时禁用对应按钮，将总价固定在下行右侧。",
+      "en": "Group minus and plus inside one glass capsule. Keep the count beside the ticket type, disable each bound and right-align the total."
+    },
+    "rules": {
+      "zh-CN": [
+        "单击或长按加减按钮，在一至六张之间调节并更新总价。",
+        "把加减按钮合在一个玻璃胶囊中，数量贴近票种。到达边界时禁用对应按钮，将总价固定在下行右侧。"
+      ],
+      "en": [
+        "Press or hold the controls to select one to six tickets and update the total.",
+        "Group minus and plus inside one glass capsule. Keep the count beside the ticket type, disable each bound and right-align the total."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/stepper.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/liquent",
+    "sourceUrl": "https://github.com/sshayanz/liquent/blob/8c5cb39d69db033fdb4ce10beea6fb865295abea/src/stepper.tsx",
+    "cover": "./assets/previews/component-react-glass-stepper.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-stepper",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Liquent 的 Stepper 实现「购票数量步进器」。单击或长按加减按钮，在一至六张之间调节并更新总价。\n\n把加减按钮合在一个玻璃胶囊中，数量贴近票种。到达边界时禁用对应按钮，将总价固定在下行右侧。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use Stepper from Liquent to build “Ticket quantity stepper” in React. Press or hold the controls to select one to six tickets and update the total.\n\nGroup minus and plus inside one glass capsule. Keep the count beside the ticket type, disable each bound and right-align the total. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "把加减按钮合在一个玻璃胶囊中，数量贴近票种。到达边界时禁用对应按钮，将总价固定在下行右侧。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Group minus and plus inside one glass capsule. Keep the count beside the ticket type, disable each bound and right-align the total. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "React 玻璃控件",
+      "React Glass",
+      "Stepper"
+    ]
+  },
+  {
+    "id": "react-glass-ios-rings",
+    "key": "react-glass-ios-rings",
+    "type": "component",
+    "sourceId": "glasscn",
+    "libraryIds": [
+      "glasscn"
+    ],
+    "category": "data",
+    "categories": [
+      "data"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "活动记录圆环",
+      "en": "Activity rings"
+    },
+    "description": {
+      "zh-CN": "轻点卡片切换今天与昨天，观察锻炼超过目标时的第二圈。",
+      "en": "Tap the card to switch days and see how exercise wraps past one lap."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "ActivityRings",
+        "glasscn"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "ActivityRings",
+        "glasscn"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "对比每日活动目标",
+      "en": "Daily activity goals"
+    },
+    "principle": {
+      "zh-CN": "在深色圆角底上并列显示三色进度环与对应数值。目标不随日期改变，超额部分绕过起点继续绘制。",
+      "en": "Match the three rings to colored values on a dark panel. Keep goals fixed and wrap progress past the starting point."
+    },
+    "rules": {
+      "zh-CN": [
+        "轻点卡片切换今天与昨天，观察锻炼超过目标时的第二圈。",
+        "在深色圆角底上并列显示三色进度环与对应数值。目标不随日期改变，超额部分绕过起点继续绘制。"
+      ],
+      "en": [
+        "Tap the card to switch days and see how exercise wraps past one lap.",
+        "Match the three rings to colored values on a dark panel. Keep goals fixed and wrap progress past the starting point."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/ios-rings.tsx",
+      "src/vendor/glasscn/activity-rings.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/ios.tsx",
+      "src/demos/react-glass/ios.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/vendor/glasscn/glass-charts.ts"
+    ],
+    "originalUrl": "https://glasscn.app/docs/activity-rings",
+    "sourceUrl": "https://github.com/TimMikeladze/glasscn/blob/1e9fd4320a944e75819dbf2b6837f667affb6353/src/components/glass/activity-rings.tsx",
+    "cover": "./assets/previews/component-react-glass-ios-rings.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-ios-rings",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 glasscn 的 ActivityRings 实现「活动记录圆环」。轻点卡片切换今天与昨天，观察锻炼超过目标时的第二圈。\n\n在深色圆角底上并列显示三色进度环与对应数值。目标不随日期改变，超额部分绕过起点继续绘制。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use ActivityRings from glasscn to build “Activity rings” in React. Tap the card to switch days and see how exercise wraps past one lap.\n\nMatch the three rings to colored values on a dark panel. Keep goals fixed and wrap progress past the starting point. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "在深色圆角底上并列显示三色进度环与对应数值。目标不随日期改变，超额部分绕过起点继续绘制。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Match the three rings to colored values on a dark panel. Keep goals fixed and wrap progress past the starting point. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "iOS 交互",
+      "iOS interactions",
+      "ActivityRings"
+    ]
+  },
+  {
+    "id": "react-glass-ios-gauge",
+    "key": "react-glass-ios-gauge",
+    "type": "component",
+    "sourceId": "glasscn",
+    "libraryIds": [
+      "glasscn"
+    ],
+    "category": "data",
+    "categories": [
+      "data"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "设备电量仪表",
+      "en": "Battery gauge"
+    },
+    "description": {
+      "zh-CN": "在手机、手表和耳机之间切换，查看三组示例电量。",
+      "en": "Switch between phone, watch and headphones to compare sample charge levels."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "Gauge",
+        "glasscn"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "Gauge",
+        "glasscn"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "多设备电池小组件",
+      "en": "Battery widgets"
+    },
+    "principle": {
+      "zh-CN": "让电量百分比居中，圆弧在底部留开口，标线固定在百分之二十。低电量同时改变颜色和数字。",
+      "en": "Center the percentage in an open arc with a fixed twenty percent mark. Pair color changes with a numeric reading."
+    },
+    "rules": {
+      "zh-CN": [
+        "在手机、手表和耳机之间切换，查看三组示例电量。",
+        "让电量百分比居中，圆弧在底部留开口，标线固定在百分之二十。低电量同时改变颜色和数字。"
+      ],
+      "en": [
+        "Switch between phone, watch and headphones to compare sample charge levels.",
+        "Center the percentage in an open arc with a fixed twenty percent mark. Pair color changes with a numeric reading."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/ios-gauge.tsx",
+      "src/vendor/glasscn/gauge.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/ios.tsx",
+      "src/demos/react-glass/ios.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/vendor/glasscn/glass-charts.ts"
+    ],
+    "originalUrl": "https://glasscn.app/docs/gauge",
+    "sourceUrl": "https://github.com/TimMikeladze/glasscn/blob/1e9fd4320a944e75819dbf2b6837f667affb6353/src/components/glass/gauge.tsx",
+    "cover": "./assets/previews/component-react-glass-ios-gauge.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-ios-gauge",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 glasscn 的 Gauge 实现「设备电量仪表」。在手机、手表和耳机之间切换，查看三组示例电量。\n\n让电量百分比居中，圆弧在底部留开口，标线固定在百分之二十。低电量同时改变颜色和数字。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use Gauge from glasscn to build “Battery gauge” in React. Switch between phone, watch and headphones to compare sample charge levels.\n\nCenter the percentage in an open arc with a fixed twenty percent mark. Pair color changes with a numeric reading. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "让电量百分比居中，圆弧在底部留开口，标线固定在百分之二十。低电量同时改变颜色和数字。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Center the percentage in an open arc with a fixed twenty percent mark. Pair color changes with a numeric reading. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "iOS 交互",
+      "iOS interactions",
+      "Gauge"
+    ]
+  },
+  {
+    "id": "react-glass-ios-activity",
+    "key": "react-glass-ios-activity",
+    "type": "component",
+    "sourceId": "bitoflab",
+    "libraryIds": [
+      "bitoflab"
+    ],
+    "category": "feedback",
+    "categories": [
+      "feedback"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "锁屏实时活动",
+      "en": "Lock Screen Live Activity"
+    },
+    "description": {
+      "zh-CN": "点按咖啡订单卡片，在接单、制作和可取餐之间切换。",
+      "en": "Tap the coffee card to cycle through received, brewing and pickup states."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassLiveActivity",
+        "@bitoflab/liquid-glass-react"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassLiveActivity",
+        "@bitoflab/liquid-glass-react"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "订单进度预览",
+      "en": "Order progress"
+    },
+    "principle": {
+      "zh-CN": "在固定时钟下展示一张半透明卡片，订单号位置保持不变。进度条与文字始终指向同一阶段。",
+      "en": "Place the translucent order card below a fixed clock. Keep the ticket number in place and pair the progress bar with a stage name."
+    },
+    "rules": {
+      "zh-CN": [
+        "点按咖啡订单卡片，在接单、制作和可取餐之间切换。",
+        "在固定时钟下展示一张半透明卡片，订单号位置保持不变。进度条与文字始终指向同一阶段。"
+      ],
+      "en": [
+        "Tap the coffee card to cycle through received, brewing and pickup states.",
+        "Place the translucent order card below a fixed clock. Keep the ticket number in place and pair the progress bar with a stage name."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/ios-activity.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/ios.tsx",
+      "src/demos/react-glass/ios.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "sourceUrl": "https://github.com/bitoflab/liquid-glass/blob/882b2e861d129edddc7ff10aeac7ceb608b4f82a/packages/react/src/components/GlassLiveActivity.tsx",
+    "cover": "./assets/previews/component-react-glass-ios-activity.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-ios-activity",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @bitoflab/liquid-glass-react 的 GlassLiveActivity 实现「锁屏实时活动」。点按咖啡订单卡片，在接单、制作和可取餐之间切换。\n\n在固定时钟下展示一张半透明卡片，订单号位置保持不变。进度条与文字始终指向同一阶段。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassLiveActivity from @bitoflab/liquid-glass-react to build “Lock Screen Live Activity” in React. Tap the coffee card to cycle through received, brewing and pickup states.\n\nPlace the translucent order card below a fixed clock. Keep the ticket number in place and pair the progress bar with a stage name. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "在固定时钟下展示一张半透明卡片，订单号位置保持不变。进度条与文字始终指向同一阶段。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Place the translucent order card below a fixed clock. Keep the ticket number in place and pair the progress bar with a stage name. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "iOS 交互",
+      "iOS interactions",
+      "GlassLiveActivity"
+    ]
+  },
+  {
+    "id": "react-glass-ios-quick",
+    "key": "react-glass-ios-quick",
+    "type": "component",
+    "sourceId": "bitoflab",
+    "libraryIds": [
+      "bitoflab"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "控制中心快捷按钮",
+      "en": "Control Center toggles"
+    },
+    "description": {
+      "zh-CN": "切换六个圆形快捷按钮，飞行模式与蜂窝数据在演示中互斥。",
+      "en": "Toggle six round controls. The demo keeps airplane mode and cellular data mutually exclusive."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassControlButton",
+        "@bitoflab/liquid-glass-react"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassControlButton",
+        "@bitoflab/liquid-glass-react"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "系统快捷设置",
+      "en": "Quick settings"
+    },
+    "principle": {
+      "zh-CN": "用二行三列放置等大的玻璃按钮，每项保留独立的辅助名称和按下状态。所有设置只在示例内生效。",
+      "en": "Arrange six glass buttons in two rows with accessible names and pressed states. Confine setting changes to the demo."
+    },
+    "rules": {
+      "zh-CN": [
+        "切换六个圆形快捷按钮，飞行模式与蜂窝数据在演示中互斥。",
+        "用二行三列放置等大的玻璃按钮，每项保留独立的辅助名称和按下状态。所有设置只在示例内生效。"
+      ],
+      "en": [
+        "Toggle six round controls. The demo keeps airplane mode and cellular data mutually exclusive.",
+        "Arrange six glass buttons in two rows with accessible names and pressed states. Confine setting changes to the demo."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/ios-quick.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/ios.tsx",
+      "src/demos/react-glass/ios.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "sourceUrl": "https://github.com/bitoflab/liquid-glass/blob/882b2e861d129edddc7ff10aeac7ceb608b4f82a/packages/react/src/components/GlassControlButton.tsx",
+    "cover": "./assets/previews/component-react-glass-ios-quick.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-ios-quick",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @bitoflab/liquid-glass-react 的 GlassControlButton 实现「控制中心快捷按钮」。切换六个圆形快捷按钮，飞行模式与蜂窝数据在演示中互斥。\n\n用二行三列放置等大的玻璃按钮，每项保留独立的辅助名称和按下状态。所有设置只在示例内生效。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassControlButton from @bitoflab/liquid-glass-react to build “Control Center toggles” in React. Toggle six round controls. The demo keeps airplane mode and cellular data mutually exclusive.\n\nArrange six glass buttons in two rows with accessible names and pressed states. Confine setting changes to the demo. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "用二行三列放置等大的玻璃按钮，每项保留独立的辅助名称和按下状态。所有设置只在示例内生效。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Arrange six glass buttons in two rows with accessible names and pressed states. Confine setting changes to the demo. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "iOS 交互",
+      "iOS interactions",
+      "GlassControlButton"
+    ]
+  },
+  {
+    "id": "react-glass-ios-swipe",
+    "key": "react-glass-ios-swipe",
+    "type": "component",
+    "sourceId": "bitoflab",
+    "libraryIds": [
+      "bitoflab"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "侧滑邮件操作",
+      "en": "Swipe actions in Mail"
+    },
+    "description": {
+      "zh-CN": "向左滑动邮件归档，向右滑动切换已读状态，归档后可撤销。",
+      "en": "Swipe left to archive, right to mark read or unread, and undo the archive."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassListRow",
+        "@bitoflab/liquid-glass-react"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassListRow",
+        "@bitoflab/liquid-glass-react"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "单手整理收件箱",
+      "en": "Inbox triage"
+    },
+    "principle": {
+      "zh-CN": "拖动时从行底下露出操作。轻扫后可点选，滑到底直接执行。保留点按和键盘操作入口。",
+      "en": "Reveal actions behind the row. A short swipe exposes a button, a full swipe performs the action. Retain explicit controls."
+    },
+    "rules": {
+      "zh-CN": [
+        "向左滑动邮件归档，向右滑动切换已读状态，归档后可撤销。",
+        "拖动时从行底下露出操作。轻扫后可点选，滑到底直接执行。保留点按和键盘操作入口。"
+      ],
+      "en": [
+        "Swipe left to archive, right to mark read or unread, and undo the archive.",
+        "Reveal actions behind the row. A short swipe exposes a button, a full swipe performs the action. Retain explicit controls."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/ios-swipe.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/ios.tsx",
+      "src/demos/react-glass/ios.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "sourceUrl": "https://github.com/bitoflab/liquid-glass/blob/882b2e861d129edddc7ff10aeac7ceb608b4f82a/packages/react/src/components/GlassListRow.tsx",
+    "cover": "./assets/previews/component-react-glass-ios-swipe.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-ios-swipe",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @bitoflab/liquid-glass-react 的 GlassListRow 实现「侧滑邮件操作」。向左滑动邮件归档，向右滑动切换已读状态，归档后可撤销。\n\n拖动时从行底下露出操作。轻扫后可点选，滑到底直接执行。保留点按和键盘操作入口。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassListRow from @bitoflab/liquid-glass-react to build “Swipe actions in Mail” in React. Swipe left to archive, right to mark read or unread, and undo the archive.\n\nReveal actions behind the row. A short swipe exposes a button, a full swipe performs the action. Retain explicit controls. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "拖动时从行底下露出操作。轻扫后可点选，滑到底直接执行。保留点按和键盘操作入口。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Reveal actions behind the row. A short swipe exposes a button, a full swipe performs the action. Retain explicit controls. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "iOS 交互",
+      "iOS interactions",
+      "GlassListRow"
+    ]
+  },
+  {
+    "id": "react-glass-ios-confirm",
+    "key": "react-glass-ios-confirm",
+    "type": "component",
+    "sourceId": "bitoflab",
+    "libraryIds": [
+      "bitoflab"
+    ],
+    "category": "buttons",
+    "categories": [
+      "buttons"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "滑动结束骑行",
+      "en": "Slide to end ride"
+    },
+    "description": {
+      "zh-CN": "把绿色按钮拖到轨道尽头确认。未到阈值就松手会回到起点。",
+      "en": "Slide the green handle to the end. Releasing early returns it to the start."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassSlideToConfirm",
+        "@bitoflab/liquid-glass-react"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassSlideToConfirm",
+        "@bitoflab/liquid-glass-react"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "有意确认结束操作",
+      "en": "Confirm an end action"
+    },
+    "principle": {
+      "zh-CN": "用整条轨道展示确认提示。完成后显示结果和重新体验按钮，同时保留键盘确认方式。",
+      "en": "Center the prompt in a full track and replace it with a result and a retry button on success. Support keyboard confirmation."
+    },
+    "rules": {
+      "zh-CN": [
+        "把绿色按钮拖到轨道尽头确认。未到阈值就松手会回到起点。",
+        "用整条轨道展示确认提示。完成后显示结果和重新体验按钮，同时保留键盘确认方式。"
+      ],
+      "en": [
+        "Slide the green handle to the end. Releasing early returns it to the start.",
+        "Center the prompt in a full track and replace it with a result and a retry button on success. Support keyboard confirmation."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/ios-confirm.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/ios.tsx",
+      "src/demos/react-glass/ios.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "sourceUrl": "https://github.com/bitoflab/liquid-glass/blob/882b2e861d129edddc7ff10aeac7ceb608b4f82a/packages/react/src/components/GlassSlideToConfirm.tsx",
+    "cover": "./assets/previews/component-react-glass-ios-confirm.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-ios-confirm",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @bitoflab/liquid-glass-react 的 GlassSlideToConfirm 实现「滑动结束骑行」。把绿色按钮拖到轨道尽头确认。未到阈值就松手会回到起点。\n\n用整条轨道展示确认提示。完成后显示结果和重新体验按钮，同时保留键盘确认方式。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassSlideToConfirm from @bitoflab/liquid-glass-react to build “Slide to end ride” in React. Slide the green handle to the end. Releasing early returns it to the start.\n\nCenter the prompt in a full track and replace it with a result and a retry button on success. Support keyboard confirmation. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "用整条轨道展示确认提示。完成后显示结果和重新体验按钮，同时保留键盘确认方式。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Center the prompt in a full track and replace it with a result and a retry button on success. Support keyboard confirmation. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "iOS 交互",
+      "iOS interactions",
+      "GlassSlideToConfirm"
+    ]
+  },
+  {
+    "id": "react-glass-ios-dock",
+    "key": "react-glass-ios-dock",
+    "type": "component",
+    "sourceId": "onlymoein",
+    "libraryIds": [
+      "onlymoein"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "可收起的相册标签栏",
+      "en": "Collapsible album tab bar"
+    },
+    "description": {
+      "zh-CN": "横滑玻璃镜片切换相册，收起后点击保留的图标重新展开。",
+      "en": "Drag the lens across albums, collapse the bar, then tap its remaining icon to expand."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "TabBar",
+        "@onlymoein/liquidglass"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "TabBar",
+        "@onlymoein/liquidglass"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "需要腾出内容空间的底部导航",
+      "en": "Compact navigation"
+    },
+    "principle": {
+      "zh-CN": "底部胶囊承载三个带文字的图标。收起时保存选项，展开时恢复原来的图标位置和选中状态。",
+      "en": "Set three labeled icons inside the lower capsule. Preserve the selected album and count through collapse and expansion."
+    },
+    "rules": {
+      "zh-CN": [
+        "横滑玻璃镜片切换相册，收起后点击保留的图标重新展开。",
+        "底部胶囊承载三个带文字的图标。收起时保存选项，展开时恢复原来的图标位置和选中状态。"
+      ],
+      "en": [
+        "Drag the lens across albums, collapse the bar, then tap its remaining icon to expand.",
+        "Set three labeled icons inside the lower capsule. Preserve the selected album and count through collapse and expansion."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/ios-dock.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/ios.tsx",
+      "src/demos/react-glass/ios.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://onlymoein.github.io/liquidglass/",
+    "sourceUrl": "https://github.com/onlymoein/liquidglass/blob/c1c46ba0e4e0995100f9bbdf855277158ba992a6/src/tab-bar.tsx",
+    "cover": "./assets/previews/component-react-glass-ios-dock.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-ios-dock",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @onlymoein/liquidglass 的 TabBar 实现「可收起的相册标签栏」。横滑玻璃镜片切换相册，收起后点击保留的图标重新展开。\n\n底部胶囊承载三个带文字的图标。收起时保存选项，展开时恢复原来的图标位置和选中状态。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use TabBar from @onlymoein/liquidglass to build “Collapsible album tab bar” in React. Drag the lens across albums, collapse the bar, then tap its remaining icon to expand.\n\nSet three labeled icons inside the lower capsule. Preserve the selected album and count through collapse and expansion. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "底部胶囊承载三个带文字的图标。收起时保存选项，展开时恢复原来的图标位置和选中状态。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Set three labeled icons inside the lower capsule. Preserve the selected album and count through collapse and expansion. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "iOS 交互",
+      "iOS interactions",
+      "TabBar"
+    ]
+  },
+  {
+    "id": "react-glass-ios-context",
+    "key": "react-glass-ios-context",
+    "type": "component",
+    "sourceId": "onlymoein",
+    "libraryIds": [
+      "onlymoein"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "长按备忘录菜单",
+      "en": "Note context menu"
+    },
+    "description": {
+      "zh-CN": "长按、右键或点击清单，置顶或收藏这条备忘录。",
+      "en": "Hold, right-click or activate the note to pin it or add a bookmark."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "ContextMenu",
+        "@onlymoein/liquidglass"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "ContextMenu",
+        "@onlymoein/liquidglass"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "内容就地操作",
+      "en": "Contextual actions"
+    },
+    "principle": {
+      "zh-CN": "打开菜单时保持原条目可辨识，背景变暗。置顶和收藏可分别取消，重新打开时反映当前状态。",
+      "en": "Lift the note above a dimmed background. Show separate, reversible actions for pinned and saved states."
+    },
+    "rules": {
+      "zh-CN": [
+        "长按、右键或点击清单，置顶或收藏这条备忘录。",
+        "打开菜单时保持原条目可辨识，背景变暗。置顶和收藏可分别取消，重新打开时反映当前状态。"
+      ],
+      "en": [
+        "Hold, right-click or activate the note to pin it or add a bookmark.",
+        "Lift the note above a dimmed background. Show separate, reversible actions for pinned and saved states."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/ios-context.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/ios.tsx",
+      "src/demos/react-glass/ios.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://onlymoein.github.io/liquidglass/",
+    "sourceUrl": "https://github.com/onlymoein/liquidglass/blob/c1c46ba0e4e0995100f9bbdf855277158ba992a6/src/context-menu.tsx",
+    "cover": "./assets/previews/component-react-glass-ios-context.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-ios-context",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @onlymoein/liquidglass 的 ContextMenu 实现「长按备忘录菜单」。长按、右键或点击清单，置顶或收藏这条备忘录。\n\n打开菜单时保持原条目可辨识，背景变暗。置顶和收藏可分别取消，重新打开时反映当前状态。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use ContextMenu from @onlymoein/liquidglass to build “Note context menu” in React. Hold, right-click or activate the note to pin it or add a bookmark.\n\nLift the note above a dimmed background. Show separate, reversible actions for pinned and saved states. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "打开菜单时保持原条目可辨识，背景变暗。置顶和收藏可分别取消，重新打开时反映当前状态。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Lift the note above a dimmed background. Show separate, reversible actions for pinned and saved states. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "iOS 交互",
+      "iOS interactions",
+      "ContextMenu"
+    ]
+  },
+  {
+    "id": "react-glass-ios-menu",
+    "key": "react-glass-ios-menu",
+    "type": "component",
+    "sourceId": "freedesignmd",
+    "libraryIds": [
+      "freedesignmd"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "变形排序菜单",
+      "en": "Morphing sort menu"
+    },
+    "description": {
+      "zh-CN": "从排序按钮展开菜单，按日期、名称或大小重排文件。",
+      "en": "Expand the button into a menu and reorder the files by date, name or size."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassMenu",
+        "FreeDesignMD"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassMenu",
+        "FreeDesignMD"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "列表排序",
+      "en": "File sorting"
+    },
+    "principle": {
+      "zh-CN": "让按钮和弹出菜单共用一个变形表面，当前项带对勾。切换后收起菜单并保留焦点。",
+      "en": "Use a single morphing surface with a checkmark beside the active order. Return focus to the trigger after a choice."
+    },
+    "rules": {
+      "zh-CN": [
+        "从排序按钮展开菜单，按日期、名称或大小重排文件。",
+        "让按钮和弹出菜单共用一个变形表面，当前项带对勾。切换后收起菜单并保留焦点。"
+      ],
+      "en": [
+        "Expand the button into a menu and reorder the files by date, name or size.",
+        "Use a single morphing surface with a checkmark beside the active order. Return focus to the trigger after a choice."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/ios-menu.tsx",
+      "src/vendor/freedesignmd/glass-menu.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/ios.tsx",
+      "src/demos/react-glass/ios.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/vendor/freedesignmd/liquid-glass.tsx"
+    ],
+    "originalUrl": "https://freedesignmd.com/components/glass-menu",
+    "sourceUrl": "https://github.com/tammo1007/freedesignmd-library/blob/ac4258d5449a3c280aed4b1ac737684ce7646ede/library/liquid-glass/glass-menu.tsx",
+    "cover": "./assets/previews/component-react-glass-ios-menu.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-ios-menu",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 FreeDesignMD 的 GlassMenu 实现「变形排序菜单」。从排序按钮展开菜单，按日期、名称或大小重排文件。\n\n让按钮和弹出菜单共用一个变形表面，当前项带对勾。切换后收起菜单并保留焦点。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassMenu from FreeDesignMD to build “Morphing sort menu” in React. Expand the button into a menu and reorder the files by date, name or size.\n\nUse a single morphing surface with a checkmark beside the active order. Return focus to the trigger after a choice. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "让按钮和弹出菜单共用一个变形表面，当前项带对勾。切换后收起菜单并保留焦点。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Use a single morphing surface with a checkmark beside the active order. Return focus to the trigger after a choice. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "iOS 交互",
+      "iOS interactions",
+      "GlassMenu"
+    ]
+  },
+  {
+    "id": "react-glass-ios-toolbar",
+    "key": "react-glass-ios-toolbar",
+    "type": "component",
+    "sourceId": "freedesignmd",
+    "libraryIds": [
+      "freedesignmd"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "文本排版工具栏",
+      "en": "Formatting toolbar"
+    },
+    "description": {
+      "zh-CN": "选择左对齐、居中或右对齐，再分别切换粗体和斜体。",
+      "en": "Select left, center or right alignment, then toggle bold and italic independently."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassToolbar",
+        "FreeDesignMD"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassToolbar",
+        "FreeDesignMD"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "文本编辑",
+      "en": "Text editing"
+    },
+    "principle": {
+      "zh-CN": "把互斥的对齐操作和可叠加的字形操作分成两组胶囊。上方样文同步变化，方向键可以跨组移动。",
+      "en": "Separate alignment from the two independent type styles. Reflect changes in a text sample and allow arrow navigation between groups."
+    },
+    "rules": {
+      "zh-CN": [
+        "选择左对齐、居中或右对齐，再分别切换粗体和斜体。",
+        "把互斥的对齐操作和可叠加的字形操作分成两组胶囊。上方样文同步变化，方向键可以跨组移动。"
+      ],
+      "en": [
+        "Select left, center or right alignment, then toggle bold and italic independently.",
+        "Separate alignment from the two independent type styles. Reflect changes in a text sample and allow arrow navigation between groups."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/ios-toolbar.tsx",
+      "src/vendor/freedesignmd/glass-toolbar.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/ios.tsx",
+      "src/demos/react-glass/ios.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/vendor/freedesignmd/liquid-glass.tsx"
+    ],
+    "originalUrl": "https://freedesignmd.com/components/glass-toolbar",
+    "sourceUrl": "https://github.com/tammo1007/freedesignmd-library/blob/ac4258d5449a3c280aed4b1ac737684ce7646ede/library/liquid-glass/glass-toolbar.tsx",
+    "cover": "./assets/previews/component-react-glass-ios-toolbar.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-ios-toolbar",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 FreeDesignMD 的 GlassToolbar 实现「文本排版工具栏」。选择左对齐、居中或右对齐，再分别切换粗体和斜体。\n\n把互斥的对齐操作和可叠加的字形操作分成两组胶囊。上方样文同步变化，方向键可以跨组移动。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassToolbar from FreeDesignMD to build “Formatting toolbar” in React. Select left, center or right alignment, then toggle bold and italic independently.\n\nSeparate alignment from the two independent type styles. Reflect changes in a text sample and allow arrow navigation between groups. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "把互斥的对齐操作和可叠加的字形操作分成两组胶囊。上方样文同步变化，方向键可以跨组移动。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Separate alignment from the two independent type styles. Reflect changes in a text sample and allow arrow navigation between groups. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "iOS 交互",
+      "iOS interactions",
+      "GlassToolbar"
+    ]
+  },
+  {
+    "id": "react-glass-ios-media",
+    "key": "react-glass-ios-media",
+    "type": "component",
+    "sourceId": "freedesignmd",
+    "libraryIds": [
+      "freedesignmd"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "透明媒体控制条",
+      "en": "Clear media controls"
+    },
+    "description": {
+      "zh-CN": "播放或暂停静音演示，前后跳十秒、拖动进度并调整模拟音量。",
+      "en": "Play a silent timeline, skip ten seconds, scrub or adjust simulated volume."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassMediaControls",
+        "FreeDesignMD"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassMediaControls",
+        "FreeDesignMD"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "视频播放控件",
+      "en": "Video transport"
+    },
+    "principle": {
+      "zh-CN": "在渐变画面上放置独立的播放、进度与音量胶囊。剩余时间跟随拖动，无需外部音视频。",
+      "en": "Float playback, timeline and volume controls over a shifting gradient. Update remaining time on seek without loading external media."
+    },
+    "rules": {
+      "zh-CN": [
+        "播放或暂停静音演示，前后跳十秒、拖动进度并调整模拟音量。",
+        "在渐变画面上放置独立的播放、进度与音量胶囊。剩余时间跟随拖动，无需外部音视频。"
+      ],
+      "en": [
+        "Play a silent timeline, skip ten seconds, scrub or adjust simulated volume.",
+        "Float playback, timeline and volume controls over a shifting gradient. Update remaining time on seek without loading external media."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/ios-media.tsx",
+      "src/vendor/freedesignmd/glass-media-controls.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/ios.tsx",
+      "src/demos/react-glass/ios.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/vendor/freedesignmd/liquid-glass.tsx"
+    ],
+    "originalUrl": "https://freedesignmd.com/components/glass-media-controls",
+    "sourceUrl": "https://github.com/tammo1007/freedesignmd-library/blob/ac4258d5449a3c280aed4b1ac737684ce7646ede/library/liquid-glass/glass-media-controls.tsx",
+    "cover": "./assets/previews/component-react-glass-ios-media.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-ios-media",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 FreeDesignMD 的 GlassMediaControls 实现「透明媒体控制条」。播放或暂停静音演示，前后跳十秒、拖动进度并调整模拟音量。\n\n在渐变画面上放置独立的播放、进度与音量胶囊。剩余时间跟随拖动，无需外部音视频。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassMediaControls from FreeDesignMD to build “Clear media controls” in React. Play a silent timeline, skip ten seconds, scrub or adjust simulated volume.\n\nFloat playback, timeline and volume controls over a shifting gradient. Update remaining time on seek without loading external media. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "在渐变画面上放置独立的播放、进度与音量胶囊。剩余时间跟随拖动，无需外部音视频。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Float playback, timeline and volume controls over a shifting gradient. Update remaining time on seek without loading external media. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "iOS 交互",
+      "iOS interactions",
+      "GlassMediaControls"
+    ]
+  },
+  {
+    "id": "react-glass-ios-settings",
+    "key": "react-glass-ios-settings",
+    "type": "component",
+    "sourceId": "liquent",
+    "libraryIds": [
+      "liquent"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "连接设置分组列表",
+      "en": "Grouped connectivity settings"
+    },
+    "description": {
+      "zh-CN": "切换飞行模式、无线网络和蓝牙，观察行内开关、禁用与详情状态。",
+      "en": "Toggle airplane mode, Wi-Fi and Bluetooth to compare switches, disabled rows and details."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "ListItem",
+        "Liquent"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "ListItem",
+        "Liquent"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "偏好设置",
+      "en": "Preferences"
+    },
+    "principle": {
+      "zh-CN": "图标保持左对齐，行末放置开关或详情文字。演示中暂时禁用无线网络行时保留上次选择。",
+      "en": "Align icons on the left with a switch or status at the right. Preserve the Wi-Fi preference while its row is unavailable."
+    },
+    "rules": {
+      "zh-CN": [
+        "切换飞行模式、无线网络和蓝牙，观察行内开关、禁用与详情状态。",
+        "图标保持左对齐，行末放置开关或详情文字。演示中暂时禁用无线网络行时保留上次选择。"
+      ],
+      "en": [
+        "Toggle airplane mode, Wi-Fi and Bluetooth to compare switches, disabled rows and details.",
+        "Align icons on the left with a switch or status at the right. Preserve the Wi-Fi preference while its row is unavailable."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/ios-settings.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/ios.tsx",
+      "src/demos/react-glass/ios.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/liquent",
+    "sourceUrl": "https://github.com/sshayanz/liquent/blob/8c5cb39d69db033fdb4ce10beea6fb865295abea/src/list.tsx",
+    "cover": "./assets/previews/component-react-glass-ios-settings.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-ios-settings",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Liquent 的 ListItem 实现「连接设置分组列表」。切换飞行模式、无线网络和蓝牙，观察行内开关、禁用与详情状态。\n\n图标保持左对齐，行末放置开关或详情文字。演示中暂时禁用无线网络行时保留上次选择。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use ListItem from Liquent to build “Grouped connectivity settings” in React. Toggle airplane mode, Wi-Fi and Bluetooth to compare switches, disabled rows and details.\n\nAlign icons on the left with a switch or status at the right. Preserve the Wi-Fi preference while its row is unavailable. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "图标保持左对齐，行末放置开关或详情文字。演示中暂时禁用无线网络行时保留上次选择。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Align icons on the left with a switch or status at the right. Preserve the Wi-Fi preference while its row is unavailable. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "iOS 交互",
+      "iOS interactions",
+      "ListItem"
+    ]
+  },
+  {
+    "id": "react-glass-ios-disclosure",
+    "key": "react-glass-ios-disclosure",
+    "type": "component",
+    "sourceId": "liquent",
+    "libraryIds": [
+      "liquent"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "文件夹折叠列表",
+      "en": "Folder disclosures"
+    },
+    "description": {
+      "zh-CN": "展开本地或共享文件夹，再次点击收起，两个目录最多展开一个。",
+      "en": "Expand a local or shared folder, closing the other. Activate again to collapse."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "Disclosure",
+        "Liquent"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "Disclosure",
+        "Liquent"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "层级内容浏览",
+      "en": "Hierarchical browsing"
+    },
+    "principle": {
+      "zh-CN": "用缩进和图标区分目录与文件。箭头与展开状态同步，折叠时将隐藏内容移出焦点顺序。",
+      "en": "Distinguish directories and files through indentation. Rotate the chevron with expansion and keep hidden contents outside the focus order."
+    },
+    "rules": {
+      "zh-CN": [
+        "展开本地或共享文件夹，再次点击收起，两个目录最多展开一个。",
+        "用缩进和图标区分目录与文件。箭头与展开状态同步，折叠时将隐藏内容移出焦点顺序。"
+      ],
+      "en": [
+        "Expand a local or shared folder, closing the other. Activate again to collapse.",
+        "Distinguish directories and files through indentation. Rotate the chevron with expansion and keep hidden contents outside the focus order."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/ios-disclosure.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/ios.tsx",
+      "src/demos/react-glass/ios.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/liquent",
+    "sourceUrl": "https://github.com/sshayanz/liquent/blob/8c5cb39d69db033fdb4ce10beea6fb865295abea/src/disclosure.tsx",
+    "cover": "./assets/previews/component-react-glass-ios-disclosure.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-ios-disclosure",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Liquent 的 Disclosure 实现「文件夹折叠列表」。展开本地或共享文件夹，再次点击收起，两个目录最多展开一个。\n\n用缩进和图标区分目录与文件。箭头与展开状态同步，折叠时将隐藏内容移出焦点顺序。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use Disclosure from Liquent to build “Folder disclosures” in React. Expand a local or shared folder, closing the other. Activate again to collapse.\n\nDistinguish directories and files through indentation. Rotate the chevron with expansion and keep hidden contents outside the focus order. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "用缩进和图标区分目录与文件。箭头与展开状态同步，折叠时将隐藏内容移出焦点顺序。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Distinguish directories and files through indentation. Rotate the chevron with expansion and keep hidden contents outside the focus order. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "iOS 交互",
+      "iOS interactions",
+      "Disclosure"
+    ]
+  },
+  {
+    "id": "react-glass-ios-download",
+    "key": "react-glass-ios-download",
+    "type": "component",
+    "sourceId": "bitoflab",
+    "libraryIds": [
+      "bitoflab"
+    ],
+    "category": "loading",
+    "categories": [
+      "loading"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "应用获取进度按钮",
+      "en": "App download progress"
+    },
+    "description": {
+      "zh-CN": "点击获取，观察按钮收拢为进度环。可中止模拟下载或在完成后打开示例。",
+      "en": "Press Get to start a simulated download, stop it from the progress ring or open the finished sample."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassDownloadButton",
+        "@bitoflab/liquid-glass-react"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassDownloadButton",
+        "@bitoflab/liquid-glass-react"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "应用安装反馈",
+      "en": "Install progress"
+    },
+    "principle": {
+      "zh-CN": "让获取、停止和打开共用行末的操作位置。图标与名称保持不动，百分比同步更新，不会安装软件。",
+      "en": "Keep the app icon and name still as Get, Stop and Open share one position. Show numeric progress and simulate the entire flow locally."
+    },
+    "rules": {
+      "zh-CN": [
+        "点击获取，观察按钮收拢为进度环。可中止模拟下载或在完成后打开示例。",
+        "让获取、停止和打开共用行末的操作位置。图标与名称保持不动，百分比同步更新，不会安装软件。"
+      ],
+      "en": [
+        "Press Get to start a simulated download, stop it from the progress ring or open the finished sample.",
+        "Keep the app icon and name still as Get, Stop and Open share one position. Show numeric progress and simulate the entire flow locally."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/ios-download.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/ios.tsx",
+      "src/demos/react-glass/ios.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "sourceUrl": "https://github.com/bitoflab/liquid-glass/blob/882b2e861d129edddc7ff10aeac7ceb608b4f82a/packages/react/src/components/GlassDownloadButton.tsx",
+    "cover": "./assets/previews/component-react-glass-ios-download.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-ios-download",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @bitoflab/liquid-glass-react 的 GlassDownloadButton 实现「应用获取进度按钮」。点击获取，观察按钮收拢为进度环。可中止模拟下载或在完成后打开示例。\n\n让获取、停止和打开共用行末的操作位置。图标与名称保持不动，百分比同步更新，不会安装软件。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassDownloadButton from @bitoflab/liquid-glass-react to build “App download progress” in React. Press Get to start a simulated download, stop it from the progress ring or open the finished sample.\n\nKeep the app icon and name still as Get, Stop and Open share one position. Show numeric progress and simulate the entire flow locally. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "让获取、停止和打开共用行末的操作位置。图标与名称保持不动，百分比同步更新，不会安装软件。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Keep the app icon and name still as Get, Stop and Open share one position. Show numeric progress and simulate the entire flow locally. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "iOS 交互",
+      "iOS interactions",
+      "GlassDownloadButton"
+    ]
+  },
+  {
+    "id": "react-glass-ios-rating",
+    "key": "react-glass-ios-rating",
+    "type": "component",
+    "sourceId": "bitoflab",
+    "libraryIds": [
+      "bitoflab"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "拖动半星评分",
+      "en": "Draggable half-star rating"
+    },
+    "description": {
+      "zh-CN": "滑过星星或使用方向键，以半星为单位调整本地评分。",
+      "en": "Drag across the stars or press arrow keys to adjust the local score in half steps."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassRating",
+        "@bitoflab/liquid-glass-react"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassRating",
+        "@bitoflab/liquid-glass-react"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "轻量体验评分",
+      "en": "Quick reviews"
+    },
+    "principle": {
+      "zh-CN": "将五颗星排列在活动名与读数之间，用填充范围表示小数部分。数字同步显示，不会提交评价。",
+      "en": "Place five stars between the title and score. Fill partial stars proportionally, show the numeric value and keep it local."
+    },
+    "rules": {
+      "zh-CN": [
+        "滑过星星或使用方向键，以半星为单位调整本地评分。",
+        "将五颗星排列在活动名与读数之间，用填充范围表示小数部分。数字同步显示，不会提交评价。"
+      ],
+      "en": [
+        "Drag across the stars or press arrow keys to adjust the local score in half steps.",
+        "Place five stars between the title and score. Fill partial stars proportionally, show the numeric value and keep it local."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/ios-rating.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/ios.tsx",
+      "src/demos/react-glass/ios.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "sourceUrl": "https://github.com/bitoflab/liquid-glass/blob/882b2e861d129edddc7ff10aeac7ceb608b4f82a/packages/react/src/components/GlassRating.tsx",
+    "cover": "./assets/previews/component-react-glass-ios-rating.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-ios-rating",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @bitoflab/liquid-glass-react 的 GlassRating 实现「拖动半星评分」。滑过星星或使用方向键，以半星为单位调整本地评分。\n\n将五颗星排列在活动名与读数之间，用填充范围表示小数部分。数字同步显示，不会提交评价。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassRating from @bitoflab/liquid-glass-react to build “Draggable half-star rating” in React. Drag across the stars or press arrow keys to adjust the local score in half steps.\n\nPlace five stars between the title and score. Fill partial stars proportionally, show the numeric value and keep it local. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "将五颗星排列在活动名与读数之间，用填充范围表示小数部分。数字同步显示，不会提交评价。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Place five stars between the title and score. Fill partial stars proportionally, show the numeric value and keep it local. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "iOS 交互",
+      "iOS interactions",
+      "GlassRating"
+    ]
+  },
+  {
+    "id": "react-glass-ios-ink",
+    "key": "react-glass-ios-ink",
+    "type": "component",
+    "sourceId": "bitoflab",
+    "libraryIds": [
+      "bitoflab"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "手写涂鸦板",
+      "en": "Ink sketch pad"
+    },
+    "description": {
+      "zh-CN": "用手指或鼠标绘制笔画，撤销、清除或预览，再重新绘制。",
+      "en": "Draw with a pointer, undo a stroke, clear the pad or preview the sketch and start again."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassSignature",
+        "@bitoflab/liquid-glass-react"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassSignature",
+        "@bitoflab/liquid-glass-react"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "手写批注",
+      "en": "Handwritten annotations"
+    },
+    "principle": {
+      "zh-CN": "让画布占据主要区域，提示文字在第一笔后退场。预览保存在当前组件内，空白时禁用提交操作。",
+      "en": "Give the canvas priority and hide the hint after the first stroke. Disable submission on an empty pad and keep previews in memory."
+    },
+    "rules": {
+      "zh-CN": [
+        "用手指或鼠标绘制笔画，撤销、清除或预览，再重新绘制。",
+        "让画布占据主要区域，提示文字在第一笔后退场。预览保存在当前组件内，空白时禁用提交操作。"
+      ],
+      "en": [
+        "Draw with a pointer, undo a stroke, clear the pad or preview the sketch and start again.",
+        "Give the canvas priority and hide the hint after the first stroke. Disable submission on an empty pad and keep previews in memory."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/ios-ink.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/ios.tsx",
+      "src/demos/react-glass/ios.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "sourceUrl": "https://github.com/bitoflab/liquid-glass/blob/882b2e861d129edddc7ff10aeac7ceb608b4f82a/packages/react/src/components/GlassSignature.tsx",
+    "cover": "./assets/previews/component-react-glass-ios-ink.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-ios-ink",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @bitoflab/liquid-glass-react 的 GlassSignature 实现「手写涂鸦板」。用手指或鼠标绘制笔画，撤销、清除或预览，再重新绘制。\n\n让画布占据主要区域，提示文字在第一笔后退场。预览保存在当前组件内，空白时禁用提交操作。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassSignature from @bitoflab/liquid-glass-react to build “Ink sketch pad” in React. Draw with a pointer, undo a stroke, clear the pad or preview the sketch and start again.\n\nGive the canvas priority and hide the hint after the first stroke. Disable submission on an empty pad and keep previews in memory. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "让画布占据主要区域，提示文字在第一笔后退场。预览保存在当前组件内，空白时禁用提交操作。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Give the canvas priority and hide the hint after the first stroke. Disable submission on an empty pad and keep previews in memory. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "iOS 交互",
+      "iOS interactions",
+      "GlassSignature"
+    ]
+  },
+  {
+    "id": "react-glass-ios-stopwatch",
+    "key": "react-glass-ios-stopwatch",
+    "type": "component",
+    "sourceId": "bitoflab",
+    "libraryIds": [
+      "bitoflab"
+    ],
+    "category": "data",
+    "categories": [
+      "data"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "秒表与分圈计次",
+      "en": "Stopwatch and laps"
+    },
+    "description": {
+      "zh-CN": "启动秒表，记录多圈用时，停止后继续或复位。",
+      "en": "Start the stopwatch, capture multiple lap times, stop and resume or reset."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassStopwatch",
+        "@bitoflab/liquid-glass-react"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassStopwatch",
+        "@bitoflab/liquid-glass-react"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "分段计时",
+      "en": "Lap timing"
+    },
+    "principle": {
+      "zh-CN": "顶部使用等宽数字，计次与停止分居两侧。列表可单独滚动，增加记录时保留主按钮。",
+      "en": "Use tabular digits above two round controls. Keep the controls in view while a separate list scrolls through recorded laps."
+    },
+    "rules": {
+      "zh-CN": [
+        "启动秒表，记录多圈用时，停止后继续或复位。",
+        "顶部使用等宽数字，计次与停止分居两侧。列表可单独滚动，增加记录时保留主按钮。"
+      ],
+      "en": [
+        "Start the stopwatch, capture multiple lap times, stop and resume or reset.",
+        "Use tabular digits above two round controls. Keep the controls in view while a separate list scrolls through recorded laps."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/ios-stopwatch.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/ios.tsx",
+      "src/demos/react-glass/ios.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "sourceUrl": "https://github.com/bitoflab/liquid-glass/blob/882b2e861d129edddc7ff10aeac7ceb608b4f82a/packages/react/src/components/GlassStopwatch.tsx",
+    "cover": "./assets/previews/component-react-glass-ios-stopwatch.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-ios-stopwatch",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @bitoflab/liquid-glass-react 的 GlassStopwatch 实现「秒表与分圈计次」。启动秒表，记录多圈用时，停止后继续或复位。\n\n顶部使用等宽数字，计次与停止分居两侧。列表可单独滚动，增加记录时保留主按钮。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassStopwatch from @bitoflab/liquid-glass-react to build “Stopwatch and laps” in React. Start the stopwatch, capture multiple lap times, stop and resume or reset.\n\nUse tabular digits above two round controls. Keep the controls in view while a separate list scrolls through recorded laps. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "顶部使用等宽数字，计次与停止分居两侧。列表可单独滚动，增加记录时保留主按钮。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Use tabular digits above two round controls. Keep the controls in view while a separate list scrolls through recorded laps. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "iOS 交互",
+      "iOS interactions",
+      "GlassStopwatch"
+    ]
+  },
+  {
+    "id": "react-glass-ios-countdown",
+    "key": "react-glass-ios-countdown",
+    "type": "component",
+    "sourceId": "bitoflab",
+    "libraryIds": [
+      "bitoflab"
+    ],
+    "category": "feedback",
+    "categories": [
+      "feedback"
+    ],
+    "interactions": [
+      "click"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "圆环倒计时",
+      "en": "Countdown ring"
+    },
+    "description": {
+      "zh-CN": "启动三十秒倒计时，可暂停、恢复、取消，到时可重置。",
+      "en": "Start a thirty-second countdown, pause, resume, cancel or reset after it ends."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassTimerRing",
+        "@bitoflab/liquid-glass-react"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassTimerRing",
+        "@bitoflab/liquid-glass-react"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "短时倒计时",
+      "en": "Short timers"
+    },
+    "principle": {
+      "zh-CN": "用橙色圆环围住剩余时间。暂停时固定进度，取消后回到初始状态，到时用文字提示。",
+      "en": "Wrap the remaining time in an orange ring. Hold progress on pause, restore the initial duration on cancel and show a text completion state."
+    },
+    "rules": {
+      "zh-CN": [
+        "启动三十秒倒计时，可暂停、恢复、取消，到时可重置。",
+        "用橙色圆环围住剩余时间。暂停时固定进度，取消后回到初始状态，到时用文字提示。"
+      ],
+      "en": [
+        "Start a thirty-second countdown, pause, resume, cancel or reset after it ends.",
+        "Wrap the remaining time in an orange ring. Hold progress on pause, restore the initial duration on cancel and show a text completion state."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/ios-countdown.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/ios.tsx",
+      "src/demos/react-glass/ios.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "sourceUrl": "https://github.com/bitoflab/liquid-glass/blob/882b2e861d129edddc7ff10aeac7ceb608b4f82a/packages/react/src/components/GlassTimerRing.tsx",
+    "cover": "./assets/previews/component-react-glass-ios-countdown.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-ios-countdown",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 @bitoflab/liquid-glass-react 的 GlassTimerRing 实现「圆环倒计时」。启动三十秒倒计时，可暂停、恢复、取消，到时可重置。\n\n用橙色圆环围住剩余时间。暂停时固定进度，取消后回到初始状态，到时用文字提示。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassTimerRing from @bitoflab/liquid-glass-react to build “Countdown ring” in React. Start a thirty-second countdown, pause, resume, cancel or reset after it ends.\n\nWrap the remaining time in an orange ring. Hold progress on pause, restore the initial duration on cancel and show a text completion state. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "用橙色圆环围住剩余时间。暂停时固定进度，取消后回到初始状态，到时用文字提示。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Wrap the remaining time in an orange ring. Hold progress on pause, restore the initial duration on cancel and show a text completion state. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "iOS 交互",
+      "iOS interactions",
+      "GlassTimerRing"
+    ]
+  },
+  {
+    "id": "react-glass-drag-segments",
+    "key": "react-glass-drag-segments",
+    "type": "component",
+    "sourceId": "moerat",
+    "libraryIds": [
+      "moerat"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "运动镜片分段选择",
+      "en": "Workout lens selector"
+    },
+    "description": {
+      "zh-CN": "按住跑步向左右拖，松手切换锻炼记录，也可用方向键。",
+      "en": "Hold Run and drag left or right. Release to change the workout or use the arrow keys."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassSegmented",
+        "Moerat Liquid Glass"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassSegmented",
+        "Moerat Liquid Glass"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "按项目对比运动数据",
+      "en": "Compare workouts"
+    },
+    "principle": {
+      "zh-CN": "按住时选中底托向外放大，拖到边缘可拉伸。松手吸附到目标后同步更新距离与分钟数。",
+      "en": "Lift the pill beyond its track while held. Stretch at the edges and update distance and duration after snapping."
+    },
+    "rules": {
+      "zh-CN": [
+        "按住跑步向左右拖，松手切换锻炼记录，也可用方向键。",
+        "按住时选中底托向外放大，拖到边缘可拉伸。松手吸附到目标后同步更新距离与分钟数。"
+      ],
+      "en": [
+        "Hold Run and drag left or right. Release to change the workout or use the arrow keys.",
+        "Lift the pill beyond its track while held. Stretch at the edges and update distance and duration after snapping."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-segments.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag.ts",
+      "src/demos/react-glass/drag.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://moerat.dev/liquid-glass",
+    "sourceUrl": "https://github.com/unzoid/liquid-glass/blob/ed7466e67d78bd644e5c9b0712fb4f32a10683a1/packages/liquid-glass/src/react/segmented.tsx",
+    "cover": "./assets/previews/component-react-glass-drag-segments.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-segments",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Moerat Liquid Glass 的 GlassSegmented 实现「运动镜片分段选择」。按住跑步向左右拖，松手切换锻炼记录，也可用方向键。\n\n按住时选中底托向外放大，拖到边缘可拉伸。松手吸附到目标后同步更新距离与分钟数。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassSegmented from Moerat Liquid Glass to build “Workout lens selector” in React. Hold Run and drag left or right. Release to change the workout or use the arrow keys.\n\nLift the pill beyond its track while held. Stretch at the edges and update distance and duration after snapping. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "按住时选中底托向外放大，拖到边缘可拉伸。松手吸附到目标后同步更新距离与分钟数。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Lift the pill beyond its track while held. Stretch at the edges and update distance and duration after snapping. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "GlassSegmented"
+    ]
+  },
+  {
+    "id": "react-glass-drag-lens",
+    "key": "react-glass-drag-lens",
+    "type": "component",
+    "sourceId": "glassyui",
+    "libraryIds": [
+      "glassyui"
+    ],
+    "category": "data",
+    "categories": [
+      "data"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "地图玻璃放大镜",
+      "en": "Map magnifier"
+    },
+    "description": {
+      "zh-CN": "按住圆形镜片沿路线移动，或用方向键微调。按住 Shift 可加大步幅。",
+      "en": "Drag the circular lens along the route or use the arrows. Hold Shift for larger steps."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassLens",
+        "Glassy UI"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassLens",
+        "Glassy UI"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "查看路线细节",
+      "en": "Inspect route details"
+    },
+    "principle": {
+      "zh-CN": "镜片内放大同一幅矢量地图，站点与路网在边缘发生折射。减少动态效果时保留放大。",
+      "en": "Magnify the same vector map and bend the route at the rim. Keep zoom available with reduced motion."
+    },
+    "rules": {
+      "zh-CN": [
+        "按住圆形镜片沿路线移动，或用方向键微调。按住 Shift 可加大步幅。",
+        "镜片内放大同一幅矢量地图，站点与路网在边缘发生折射。减少动态效果时保留放大。"
+      ],
+      "en": [
+        "Drag the circular lens along the route or use the arrows. Hold Shift for larger steps.",
+        "Magnify the same vector map and bend the route at the rim. Keep zoom available with reduced motion."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-lens.tsx",
+      "src/vendor/glassyui/glass-lens.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag.ts",
+      "src/demos/react-glass/drag.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/vendor/glassyui/glass-lens.css",
+      "src/vendor/glassyui/lib/merge-refs.ts",
+      "src/vendor/glassyui/lib/slab-optics.ts",
+      "src/vendor/glassyui/lib/refraction-map.ts",
+      "src/vendor/glassyui/lib/use-refraction-filter.tsx"
+    ],
+    "originalUrl": "https://glassyui.com/components/glass-lens",
+    "sourceUrl": "https://github.com/alexburlis/glassyui/blob/0bfd5deb0527bf5e7c5977a2ca15c2d4c2c162bd/registry/glassyui/glass-lens.tsx",
+    "cover": "./assets/previews/component-react-glass-drag-lens.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-lens",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Glassy UI 的 GlassLens 实现「地图玻璃放大镜」。按住圆形镜片沿路线移动，或用方向键微调。按住 Shift 可加大步幅。\n\n镜片内放大同一幅矢量地图，站点与路网在边缘发生折射。减少动态效果时保留放大。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassLens from Glassy UI to build “Map magnifier” in React. Drag the circular lens along the route or use the arrows. Hold Shift for larger steps.\n\nMagnify the same vector map and bend the route at the rim. Keep zoom available with reduced motion. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "镜片内放大同一幅矢量地图，站点与路网在边缘发生折射。减少动态效果时保留放大。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Magnify the same vector map and bend the route at the rim. Keep zoom available with reduced motion. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "GlassLens"
+    ]
+  },
+  {
+    "id": "react-glass-drag-color",
+    "key": "react-glass-drag-color",
+    "type": "component",
+    "sourceId": "moerat",
+    "libraryIds": [
+      "moerat"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "玻璃取色盘",
+      "en": "Glass color wheel"
+    },
+    "description": {
+      "zh-CN": "拖动取色环，绕圆心改变色相，朝圆心移动降低饱和度。",
+      "en": "Drag around the wheel to change hue, then toward the center to desaturate."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassColorPicker",
+        "Moerat Liquid Glass"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassColorPicker",
+        "Moerat Liquid Glass"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "选择主题色",
+      "en": "Choose a theme color"
+    },
+    "principle": {
+      "zh-CN": "按下时取色环抬升成透明镜片，旁边保留色样与十六进制值，手指遮挡时也能读数。",
+      "en": "Lift the handle over the spectrum and keep the swatch and hex value visible beside the fingertip."
+    },
+    "rules": {
+      "zh-CN": [
+        "拖动取色环，绕圆心改变色相，朝圆心移动降低饱和度。",
+        "按下时取色环抬升成透明镜片，旁边保留色样与十六进制值，手指遮挡时也能读数。"
+      ],
+      "en": [
+        "Drag around the wheel to change hue, then toward the center to desaturate.",
+        "Lift the handle over the spectrum and keep the swatch and hex value visible beside the fingertip."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-color.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag.ts",
+      "src/demos/react-glass/drag.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://moerat.dev/liquid-glass",
+    "sourceUrl": "https://github.com/unzoid/liquid-glass/blob/ed7466e67d78bd644e5c9b0712fb4f32a10683a1/packages/liquid-glass/src/react/color-picker.tsx",
+    "cover": "./assets/previews/component-react-glass-drag-color.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-color",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Moerat Liquid Glass 的 GlassColorPicker 实现「玻璃取色盘」。拖动取色环，绕圆心改变色相，朝圆心移动降低饱和度。\n\n按下时取色环抬升成透明镜片，旁边保留色样与十六进制值，手指遮挡时也能读数。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassColorPicker from Moerat Liquid Glass to build “Glass color wheel” in React. Drag around the wheel to change hue, then toward the center to desaturate.\n\nLift the handle over the spectrum and keep the swatch and hex value visible beside the fingertip. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "按下时取色环抬升成透明镜片，旁边保留色样与十六进制值，手指遮挡时也能读数。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Lift the handle over the spectrum and keep the swatch and hex value visible beside the fingertip. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "GlassColorPicker"
+    ]
+  },
+  {
+    "id": "react-glass-drag-merge",
+    "key": "react-glass-drag-merge",
+    "type": "component",
+    "sourceId": "moerat",
+    "libraryIds": [
+      "moerat"
+    ],
+    "category": "layout",
+    "categories": [
+      "layout"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "双气泡融合",
+      "en": "Merging glass bubbles"
+    },
+    "description": {
+      "zh-CN": "拖动间距滑块，让两个快捷图标靠拢融合，再向右拉开。",
+      "en": "Drag the spacing slider to join the two shortcut bubbles and pull them apart."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassGroup",
+        "Moerat Liquid Glass"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassGroup",
+        "Moerat Liquid Glass"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "调节快捷操作间距",
+      "en": "Tune shortcut spacing"
+    },
+    "principle": {
+      "zh-CN": "由同一玻璃层绘制两块独立表面，靠近后衔接边缘。保留图标位置与像素读数，便于对照。",
+      "en": "Draw both surfaces in one glass group. Blend nearby edges while keeping icons and the spacing readout distinct."
+    },
+    "rules": {
+      "zh-CN": [
+        "拖动间距滑块，让两个快捷图标靠拢融合，再向右拉开。",
+        "由同一玻璃层绘制两块独立表面，靠近后衔接边缘。保留图标位置与像素读数，便于对照。"
+      ],
+      "en": [
+        "Drag the spacing slider to join the two shortcut bubbles and pull them apart.",
+        "Draw both surfaces in one glass group. Blend nearby edges while keeping icons and the spacing readout distinct."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-merge.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag.ts",
+      "src/demos/react-glass/drag.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://moerat.dev/liquid-glass",
+    "sourceUrl": "https://github.com/unzoid/liquid-glass/blob/ed7466e67d78bd644e5c9b0712fb4f32a10683a1/packages/liquid-glass/src/react/group.tsx",
+    "cover": "./assets/previews/component-react-glass-drag-merge.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-merge",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Moerat Liquid Glass 的 GlassGroup 实现「双气泡融合」。拖动间距滑块，让两个快捷图标靠拢融合，再向右拉开。\n\n由同一玻璃层绘制两块独立表面，靠近后衔接边缘。保留图标位置与像素读数，便于对照。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassGroup from Moerat Liquid Glass to build “Merging glass bubbles” in React. Drag the spacing slider to join the two shortcut bubbles and pull them apart.\n\nDraw both surfaces in one glass group. Blend nearby edges while keeping icons and the spacing readout distinct. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "由同一玻璃层绘制两块独立表面，靠近后衔接边缘。保留图标位置与像素读数，便于对照。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Draw both surfaces in one glass group. Blend nearby edges while keeping icons and the spacing readout distinct. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "GlassGroup"
+    ]
+  },
+  {
+    "id": "react-glass-drag-sky",
+    "key": "react-glass-drag-sky",
+    "type": "component",
+    "sourceId": "dazecoop",
+    "libraryIds": [
+      "dazecoop"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "日出日落双选",
+      "en": "Sunrise and sunset"
+    },
+    "description": {
+      "zh-CN": "把日落的玻璃滑块拖向日出，松手查看山景与时间的变化。",
+      "en": "Drag Sunset toward Sunrise and release to update the landscape and time."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassSegment",
+        "Daze Liquid Glass"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassSegment",
+        "Daze Liquid Glass"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "选择日照时段",
+      "en": "Choose a daylight event"
+    },
+    "principle": {
+      "zh-CN": "镜片沿二段轨道横移，抬起时透出高光，落下时还原实色选区。背景与时间对应同一选择。",
+      "en": "Follow the two-way track with a raised highlight and restore the solid selection on release. Keep the sky and time in sync."
+    },
+    "rules": {
+      "zh-CN": [
+        "把日落的玻璃滑块拖向日出，松手查看山景与时间的变化。",
+        "镜片沿二段轨道横移，抬起时透出高光，落下时还原实色选区。背景与时间对应同一选择。"
+      ],
+      "en": [
+        "Drag Sunset toward Sunrise and release to update the landscape and time.",
+        "Follow the two-way track with a raised highlight and restore the solid selection on release. Keep the sky and time in sync."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-sky.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag.ts",
+      "src/demos/react-glass/drag.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://glass.dazemx.com/",
+    "sourceUrl": "https://github.com/dazecoop/liquid-glass/blob/3ff980c08e434bc37f4fed63bdee015481220d1c/src/react.jsx",
+    "cover": "./assets/previews/component-react-glass-drag-sky.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-sky",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Daze Liquid Glass 的 GlassSegment 实现「日出日落双选」。把日落的玻璃滑块拖向日出，松手查看山景与时间的变化。\n\n镜片沿二段轨道横移，抬起时透出高光，落下时还原实色选区。背景与时间对应同一选择。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassSegment from Daze Liquid Glass to build “Sunrise and sunset” in React. Drag Sunset toward Sunrise and release to update the landscape and time.\n\nFollow the two-way track with a raised highlight and restore the solid selection on release. Keep the sky and time in sync. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "镜片沿二段轨道横移，抬起时透出高光，落下时还原实色选区。背景与时间对应同一选择。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Follow the two-way track with a raised highlight and restore the solid selection on release. Keep the sky and time in sync. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "GlassSegment"
+    ]
+  },
+  {
+    "id": "react-glass-drag-weather",
+    "key": "react-glass-drag-weather",
+    "type": "component",
+    "sourceId": "dazecoop",
+    "libraryIds": [
+      "dazecoop"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "天气悬浮标签栏",
+      "en": "Floating forecast tabs"
+    },
+    "description": {
+      "zh-CN": "从今天拖到后天，经过明天时观察图标和文字在镜片边缘的变化。",
+      "en": "Drag from Today to Day 3, watching the middle label bend at the edge of the lens."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassTabBar",
+        "Daze Liquid Glass"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassTabBar",
+        "Daze Liquid Glass"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "切换三日天气",
+      "en": "Browse a three-day forecast"
+    },
+    "principle": {
+      "zh-CN": "悬浮标签栏按压时微微放大，透镜同时覆盖图标与文字。用温度和天色反馈落点。",
+      "en": "Expand the floating bar slightly and cover each icon and label with a single lens. Reflect the selection in the sky and temperature."
+    },
+    "rules": {
+      "zh-CN": [
+        "从今天拖到后天，经过明天时观察图标和文字在镜片边缘的变化。",
+        "悬浮标签栏按压时微微放大，透镜同时覆盖图标与文字。用温度和天色反馈落点。"
+      ],
+      "en": [
+        "Drag from Today to Day 3, watching the middle label bend at the edge of the lens.",
+        "Expand the floating bar slightly and cover each icon and label with a single lens. Reflect the selection in the sky and temperature."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-weather.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag.ts",
+      "src/demos/react-glass/drag.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://glass.dazemx.com/",
+    "sourceUrl": "https://github.com/dazecoop/liquid-glass/blob/3ff980c08e434bc37f4fed63bdee015481220d1c/src/react.jsx",
+    "cover": "./assets/previews/component-react-glass-drag-weather.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-weather",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Daze Liquid Glass 的 GlassTabBar 实现「天气悬浮标签栏」。从今天拖到后天，经过明天时观察图标和文字在镜片边缘的变化。\n\n悬浮标签栏按压时微微放大，透镜同时覆盖图标与文字。用温度和天色反馈落点。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassTabBar from Daze Liquid Glass to build “Floating forecast tabs” in React. Drag from Today to Day 3, watching the middle label bend at the edge of the lens.\n\nExpand the floating bar slightly and cover each icon and label with a single lens. Reflect the selection in the sky and temperature. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "悬浮标签栏按压时微微放大，透镜同时覆盖图标与文字。用温度和天色反馈落点。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Expand the floating bar slightly and cover each icon and label with a single lens. Reflect the selection in the sky and temperature. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "GlassTabBar"
+    ]
+  },
+  {
+    "id": "react-glass-drag-switch",
+    "key": "react-glass-drag-switch",
+    "type": "component",
+    "sourceId": "dazecoop",
+    "libraryIds": [
+      "dazecoop"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "勿扰模式镜片开关",
+      "en": "Focus lens switch"
+    },
+    "description": {
+      "zh-CN": "按住白色滑块来回拖动，松手选择是否静音。",
+      "en": "Hold the white thumb, scrub either way and release to select a local alert state."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassSwitch",
+        "Daze Liquid Glass"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassSwitch",
+        "Daze Liquid Glass"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "切换通知示例",
+      "en": "Toggle sample alerts"
+    },
+    "principle": {
+      "zh-CN": "实色滑块在按压时变为更大的玻璃泡，移动时露出轨道颜色。用图标和副标题一起表达状态。",
+      "en": "Expand the solid thumb into a lens over a colored track. Reflect the result in both the icon and subtitle."
+    },
+    "rules": {
+      "zh-CN": [
+        "按住白色滑块来回拖动，松手选择是否静音。",
+        "实色滑块在按压时变为更大的玻璃泡，移动时露出轨道颜色。用图标和副标题一起表达状态。"
+      ],
+      "en": [
+        "Hold the white thumb, scrub either way and release to select a local alert state.",
+        "Expand the solid thumb into a lens over a colored track. Reflect the result in both the icon and subtitle."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-switch.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag.ts",
+      "src/demos/react-glass/drag.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://glass.dazemx.com/",
+    "sourceUrl": "https://github.com/dazecoop/liquid-glass/blob/3ff980c08e434bc37f4fed63bdee015481220d1c/src/react.jsx",
+    "cover": "./assets/previews/component-react-glass-drag-switch.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-switch",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Daze Liquid Glass 的 GlassSwitch 实现「勿扰模式镜片开关」。按住白色滑块来回拖动，松手选择是否静音。\n\n实色滑块在按压时变为更大的玻璃泡，移动时露出轨道颜色。用图标和副标题一起表达状态。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassSwitch from Daze Liquid Glass to build “Focus lens switch” in React. Hold the white thumb, scrub either way and release to select a local alert state.\n\nExpand the solid thumb into a lens over a colored track. Reflect the result in both the icon and subtitle. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "实色滑块在按压时变为更大的玻璃泡，移动时露出轨道颜色。用图标和副标题一起表达状态。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Expand the solid thumb into a lens over a colored track. Reflect the result in both the icon and subtitle. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "GlassSwitch"
+    ]
+  },
+  {
+    "id": "react-glass-drag-wave",
+    "key": "react-glass-drag-wave",
+    "type": "component",
+    "sourceId": "glassy-liquid",
+    "libraryIds": [
+      "glassy-liquid"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "波幅玻璃滑杆",
+      "en": "Wave amplitude slider"
+    },
+    "description": {
+      "zh-CN": "按住镜片调节波形高度，拖出两端再松手，观察边缘回弹。",
+      "en": "Drag to adjust the waveform. Move past either edge and release to see the thumb settle."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassSliderElement",
+        "glassy-liquid"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassSliderElement",
+        "glassy-liquid"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "调整波形预览",
+      "en": "Adjust waveform preview"
+    },
+    "principle": {
+      "zh-CN": "把滑杆的连续位置映射到波形高度。镜片允许轻微越界，实际数值限制在百分之零至百分之百。",
+      "en": "Map the continuous thumb position to wave height. Allow slight overshoot but clamp the value to 0–100 percent."
+    },
+    "rules": {
+      "zh-CN": [
+        "按住镜片调节波形高度，拖出两端再松手，观察边缘回弹。",
+        "把滑杆的连续位置映射到波形高度。镜片允许轻微越界，实际数值限制在百分之零至百分之百。"
+      ],
+      "en": [
+        "Drag to adjust the waveform. Move past either edge and release to see the thumb settle.",
+        "Map the continuous thumb position to wave height. Allow slight overshoot but clamp the value to 0–100 percent."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-wave.tsx",
+      "src/vendor/glassy-liquid/components/slider.ts"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag.ts",
+      "src/demos/react-glass/drag.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/vendor/glassy-liquid/interaction/thumb.ts",
+      "src/vendor/glassy-liquid/components/form.ts"
+    ],
+    "originalUrl": "https://github.com/9und30/glassy-liquid/tree/2361eb1f03979703db988180028ccc6d5fc23fe5#glassslider",
+    "sourceUrl": "https://github.com/9und30/glassy-liquid/blob/2361eb1f03979703db988180028ccc6d5fc23fe5/src/components/slider.ts",
+    "cover": "./assets/previews/component-react-glass-drag-wave.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-wave",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 glassy-liquid 的 GlassSliderElement 实现「波幅玻璃滑杆」。按住镜片调节波形高度，拖出两端再松手，观察边缘回弹。\n\n把滑杆的连续位置映射到波形高度。镜片允许轻微越界，实际数值限制在百分之零至百分之百。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassSliderElement from glassy-liquid to build “Wave amplitude slider” in React. Drag to adjust the waveform. Move past either edge and release to see the thumb settle.\n\nMap the continuous thumb position to wave height. Allow slight overshoot but clamp the value to 0–100 percent. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "把滑杆的连续位置映射到波形高度。镜片允许轻微越界，实际数值限制在百分之零至百分之百。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Map the continuous thumb position to wave height. Allow slight overshoot but clamp the value to 0–100 percent. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "GlassSliderElement"
+    ]
+  },
+  {
+    "id": "react-glass-drag-size",
+    "key": "react-glass-drag-size",
+    "type": "component",
+    "sourceId": "moerat",
+    "libraryIds": [
+      "moerat"
+    ],
+    "category": "forms",
+    "categories": [
+      "forms"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "分档字号滑块",
+      "en": "Stepped text size"
+    },
+    "description": {
+      "zh-CN": "拖动镜片切换字号。用左右键每次调整两点。",
+      "en": "Drag the lens to resize the sample. Each arrow step changes the size by two points."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassSlider",
+        "Moerat Liquid Glass"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassSlider",
+        "Moerat Liquid Glass"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "调整阅读字号",
+      "en": "Tune reading size"
+    },
+    "principle": {
+      "zh-CN": "保留九个刻度，两端字母大小形成方向提示。拖动时同时展示预览和当前字号。",
+      "en": "Show nine marks between two letter sizes. Keep the preview and the point value visible while dragging."
+    },
+    "rules": {
+      "zh-CN": [
+        "拖动镜片切换字号。用左右键每次调整两点。",
+        "保留九个刻度，两端字母大小形成方向提示。拖动时同时展示预览和当前字号。"
+      ],
+      "en": [
+        "Drag the lens to resize the sample. Each arrow step changes the size by two points.",
+        "Show nine marks between two letter sizes. Keep the preview and the point value visible while dragging."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-size.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag.ts",
+      "src/demos/react-glass/drag.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://moerat.dev/liquid-glass",
+    "sourceUrl": "https://github.com/unzoid/liquid-glass/blob/ed7466e67d78bd644e5c9b0712fb4f32a10683a1/packages/liquid-glass/src/react/slider.tsx",
+    "cover": "./assets/previews/component-react-glass-drag-size.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-size",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 Moerat Liquid Glass 的 GlassSlider 实现「分档字号滑块」。拖动镜片切换字号。用左右键每次调整两点。\n\n保留九个刻度，两端字母大小形成方向提示。拖动时同时展示预览和当前字号。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassSlider from Moerat Liquid Glass to build “Stepped text size” in React. Drag the lens to resize the sample. Each arrow step changes the size by two points.\n\nShow nine marks between two letter sizes. Keep the preview and the point value visible while dragging. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "保留九个刻度，两端字母大小形成方向提示。拖动时同时展示预览和当前字号。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Show nine marks between two letter sizes. Keep the preview and the point value visible while dragging. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "GlassSlider"
+    ]
+  },
+  {
+    "id": "react-glass-drag-sheet",
+    "key": "react-glass-drag-sheet",
+    "type": "component",
+    "sourceId": "glassy-liquid",
+    "libraryIds": [
+      "glassy-liquid"
+    ],
+    "category": "feedback",
+    "categories": [
+      "feedback"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "双档玻璃底部面板",
+      "en": "Two-stop glass sheet"
+    },
+    "description": {
+      "zh-CN": "打开列车时刻，拖动顶端短横条向上展开，向下可收起或关闭。",
+      "en": "Open Departures. Pull the grabber up to expand, then down to collapse or dismiss."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "GlassSheetElement",
+        "glassy-liquid"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "GlassSheetElement",
+        "glassy-liquid"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "快速查看列车时刻",
+      "en": "Peek at departures"
+    },
+    "principle": {
+      "zh-CN": "保留下一班列车的紧凑预览，展开后显示完整列表。按拖动距离和松手速度选择停靠高度，也提供按钮。",
+      "en": "Show the next stop in the compact view and the full list when expanded. Settle by drag distance and velocity, with equivalent buttons."
+    },
+    "rules": {
+      "zh-CN": [
+        "打开列车时刻，拖动顶端短横条向上展开，向下可收起或关闭。",
+        "保留下一班列车的紧凑预览，展开后显示完整列表。按拖动距离和松手速度选择停靠高度，也提供按钮。"
+      ],
+      "en": [
+        "Open Departures. Pull the grabber up to expand, then down to collapse or dismiss.",
+        "Show the next stop in the compact view and the full list when expanded. Settle by drag distance and velocity, with equivalent buttons."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-sheet.tsx",
+      "src/vendor/glassy-liquid/components/sheet.ts"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag.ts",
+      "src/demos/react-glass/drag.css",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css"
+    ],
+    "originalUrl": "https://github.com/9und30/glassy-liquid/tree/2361eb1f03979703db988180028ccc6d5fc23fe5#glasssheet",
+    "sourceUrl": "https://github.com/9und30/glassy-liquid/blob/2361eb1f03979703db988180028ccc6d5fc23fe5/src/components/sheet.ts",
+    "cover": "./assets/previews/component-react-glass-drag-sheet.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-sheet",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "在 React 中调用 glassy-liquid 的 GlassSheetElement 实现「双档玻璃底部面板」。打开列车时刻，拖动顶端短横条向上展开，向下可收起或关闭。\n\n保留下一班列车的紧凑预览，展开后显示完整列表。按拖动距离和松手速度选择停靠高度，也提供按钮。支持中英文、明暗主题和键盘焦点，使用本地示例数据并保留上游署名和许可。",
+      "en": "Use GlassSheetElement from glassy-liquid to build “Two-stop glass sheet” in React. Open Departures. Pull the grabber up to expand, then down to collapse or dismiss.\n\nShow the next stop in the compact view and the full list when expanded. Settle by drag distance and velocity, with equivalent buttons. Support both themes, English and Chinese, keyboard focus and local sample data. Retain upstream notices."
+    },
+    "stylePrompt": {
+      "zh-CN": "保留下一班列车的紧凑预览，展开后显示完整列表。按拖动距离和松手速度选择停靠高度，也提供按钮。沿用现有内容、操作和控件语义，仅移植视觉表现。",
+      "en": "Show the next stop in the compact view and the full list when expanded. Settle by drag distance and velocity, with equivalent buttons. Preserve the existing behavior and control semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "GlassSheetElement"
+    ]
+  },
+  {
+    "id": "react-glass-drag-tabbar",
+    "key": "react-glass-drag-tabbar",
+    "type": "component",
+    "sourceId": "whjbest",
+    "libraryIds": [
+      "whjbest"
+    ],
+    "category": "navigation",
+    "categories": [
+      "navigation"
+    ],
+    "interactions": [
+      "click",
+      "drag"
+    ],
+    "motion": true,
+    "styleId": "liquid-glass",
+    "style": {
+      "zh-CN": "液态玻璃",
+      "en": "Liquid Glass"
+    },
+    "styleIds": [
+      "minimal"
+    ],
+    "technologyIds": [
+      "react"
+    ],
+    "platformIds": [
+      "web",
+      "mobile"
+    ],
+    "audience": "b2c",
+    "name": {
+      "zh-CN": "大气泡玻璃底部导航栏",
+      "en": "Oversized glass tab bar"
+    },
+    "description": {
+      "zh-CN": "按住「群山」，把玻璃气泡拖到「海岸」或「夜空」。滑过图标时会逐个放大，松手才切换风景。",
+      "en": "Hold Peaks and slide the glass bubble toward Coast or Stars. Icons grow as the lens passes. Release to change the landscape."
+    },
+    "tags": {
+      "zh-CN": [
+        "iOS 风格",
+        "React",
+        "LiquidGlassTabBar",
+        "底部导航"
+      ],
+      "en": [
+        "iOS style",
+        "React",
+        "LiquidGlassTabBar",
+        "Bottom navigation"
+      ]
+    },
+    "useCases": {
+      "zh-CN": "在四个一级页面之间切换",
+      "en": "Switch between four top-level destinations"
+    },
+    "principle": {
+      "zh-CN": "让气泡上下各超出底栏约 22 像素。拖动时用气泡和图标预览落点，松手吸附，手势中断时回到原位。",
+      "en": "Lift the bubble about 22 px past both edges of the bar. Preview the destination under the lens, snap on release and restore the current page on cancellation."
+    },
+    "rules": {
+      "zh-CN": [
+        "按住「群山」，把玻璃气泡拖到「海岸」或「夜空」。滑过图标时会逐个放大，松手才切换风景。",
+        "让气泡上下各超出底栏约 22 像素。拖动时用气泡和图标预览落点，松手吸附，手势中断时回到原位。"
+      ],
+      "en": [
+        "Hold Peaks and slide the glass bubble toward Coast or Stars. Icons grow as the lens passes. Release to change the landscape.",
+        "Lift the bubble about 22 px past both edges of the bar. Preview the destination under the lens, snap on release and restore the current page on cancellation."
+      ]
+    },
+    "files": [
+      "src/demos/react-glass/drag-tabbar.tsx",
+      "src/vendor/whjbest/liquid-glass-tab-bar.tsx"
+    ],
+    "supportFiles": [
+      "src/demos/react-glass/drag-tabbar.css",
+      "src/demos/react-glass/landscape.tsx",
+      "src/demos/react-glass/shared.tsx",
+      "src/demos/react-glass/glass.css",
+      "src/vendor/whjbest/gl-lens.ts",
+      "src/vendor/whjbest/gl-raster.ts",
+      "src/vendor/whjbest/optics.ts",
+      "src/vendor/whjbest/spring.ts",
+      "src/vendor/whjbest/styles.css",
+      "src/vendor/whjbest/types.ts"
+    ],
+    "originalUrl": "https://github.com/whjbest/liquid-glass-tabbar#readme",
+    "sourceUrl": "https://github.com/whjbest/liquid-glass-tabbar/blob/0fc7d74a034ad4f2a04a90cb72e39ec8872ec6dc/src/liquid-glass-tab-bar.tsx",
+    "cover": "./assets/previews/component-react-glass-drag-tabbar.png",
+    "preview": {
+      "width": 400,
+      "height": 300,
+      "url": "./examples/ui-market/index.html?item=react-glass-drag-tabbar",
+      "mode": "inline"
+    },
+    "provenance": "open-source",
+    "prompt": {
+      "zh-CN": "使用 whjbest 的 LiquidGlassTabBar 做四项 iOS 风格 React 底部导航。按住「群山」，把玻璃气泡拖到「海岸」或「夜空」。滑过图标时会逐个放大，松手才切换风景。\n\n让气泡上下各超出底栏约 22 像素。拖动时用气泡和图标预览落点，松手吸附，手势中断时回到原位。保留点按、键盘操作、减少动态效果、明暗主题和上游 MIT 署名。",
+      "en": "Use whjbest’s LiquidGlassTabBar for four iOS-style destinations in React. Hold Peaks and slide the glass bubble toward Coast or Stars. Icons grow as the lens passes. Release to change the landscape.\n\nLift the bubble about 22 px past both edges of the bar. Preview the destination under the lens, snap on release and restore the current page on cancellation. Keep tap, keyboard, reduced motion, both themes and the upstream MIT notice."
+    },
+    "stylePrompt": {
+      "zh-CN": "让气泡上下各超出底栏约 22 像素。拖动时用气泡和图标预览落点，松手吸附，手势中断时回到原位。保留现有导航内容和操作语义。",
+      "en": "Lift the bubble about 22 px past both edges of the bar. Preview the destination under the lens, snap on release and restore the current page on cancellation. Preserve the existing content and navigation semantics."
+    },
+    "aliases": [
+      "跟手玻璃",
+      "iOS 拖动",
+      "draggable glass",
+      "iOS 27 底部导航栏",
+      "iOS 27 tab bar",
+      "液态玻璃底栏",
+      "大玻璃气泡",
+      "liquid-glass-tabbar"
+    ]
   }
 ]

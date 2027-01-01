@@ -1106,6 +1106,415 @@
           "sha256": "9868eff3c346d7d519cc91f6823fe3f0d4ead395ed9a725196c5afca24ec4ec7"
         }
       ]
+    },
+    "ios27": {
+      "repo": "https://github.com/seunghan91/ios27-design-system",
+      "commit": "55fb967c00c27e416ea4fac51d510f4c6ccdf202",
+      "license": "MIT",
+      "sourceRoot": "packages/react/src",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/ios27-LICENSE",
+          "sha256": "72b5eb9080e5166aa9afb2396b6ccb16e3a1a4bb12630e679681fef44f15d7f4"
+        },
+        {
+          "upstream": "packages/react/src/components/Alert/Alert.tsx",
+          "original": "src/vendor/ios27/components/Alert/Alert.tsx",
+          "sha256": "8aadf0df0ae1169212212491f3c00501cc722a09a5ac9e1b1d1e2becc5bcb470"
+        },
+        {
+          "upstream": "packages/react/src/components/Button/Button.tsx",
+          "original": "src/vendor/ios27/components/Button/Button.tsx",
+          "sha256": "bebbbe8dc280c5365100a2d6648da1e4c2d98fcab4c57565953902cbf253abd6"
+        },
+        {
+          "upstream": "packages/react/src/components/SearchBar/SearchBar.tsx",
+          "original": "src/vendor/ios27/components/SearchBar/SearchBar.tsx",
+          "sha256": "e069c0bf366932d4d2056ed498a473b4fac2b290429bcd927860ed62643d01a6"
+        },
+        {
+          "upstream": "packages/react/src/components/Sheet/Sheet.tsx",
+          "original": "src/vendor/ios27/components/Sheet/Sheet.tsx",
+          "sha256": "50ba4c10e3bdcb0f4bb818f2d935c1acf3f77cde435ccb9ae7fdcff1b6030aef"
+        },
+        {
+          "upstream": "packages/react/src/components/Slider/Slider.tsx",
+          "original": "src/vendor/ios27/components/Slider/Slider.tsx",
+          "sha256": "ff6acb9c1d4f265ac031de3835e0c7dedcf1d8989a1a1e143d006a33a9a6a967"
+        },
+        {
+          "upstream": "packages/react/src/components/TabBar/TabBar.tsx",
+          "original": "src/vendor/ios27/components/TabBar/TabBar.tsx",
+          "sha256": "fe0cf4472d24151aea2b4be1642ffa89f4c1d4cf189eec4ae370bad57b801b1f"
+        },
+        {
+          "upstream": "packages/react/src/components/Toggle/Toggle.tsx",
+          "original": "src/vendor/ios27/components/Toggle/Toggle.tsx",
+          "sha256": "33fd1bc27ea361973f5e30af81cb0a11d3876c1cbb0ea66edc8f5d741579f9f9"
+        },
+        {
+          "upstream": "packages/react/src/lib/Icon.tsx",
+          "original": "src/vendor/ios27/lib/Icon.tsx",
+          "sha256": "e079a340955e43ec68094d3d715fdd7ac33aee48c4e2970621ac0b3681c86315"
+        },
+        {
+          "upstream": "packages/react/src/lib/Portal.tsx",
+          "original": "src/vendor/ios27/lib/Portal.tsx",
+          "sha256": "f69920a36e5a05fdff6408dcbf3d6aedbe591621a7486b6677039ea7b80a2f5a"
+        },
+        {
+          "upstream": "packages/react/src/lib/cn.ts",
+          "original": "src/vendor/ios27/lib/cn.ts",
+          "sha256": "25f38ea17343b917d398e73e52c22de88c801746b8c3b1d997da92456e7ccbc4"
+        },
+        {
+          "upstream": "packages/react/src/lib/material.ts",
+          "original": "src/vendor/ios27/lib/material.ts",
+          "sha256": "611ba134b7808f5b409ddf1261263895accb3bad158989837a98fae2432467ce"
+        },
+        {
+          "upstream": "packages/react/src/lib/useControllableState.ts",
+          "original": "src/vendor/ios27/lib/useControllableState.ts",
+          "sha256": "ec64cdbf95734fb5068854f317e98bed12c53f9d9b8b2f58067252ea8b8d4913"
+        }
+      ]
+    },
+    "glassy-liquid": {
+      "repo": "https://github.com/9und30/glassy-liquid",
+      "commit": "2361eb1f03979703db988180028ccc6d5fc23fe5",
+      "license": "MIT",
+      "sourceRoot": "src",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/glassy-liquid-LICENSE",
+          "sha256": "e1530db16f0929722dbb6df958d2f68d2df220fcdfdef01e558ce0bec712c289"
+        },
+        {
+          "upstream": "src/components/base.ts",
+          "original": "src/vendor/glassy-liquid/components/base.ts",
+          "sha256": "f2276de666bc3825f0a425c0dbe2b8d79dd17f7eb0faf3de80bd0cd90e051b31"
+        },
+        {
+          "upstream": "src/components/selector.ts",
+          "original": "upstream/glassy-liquid/selector.ts",
+          "sha256": "fe71a4936d2097432124dc0e6637b399ffac0896f6a53306b5d617c6b70e1ec7"
+        },
+        {
+          "upstream": "src/core/env.ts",
+          "original": "src/vendor/glassy-liquid/core/env.ts",
+          "sha256": "2ff1d1ae5e9715a074bb7d780ff31358c85e4a6418eda1842280f6a583582b78"
+        },
+        {
+          "upstream": "src/core/maps.ts",
+          "original": "src/vendor/glassy-liquid/core/maps.ts",
+          "sha256": "286f8689aa671671cde95e45d38b7e3799832c55679f750324a53ce5351e09c5"
+        },
+        {
+          "upstream": "src/core/optics.ts",
+          "original": "src/vendor/glassy-liquid/core/optics.ts",
+          "sha256": "df5e918c41afc21e3199373996011e7e0200523048aabd30377b19e8727b2a73"
+        },
+        {
+          "upstream": "src/core/png.ts",
+          "original": "src/vendor/glassy-liquid/core/png.ts",
+          "sha256": "588886234b4e1ed5c2c200f931ce8c9cd535bbe5cfca339a49ab560d14ff4d73"
+        },
+        {
+          "upstream": "src/core/shape.ts",
+          "original": "src/vendor/glassy-liquid/core/shape.ts",
+          "sha256": "75c92bed0baaeb370ed7d7132da7a618281322ccaee14edfe5050a0e8c4f60a2"
+        },
+        {
+          "upstream": "src/core/spring.ts",
+          "original": "src/vendor/glassy-liquid/core/spring.ts",
+          "sha256": "5004f203bf75d52382657f0c274a63cd855985cf5eec323b5e8098c873149dec"
+        },
+        {
+          "upstream": "src/core/ticker.ts",
+          "original": "src/vendor/glassy-liquid/core/ticker.ts",
+          "sha256": "0089ec8da8019e1ef6f91f0169f7bb214573f4ce7d237e2c8930e8a065616dc5"
+        },
+        {
+          "upstream": "src/engine/appearance.ts",
+          "original": "src/vendor/glassy-liquid/engine/appearance.ts",
+          "sha256": "4344ce20fed18fbe90c044e2a7ab07646870bc1f6ead3fdc6b1ebe3b4864b50c"
+        },
+        {
+          "upstream": "src/engine/materials.ts",
+          "original": "src/vendor/glassy-liquid/engine/materials.ts",
+          "sha256": "a423215f06fdc0f9457a18d2ecd1714c889d8537e64650cf69334cb3e728e468"
+        },
+        {
+          "upstream": "src/engine/observe.ts",
+          "original": "src/vendor/glassy-liquid/engine/observe.ts",
+          "sha256": "76525f954afb71c8062913ca9fd5487bdf21d59dd7028e54c2c87f702cbaa60b"
+        },
+        {
+          "upstream": "src/engine/styles.ts",
+          "original": "src/vendor/glassy-liquid/engine/styles.ts",
+          "sha256": "23943211df4a09593e5cb5da480028be72535b180556c7bf8a253337a8c07623"
+        },
+        {
+          "upstream": "src/engine/surface.ts",
+          "original": "src/vendor/glassy-liquid/engine/surface.ts",
+          "sha256": "408ae2685116d346788380bb290ef269a5a3ddd02a556f5ca91166124688b914"
+        },
+        {
+          "upstream": "src/engine/svg-filter.ts",
+          "original": "src/vendor/glassy-liquid/engine/svg-filter.ts",
+          "sha256": "8f769c94cf0d186d8c815b410b3e2f883ae7c315b8e9f729711f2e5c085402f6"
+        },
+        {
+          "upstream": "src/interaction/press.ts",
+          "original": "src/vendor/glassy-liquid/interaction/press.ts",
+          "sha256": "510029ac85d6b9aa10ea57032503a2e91c51dcadcc3b36477925d2d07ff3864e"
+        },
+        {
+          "upstream": "src/interaction/thumb.ts",
+          "original": "src/vendor/glassy-liquid/interaction/thumb.ts",
+          "sha256": "653fea95681484ef02c38c96f7e911ab66928d1a76c16e578b1f2891fd927629"
+        },
+        {
+          "upstream": "src/components/slider.ts",
+          "original": "upstream/glassy-liquid/slider.ts",
+          "sha256": "89811108241cb7e519ff36ee28485f2e87e27bb9bd21121daaf22e75bacdfd4c"
+        },
+        {
+          "upstream": "src/components/sheet.ts",
+          "original": "upstream/glassy-liquid/sheet.ts",
+          "sha256": "b7c56cdcb0393c66831160f7a40d6bfddb591aace70f3e6fd059a96ce60654c6"
+        },
+        {
+          "upstream": "src/components/form.ts",
+          "original": "src/vendor/glassy-liquid/components/form.ts",
+          "sha256": "64d7c769e69977fc7d80fa6a213cfd3f38b1341baab49063211933c3edbd9e44"
+        }
+      ]
+    },
+    "onlymoein": {
+      "repo": "https://github.com/onlymoein/liquidglass",
+      "commit": "c1c46ba0e4e0995100f9bbdf855277158ba992a6",
+      "license": "MIT",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/onlymoein-LICENSE",
+          "sha256": "ffce21a626481cc6392efc0782af096a19e2e16d11490527b0cb339bcc186890"
+        }
+      ]
+    },
+    "liquent": {
+      "repo": "https://github.com/sshayanz/liquent",
+      "commit": "8c5cb39d69db033fdb4ce10beea6fb865295abea",
+      "license": "MIT",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/liquent-LICENSE",
+          "sha256": "48e55d33fd2f6c4c36d5a2bb654de772a500ba7e5d99e2456f39e4010ee9d36c"
+        },
+        {
+          "upstream": "NOTICE",
+          "original": "licenses/liquent-NOTICE",
+          "sha256": "2bb546953f744b74d2fa399cebe8f9f803cb8cdac4404375188d451d08d49253"
+        }
+      ]
+    },
+    "bitoflab": {
+      "repo": "https://github.com/bitoflab/liquid-glass",
+      "commit": "882b2e861d129edddc7ff10aeac7ceb608b4f82a",
+      "license": "MIT",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/bitoflab-LICENSE",
+          "sha256": "ff96509ced86e04ca2dc2d68a6cfccfcd2e43b37f770a4bbb0cdecae2e1ec533"
+        }
+      ]
+    },
+    "freedesignmd": {
+      "repo": "https://github.com/tammo1007/freedesignmd-library",
+      "commit": "ac4258d5449a3c280aed4b1ac737684ce7646ede",
+      "license": "MIT",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/freedesignmd-LICENSE",
+          "sha256": "b952f1d98745c5d71260167627e044b28d41c96cdecdcf1590e7f01348bba552"
+        },
+        {
+          "upstream": "library/liquid-glass/glass-slider.tsx",
+          "original": "src/vendor/freedesignmd/glass-slider.tsx",
+          "sha256": "ca98897165fbaff4a7e999501fd10157636454c34cd9622eff3cdd1488f5e786"
+        },
+        {
+          "upstream": "library/liquid-glass/glass-tab-bar.tsx",
+          "original": "src/vendor/freedesignmd/glass-tab-bar.tsx",
+          "sha256": "9274b89546b65ea69b6e921a5907ea20bc216fe74fc6a876a309a40bc3b6b8a3"
+        },
+        {
+          "upstream": "library/liquid-glass/glass-toggle.tsx",
+          "original": "src/vendor/freedesignmd/glass-toggle.tsx",
+          "sha256": "e653fe9e9e6bd6da45a46df346689802423ceba3f19cec99a396181f5d18821f"
+        },
+        {
+          "upstream": "library/liquid-glass/liquid-glass.tsx",
+          "original": "src/vendor/freedesignmd/liquid-glass.tsx",
+          "sha256": "1a79a65621602190ad44d1093b90e5eab768da2a3407bbb9b009ae15ee8a0045"
+        },
+        {
+          "upstream": "library/liquid-glass/glass-media-controls.tsx",
+          "original": "upstream/freedesignmd/glass-media-controls.tsx",
+          "sha256": "5725fc1c1c5052e8b33f68ae373c6eb04627d68803e85426bb8d2e69823d295b"
+        },
+        {
+          "upstream": "library/liquid-glass/glass-toolbar.tsx",
+          "original": "src/vendor/freedesignmd/glass-toolbar.tsx",
+          "sha256": "865c8759671d665a9346175004364d15b484edd3a6a1125ace421be7b4423cc1"
+        },
+        {
+          "upstream": "library/liquid-glass/glass-menu.tsx",
+          "original": "upstream/freedesignmd/glass-menu.tsx",
+          "sha256": "50a14887f9bfb4c15b5e28ca17738484c0e859d53d2f5744493526f8642147d3"
+        }
+      ]
+    },
+    "glasscn": {
+      "repo": "https://github.com/TimMikeladze/glasscn",
+      "commit": "1e9fd4320a944e75819dbf2b6837f667affb6353",
+      "license": "MIT",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/glasscn-LICENSE",
+          "sha256": "cf3a514657e03c2c0470ca071e4c1ab311630ac5cfc9d7e82453ebb47412d3e8"
+        },
+        {
+          "upstream": "src/lib/glass-charts.ts",
+          "original": "src/vendor/glasscn/glass-charts.ts",
+          "sha256": "766e10549f68372ca64000d213eb8df124f677bc088626e63d1b42ececa638a4"
+        },
+        {
+          "upstream": "src/components/glass/activity-rings.tsx",
+          "original": "upstream/glasscn/activity-rings.tsx",
+          "sha256": "1518ba510a1600e87921135c1a164e1d71315089df420ba386fdf34da8c39641"
+        },
+        {
+          "upstream": "src/components/glass/gauge.tsx",
+          "original": "upstream/glasscn/gauge.tsx",
+          "sha256": "20c034a4e40faafa11d1f285bb3f7811b55d6beac26fa082d49624bca74ebde9"
+        }
+      ]
+    },
+    "moerat": {
+      "repo": "https://github.com/unzoid/liquid-glass",
+      "commit": "ed7466e67d78bd644e5c9b0712fb4f32a10683a1",
+      "license": "MIT",
+      "files": [
+        {
+          "upstream": "packages/liquid-glass/LICENSE",
+          "original": "licenses/moerat-LICENSE",
+          "sha256": "f55ee606a4df119cf0a3fdc8107882770bcb92c59d291b2cbf394a52f9babdaf"
+        }
+      ]
+    },
+    "dazecoop": {
+      "repo": "https://github.com/dazecoop/liquid-glass",
+      "commit": "3ff980c08e434bc37f4fed63bdee015481220d1c",
+      "license": "MIT",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/dazecoop-LICENSE",
+          "sha256": "1e61bccd7f6e7e6583e038083ee76366cd1a4b149ebdf65f0171a6efcb8b892c"
+        }
+      ]
+    },
+    "glassyui": {
+      "repo": "https://github.com/alexburlis/glassyui",
+      "commit": "0bfd5deb0527bf5e7c5977a2ca15c2d4c2c162bd",
+      "license": "MIT",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/glassyui-LICENSE",
+          "sha256": "e3786a9997b63a6ba7d62dfa05fbc8df9296aa394fef7991c3550409b329855d"
+        },
+        {
+          "upstream": "registry/glassyui/lib/merge-refs.ts",
+          "original": "src/vendor/glassyui/lib/merge-refs.ts",
+          "sha256": "84d72b183abe2491950e4091d626924f01d2a292b4aa838dd598f8061b9fc62b"
+        },
+        {
+          "upstream": "registry/glassyui/lib/refraction-map.ts",
+          "original": "src/vendor/glassyui/lib/refraction-map.ts",
+          "sha256": "78628710b7af187e80f4286c319ab697129992d0f881c0f8ebdf150051fe7c1e"
+        },
+        {
+          "upstream": "registry/glassyui/lib/slab-optics.ts",
+          "original": "src/vendor/glassyui/lib/slab-optics.ts",
+          "sha256": "e8ce0b78d7b1be3dbed05ab4c47e8a15c06745e684445d1b050c785a12cf0b2f"
+        },
+        {
+          "upstream": "registry/glassyui/lib/use-refraction-filter.tsx",
+          "original": "src/vendor/glassyui/lib/use-refraction-filter.tsx",
+          "sha256": "ca1193d44b216b854a194429531b2666b6877dc596ec835d81ad064e9bcd41cd"
+        },
+        {
+          "upstream": "registry/glassyui/glass-lens.tsx",
+          "original": "upstream/glassyui/glass-lens.tsx",
+          "sha256": "9a0e51c6a21c3bb351365c0674d134980d589bf9985b066d907425dc7deed48a"
+        }
+      ]
+    },
+    "whjbest": {
+      "repo": "https://github.com/whjbest/liquid-glass-tabbar",
+      "commit": "0fc7d74a034ad4f2a04a90cb72e39ec8872ec6dc",
+      "license": "MIT",
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "original": "licenses/whjbest-LICENSE",
+          "sha256": "70bffc920e4878e64ec03366973e09407f272d3ee94e9618b39bcdd8f04fdb0e"
+        },
+        {
+          "upstream": "src/gl-lens.ts",
+          "original": "src/vendor/whjbest/gl-lens.ts",
+          "sha256": "ad011ad562a36437be610d5a48f7a1ab85b0027ca2f8d0d396c0b98a37160b27"
+        },
+        {
+          "upstream": "src/gl-raster.ts",
+          "original": "src/vendor/whjbest/gl-raster.ts",
+          "sha256": "8221e0e5a828bf91af5dae3e32b4f44f06e66d8e47fac844ffa7485e23fa8ce6"
+        },
+        {
+          "upstream": "src/liquid-glass-tab-bar.tsx",
+          "original": "upstream/whjbest/liquid-glass-tab-bar.tsx",
+          "sha256": "d775b0a810e43a7c94ad100aef4bcb7a11c034287dc8afac62f4ca9c59fb0853"
+        },
+        {
+          "upstream": "src/optics.ts",
+          "original": "upstream/whjbest/optics.ts",
+          "sha256": "98c90c9c1fc44d33adb42c25b52dbdc06d73f1b7dc0ad958e15bad081dc9536f"
+        },
+        {
+          "upstream": "src/spring.ts",
+          "original": "src/vendor/whjbest/spring.ts",
+          "sha256": "182405a124cfc4740b00240b8d251c9462051b29caa1f0868ebd50a6497f0f74"
+        },
+        {
+          "upstream": "src/styles.css",
+          "original": "src/vendor/whjbest/styles.css",
+          "sha256": "4099766a813da2e7a69d234d696bd55bb85e4b78f4e0c820ab76409e04a53cca"
+        },
+        {
+          "upstream": "src/types.ts",
+          "original": "src/vendor/whjbest/types.ts",
+          "sha256": "62ed91becae0f2d16223ef4bb7f601d5ad2289b3691d652f45d1684f64877a0a"
+        }
+      ]
     }
   },
   "foundation": {

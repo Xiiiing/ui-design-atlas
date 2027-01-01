@@ -22,9 +22,11 @@ export function localFile(from, specifier, files) {
         )
       : null;
   if (base === null) return null;
-  const found = extensions
-    .map((ext) => base + ext)
-    .find((file) => Object.hasOwn(files, file));
+  const candidates = extensions.map((ext) => base + ext);
+  // ESM TypeScript sources often name the emitted .js file in relative imports.
+  if (base.endsWith(".js") && /\.tsx?$/.test(from))
+    candidates.push(base.slice(0, -3) + ".ts", base.slice(0, -3) + ".tsx");
+  const found = candidates.find((file) => Object.hasOwn(files, file));
   if (!found)
     throw new Error(`Missing local dependency: ${from} -> ${specifier}`);
   return found;
@@ -194,6 +196,15 @@ export function resourceCode(resource, allFiles, project, binaryFiles = {}) {
       "Commands use versions from the archive lockfile. package.json and configuration retain the full project originals as references. To run the original demo, download the full project ZIP and use npm ci, npm run dev; build with npm run build.",
     ],
   };
+  const swift = entryFiles.find((file) => file.endsWith(".swift"));
+  if (swift) {
+    instructions["zh-CN"].unshift(
+      `网页演示使用 React。原生对照示例只需将 ${swift} 加入 Xcode 27 的 iOS 27 SwiftUI 应用目标，打开 #Preview。系统负责绘制原生控件，示例仅使用本地数据。`,
+    );
+    instructions.en.unshift(
+      `The web demo uses React. For the native example, add only ${swift} to an iOS 27 SwiftUI app target in Xcode 27 and open #Preview. The system renders the controls using local sample data.`,
+    );
+  }
   const reuse = `# ${resource.name["zh-CN"]} / ${resource.name.en}\n\n${instructions["zh-CN"].join("\n\n")}\n\n${instructions.en.join("\n\n")}\n\n## Install\n\n\`\`\`sh\n${install}\n\`\`\`\n\n## Entry\n\n${entryFiles.map((file) => `- ${file}`).join("\n")}\n\n## Files\n\n${Object.keys(
     files,
   )

@@ -634,6 +634,107 @@
         "ui-moments-astryx-lab-tab-bar-overflow",
         "ui-moments-astryx-lab-transfer-list-selector"
       ]
+    },
+    {
+      "id": "ios27",
+      "name": {
+        "zh-CN": "iOS 27 · 液态玻璃",
+        "en": "iOS 27 · Liquid Glass"
+      },
+      "description": {
+        "zh-CN": "试用八个网页控件，对照 SwiftUI 原生写法。",
+        "en": "Try eight web controls alongside their SwiftUI equivalents."
+      },
+      "resources": [
+        "ios27-tab-bar",
+        "ios27-switch",
+        "ios27-slider",
+        "ios27-segments",
+        "ios27-buttons",
+        "ios27-search",
+        "ios27-sheet",
+        "ios27-alert"
+      ]
+    },
+    {
+      "id": "react-glass",
+      "name": {
+        "zh-CN": "React · 玻璃控件",
+        "en": "React · Glass controls"
+      },
+      "description": {
+        "zh-CN": "对比三款滑动分段控件，试用四个开源项目的十二个示例。",
+        "en": "Compare three draggable selectors and explore twelve examples from four open-source projects."
+      },
+      "resources": [
+        "react-glass-onlymoein",
+        "react-glass-liquent",
+        "react-glass-bitoflab",
+        "react-glass-tabs",
+        "react-glass-switch",
+        "react-glass-slider",
+        "react-glass-range",
+        "react-glass-controls",
+        "react-glass-dial",
+        "react-glass-timer",
+        "react-glass-pages",
+        "react-glass-stepper"
+      ]
+    },
+    {
+      "id": "ios-interactions",
+      "name": {
+        "zh-CN": "iOS 风格 · 常用交互",
+        "en": "iOS-style interactions"
+      },
+      "description": {
+        "zh-CN": "从活动记录、侧滑邮件到媒体播放，试用五个开源项目的十八个交互示例。",
+        "en": "Explore eighteen interactive examples from five projects, from activity rings to swiping and playback."
+      },
+      "resources": [
+        "react-glass-ios-rings",
+        "react-glass-ios-gauge",
+        "react-glass-ios-activity",
+        "react-glass-ios-quick",
+        "react-glass-ios-swipe",
+        "react-glass-ios-confirm",
+        "react-glass-ios-dock",
+        "react-glass-ios-context",
+        "react-glass-ios-menu",
+        "react-glass-ios-toolbar",
+        "react-glass-ios-media",
+        "react-glass-ios-settings",
+        "react-glass-ios-disclosure",
+        "react-glass-ios-download",
+        "react-glass-ios-rating",
+        "react-glass-ios-ink",
+        "react-glass-ios-stopwatch",
+        "react-glass-ios-countdown"
+      ]
+    },
+    {
+      "id": "ios-drag",
+      "name": {
+        "zh-CN": "iOS 风格 · 跟手玻璃",
+        "en": "iOS-style glass gestures"
+      },
+      "description": {
+        "zh-CN": "按住底栏拖动大玻璃气泡，试试分段镜片、放大镜、取色盘与底部面板。收录五个开源项目的十一种交互。",
+        "en": "Drag a large bubble across the tab bar, move a magnifier or resize a sheet. Try eleven interactions from five open-source projects."
+      },
+      "resources": [
+        "react-glass-drag-tabbar",
+        "react-glass-drag-segments",
+        "react-glass-drag-lens",
+        "react-glass-drag-color",
+        "react-glass-drag-merge",
+        "react-glass-drag-sky",
+        "react-glass-drag-weather",
+        "react-glass-drag-switch",
+        "react-glass-drag-wave",
+        "react-glass-drag-size",
+        "react-glass-drag-sheet"
+      ]
     }
   ],
   "cases": [

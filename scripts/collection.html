@@ -64,9 +64,11 @@
     <h1>共享选集 / Shared selection</h1>
     <p id="summary" role="status">
       读取链接中 ids 指定的条目，按逗号分隔。长链接的 keys 每四个字符匹配一个
-      shortKey。仅选用匹配的资源。<br />
+      shortKey。以 ~ 开头的 keys 请先用
+      <a href="../atlas/ai-selection.js">resolveSelection</a> 解码。仅选用匹配的资源。<br />
       Read only the comma-separated ids in the URL, or split keys into groups of
-      four and match shortKey in <a href="catalog.json">catalog.json</a>. Follow
+      four and match shortKey in <a href="catalog.json">catalog.json</a>. For
+      keys starting with ~, use resolveSelection to decode the pairs first. Follow
       each selected notes link. If the query is unavailable, request the
       exported Markdown.
     </p>

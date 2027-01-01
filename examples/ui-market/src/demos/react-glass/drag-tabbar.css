@@ -1,0 +1,123 @@
+.demo-surface[data-resource="react-glass-drag-tabbar"]:has(.scenic-tabs) {
+  padding: 0;
+}
+
+.rg-stage.scenic-tabs {
+  --sky: #2866b0;
+  --mist: #c6e7ff;
+  --water: #399dc4;
+  --slopes: #577fb0;
+  --far: #345888;
+  --near: #193d63;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100%, 520px);
+  height: clamp(190px, 100svh, 390px);
+  padding: clamp(14px, 9svh, 36px) clamp(24px, 7vw, 36px)
+    clamp(34px, 13svh, 48px);
+}
+
+.scenic-view {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.scenic-tabs.scenic-coast {
+  --sky: #b94a51;
+  --mist: #ffbf85;
+  --water: #687abc;
+  --far: #73648b;
+  --near: #48486a;
+}
+.scenic-tabs.scenic-forest {
+  --sky: #126366;
+  --mist: #cde7c4;
+  --water: #268b88;
+  --slopes: #85ada1;
+  --far: #42837f;
+  --near: #145356;
+}
+.scenic-tabs:is([data-theme="dark"], .scenic-night) {
+  --slopes: #455682;
+  --far: #253e68;
+  --near: #102444;
+}
+.scenic-tabs > output {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #fff;
+  font-size: clamp(15px, 4.8vw, 20px);
+  line-height: 1.2;
+  font-weight: 620;
+  text-shadow: 0 1px 5px #1938616e;
+}
+
+.scenic-tabs .lgtb-root {
+  --lgtb-font-size: 11px;
+  --lgtb-fg: #242633;
+  --lgtb-fg-active: #0063eb;
+  --lgtb-lens-shadow: 0 10px 18px -4px #0c1d5140, 0 2px 6px #0c1d5130;
+  --lgtb-lens-glaze: linear-gradient(
+    130deg,
+    #fff2,
+    #d0efff17 36%,
+    #7bbaff1a 68%,
+    #fff2
+  );
+  max-width: 390px;
+}
+.scenic-tabs .lgtb-root[data-appearance="dark"] {
+  --lgtb-fg: #fff;
+  --lgtb-fg-active: #83cdff;
+  --lgtb-surface-alpha: 0.69;
+}
+.scenic-tabs .lgtb-item {
+  padding: 0 1px;
+}
+.scenic-tabs .lgtb-item:focus-visible {
+  outline-offset: -3px;
+}
+.scenic-tabs .lgtb-track {
+  touch-action: none;
+  /* Keep the text on the pixel grid while the lens stretches. */
+  transform: none;
+  -webkit-touch-callout: none;
+}
+/* Refract the track and the scenery. Keep the separately magnified labels
+   above the displacement map to avoid doubling strokes on small screens. */
+.scenic-tabs .lgtb-track .lgtb-item {
+  z-index: 7;
+}
+.scenic-tabs
+  .lgtb-track[data-gl-lens="false"]
+  .lgtb-item[data-held]
+  .lgtb-item-content {
+  transform: scale(var(--lgtb-zoom, 1));
+  transition: none;
+}
+.scenic-tabs .lgtb-lens-meniscus {
+  background:
+    radial-gradient(
+      ellipse 75% 38% at calc(33% + 15% * var(--lgtb-light-x)) -8%,
+      #fff 2%,
+      #fff0 67%
+    ),
+    radial-gradient(ellipse 80% 32% at 67% 107%, #fff9, #fff0 70%);
+  box-shadow:
+    inset 0 0 0 1px #ffffffbd,
+    inset 0 2px 5px 1px #ffffff8c,
+    inset 0 -5px 10px 1px #4a98d147,
+    inset 0 -2px 3px 0 #fff9;
+}
+@media (min-width: 521px), (min-height: 391px) {
+  .scenic-tabs .scenic-view {
+    border-radius: 24px;
+  }
+}

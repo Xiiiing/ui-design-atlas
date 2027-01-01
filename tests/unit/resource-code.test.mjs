@@ -44,6 +44,20 @@ function fixture() {
     "licenses/fluentui-LICENSE": "MIT Microsoft",
   };
 }
+test("TypeScript ESM imports deliver their sources and prefer an actual JS file", () => {
+  const files = fixture();
+  files["src/parts/index.ts"] = 'export {x} from "./value.js";';
+  const delivered = resourceCode(resource, files, "ui-market");
+  assert.equal(
+    delivered.files["src/parts/value.ts"],
+    files["src/parts/value.ts"],
+  );
+  files["src/parts/value.js"] = "export const x = 2;";
+  assert.equal(
+    localFile("src/parts/index.ts", "./value.js", files),
+    "src/parts/value.js",
+  );
+});
 test("Static resource delivery keeps binary font bytes separate from source text", () => {
   const font = Buffer.from([119, 79, 70, 50, 0, 255, 128]);
   const source = {

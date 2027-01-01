@@ -492,5 +492,159 @@
       "zh-CN": "图鉴示例使用上游组件与本地示例数据。界面组合、设计解读与提示词由 UI Design Atlas 编写。",
       "en": "This Atlas example uses the upstream component and local sample data. The composition, design notes and prompts were written by UI Design Atlas."
     }
+  },
+  "ios27": {
+    "id": "ios27",
+    "name": "iOS 27 Design System",
+    "author": "Dcode Labs (Seunghan Kim)",
+    "repo": "https://github.com/seunghan91/ios27-design-system",
+    "docs": "https://github.com/seunghan91/ios27-design-system/tree/55fb967c00c27e416ea4fac51d510f4c6ccdf202/packages/react",
+    "commit": "55fb967c00c27e416ea4fac51d510f4c6ccdf202",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/ios27-LICENSE",
+    "notice": {
+      "zh-CN": "Dcode Labs 提供 MIT 许可的 React 控件。图鉴编写网页样式与 SwiftUI 调用示例。浏览器模拟 iOS 27，原生效果由系统绘制。",
+      "en": "React controls by Dcode Labs under MIT. Atlas provides web styling and SwiftUI usage examples. The browser approximates iOS 27. Native rendering comes from the OS."
+    }
+  },
+  "glassy-liquid": {
+    "id": "glassy-liquid",
+    "name": "glassy-liquid",
+    "author": "thirtynine (9und30)",
+    "repo": "https://github.com/9und30/glassy-liquid",
+    "docs": "https://github.com/9und30/glassy-liquid/tree/2361eb1f03979703db988180028ccc6d5fc23fe5#glasssegmented",
+    "commit": "2361eb1f03979703db988180028ccc6d5fc23fe5",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/glassy-liquid-LICENSE",
+    "notice": {
+      "zh-CN": "使用 thirtynine 的分段选择、镜片滑块与多档底部面板。图鉴适配快速滑动、手势取消、焦点与减少动态效果。",
+      "en": "Atlas uses thirtynine’s selector, lens slider and multi-stop sheet, adapted for fast swipes, cancellation, focus and reduced motion."
+    }
+  },
+  "onlymoein": {
+    "id": "onlymoein",
+    "name": "@onlymoein/liquidglass",
+    "author": "Moein Saharkhiz, Kelvin Zhang",
+    "repo": "https://github.com/onlymoein/liquidglass",
+    "docs": "https://onlymoein.github.io/liquidglass/",
+    "commit": "c1c46ba0e4e0995100f9bbdf855277158ba992a6",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/onlymoein-LICENSE",
+    "notice": {
+      "zh-CN": "示例直接使用 @onlymoein/liquidglass 0.18.2，图鉴提供本地数据及双语场景。",
+      "en": "These demos import @onlymoein/liquidglass 0.18.2 with local data and bilingual scenes from Atlas."
+    }
+  },
+  "liquent": {
+    "id": "liquent",
+    "name": "Liquent",
+    "author": "sshayanz, Kelvin Zhang (Glisse)",
+    "repo": "https://github.com/sshayanz/liquent",
+    "docs": "https://www.npmjs.com/package/liquent",
+    "commit": "8c5cb39d69db033fdb4ce10beea6fb865295abea",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/liquent-LICENSE",
+    "notice": {
+      "zh-CN": "示例直接使用 Liquent 0.5.6，图鉴提供本地数据及双语场景。保留 Glisse 的 MIT 声明。",
+      "en": "These demos import Liquent 0.5.6 with local data and bilingual scenes from Atlas. The Glisse MIT notice is included."
+    }
+  },
+  "bitoflab": {
+    "id": "bitoflab",
+    "name": "@bitoflab/liquid-glass-react",
+    "author": "bitoflab",
+    "repo": "https://github.com/bitoflab/liquid-glass",
+    "docs": "https://www.npmjs.com/package/@bitoflab/liquid-glass-react",
+    "commit": "882b2e861d129edddc7ff10aeac7ceb608b4f82a",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/bitoflab-LICENSE",
+    "notice": {
+      "zh-CN": "示例直接使用 @bitoflab/liquid-glass-react 0.5.0，图鉴提供本地数据及双语场景。",
+      "en": "These demos import @bitoflab/liquid-glass-react 0.5.0 with local data and bilingual scenes from Atlas."
+    }
+  },
+  "freedesignmd": {
+    "id": "freedesignmd",
+    "name": "FreeDesignMD",
+    "author": "Tammo Elsner",
+    "repo": "https://github.com/tammo1007/freedesignmd-library",
+    "docs": "https://freedesignmd.com/components/glass-tab-bar",
+    "commit": "ac4258d5449a3c280aed4b1ac737684ce7646ede",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/freedesignmd-LICENSE",
+    "notice": {
+      "zh-CN": "收录 FreeDesignMD 的 React 控件和玻璃渲染工具。图鉴提供双语场景，补充菜单按钮名称和媒体控件的中文辅助标签。",
+      "en": "Atlas uses the original FreeDesignMD React controls and glass utilities, with bilingual scenes, a named menu trigger and localized accessible media labels."
+    }
+  },
+  "glasscn": {
+    "id": "glasscn",
+    "name": "glasscn",
+    "author": "Tim Mikeladze",
+    "repo": "https://github.com/TimMikeladze/glasscn",
+    "docs": "https://glasscn.app/docs/activity-rings",
+    "commit": "1e9fd4320a944e75819dbf2b6837f667affb6353",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/glasscn-LICENSE",
+    "notice": {
+      "zh-CN": "活动圆环和仪表盘采用 glasscn 的 SVG 图表，适配图鉴的样式工具和相对导入，保留上游绘图函数。",
+      "en": "The rings and gauge use glasscn SVG components with local imports and the Atlas class helper. The original chart utilities are unchanged."
+    }
+  },
+  "moerat": {
+    "id": "moerat",
+    "name": "Moerat Liquid Glass",
+    "author": "Glass HQ · unzoid",
+    "repo": "https://github.com/unzoid/liquid-glass",
+    "docs": "https://moerat.dev/liquid-glass",
+    "commit": "ed7466e67d78bd644e5c9b0712fb4f32a10683a1",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/moerat-LICENSE",
+    "notice": {
+      "zh-CN": "通过 npm 使用取色、分段、滑块和玻璃融合。上游使用 WebGL 2，能力不足时回退到 CSS。",
+      "en": "The npm package supplies the color picker, segments, slider and glass group, with CSS fallback for WebGL 2."
+    }
+  },
+  "dazecoop": {
+    "id": "dazecoop",
+    "name": "Daze Liquid Glass",
+    "author": "David Cooper",
+    "repo": "https://github.com/dazecoop/liquid-glass",
+    "docs": "https://glass.dazemx.com/",
+    "commit": "3ff980c08e434bc37f4fed63bdee015481220d1c",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/dazecoop-LICENSE",
+    "notice": {
+      "zh-CN": "使用 npm 的 React 开关、二选一分段和标签栏。图鉴补充双语内容和方向键选择。",
+      "en": "React switch, two-way segment and tab bar from npm. Atlas adds bilingual content and arrow navigation."
+    }
+  },
+  "glassyui": {
+    "id": "glassyui",
+    "name": "Glassy UI",
+    "author": "Glassy UI contributors",
+    "repo": "https://github.com/alexburlis/glassyui",
+    "docs": "https://glassyui.com/components/glass-lens",
+    "commit": "0bfd5deb0527bf5e7c5977a2ca15c2d4c2c162bd",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/glassyui-LICENSE",
+    "notice": {
+      "zh-CN": "采用上游放大镜、折射位移图和镜片样式。根据浏览器偏好减少动态效果和透明度。",
+      "en": "Atlas uses the magnifier, displacement maps and lens styles, reading accessibility preferences from the browser."
+    }
+  },
+  "whjbest": {
+    "id": "whjbest",
+    "name": "Liquid Glass Tab Bar",
+    "author": "whjbest",
+    "repo": "https://github.com/whjbest/liquid-glass-tabbar",
+    "docs": "https://github.com/whjbest/liquid-glass-tabbar#readme",
+    "commit": "0fc7d74a034ad4f2a04a90cb72e39ec8872ec6dc",
+    "license": "MIT",
+    "licenseFile": "./examples/ui-market/licenses/whjbest-LICENSE",
+    "notice": {
+      "zh-CN": "基于 whjbest 的 React 底栏。图鉴放大按住时的玻璃气泡，调整折射和跟手响应，并在不支持 SVG 背景折射的浏览器使用 CSS 透镜。",
+      "en": "Adapted from whjbest’s React tab bar. Atlas enlarges the held lens, adjusts refraction and drag response, and uses CSS where SVG backdrop filters are unavailable."
+    }
   }
 }

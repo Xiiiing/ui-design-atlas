@@ -67,6 +67,11 @@ export const componentKinds = {
 
 /** @type {Record<string, string>} */
 const kindOverrides = {
+  "react-glass-switch": "switches",
+  "react-glass-drag-switch": "switches",
+  "react-glass-drag-lens": "effects",
+  "react-glass-drag-merge": "effects",
+  "ios27-switch": "switches",
   "dawnui-pull-cord": "switches",
   "galaxy-mode": "switches",
   "galaxy-lever": "switches",

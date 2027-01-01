@@ -24,6 +24,32 @@ const referenceDemo = (r) =>
 // Use the live control's own open state and a viewport suited to the example.
 // The viewer and its authored viewport stay unchanged.
 const galleryCovers = {
+  "react-glass-drag-tabbar": { width: 400, height: 300, lift: ".scenic-tabs [data-tab-bar-item='1']", settle: 550 },
+  "react-glass-drag-segments": { width: 400, height: 300, pressedRadio: "跑步" },
+  "react-glass-drag-lens": { width: 400, height: 300 },
+  "react-glass-drag-color": { width: 400, height: 300, lift: "[role=slider]", point: [.78, .65] },
+  "react-glass-drag-merge": { width: 400, height: 300, settle: 1100 },
+  "react-glass-drag-sky": { width: 400, height: 300, pressedRadio: "日落" },
+  "react-glass-drag-weather": { width: 400, height: 300, lift: ".ld-forecast > .lg-tabs > button:nth-of-type(2)" },
+  "react-glass-drag-switch": { width: 400, height: 300, lift: ".lg-switch", point: [.68, .5] },
+  "react-glass-drag-wave": { width: 400, height: 300, lift: "glass-slider", point: [.63, .5] },
+  "react-glass-drag-size": { width: 400, height: 300, lift: "[role=slider]" },
+  "react-glass-drag-sheet": { width: 400, height: 300, button: "列车时刻" },
+  "react-glass-ios-rings": { width: 400, height: 300, settle: 2200 },
+  "react-glass-ios-context": { width: 400, height: 300, button: "旅行清单" },
+  "react-glass-ios-menu": { width: 400, height: 300, button: "排序" },
+  "react-glass-ios-download": { width: 400, height: 300, button: "获取", settle: 1750 },
+  "react-glass-ios-swipe": { width: 400, height: 300, gesture: ".lg-listrow", path: [[.8, .5], [.54, .5]] },
+  "react-glass-ios-ink": {
+    width: 400, height: 300, gesture: ".lg-signature__canvas",
+    path: [[.18, .61], [.35, .29], [.55, .6], [.48, .49], [.63, .24], [.83, .61], [.18, .61]],
+  },
+  "react-glass-onlymoein": { width: 400, height: 300, pressedRadio: "周", settle: 500 },
+  "react-glass-liquent": { width: 400, height: 300, pressedRadio: "周", settle: 500 },
+  "react-glass-bitoflab": { width: 400, height: 300, pressedRadio: "周", settle: 500 },
+  "ios27-segments": { width: 400, height: 300, pressedTab: "周", settle: 420 },
+  "ios27-alert": { width: 420, height: 315, button: "删除草稿" },
+  "ios27-sheet": { width: 420, height: 330, button: "最新优先" },
   "dnd-kit-agenda": { width: 520, height: 424 },
   "react-markdown-preview": { width: 520, height: 460 },
   "tanstack-table-projects": { width: 520, height: 448 },
@@ -111,6 +137,7 @@ try {
           const framing = resourcePresentation(r);
           const loader = r.id.startsWith("ui-moments-loader-");
           const cover = loader ? {width: 320, height: 240, settle: 0} : galleryCovers[r.id];
+          const pressed = cover?.pressedTab || cover?.pressedRadio;
           const action = cover?.button || referenceCoverActions[r.id];
           const { width, height } =
             cover || (essentialDemo(r)
@@ -143,7 +170,9 @@ try {
               if (wallOnly) continue;
               await page.setViewportSize({ width, height });
             }
-            url.searchParams.set(action && !admin ? "embed" : "thumb", "1");
+            // The thumbnail scale transform would confine full-bleed skies to the controls.
+            const liveScene = r.id.startsWith("react-glass-");
+            url.searchParams.set((action || pressed || liveScene) && !admin ? "embed" : "thumb", "1");
             await page.goto(url.href, {
               waitUntil: "networkidle",
               timeout: 20000,
@@ -163,7 +192,28 @@ try {
               await page.addStyleTag({
                 content: "#root > footer:has(#pause) { display: none; }",
               });
-            if (action || cover?.selector) {
+            if (cover?.gesture) {
+              const box = await page.locator(cover.gesture).boundingBox();
+              if (!box) throw Error(`No gesture target for ${r.id}`);
+              try {
+                for (const [index, [x, y]] of cover.path.entries()) {
+                  await page.mouse.move(box.x + x * box.width, box.y + y * box.height, { steps: 8 });
+                  if (index === 0) await page.mouse.down();
+                }
+              } finally {
+                await page.mouse.up();
+              }
+            } else if (pressed || cover?.lift) {
+              const target = cover.lift
+                ? page.locator(cover.lift)
+                : page.getByRole(cover.pressedRadio ? "radio" : "tab", { name: pressed, exact: true });
+              if (cover.point) {
+                const box = await target.boundingBox();
+                if (!box) throw Error(`No lens target for ${r.id}`);
+                await page.mouse.move(box.x + box.width * cover.point[0], box.y + box.height * cover.point[1]);
+              } else await target.hover();
+              await page.mouse.down();
+            } else if (action || cover?.selector) {
               // Admin's standalone thumbnail hides its outer site controls
               // and starts inert. Enable interaction in this capture only.
               if (admin)
@@ -191,6 +241,8 @@ try {
             const image = await page.screenshot({
               path: png,
               animations: "allow",
+            }).finally(async () => {
+              if (pressed || cover?.lift) await page.mouse.up();
             });
             if (responsiveCovers.has(r.cover)) {
               for (const width of coverWidths) {
